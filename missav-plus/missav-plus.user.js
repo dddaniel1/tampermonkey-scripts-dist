@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MissAV Plus — 观影大数据看板/智能视频过滤/界面美化/去广告/长按倍速/画中画/多源字幕自动恢复
 // @namespace    http://tampermonkey.net/
-// @version      3.14.1
+// @version      3.15.0
 // @description  为 MissAV、jable.tv 与 123av.com 提供独立大屏观影行为大数据看板（365天热力图、女优/题材/厂牌画像排行）、界面净化与广告清理、Geist 深色界面、浏览器内影院模式、全屏增强工具栏、触屏手势与长按倍速、原生画中画、断点续播、本地影片与演员收藏及片单、追番关注（男演员/女演员/导演/标签/发行商新片提醒与数量角标）、官方剧照/评分徽章/社区短评聚合、多源字幕搜索与历史自动恢复，以及全局跨域存储漫游与配置备份。三站均支持列表智能过滤（时长/字幕/无码/已看/黑名单）与 JavDB/JavBus 外链直达；MissAV 额外提供 37 项站点净化开关。
 // @license      MIT
 // @icon         https://missav.ai/img/favicon.png
@@ -60,7 +60,7 @@
 			else (document.head || document.documentElement).appendChild(document.createElement("style")).append(c);
 		})(t);
 	};
-	_css(" .mv-resume-button[data-v-2b79a952] { width: var(--mv-control); min-width: var(--mv-control); padding: 0;\n}\n.mv-resume-button.mv-resume-warning[data-v-2b79a952] { color: var(--g-warning, #f5a623);\n}\n.mv-resume-spinner[data-v-2b79a952] { animation: mv-resume-spin-2b79a952 1s linear infinite;\n}\n@keyframes mv-resume-spin-2b79a952 {\nto { transform: rotate(360deg);\n}\n}\n\n#mv-local-actions-host { display: inline-flex; vertical-align: middle;\n}\n#mv-local-actions-host[data-inline=\"false\"] { margin: 8px 0;\n}\n.mv-local-actions { display: inline-flex; align-items: center; gap: 2px;\n}\n#mv-local-actions-host[data-inline=\"true\"] .mv-local-actions { padding-right: 12px; border-right: 1px solid var(--mv-border);\n}\n.mv-local-actions .mv-btn, .mv-local-actions .mv-quick { flex-shrink: 0;\n}\n.mv-local-actions .mv-btn[aria-pressed=\"true\"] { color: var(--mv-accent);\n}\n.mv-local-actions .mv-btn[aria-pressed=\"true\"] .mv-line-icon { fill: currentColor;\n}\n.mv-local-actions .mv-quick { display: inline-flex;\n}\n.mv-quick-lists { position: fixed; z-index: 2147483646; width: min(300px, calc(100vw - 32px)); max-height: min(360px, calc(100vh - 24px)); max-height: min(360px, calc(100dvh - 24px)); overflow-y: auto; padding: 8px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); color: var(--mv-text); box-shadow: var(--mv-shadow);\n}\n.mv-quick-follows { width: fit-content; min-width: min(240px, calc(100vw - 16px)); max-width: min(360px, calc(100vw - 16px));\n}\n.mv-quick-lists header { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 8px; border-bottom: 1px solid var(--mv-border);\n}\n.mv-quick-lists header strong { color: var(--mv-soft); font-size: 12px; font-weight: 500;\n}\n.mv-quick-list-picker { position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--mv-border);\n}\n.mv-ui .mv-quick-select { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 0 8px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); color: var(--mv-text); text-align: left;\n}\n.mv-quick-select span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;\n}\n.mv-quick-select .mv-line-icon { flex-shrink: 0; width: 12px; height: 12px; color: var(--mv-soft);\n}\n.mv-quick-select-menu { position: absolute; left: 0; right: 0; top: calc(100% - 4px); z-index: 1; max-height: min(240px, 40vh); overflow-y: auto; padding: 4px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); box-shadow: var(--mv-shadow);\n}\n.mv-ui .mv-quick-select-menu button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 40px; border: 0; background: transparent; color: var(--mv-text); text-align: left;\n}\n.mv-ui .mv-quick-select-menu button[aria-selected=\"true\"] { color: var(--mv-accent);\n}\n.mv-quick-lists form { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--mv-border);\n}\n.mv-ui .mv-quick-lists input { width: 100%; min-width: 0; background: var(--mv-panel); color: var(--mv-text); border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); padding: 8px;\n}\n.mv-quick-lists input::placeholder { color: var(--mv-soft);\n}\n.mv-quick-follow-list { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none;\n}\n.mv-quick-follow-row { display: flex; align-items: center; gap: 8px; min-height: 34px;\n}\n.mv-quick-follow-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--mv-text);\n}\n\n.mv-locale { position: relative; display: inline-flex;\n}\n.mv-locale-popover { position: absolute; top: calc(100% + 8px); right: 0; z-index: 3; width: 200px; padding: 8px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); box-shadow: var(--mv-shadow);\n}\n.mv-locale-title { margin: 0; padding: 2px 10px 8px; color: var(--mv-soft); font-size: 12px; font-weight: 500;\n}\n/* style.css's :is(button…) rule outranks two-class selectors, so match its weight. */\n.mv-ui .mv-locale-popover .mv-locale-option { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 36px; padding: 0 10px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--mv-text); font-size: 14px; font-weight: 400; text-align: left;\n}\n.mv-ui .mv-locale-popover .mv-locale-option:hover { background: var(--mv-hover);\n}\n.mv-ui .mv-locale-popover .mv-locale-option.is-active { border-color: var(--mv-border-control); color: var(--mv-accent); font-weight: 500;\n}\n.mv-ui .mv-locale-popover .mv-locale-option svg { width: 14px; height: 14px; flex: 0 0 14px; stroke: currentColor; stroke-width: 2.5; fill: none;\n}\n\n.mv-page { min-height: 100vh; min-height: 100dvh; width: 100%; box-sizing: border-box; background: var(--mv-canvas); color: var(--mv-text); padding: 0 0 env(safe-area-inset-bottom, 0);\n}\n.mv-page-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 56px; padding: 8px max(24px, calc((100vw - 1440px) / 2)); border-bottom: 1px solid var(--mv-border);\n}\n.mv-page-brand { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--mv-text); text-decoration: none; white-space: nowrap;\n}\n.mv-page-brand span { color: var(--mv-soft); font-weight: 400;\n}\n.mv-page-brand:focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 4px;\n}\n.mv-page-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; margin-inline-start: auto; gap: 4px;\n}\n.mv-page-content { width: 100%; max-width: 1488px; margin: 0 auto; padding: 24px 24px 48px;\n}\n.mv-page-title { display: flex; align-items: center; gap: 8px; margin: 0 0 20px; font-size: 20px; line-height: 28px; font-weight: 600;\n}\n.mv-page-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 0 0 16px; border-bottom: 1px solid var(--mv-border); margin-bottom: 24px;\n}\n/* style.css's :is(input…) rule outranks a bare [hidden], so match its weight. */\n.mv-page.mv-ui input[type=\"file\"][hidden] { display: none;\n}\n@media (max-width: 640px) {\n.mv-page-nav { padding: 8px 16px; gap: 8px;\n}\n.mv-page-actions { gap: 0;\n}\n.mv-page-content { padding: 20px 16px 32px;\n}\n.mv-page-title { margin-bottom: 16px;\n}\n.mv-page-toolbar { gap: 12px; margin-bottom: 20px;\n}\n}\n\n/* Card Basics */\n.mv-card[data-v-35bf345f] {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius-card);\n  padding: 20px;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);\n}\n.mv-card-head[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 16px;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.mv-card-title-group[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.mv-card-title[data-v-35bf345f] {\n  margin: 0;\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.2px;\n}\n.mv-card-subtitle[data-v-35bf345f] {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-hovered-day-text[data-v-35bf345f] {\n  color: var(--mv-text);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n/* KPI Bento Grid */\n.mv-kpi-grid[data-v-35bf345f] {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 16px;\n  margin-bottom: 20px;\n}\n.mv-kpi-card[data-v-35bf345f] {\n  padding: 16px 18px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n}\n.mv-kpi-header[data-v-35bf345f] {\n  margin-bottom: 8px;\n}\n.mv-kpi-label[data-v-35bf345f] {\n  font-size: 14px;\n  color: var(--mv-soft);\n  font-weight: 500;\n}\n.mv-kpi-num[data-v-35bf345f] {\n  font-size: 24px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.5px;\n  font-variant-numeric: tabular-nums;\n  margin-bottom: 4px;\n  line-height: 1.2;\n}\n.mv-kpi-unit[data-v-35bf345f] {\n  font-size: 12px;\n  font-weight: 400;\n  color: var(--mv-soft);\n  margin-left: 2px;\n}\n.mv-kpi-footer[data-v-35bf345f] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  opacity: 0.85;\n}\n\n/* Full Width Section */\n.mv-section-row[data-v-35bf345f] {\n  margin-bottom: 20px;\n}\n\n/* User Persona & Insights */\n.mv-persona-card[data-v-35bf345f] {\n  padding: 20px 24px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius-card);\n}\n.mv-persona-head[data-v-35bf345f] {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 16px;\n  margin-bottom: 16px;\n  border-bottom: 1px solid var(--mv-border);\n  padding-bottom: 14px;\n}\n.mv-persona-title-group[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.mv-persona-kicker[data-v-35bf345f] {\n  font-size: 12px;\n  font-weight: 600;\n  text-transform: uppercase;\n  letter-spacing: 0.06em;\n  color: var(--mv-accent);\n}\n.mv-persona-archetype[data-v-35bf345f] {\n  font-size: 20px;\n  font-weight: 700;\n  color: var(--mv-text);\n  letter-spacing: -0.02em;\n  margin: 0;\n  line-height: 1.25;\n}\n.mv-persona-scope-tag[data-v-35bf345f] {\n  display: inline-flex;\n  align-items: center;\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  padding: 3px 8px;\n  border-radius: var(--mv-radius);\n  white-space: nowrap;\n}\n.mv-persona-body[data-v-35bf345f] {\n  display: grid;\n  grid-template-columns: 1.2fr 1fr;\n  gap: 24px;\n  align-items: start;\n}\n.mv-persona-narrative-col[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n.mv-persona-narrative[data-v-35bf345f] {\n  font-size: 14px;\n  line-height: 1.7;\n  color: var(--mv-body);\n  margin: 0;\n}\n.mv-persona-tags-wrap[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.mv-persona-tags-label[data-v-35bf345f] {\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-soft);\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n}\n.mv-persona-tags[data-v-35bf345f] {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.mv-persona-tag[data-v-35bf345f] {\n  display: inline-flex;\n  align-items: center;\n  padding: 3px 10px;\n  border-radius: 9999px;\n  font-size: 12px;\n  font-weight: 500;\n  background: var(--mv-accent-10);\n  border: 1px solid var(--mv-accent-20);\n  color: var(--mv-accent);\n  letter-spacing: 0.02em;\n}\n.mv-persona-traits-grid[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-trait-card[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius);\n  padding: 10px 14px;\n}\n.mv-trait-label[data-v-35bf345f] {\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-soft);\n}\n.mv-trait-val[data-v-35bf345f] {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  line-height: 1.3;\n}\n.mv-trait-sub[data-v-35bf345f] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  line-height: 1.35;\n}\n\n/* Middle Visual Row */\n.mv-visual-row[data-v-35bf345f] {\n  display: grid;\n  grid-template-columns: 1.2fr 1fr;\n  gap: 16px;\n  margin-bottom: 20px;\n}\n\n/* Heatmap */\n.mv-heatmap-container[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n}\n.mv-heatmap-scroll[data-v-35bf345f] {\n  overflow-x: auto;\n  -webkit-overflow-scrolling: touch;\n  scrollbar-width: thin;\n  scrollbar-color: var(--mv-border) transparent;\n  padding-bottom: 8px;\n}\n.mv-heatmap-scroll[data-v-35bf345f]::-webkit-scrollbar {\n  height: 5px;\n}\n.mv-heatmap-scroll[data-v-35bf345f]::-webkit-scrollbar-thumb {\n  background: var(--mv-border-control);\n  border-radius: 9999px;\n}\n.mv-heatmap-wrapper[data-v-35bf345f] {\n  display: inline-flex;\n  flex-direction: column;\n}\n.mv-heatmap-months[data-v-35bf345f] {\n  display: grid;\n  grid-template-columns: repeat(53, 13px);\n  gap: 4px;\n  margin-bottom: 6px;\n  margin-left: 40px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  user-select: none;\n}\n.mv-heatmap-month-label[data-v-35bf345f] {\n  white-space: nowrap;\n}\n.mv-heatmap-body[data-v-35bf345f] {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n.mv-heatmap-weekdays[data-v-35bf345f] {\n  display: grid;\n  grid-template-rows: repeat(7, 13px);\n  gap: 4px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  line-height: 13px;\n  text-align: right;\n  width: 32px;\n  user-select: none;\n}\n.mv-heatmap-grid[data-v-35bf345f] {\n  display: grid;\n  grid-template-rows: repeat(7, 13px);\n  grid-auto-flow: column;\n  grid-auto-columns: 13px;\n  gap: 4px;\n}\n.mv-heatmap-legend .mv-heatmap-box[data-v-35bf345f],\n.mv-heatmap-grid button.mv-heatmap-box[data-v-35bf345f] {\n  width: 13px;\n  height: 13px;\n  border-radius: 2px;\n  border: 1px solid var(--mv-heatmap-stroke, transparent);\n  background: var(--mv-heatmap-fill, var(--mv-hover));\n}\n.mv-heatmap-grid button.mv-heatmap-box[data-v-35bf345f] {\n  min-height: 0;\n  padding: 0;\n}\n.mv-heatmap-grid button.mv-heatmap-box[data-v-35bf345f]:hover {\n  outline: 1.5px solid var(--mv-text);\n  outline-offset: 1px;\n  z-index: 2;\n}\n.mv-heatmap-grid button.mv-heatmap-box[data-v-35bf345f]:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: 1px;\n  z-index: 3;\n}\n.mv-heatmap-box.level-0[data-v-35bf345f] {\n  --mv-heatmap-stroke: var(--mv-border);\n}\n.mv-heatmap-box.level-1[data-v-35bf345f] {\n  --mv-heatmap-fill: var(--mv-accent-20);\n}\n.mv-heatmap-box.level-2[data-v-35bf345f] {\n  --mv-heatmap-fill: var(--mv-accent-40);\n}\n.mv-heatmap-box.level-3[data-v-35bf345f] {\n  --mv-heatmap-fill: var(--mv-accent-70);\n}\n.mv-heatmap-box.level-4[data-v-35bf345f] {\n  --mv-heatmap-fill: var(--mv-accent);\n}\n.mv-heatmap-legend[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-heatmap-legend .mv-heatmap-box[data-v-35bf345f] {\n  width: 11px;\n  height: 11px;\n  cursor: default;\n}\n\n/* Hourly Barchart */\n.mv-barchart-container[data-v-35bf345f] {\n  height: 130px;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n}\n.mv-barchart-bars[data-v-35bf345f] {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  height: 105px;\n  gap: 2px;\n  width: 100%;\n}\n.mv-barchart-bars button.mv-bar-col[data-v-35bf345f] {\n  flex: 1;\n  min-width: 0;\n  min-height: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  height: 100%;\n  padding: 0;\n  gap: 0;\n  border: 0;\n  border-radius: var(--mv-radius);\n  background: transparent;\n  justify-content: flex-end;\n}\n.mv-barchart-bars button.mv-bar-col[data-v-35bf345f]:focus-visible {\n  outline-offset: 0;\n  z-index: 1;\n}\n.mv-bar-track[data-v-35bf345f] {\n  width: 100%;\n  max-width: 14px;\n  height: 85px;\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  border-radius: 2px;\n  display: flex;\n  align-items: flex-end;\n  overflow: hidden;\n}\n.mv-bar-fill[data-v-35bf345f] {\n  width: 100%;\n  background: var(--mv-accent-40);\n  border-radius: 2px 2px 0 0;\n  transition: background .15s ease;\n}\n.mv-bar-fill.is-peak[data-v-35bf345f] {\n  background: var(--mv-accent);\n  box-shadow: 0 0 6px var(--mv-accent-40);\n}\n.mv-bar-col:hover .mv-bar-fill[data-v-35bf345f],\n.mv-bar-col:focus-visible .mv-bar-fill[data-v-35bf345f] {\n  background: var(--mv-text);\n}\n.mv-bar-axis-wrap[data-v-35bf345f] {\n  margin-top: 6px;\n  height: 14px;\n  display: flex;\n  justify-content: center;\n}\n.mv-bar-axis[data-v-35bf345f] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  font-variant-numeric: tabular-nums;\n  line-height: 14px;\n}\n.mv-axis-mobile[data-v-35bf345f] {\n  display: none;\n}\n\n/* Duration Breakdown List */\n.mv-habit-list[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  margin-top: 4px;\n}\n.mv-habit-row[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.mv-habit-meta[data-v-35bf345f] {\n  display: flex;\n  justify-content: space-between;\n  font-size: 12px;\n}\n.mv-habit-label[data-v-35bf345f] {\n  color: var(--mv-text);\n}\n.mv-habit-stat[data-v-35bf345f] {\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-variant-numeric: tabular-nums;\n}\n.mv-pct[data-v-35bf345f] {\n  color: var(--mv-soft);\n  margin-left: 2px;\n}\n.mv-progress-track[data-v-35bf345f] {\n  height: 6px;\n  width: 100%;\n  background: var(--mv-hover);\n  border-radius: 9999px;\n  overflow: hidden;\n}\n.mv-progress-bar[data-v-35bf345f] {\n  height: 100%;\n  border-radius: 9999px;\n  background: var(--mv-accent);\n  transition: width 0.3s ease;\n}\n\n/* Rank Grid (Bottom 3 Columns) */\n.mv-rank-grid[data-v-35bf345f] {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n  margin-bottom: 20px;\n}\n.mv-rank-list[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n.mv-rank-row[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.mv-rank-num[data-v-35bf345f] {\n  width: 20px;\n  height: 20px;\n  border-radius: var(--mv-radius);\n  background: transparent;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 600;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n.mv-rank-num.is-top[data-v-35bf345f] {\n  background: var(--mv-accent);\n  color: #ffffff;\n  font-weight: 700;\n  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);\n}\n.mv-rank-num.is-podium[data-v-35bf345f]:not(.is-top) {\n  background: var(--mv-hover);\n  color: var(--mv-text);\n}\n.mv-rank-info[data-v-35bf345f] {\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n.mv-rank-meta[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.mv-actress-link[data-v-35bf345f] {\n  color: var(--mv-text);\n  text-decoration: none;\n  font-size: 14px;\n  font-weight: 500;\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  flex: 1;\n  min-width: 0;\n}\n.mv-actress-link[data-v-35bf345f]:hover {\n  color: var(--mv-accent);\n}\n.mv-actress-name[data-v-35bf345f] {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.mv-link-arrow[data-v-35bf345f] {\n  width: 10px;\n  height: 10px;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  fill: none;\n  opacity: 0.6;\n  flex-shrink: 0;\n}\n.mv-rank-metric[data-v-35bf345f] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n\n/* Genre List */\n.mv-genre-list[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: 380px;\n  overflow-y: auto;\n  padding-right: 4px;\n}\n.mv-genre-row[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  font-size: 12px;\n}\n.mv-genre-name[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--mv-text);\n  flex: 0 0 auto;\n  min-width: 60px;\n  max-width: 110px;\n  overflow: hidden;\n}\n.mv-genre-idx[data-v-35bf345f] {\n  color: var(--mv-soft);\n  font-size: 12px;\n  width: 16px;\n  font-variant-numeric: tabular-nums;\n  flex-shrink: 0;\n}\n.mv-genre-label[data-v-35bf345f] {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.mv-genre-progress-wrap[data-v-35bf345f] {\n  flex: 1;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n.mv-genre-count[data-v-35bf345f] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  width: 44px;\n  text-align: right;\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n\n/* Maker List */\n.mv-maker-list[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-maker-row[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 6px 10px;\n  border-radius: var(--mv-radius);\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  font-size: 12px;\n  gap: 8px;\n}\n.mv-maker-info[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  overflow: hidden;\n  flex: 1;\n  min-width: 0;\n}\n.mv-maker-idx[data-v-35bf345f] {\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-variant-numeric: tabular-nums;\n  flex-shrink: 0;\n}\n.mv-maker-name[data-v-35bf345f] {\n  color: var(--mv-text);\n  font-weight: 500;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.mv-maker-badge[data-v-35bf345f] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  background: rgba(255, 255, 255, 0.06);\n  padding: 1px 6px;\n  border-radius: var(--mv-radius);\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n.mv-rank-empty[data-v-35bf345f] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 24px 0;\n  text-align: center;\n}\n\n/* Records Section (Detailed Table & Cards) */\n.mv-records-section[data-v-35bf345f] {\n  margin-top: 20px;\n}\n.mv-records-card[data-v-35bf345f] {\n  padding: 20px;\n}\n.mv-records-head[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 16px;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n.mv-records-title-group[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.mv-records-title[data-v-35bf345f] {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.2px;\n}\n.mv-records-subtitle[data-v-35bf345f] {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-records-controls[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  flex-wrap: wrap;\n}\n\n/* Clean, Precise Search Box */\n.mv-search-box[data-v-35bf345f] {\n  --mv-search-clear-size: 24px;\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  height: calc(var(--mv-search-clear-size) + 8px);\n}\n.mv-search-box input.mv-search-input[data-v-35bf345f] {\n  background: var(--mv-canvas);\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  color: var(--mv-text);\n  font-size: 12px;\n  height: 100%;\n  min-height: 0;\n  line-height: 20px;\n  box-sizing: border-box;\n  padding: 0 calc(var(--mv-search-clear-size) + 8px) 0 10px;\n  width: 250px;\n  transition: border-color 0.15s ease;\n}\n.mv-search-input[data-v-35bf345f]:focus {\n  border-color: var(--mv-focus);\n}\n.mv-search-input[data-v-35bf345f]::-webkit-search-cancel-button,\n.mv-search-input[data-v-35bf345f]::-webkit-search-decoration {\n  -webkit-appearance: none;\n  appearance: none;\n}\n.mv-search-box button.mv-search-clear[data-v-35bf345f] {\n  position: absolute;\n  right: 4px;\n  top: 50%;\n  transform: translateY(-50%);\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: var(--mv-search-clear-size);\n  height: var(--mv-search-clear-size);\n  min-height: var(--mv-search-clear-size);\n  padding: 0;\n  background: transparent;\n  border: 0;\n  border-radius: var(--mv-radius);\n  color: var(--mv-soft);\n  transition: background-color 0.15s ease, color 0.15s ease;\n}\n.mv-search-box button.mv-search-clear[data-v-35bf345f]:hover {\n  background: var(--mv-hover);\n  color: var(--mv-text);\n}\n.mv-search-box button.mv-search-clear[data-v-35bf345f]:focus-visible {\n  outline-offset: -2px;\n}\n.mv-clear-icon[data-v-35bf345f] {\n  width: 12px;\n  height: 12px;\n  stroke: currentColor;\n  stroke-width: 2.2;\n  fill: none;\n}\n.mv-records-count[data-v-35bf345f] {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-records-empty[data-v-35bf345f] {\n  padding: 40px 16px;\n  text-align: center;\n  color: var(--mv-soft);\n  font-size: 14px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 12px;\n}\n.mv-records-table-wrap[data-v-35bf345f] {\n  overflow-x: auto;\n}\n.mv-records-table[data-v-35bf345f] {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 14px;\n}\n.mv-records-table th[data-v-35bf345f] {\n  text-align: left;\n  padding: 8px 12px;\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-soft);\n  border-bottom: 1px solid var(--mv-border);\n}\n.mv-records-table td[data-v-35bf345f] {\n  padding: 10px 12px;\n  border-bottom: 1px solid var(--mv-border);\n  vertical-align: middle;\n}\n.mv-record-row[data-v-35bf345f]:hover {\n  background: rgba(255, 255, 255, 0.02);\n}\n.col-code[data-v-35bf345f] {\n  width: 110px;\n}\n.col-info[data-v-35bf345f] {\n  min-width: 240px;\n}\n.col-progress[data-v-35bf345f] {\n  width: 200px;\n}\n.col-date[data-v-35bf345f] {\n  width: 110px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  font-variant-numeric: tabular-nums;\n}\n.col-actions[data-v-35bf345f] {\n  width: 76px;\n  text-align: right;\n}\n.mv-code-link[data-v-35bf345f] {\n  font-family: monospace;\n  font-weight: 600;\n  font-size: 14px;\n  color: var(--mv-text);\n  text-decoration: none;\n}\n.mv-code-link[data-v-35bf345f]:hover {\n  color: var(--mv-accent);\n  text-decoration: underline;\n}\n.mv-record-title[data-v-35bf345f] {\n  font-size: 14px;\n  color: var(--mv-text);\n  margin-bottom: 4px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  max-width: 420px;\n}\n.mv-record-tags[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n}\n.mv-tag-maker[data-v-35bf345f],\n.mv-tag-actress[data-v-35bf345f],\n.mv-tag-genre[data-v-35bf345f] {\n  font-size: 12px;\n  padding: 2px 7px;\n  border-radius: var(--mv-radius);\n  background: var(--mv-hover);\n  color: var(--mv-soft);\n  border: 1px solid var(--mv-border);\n  white-space: nowrap;\n}\n.mv-tag-maker[data-v-35bf345f] {\n  color: var(--mv-text);\n  background: rgba(255, 255, 255, 0.05);\n}\n\n/* Progress Column Styling */\n.mv-record-prog-info[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  font-size: 12px;\n  margin-bottom: 5px;\n  font-variant-numeric: tabular-nums;\n  gap: 6px;\n}\n.mv-prog-pct-wrap[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n}\n.mv-prog-pct[data-v-35bf345f] {\n  font-weight: 600;\n  color: var(--mv-text);\n}\n.mv-badge-completed[data-v-35bf345f] {\n  font-size: 12px;\n  line-height: 14px;\n  padding: 1px 5px;\n  border-radius: 2px;\n  background: var(--mv-emerald-soft);\n  color: var(--mv-emerald-text);\n  border: 1px solid color-mix(in srgb, var(--mv-emerald) 35%, transparent);\n  font-weight: 600;\n}\n.mv-prog-time[data-v-35bf345f] {\n  color: var(--mv-soft);\n  white-space: nowrap;\n  font-size: 12px;\n}\n.mv-progress-bar.is-completed[data-v-35bf345f] {\n  background: var(--mv-emerald);\n}\n\n/* Action Buttons (Strict reset overriding .mv-ui :is(button, .mv-btn)) */\n.mv-row-actions[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 6px;\n}\n.mv-ui :is(button, a).mv-action-btn[data-v-35bf345f],\n.mv-action-btn[data-v-35bf345f] {\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  width: 28px !important;\n  height: 28px !important;\n  min-width: 28px !important;\n  max-width: 28px !important;\n  min-height: 28px !important;\n  max-height: 28px !important;\n  padding: 0 !important;\n  margin: 0 !important;\n  box-sizing: border-box !important;\n  border-radius: var(--mv-radius) !important;\n  background: var(--mv-hover) !important;\n  border: 1px solid var(--mv-border) !important;\n  color: var(--mv-soft) !important;\n  cursor: pointer;\n  text-decoration: none;\n  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;\n  line-height: 1 !important;\n  flex-shrink: 0 !important;\n}\n.mv-ui :is(button, a).mv-action-btn[data-v-35bf345f]:hover,\n.mv-action-btn[data-v-35bf345f]:hover {\n  background: var(--mv-pressed) !important;\n  border-color: var(--mv-border-control) !important;\n  color: var(--mv-text) !important;\n}\n.mv-ui :is(button, a).mv-action-btn.is-delete[data-v-35bf345f]:hover,\n.mv-action-btn.is-delete[data-v-35bf345f]:hover {\n  background: rgba(255, 128, 128, 0.12) !important;\n  border-color: rgba(255, 128, 128, 0.35) !important;\n  color: var(--mv-danger) !important;\n}\n.mv-action-icon[data-v-35bf345f] {\n  width: 14px;\n  height: 14px;\n  stroke: currentColor;\n  stroke-width: 2;\n  fill: none;\n  flex-shrink: 0;\n}\n.mv-records-more[data-v-35bf345f] {\n  display: flex;\n  justify-content: center;\n  padding-top: 16px;\n}\n\n/* Mobile Record Cards */\n.is-desktop-table[data-v-35bf345f] {\n  display: block;\n}\n.is-mobile-cards[data-v-35bf345f] {\n  display: none;\n}\n.mv-record-card[data-v-35bf345f] {\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius-card);\n  padding: 12px 14px;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-record-card-top[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.mv-record-card-code-date[data-v-35bf345f] {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.mv-record-card-title[data-v-35bf345f] {\n  font-size: 14px;\n  color: var(--mv-text);\n  font-weight: 500;\n  line-height: 1.4;\n  word-break: break-word;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.mv-record-card-progress[data-v-35bf345f] {\n  margin-top: 2px;\n}\n\n/* Empty State */\n.mv-empty-state[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 80px 20px;\n  text-align: center;\n}\n.mv-empty-icon[data-v-35bf345f] {\n  width: 48px;\n  height: 48px;\n  border-radius: var(--mv-radius-card);\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  margin-bottom: 16px;\n}\n.mv-empty-icon svg[data-v-35bf345f] {\n  width: 24px;\n  height: 24px;\n  stroke: currentColor;\n  stroke-width: 2;\n  fill: none;\n}\n.mv-empty-state h2[data-v-35bf345f] {\n  font-size: 16px;\n  font-weight: 600;\n  color: var(--mv-text);\n  margin: 0 0 8px 0;\n}\n.mv-empty-state p[data-v-35bf345f] {\n  font-size: 14px;\n  color: var(--mv-soft);\n  max-width: 440px;\n  margin: 0;\n  line-height: 1.5;\n}\n\n/* Floating Tooltip - Anchored directly over target element */\n.mv-floating-tooltip[data-v-35bf345f] {\n  position: fixed;\n  z-index: 1000;\n  background: var(--mv-panel);\n  color: var(--mv-text);\n  padding: 6px 12px;\n  border-radius: var(--mv-radius);\n  font-size: 12px;\n  font-weight: 500;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);\n  border: 1px solid var(--mv-border-control);\n  pointer-events: none;\n  width: max-content;\n  max-width: min(220px, calc(100vw - 24px));\n  overflow-wrap: anywhere;\n  line-height: 1.4;\n  user-select: none;\n  font-variant-numeric: tabular-nums;\n}\n.mv-floating-tooltip.is-top[data-v-35bf345f] {\n  transform: translate(-50%, -100%);\n}\n.mv-floating-tooltip.is-bottom[data-v-35bf345f] {\n  transform: translate(-50%, 0);\n}\n.mv-tooltip-text[data-v-35bf345f] {\n  position: relative;\n  z-index: 1;\n}\n.mv-tooltip-arrow[data-v-35bf345f] {\n  position: absolute;\n  width: 8px;\n  height: 8px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border-control);\n  pointer-events: none;\n  z-index: 0;\n}\n.mv-floating-tooltip.is-top .mv-tooltip-arrow[data-v-35bf345f] {\n  bottom: -5px;\n  border-top: none;\n  border-left: none;\n  transform: translateX(-50%) rotate(45deg);\n}\n.mv-floating-tooltip.is-bottom .mv-tooltip-arrow[data-v-35bf345f] {\n  top: -5px;\n  border-bottom: none;\n  border-right: none;\n  transform: translateX(-50%) rotate(45deg);\n}\n\n/* Theme Popover in Header */\n.mv-theme-popover-wrap[data-v-35bf345f] {\n  position: relative;\n}\n.mv-theme-btn[data-v-35bf345f] {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n}\n.mv-theme-color-indicator[data-v-35bf345f] {\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);\n  flex-shrink: 0;\n  display: inline-block;\n}\n.mv-theme-popover[data-v-35bf345f] {\n  position: absolute;\n  top: calc(100% + 8px);\n  right: 0;\n  width: 290px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius-card);\n  padding: 14px;\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);\n  z-index: 500;\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  box-sizing: border-box;\n}\n.mv-popover-title[data-v-35bf345f] {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.2px;\n}\n.mv-popover-section[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-popover-subtitle[data-v-35bf345f] {\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n.mv-reset-accent-btn[data-v-35bf345f] {\n  background: transparent;\n  border: none;\n  color: var(--mv-soft);\n  font-size: 12px;\n  cursor: pointer;\n  padding: 0;\n  text-decoration: underline;\n}\n.mv-reset-accent-btn[data-v-35bf345f]:hover {\n  color: var(--mv-text);\n}\n.mv-theme-preset-row[data-v-35bf345f] {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 6px;\n}\n.mv-theme-preset[data-v-35bf345f] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 4px;\n  background: var(--mv-canvas);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius);\n  cursor: pointer;\n  color: var(--mv-soft);\n  font-size: 12px;\n  transition: all 0.15s ease;\n}\n.mv-theme-preset[data-v-35bf345f]:hover {\n  border-color: var(--mv-border-control);\n  color: var(--mv-text);\n}\n.mv-theme-preset.is-active[data-v-35bf345f] {\n  border-color: var(--mv-accent);\n  color: var(--mv-text);\n  background: var(--mv-hover);\n}\n.mv-theme-swatch[data-v-35bf345f] {\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  border: 1px solid transparent;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 2px;\n  overflow: hidden;\n}\n.mv-theme-swatch i[data-v-35bf345f] {\n  width: 5px;\n  height: 12px;\n  border-radius: 2px;\n  display: block;\n}\n\n/* Tablet & Mobile Media Queries */\n@media (max-width: 1024px) {\n.mv-kpi-grid[data-v-35bf345f] {\n    grid-template-columns: repeat(2, 1fr);\n}\n.mv-visual-row[data-v-35bf345f] {\n    grid-template-columns: 1fr;\n}\n.mv-persona-body[data-v-35bf345f] {\n    grid-template-columns: 1fr;\n    gap: 16px;\n}\n.mv-persona-traits-grid[data-v-35bf345f] {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 10px;\n}\n}\n@media (min-width: 720px) and (max-width: 1024px) {\n.mv-rank-grid[data-v-35bf345f] {\n    grid-template-columns: repeat(2, 1fr);\n}\n.mv-rank-card[data-v-35bf345f]:last-child {\n    grid-column: span 2;\n}\n.mv-maker-list[data-v-35bf345f] {\n    display: grid;\n    grid-template-columns: repeat(2, 1fr);\n    gap: 8px;\n}\n}\n@media (max-width: 768px) {\n.is-desktop-table[data-v-35bf345f] {\n    display: none;\n}\n.is-mobile-cards[data-v-35bf345f] {\n    display: flex;\n    flex-direction: column;\n    gap: 10px;\n}\n}\n@media (max-width: 720px) {\n.mv-rank-grid[data-v-35bf345f] {\n    grid-template-columns: 1fr;\n}\n.mv-persona-traits-grid[data-v-35bf345f] {\n    grid-template-columns: 1fr;\n    gap: 8px;\n}\n}\n@media (max-width: 640px) {\n.mv-persona-card[data-v-35bf345f] {\n    padding: 14px;\n}\n.mv-persona-archetype[data-v-35bf345f] {\n    font-size: 20px;\n}\n.mv-persona-head[data-v-35bf345f] {\n    flex-direction: column;\n    align-items: flex-start;\n    gap: 8px;\n}\n.mv-theme-popover[data-v-35bf345f] {\n    position: fixed;\n    top: auto;\n    bottom: 24px;\n    left: 14px;\n    right: 14px;\n    width: auto;\n    z-index: 1000;\n}\n.mv-range-segmented[data-v-35bf345f] {\n    width: 100%;\n}\n\n  /* Cards & Grid on Mobile */\n.mv-card[data-v-35bf345f] {\n    padding: 14px;\n}\n.mv-kpi-grid[data-v-35bf345f] {\n    gap: 10px;\n    margin-bottom: 16px;\n}\n.mv-kpi-card[data-v-35bf345f] {\n    padding: 12px 14px;\n}\n.mv-kpi-num[data-v-35bf345f] {\n    font-size: 20px;\n}\n\n  /* Search Controls on Mobile */\n.mv-records-controls[data-v-35bf345f] {\n    width: 100%;\n    display: flex;\n    flex-direction: column;\n    align-items: stretch;\n    gap: 8px;\n}\n.mv-search-box[data-v-35bf345f] {\n    width: 100%;\n}\n.mv-search-box input.mv-search-input[data-v-35bf345f] {\n    width: 100%;\n}\n.mv-records-count[data-v-35bf345f] {\n    text-align: right;\n    font-size: 12px;\n}\n.mv-action-btn[data-v-35bf345f] {\n    width: 32px !important;\n    height: 32px !important;\n    min-width: 32px !important;\n    min-height: 32px !important;\n}\n}\n@media (max-width: 520px) {\n.mv-axis-desktop[data-v-35bf345f] {\n    display: none;\n}\n.mv-axis-mobile[data-v-35bf345f] {\n    display: block;\n}\n.mv-barchart-bars[data-v-35bf345f] {\n    gap: 1px;\n}\n.mv-bar-track[data-v-35bf345f] {\n    max-width: 10px;\n}\n}\n@media (pointer: coarse) {\n.mv-search-box[data-v-35bf345f] {\n    --mv-search-clear-size: 44px;\n}\n}\n@media (prefers-reduced-motion: reduce) {\n.mv-card[data-v-35bf345f],\n  .mv-action-btn[data-v-35bf345f],\n  .mv-search-input[data-v-35bf345f] {\n    transition: none !important;\n}\n}\n\n.mv-local-library { min-width: 0;\n}\n.mv-library-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 0 0 16px; border-bottom: 1px solid var(--mv-border); margin-bottom: 24px;\n}\n.mv-library-tabs { display: flex; flex-wrap: wrap; gap: 4px;\n}\n.mv-ui .mv-library-tabs button { gap: 8px; padding: 0 14px; border-color: transparent; background: transparent; color: var(--mv-soft); min-height: var(--mv-control);\n}\n.mv-ui .mv-library-tabs button[aria-selected=\"true\"] { background: var(--mv-panel); color: var(--mv-text); border-color: var(--mv-border-control);\n}\n.mv-ui .mv-library-tabs button:not([aria-selected=\"true\"]):hover { background: var(--mv-hover); color: var(--mv-text);\n}\n.mv-library-tabs button span { font-size: 12px; font-variant-numeric: tabular-nums;\n}\n.mv-tab-new-badge { padding: 1px 6px; border-radius: 9999px; background: var(--mv-accent); color: #ffffff; font-size: 11px; font-weight: 600; line-height: 15px;\n}\n.mv-follow-editor { flex-wrap: wrap;\n}\n.mv-follow-name-field { flex: 0 1 200px !important;\n}\n.mv-follow-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;\n}\n.mv-ui button.mv-follow-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border: 1px solid var(--mv-border); border-radius: 9999px; background: var(--mv-panel); color: var(--mv-body); font-size: 12px;\n}\n.mv-ui button.mv-follow-chip[aria-pressed=\"true\"] { border-color: var(--mv-accent); color: var(--mv-text); background: var(--mv-hover);\n}\n.mv-follow-chip small { color: var(--mv-soft); font-variant-numeric: tabular-nums;\n}\n.mv-follow-chip-new { padding: 0 5px; border-radius: 9999px; background: var(--mv-accent); color: #ffffff; font-size: 10px; font-weight: 600; line-height: 16px;\n}\n.mv-follow-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; align-items: start; margin: 0; padding: 0; list-style: none;\n}\n.mv-follow-card { min-width: 0; padding: 14px 16px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel); display: flex; flex-direction: column; gap: 10px; transition: border-color .15s ease-out;\n}\n.mv-follow-card.is-studio { border-left: 3px solid rgba(245, 166, 35, 0.55);\n}\n.mv-follow-card.is-tag { border-style: dashed; border-left: 3px solid color-mix(in srgb, var(--mv-emerald, #10b981) 55%, var(--mv-border));\n}\n.mv-follow-card:hover { border-color: var(--mv-border-control);\n}\n.mv-follow-card.has-fresh { border-color: color-mix(in srgb, var(--mv-accent) 45%, var(--mv-border));\n}\n.mv-follow-card.is-picked { outline: 2px solid var(--mv-accent); outline-offset: 2px;\n}\n.mv-follow-card-head { display: flex; align-items: center; gap: 10px; min-width: 0;\n}\n.mv-ui button.mv-follow-pick-btn { display: flex; align-items: center; gap: 10px; width: 100%; height: auto; padding: 0; border: 0; background: transparent; text-align: left;\n}\n.mv-follow-pick-btn .mv-tile-pick { position: static; flex-shrink: 0;\n}\n.mv-follow-card.is-picked .mv-tile-pick { background: var(--mv-primary); border-color: var(--mv-primary); color: var(--mv-primary-ink);\n}\n.mv-follow-emblem { flex-shrink: 0; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; text-decoration: none; border: 1px solid var(--mv-border-control); background: var(--mv-canvas); color: var(--mv-soft);\n}\n.mv-follow-emblem.is-person { border-radius: 50%;\n}\n.mv-follow-emblem.is-person img { width: 100%; height: 100%; object-fit: cover;\n}\n.mv-follow-emblem.is-person .mv-line-icon { width: 18px; height: 18px;\n}\n.mv-follow-emblem.is-studio { border-radius: 8px; background: linear-gradient(180deg, var(--mv-hover), var(--mv-canvas)); border-color: rgba(245, 166, 35, 0.35); color: #f5a623; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.04em;\n}\n.mv-follow-emblem.is-tag { width: 34px; height: 34px; border-radius: 9999px; border-style: dashed; border-color: color-mix(in srgb, var(--mv-emerald, #10b981) 45%, var(--mv-border)); background: var(--mv-emerald-soft, rgba(16, 185, 129, 0.1)); color: var(--mv-emerald-text, #34d399); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 700;\n}\n.mv-follow-title-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;\n}\n.mv-follow-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px;\n}\n.mv-follow-name { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mv-text); font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none;\n}\na.mv-follow-name:hover { text-decoration: underline;\n}\n.mv-follow-actions { --mv-follow-action-size: 32px; display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0;\n}\n.mv-ui .mv-follow-actions .mv-btn-icon { width: var(--mv-follow-action-size); height: var(--mv-follow-action-size); min-height: var(--mv-follow-action-size); flex-basis: var(--mv-follow-action-size);\n}\n.mv-follow-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0; font-size: 12px; color: var(--mv-soft);\n}\n.mv-follow-fresh { display: flex; flex-wrap: wrap; gap: 6px; max-height: 168px; overflow-y: auto; padding-top: 8px; border-top: 1px solid var(--mv-border);\n}\n.mv-follow-video-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 8px; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-canvas); color: var(--mv-text); font-size: 12px; text-decoration: none;\n}\n.mv-follow-video-chip:hover { border-color: var(--mv-accent); background: var(--mv-hover);\n}\n.mv-follow-video-chip strong { flex-shrink: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n}\n.mv-follow-video-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mv-soft);\n}\n.mv-library-tools { display: flex; align-items: center; gap: 8px; min-width: 0;\n}\n.mv-library-filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; margin: 0 0 20px; padding: 10px 12px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-library-filter-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto;\n}\n.mv-library-filter-select { flex: 0 1 auto; max-width: min(220px, 100%);\n}\n.mv-ui .mv-library-filter-select.is-active .mv-select { border-color: var(--mv-accent) !important; color: var(--mv-text); background: var(--mv-hover);\n}\n.mv-library-filter-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-shrink: 0;\n}\n.mv-library-filter-count { font-size: 12px; color: var(--mv-soft); font-variant-numeric: tabular-nums; white-space: nowrap;\n}\n.mv-ui .mv-library-filter-reset,\n.mv-ui .mv-library-filter-shuffle { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; height: 28px; padding: 0 10px; font-size: 12px;\n}\n.mv-ui .mv-library-filter-reset .mv-line-icon,\n.mv-ui .mv-library-filter-shuffle .mv-line-icon { width: 14px; height: 14px; flex: 0 0 14px;\n}\n.mv-ui .mv-library-filter-shuffle.is-shuffling { border-color: var(--mv-accent); color: var(--mv-accent);\n}\n.mv-movie-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;\n}\n@media (prefers-reduced-motion: no-preference) {\n.mv-library-filter-shuffle.is-shuffling > .mv-line-icon { animation: mv-library-shuffle 380ms ease-in-out;\n}\n}\n@keyframes mv-library-shuffle {\n25% { transform: rotate(-24deg) scale(.9);\n}\n55% { transform: rotate(28deg) scale(1.16);\n}\n80% { transform: rotate(-10deg);\n}\n}\n/* The input is the control: its global rule already draws the frame, so the\n   label only insets the icon into it. */\n.mv-library-search { position: relative; display: block; width: 260px; min-width: 0;\n}\n.mv-library-search > .mv-line-icon { position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--mv-soft); pointer-events: none;\n}\n.mv-ui .mv-local-library .mv-library-search input[type=\"search\"] { padding-left: 36px; appearance: none; -webkit-appearance: none;\n}\n.mv-library-search input::-webkit-search-cancel-button { appearance: none;\n}\n.mv-library-list-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; min-width: 0;\n}\n.mv-library-list-heading h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600;\n}\n.mv-library-list-heading small { font-size: 12px; color: var(--mv-soft); font-weight: 400; margin-left: 12px;\n}\n.mv-library-editor { display: flex; align-items: end; gap: 8px; padding: 16px; margin: 0 0 24px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-library-editor .mv-field { flex: 1; min-width: 0;\n}\n.mv-library-editor > button { flex-shrink: 0;\n}\n.mv-collection-grid {\n  --mv-tile-face-size: 28px;\n  --mv-tile-icon-size: 15px;\n  --mv-tile-hit-size: var(--mv-tile-face-size);\n  --mv-tile-hit-inset: 8px;\n  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; margin: 0; padding: 0; list-style: none;\n}\n.mv-collection-tile { position: relative; min-width: 0;\n}\n.mv-collection-tile > a { display: block; text-decoration: none; color: var(--mv-text);\n}\n.mv-collection-art { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: var(--mv-panel); border: 1px solid var(--mv-border); color: var(--mv-soft);\n}\n.mv-collection-art > .mv-line-icon { width: 40px; height: 40px;\n}\n.mv-collection-art img { width: 100%; height: 100%; object-fit: cover;\n}\n.mv-movie-placeholder { font-size: 20px; font-weight: 500; padding: 12px; overflow-wrap: anywhere;\n}\n.mv-collection-caption { display: block; padding-top: 10px;\n}\n.mv-collection-caption strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-size: 14px; line-height: 21px; font-weight: 500;\n}\n.mv-collection-caption small { display: block; color: var(--mv-soft); font-size: 12px; padding-top: 4px;\n}\n.mv-ui button.mv-tile-open { display: block; width: 100%; height: auto; padding: 0; text-align: left; background: transparent; border: 0;\n}\n.mv-ui button.mv-tile-open:hover { background: transparent;\n}\n.mv-local-library .mv-tile-action,\n.mv-local-library .mv-tile-menu { position: absolute; top: var(--mv-tile-hit-inset); right: var(--mv-tile-hit-inset);\n}\n.mv-tile-menu { z-index: 1;\n}\n/* The button stays large enough to tap even when its visible face shrinks. */\n.mv-ui .mv-local-library button.mv-tile-action,\n.mv-ui .mv-local-library .mv-tile-menu .mv-dropdown-trigger {\n  display: inline-flex; align-items: center; justify-content: center;\n  width: var(--mv-tile-hit-size); height: var(--mv-tile-hit-size); min-height: var(--mv-tile-hit-size);\n  padding: 0; gap: 0; border: 0; background: transparent; color: var(--mv-text);\n}\n.mv-tile-action-face {\n  display: grid; place-items: center; width: var(--mv-tile-face-size); height: var(--mv-tile-face-size);\n  border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-local-library :is(.mv-tile-action, .mv-tile-menu .mv-dropdown-trigger):is(:hover, [aria-expanded=\"true\"]) > .mv-tile-action-face {\n  background: var(--mv-hover); border-color: var(--mv-border-hover);\n}\n.mv-ui .mv-local-library .mv-tile-action-face > .mv-line-icon { width: var(--mv-tile-icon-size); height: var(--mv-tile-icon-size); stroke: var(--mv-accent);\n}\n.mv-tile-action.is-saved .mv-line-icon { fill: var(--mv-accent);\n}\n.mv-tile-menu .mv-dropdown-value, .mv-tile-menu .mv-dropdown-chevron { display: none;\n}\n.mv-ui .mv-local-library .mv-dropdown-trigger .mv-line-icon { stroke-width: 2.5;\n}\n.mv-tile-open:hover .mv-collection-art { border-color: var(--mv-soft);\n}\n.mv-playlist-preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px; background: var(--mv-canvas);\n}\n.mv-playlist-preview[data-count=\"1\"] { grid-template-columns: 1fr; grid-template-rows: 1fr;\n}\n.mv-playlist-preview[data-count=\"2\"] { grid-template-rows: 1fr;\n}\n.mv-playlist-film { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; height: 100%; overflow: hidden; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--mv-border);\n}\n.mv-playlist-film .mv-line-icon { width: 24px; height: 24px;\n}\n.mv-actress-grid .mv-collection-art { aspect-ratio: 1; width: min(100%, 160px); margin-inline: auto; border-radius: 50%;\n}\n.mv-actress-grid .mv-collection-caption { text-align: center;\n}\n.mv-actress-grid .mv-tile-action { right: max(0px, calc((100% - 160px) / 2));\n}\n.mv-actress-grid .mv-tile-action-face { border-radius: 50%;\n}\n.mv-library-selection { display: flex; align-items: center; gap: 8px; margin: -8px 0 20px; padding: 8px 12px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-selection-count { flex: 1; min-width: 0; color: var(--mv-soft); font-size: 12px; font-variant-numeric: tabular-nums;\n}\n.mv-tile-pick { position: absolute; left: 8px; top: 8px; z-index: 2; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--mv-border-control); background: var(--mv-panel); color: transparent; pointer-events: none;\n}\n.mv-tile-pick .mv-line-icon { width: 14px; height: 14px;\n}\n.mv-collection-tile.is-picked .mv-tile-pick { background: var(--mv-primary); border-color: var(--mv-primary); color: var(--mv-primary-ink);\n}\n.mv-collection-tile.is-picked .mv-collection-art { outline: 2px solid var(--mv-accent); outline-offset: 2px;\n}\n.mv-library-empty { display: grid; justify-items: center; text-align: center; gap: 16px; padding: 64px 24px; color: var(--mv-soft);\n}\n.mv-local-library.has-floating-pagination { padding-bottom: 84px;\n}\n.mv-library-pagination {\n  position: fixed;\n  bottom: max(16px, env(safe-area-inset-bottom));\n  left: 50%;\n  transform: translateX(-50%);\n  z-index: 2147483645;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  width: max-content;\n  max-width: calc(100vw - 24px);\n  margin: 0;\n  padding: 8px 12px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: 10px;\n  background: color-mix(in srgb, var(--mv-panel) 92%, transparent);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  box-shadow: var(--mv-shadow);\n}\n.mv-ui .mv-library-pagination .mv-page-nav,\n.mv-ui .mv-library-pagination .mv-page-num { min-width: 32px; height: 32px; min-height: 32px; padding: 0 8px; font-size: 12px; font-variant-numeric: tabular-nums;\n}\n.mv-ui .mv-library-pagination .mv-page-nav { gap: 4px; padding: 0 10px; white-space: nowrap;\n}\n.mv-library-pagination .mv-page-prev .mv-line-icon { transform: rotate(180deg);\n}\n.mv-library-pagination .mv-page-nav .mv-line-icon { width: 14px; height: 14px; flex: 0 0 14px;\n}\n.mv-page-ellipsis { padding: 0 4px; color: var(--mv-soft); font-size: 12px; user-select: none;\n}\n.mv-page-status { margin-left: 6px; color: var(--mv-soft); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap;\n}\n.mv-page-size-wrap { display: inline-flex; align-items: center; margin-left: 4px; padding-left: 8px; border-left: 1px solid var(--mv-border);\n}\n.mv-page-size-select { flex: 0 0 auto;\n}\n.mv-library-empty > .mv-line-icon { width: 36px; height: 36px;\n}\n.mv-library-empty p { margin: 0; max-width: 40ch; line-height: 1.6;\n}\n.mv-library-import { margin-top: 40px; border-top: 1px solid var(--mv-border);\n}\n/* The house summary expects a text node first; here an icon leads, so pack the\n   row from the start and push the chevron to the far edge. */\n.mv-ui .mv-library-import > summary { justify-content: flex-start; gap: 10px;\n}\n.mv-ui .mv-library-import > summary .mv-chevron { margin-left: auto;\n}\n.mv-library-import .mv-disclosure-body { display: grid; gap: 16px;\n}\n.mv-collection-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\n}\n.mv-collection-check { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; color: var(--mv-body);\n}\n.mv-collection-check input { width: 16px; height: 16px;\n}\n.mv-library-status { position: fixed; z-index: 2147483646; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); max-width: min(560px, calc(100vw - 32px)); padding: 12px 16px; margin: 0; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-panel); box-shadow: var(--mv-shadow);\n}\n.mv-local-library.has-floating-pagination .mv-library-status { bottom: max(76px, calc(64px + env(safe-area-inset-bottom)));\n}\n@media (pointer: coarse) {\n.mv-collection-grid { --mv-tile-hit-size: 44px; --mv-tile-hit-inset: 0px;\n}\n.mv-follow-actions { --mv-follow-action-size: 44px;\n}\n.mv-ui .mv-library-pagination .mv-page-nav,\n  .mv-ui .mv-library-pagination .mv-page-num { min-width: 36px; height: 36px; min-height: 36px;\n}\n.mv-ui .mv-library-pagination .mv-page-nav { padding: 0 12px;\n}\n}\n@media (max-width: 1000px) {\n.mv-collection-grid { --mv-tile-face-size: 26px; --mv-tile-icon-size: 14px; grid-template-columns: repeat(3, minmax(0, 1fr));\n}\n}\n@media (max-width: 640px) {\n.mv-library-topbar { gap: 12px; margin-bottom: 20px; padding-bottom: 16px;\n}\n.mv-library-tools { width: 100%;\n}\n.mv-library-search { flex: 1; width: auto;\n}\n.mv-library-filter-bar { padding: 10px; gap: 10px; margin-bottom: 16px;\n}\n.mv-library-filter-summary { width: 100%; justify-content: space-between;\n}\n.mv-library-pagination { bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100vw - 20px); padding: 8px 10px;\n}\n.mv-page-nav-label { display: none;\n}\n.mv-ui .mv-library-pagination .mv-page-nav { padding: 0 8px;\n}\n.mv-page-status { margin-left: 4px;\n}\n.mv-ui .mv-library-tools .mv-btn-icon { width: 44px; height: 44px; min-height: 44px; flex-basis: 44px;\n}\n.mv-collection-grid { --mv-tile-face-size: 24px; --mv-tile-icon-size: 13px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px;\n}\n.mv-follow-list { grid-template-columns: 1fr; gap: 12px;\n}\n.mv-library-editor { padding: 12px;\n}\n.mv-ui .mv-library-tabs button { min-height: 44px;\n}\n  /* Keep the actress grid dense on phones: more, smaller round portraits\n     instead of a couple of oversized tiles per row. */\n.mv-actress-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 10px;\n}\n.mv-actress-grid .mv-collection-caption strong { font-size: 13px; line-height: 18px;\n}\n}\n@media (max-width: 640px) and (pointer: coarse) {\n  /* Extend into the row gap so the middle of a small portrait still opens it. */\n.mv-ui .mv-local-library .mv-actress-grid .mv-tile-action { top: -12px; padding-top: 12px;\n}\n}\n\nbody.mv-collections-mode { margin: 0; padding: 0; background: var(--g-canvas, #0a0a0a);\n}\n/*$vite$:1*/ ");
+	_css(" .mv-resume-button[data-v-2b79a952] { width: var(--mv-control); min-width: var(--mv-control); padding: 0;\n}\n.mv-resume-button.mv-resume-warning[data-v-2b79a952] { color: var(--g-warning, #f5a623);\n}\n.mv-resume-spinner[data-v-2b79a952] { animation: mv-resume-spin-2b79a952 1s linear infinite;\n}\n@keyframes mv-resume-spin-2b79a952 {\nto { transform: rotate(360deg);\n}\n}\n\n#mv-local-actions-host { display: inline-flex; vertical-align: middle;\n}\n#mv-local-actions-host[data-inline=\"false\"] { margin: 8px 0;\n}\n.mv-local-actions { display: inline-flex; align-items: center; gap: 2px;\n}\n#mv-local-actions-host[data-inline=\"true\"] .mv-local-actions { padding-right: 12px; border-right: 1px solid var(--mv-border);\n}\n.mv-local-actions .mv-btn, .mv-local-actions .mv-quick { flex-shrink: 0;\n}\n.mv-local-actions .mv-btn[aria-pressed=\"true\"] { color: var(--mv-accent);\n}\n.mv-local-actions .mv-btn[aria-pressed=\"true\"] .mv-line-icon { fill: currentColor;\n}\n.mv-local-actions .mv-quick { display: inline-flex;\n}\n.mv-quick-lists { position: fixed; z-index: 2147483646; width: min(300px, calc(100vw - 32px)); max-height: min(360px, calc(100vh - 24px)); max-height: min(360px, calc(100dvh - 24px)); overflow-y: auto; padding: 8px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); color: var(--mv-text); box-shadow: var(--mv-shadow);\n}\n.mv-quick-follows { width: fit-content; min-width: min(240px, calc(100vw - 16px)); max-width: min(360px, calc(100vw - 16px));\n}\n.mv-quick-lists header { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 8px; border-bottom: 1px solid var(--mv-border);\n}\n.mv-quick-lists header strong { color: var(--mv-soft); font-size: 12px; font-weight: 500;\n}\n.mv-quick-list-picker { position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--mv-border);\n}\n.mv-ui .mv-quick-select { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 0 8px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); color: var(--mv-text); text-align: left;\n}\n.mv-quick-select span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;\n}\n.mv-quick-select .mv-line-icon { flex-shrink: 0; width: 12px; height: 12px; color: var(--mv-soft);\n}\n.mv-quick-select-menu { position: absolute; left: 0; right: 0; top: calc(100% - 4px); z-index: 1; max-height: min(240px, 40vh); overflow-y: auto; padding: 4px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); box-shadow: var(--mv-shadow);\n}\n.mv-ui .mv-quick-select-menu button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 40px; border: 0; background: transparent; color: var(--mv-text); text-align: left;\n}\n.mv-ui .mv-quick-select-menu button[aria-selected=\"true\"] { color: var(--mv-accent);\n}\n.mv-quick-lists form { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--mv-border);\n}\n.mv-ui .mv-quick-lists input { width: 100%; min-width: 0; background: var(--mv-panel); color: var(--mv-text); border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); padding: 8px;\n}\n.mv-quick-lists input::placeholder { color: var(--mv-soft);\n}\n.mv-quick-follow-list { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none;\n}\n.mv-quick-follow-row { display: flex; align-items: center; gap: 8px; min-height: 34px;\n}\n.mv-quick-follow-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--mv-text);\n}\n\n.mv-locale { position: relative; display: inline-flex;\n}\n.mv-locale-popover { position: fixed; z-index: 600; width: 200px; padding: 8px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); box-shadow: var(--mv-shadow);\n}\n.mv-locale-title { margin: 0; padding: 2px 10px 8px; color: var(--mv-soft); font-size: 12px; font-weight: 500;\n}\n/* style.css's :is(button…) rule outranks two-class selectors, so match its weight. */\n.mv-ui .mv-locale-popover .mv-locale-option { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 36px; padding: 0 10px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--mv-text); font-size: 14px; font-weight: 400; text-align: left;\n}\n.mv-ui .mv-locale-popover .mv-locale-option:hover { background: var(--mv-hover);\n}\n.mv-ui .mv-locale-popover .mv-locale-option.is-active { border-color: var(--mv-border-control); color: var(--mv-accent); font-weight: 500;\n}\n.mv-ui .mv-locale-popover .mv-locale-option svg { width: 14px; height: 14px; flex: 0 0 14px; stroke: currentColor; stroke-width: 2.5; fill: none;\n}\n\n.mv-page { min-height: 100vh; min-height: 100dvh; width: 100%; box-sizing: border-box; background: var(--mv-canvas); color: var(--mv-text); padding: 0 0 env(safe-area-inset-bottom, 0);\n}\n.mv-page-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 56px; padding: 8px max(24px, calc((100vw - 1440px) / 2)); border-bottom: 1px solid var(--mv-border);\n}\n.mv-page-brand { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--mv-text); text-decoration: none; white-space: nowrap;\n}\n.mv-page-brand span { color: var(--mv-soft); font-weight: 400;\n}\n.mv-page-brand:focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 4px;\n}\n.mv-page-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; margin-inline-start: auto; gap: 4px;\n}\n.mv-page-content { width: 100%; max-width: 1488px; margin: 0 auto; padding: 24px 24px 48px;\n}\n.mv-page-title { display: flex; align-items: center; gap: 8px; margin: 0 0 20px; font-size: 20px; line-height: 28px; font-weight: 600;\n}\n.mv-page-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 0 0 16px; border-bottom: 1px solid var(--mv-border); margin-bottom: 24px;\n}\n/* style.css's :is(input…) rule outranks a bare [hidden], so match its weight. */\n.mv-page.mv-ui input[type=\"file\"][hidden] { display: none;\n}\n@media (max-width: 640px) {\n.mv-page-nav { padding: 8px 16px; gap: 8px;\n}\n.mv-page-actions { gap: 0;\n}\n.mv-page-content { padding: 20px 16px 32px;\n}\n.mv-page-title { margin-bottom: 16px;\n}\n.mv-page-toolbar { gap: 12px; margin-bottom: 20px;\n}\n}\n\n/* Card Basics */\n.mv-card[data-v-cbbe3986] {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius-card);\n  padding: 20px;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);\n}\n.mv-card-head[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 16px;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.mv-card-title-group[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.mv-card-title[data-v-cbbe3986] {\n  margin: 0;\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.2px;\n}\n.mv-card-subtitle[data-v-cbbe3986] {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-hovered-day-text[data-v-cbbe3986] {\n  color: var(--mv-text);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n/* KPI Bento Grid */\n.mv-kpi-grid[data-v-cbbe3986] {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 16px;\n  margin-bottom: 20px;\n}\n.mv-kpi-card[data-v-cbbe3986] {\n  padding: 16px 18px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n}\n.mv-kpi-header[data-v-cbbe3986] {\n  margin-bottom: 8px;\n}\n.mv-kpi-label[data-v-cbbe3986] {\n  font-size: 14px;\n  color: var(--mv-soft);\n  font-weight: 500;\n}\n.mv-kpi-num[data-v-cbbe3986] {\n  font-size: 24px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.5px;\n  font-variant-numeric: tabular-nums;\n  margin-bottom: 4px;\n  line-height: 1.2;\n}\n.mv-kpi-unit[data-v-cbbe3986] {\n  font-size: 12px;\n  font-weight: 400;\n  color: var(--mv-soft);\n  margin-left: 2px;\n}\n.mv-kpi-footer[data-v-cbbe3986] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  opacity: 0.85;\n}\n\n/* Full Width Section */\n.mv-section-row[data-v-cbbe3986] {\n  margin-bottom: 20px;\n}\n\n/* User Persona & Insights */\n.mv-persona-card[data-v-cbbe3986] {\n  padding: 20px 24px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius-card);\n}\n.mv-persona-head[data-v-cbbe3986] {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 16px;\n  margin-bottom: 16px;\n  border-bottom: 1px solid var(--mv-border);\n  padding-bottom: 14px;\n}\n.mv-persona-title-group[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.mv-persona-kicker[data-v-cbbe3986] {\n  font-size: 12px;\n  font-weight: 600;\n  text-transform: uppercase;\n  letter-spacing: 0.06em;\n  color: var(--mv-accent);\n}\n.mv-persona-archetype[data-v-cbbe3986] {\n  font-size: 20px;\n  font-weight: 700;\n  color: var(--mv-text);\n  letter-spacing: -0.02em;\n  margin: 0;\n  line-height: 1.25;\n}\n.mv-persona-scope-tag[data-v-cbbe3986] {\n  display: inline-flex;\n  align-items: center;\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  padding: 3px 8px;\n  border-radius: var(--mv-radius);\n  white-space: nowrap;\n}\n.mv-persona-body[data-v-cbbe3986] {\n  display: grid;\n  grid-template-columns: 1.2fr 1fr;\n  gap: 24px;\n  align-items: start;\n}\n.mv-persona-narrative-col[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n.mv-persona-narrative[data-v-cbbe3986] {\n  font-size: 14px;\n  line-height: 1.7;\n  color: var(--mv-body);\n  margin: 0;\n}\n.mv-persona-tags-wrap[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.mv-persona-tags-label[data-v-cbbe3986] {\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-soft);\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n}\n.mv-persona-tags[data-v-cbbe3986] {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.mv-persona-tag[data-v-cbbe3986] {\n  display: inline-flex;\n  align-items: center;\n  padding: 3px 10px;\n  border-radius: 9999px;\n  font-size: 12px;\n  font-weight: 500;\n  background: var(--mv-accent-10);\n  border: 1px solid var(--mv-accent-20);\n  color: var(--mv-accent);\n  letter-spacing: 0.02em;\n}\n.mv-persona-traits-grid[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-trait-card[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius);\n  padding: 10px 14px;\n}\n.mv-trait-label[data-v-cbbe3986] {\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-soft);\n}\n.mv-trait-val[data-v-cbbe3986] {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  line-height: 1.3;\n}\n.mv-trait-sub[data-v-cbbe3986] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  line-height: 1.35;\n}\n\n/* Middle Visual Row */\n.mv-visual-row[data-v-cbbe3986] {\n  display: grid;\n  grid-template-columns: 1.2fr 1fr;\n  gap: 16px;\n  margin-bottom: 20px;\n}\n\n/* Heatmap */\n.mv-heatmap-container[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n}\n.mv-heatmap-scroll[data-v-cbbe3986] {\n  overflow-x: auto;\n  -webkit-overflow-scrolling: touch;\n  scrollbar-width: thin;\n  scrollbar-color: var(--mv-border) transparent;\n  padding-bottom: 8px;\n}\n.mv-heatmap-scroll[data-v-cbbe3986]::-webkit-scrollbar {\n  height: 5px;\n}\n.mv-heatmap-scroll[data-v-cbbe3986]::-webkit-scrollbar-thumb {\n  background: var(--mv-border-control);\n  border-radius: 9999px;\n}\n.mv-heatmap-wrapper[data-v-cbbe3986] {\n  display: inline-flex;\n  flex-direction: column;\n}\n.mv-heatmap-months[data-v-cbbe3986] {\n  display: grid;\n  grid-template-columns: repeat(53, 13px);\n  gap: 4px;\n  margin-bottom: 6px;\n  margin-left: 40px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  user-select: none;\n}\n.mv-heatmap-month-label[data-v-cbbe3986] {\n  white-space: nowrap;\n}\n.mv-heatmap-body[data-v-cbbe3986] {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n.mv-heatmap-weekdays[data-v-cbbe3986] {\n  display: grid;\n  grid-template-rows: repeat(7, 13px);\n  gap: 4px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  line-height: 13px;\n  text-align: right;\n  width: 32px;\n  user-select: none;\n}\n.mv-heatmap-grid[data-v-cbbe3986] {\n  display: grid;\n  grid-template-rows: repeat(7, 13px);\n  grid-auto-flow: column;\n  grid-auto-columns: 13px;\n  gap: 4px;\n}\n.mv-heatmap-legend .mv-heatmap-box[data-v-cbbe3986],\n.mv-heatmap-grid button.mv-heatmap-box[data-v-cbbe3986] {\n  width: 13px;\n  height: 13px;\n  border-radius: 2px;\n  border: 1px solid var(--mv-heatmap-stroke, transparent);\n  background: var(--mv-heatmap-fill, var(--mv-hover));\n}\n.mv-heatmap-grid button.mv-heatmap-box[data-v-cbbe3986] {\n  min-height: 0;\n  padding: 0;\n}\n.mv-heatmap-grid button.mv-heatmap-box[data-v-cbbe3986]:hover {\n  outline: 1.5px solid var(--mv-text);\n  outline-offset: 1px;\n  z-index: 2;\n}\n.mv-heatmap-grid button.mv-heatmap-box[data-v-cbbe3986]:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: 1px;\n  z-index: 3;\n}\n.mv-heatmap-box.level-0[data-v-cbbe3986] {\n  --mv-heatmap-stroke: var(--mv-border);\n}\n.mv-heatmap-box.level-1[data-v-cbbe3986] {\n  --mv-heatmap-fill: var(--mv-accent-20);\n}\n.mv-heatmap-box.level-2[data-v-cbbe3986] {\n  --mv-heatmap-fill: var(--mv-accent-40);\n}\n.mv-heatmap-box.level-3[data-v-cbbe3986] {\n  --mv-heatmap-fill: var(--mv-accent-70);\n}\n.mv-heatmap-box.level-4[data-v-cbbe3986] {\n  --mv-heatmap-fill: var(--mv-accent);\n}\n.mv-heatmap-legend[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-heatmap-legend .mv-heatmap-box[data-v-cbbe3986] {\n  width: 11px;\n  height: 11px;\n  cursor: default;\n}\n\n/* Hourly Barchart */\n.mv-barchart-container[data-v-cbbe3986] {\n  height: 130px;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n}\n.mv-barchart-bars[data-v-cbbe3986] {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  height: 105px;\n  gap: 2px;\n  width: 100%;\n}\n.mv-barchart-bars button.mv-bar-col[data-v-cbbe3986] {\n  flex: 1;\n  min-width: 0;\n  min-height: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  height: 100%;\n  padding: 0;\n  gap: 0;\n  border: 0;\n  border-radius: var(--mv-radius);\n  background: transparent;\n  justify-content: flex-end;\n}\n.mv-barchart-bars button.mv-bar-col[data-v-cbbe3986]:focus-visible {\n  outline-offset: 0;\n  z-index: 1;\n}\n.mv-bar-track[data-v-cbbe3986] {\n  width: 100%;\n  max-width: 14px;\n  height: 85px;\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  border-radius: 2px;\n  display: flex;\n  align-items: flex-end;\n  overflow: hidden;\n}\n.mv-bar-fill[data-v-cbbe3986] {\n  width: 100%;\n  background: var(--mv-accent-40);\n  border-radius: 2px 2px 0 0;\n  transition: background .15s ease;\n}\n.mv-bar-fill.is-peak[data-v-cbbe3986] {\n  background: var(--mv-accent);\n  box-shadow: 0 0 6px var(--mv-accent-40);\n}\n.mv-bar-col:hover .mv-bar-fill[data-v-cbbe3986],\n.mv-bar-col:focus-visible .mv-bar-fill[data-v-cbbe3986] {\n  background: var(--mv-text);\n}\n.mv-bar-axis-wrap[data-v-cbbe3986] {\n  margin-top: 6px;\n  height: 14px;\n  display: flex;\n  justify-content: center;\n}\n.mv-bar-axis[data-v-cbbe3986] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  font-variant-numeric: tabular-nums;\n  line-height: 14px;\n}\n.mv-axis-mobile[data-v-cbbe3986] {\n  display: none;\n}\n\n/* Duration Breakdown List */\n.mv-habit-list[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  margin-top: 4px;\n}\n.mv-habit-row[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.mv-habit-meta[data-v-cbbe3986] {\n  display: flex;\n  justify-content: space-between;\n  font-size: 12px;\n}\n.mv-habit-label[data-v-cbbe3986] {\n  color: var(--mv-text);\n}\n.mv-habit-stat[data-v-cbbe3986] {\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-variant-numeric: tabular-nums;\n}\n.mv-pct[data-v-cbbe3986] {\n  color: var(--mv-soft);\n  margin-left: 2px;\n}\n.mv-progress-track[data-v-cbbe3986] {\n  height: 6px;\n  width: 100%;\n  background: var(--mv-hover);\n  border-radius: 9999px;\n  overflow: hidden;\n}\n.mv-progress-bar[data-v-cbbe3986] {\n  height: 100%;\n  border-radius: 9999px;\n  background: var(--mv-accent);\n  transition: width 0.3s ease;\n}\n\n/* Rank Grid (Bottom 3 Columns) */\n.mv-rank-grid[data-v-cbbe3986] {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n  margin-bottom: 20px;\n}\n.mv-rank-list[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n.mv-rank-row[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.mv-rank-num[data-v-cbbe3986] {\n  width: 20px;\n  height: 20px;\n  border-radius: var(--mv-radius);\n  background: transparent;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 600;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n.mv-rank-num.is-top[data-v-cbbe3986] {\n  background: var(--mv-accent);\n  color: #ffffff;\n  font-weight: 700;\n  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);\n}\n.mv-rank-num.is-podium[data-v-cbbe3986]:not(.is-top) {\n  background: var(--mv-hover);\n  color: var(--mv-text);\n}\n.mv-rank-info[data-v-cbbe3986] {\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n.mv-rank-meta[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.mv-actress-link[data-v-cbbe3986] {\n  color: var(--mv-text);\n  text-decoration: none;\n  font-size: 14px;\n  font-weight: 500;\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  flex: 1;\n  min-width: 0;\n}\n.mv-actress-link[data-v-cbbe3986]:hover {\n  color: var(--mv-accent);\n}\n.mv-actress-name[data-v-cbbe3986] {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.mv-link-arrow[data-v-cbbe3986] {\n  width: 10px;\n  height: 10px;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  fill: none;\n  opacity: 0.6;\n  flex-shrink: 0;\n}\n.mv-rank-metric[data-v-cbbe3986] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n\n/* Genre List */\n.mv-genre-list[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: 380px;\n  overflow-y: auto;\n  padding-right: 4px;\n}\n.mv-genre-row[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  font-size: 12px;\n}\n.mv-genre-name[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--mv-text);\n  flex: 0 0 auto;\n  min-width: 60px;\n  max-width: 110px;\n  overflow: hidden;\n}\n.mv-genre-idx[data-v-cbbe3986] {\n  color: var(--mv-soft);\n  font-size: 12px;\n  width: 16px;\n  font-variant-numeric: tabular-nums;\n  flex-shrink: 0;\n}\n.mv-genre-label[data-v-cbbe3986] {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.mv-genre-progress-wrap[data-v-cbbe3986] {\n  flex: 1;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n.mv-genre-count[data-v-cbbe3986] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  width: 44px;\n  text-align: right;\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n\n/* Maker List */\n.mv-maker-list[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-maker-row[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 6px 10px;\n  border-radius: var(--mv-radius);\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  font-size: 12px;\n  gap: 8px;\n}\n.mv-maker-info[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  overflow: hidden;\n  flex: 1;\n  min-width: 0;\n}\n.mv-maker-idx[data-v-cbbe3986] {\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-variant-numeric: tabular-nums;\n  flex-shrink: 0;\n}\n.mv-maker-name[data-v-cbbe3986] {\n  color: var(--mv-text);\n  font-weight: 500;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.mv-maker-badge[data-v-cbbe3986] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  background: rgba(255, 255, 255, 0.06);\n  padding: 1px 6px;\n  border-radius: var(--mv-radius);\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n.mv-rank-empty[data-v-cbbe3986] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 24px 0;\n  text-align: center;\n}\n\n/* Records Section (Detailed Table & Cards) */\n.mv-records-section[data-v-cbbe3986] {\n  margin-top: 20px;\n}\n.mv-records-card[data-v-cbbe3986] {\n  padding: 20px;\n}\n.mv-records-head[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 16px;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n.mv-records-title-group[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.mv-records-title[data-v-cbbe3986] {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.2px;\n}\n.mv-records-subtitle[data-v-cbbe3986] {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-records-controls[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  flex-wrap: wrap;\n}\n\n/* Clean, Precise Search Box */\n.mv-search-box[data-v-cbbe3986] {\n  --mv-search-clear-size: 24px;\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  height: calc(var(--mv-search-clear-size) + 8px);\n}\n.mv-search-box input.mv-search-input[data-v-cbbe3986] {\n  background: var(--mv-canvas);\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  color: var(--mv-text);\n  font-size: 12px;\n  height: 100%;\n  min-height: 0;\n  line-height: 20px;\n  box-sizing: border-box;\n  padding: 0 calc(var(--mv-search-clear-size) + 8px) 0 10px;\n  width: 250px;\n  transition: border-color 0.15s ease;\n}\n.mv-search-input[data-v-cbbe3986]:focus {\n  border-color: var(--mv-focus);\n}\n.mv-search-input[data-v-cbbe3986]::-webkit-search-cancel-button,\n.mv-search-input[data-v-cbbe3986]::-webkit-search-decoration {\n  -webkit-appearance: none;\n  appearance: none;\n}\n.mv-search-box button.mv-search-clear[data-v-cbbe3986] {\n  position: absolute;\n  right: 4px;\n  top: 50%;\n  transform: translateY(-50%);\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: var(--mv-search-clear-size);\n  height: var(--mv-search-clear-size);\n  min-height: var(--mv-search-clear-size);\n  padding: 0;\n  background: transparent;\n  border: 0;\n  border-radius: var(--mv-radius);\n  color: var(--mv-soft);\n  transition: background-color 0.15s ease, color 0.15s ease;\n}\n.mv-search-box button.mv-search-clear[data-v-cbbe3986]:hover {\n  background: var(--mv-hover);\n  color: var(--mv-text);\n}\n.mv-search-box button.mv-search-clear[data-v-cbbe3986]:focus-visible {\n  outline-offset: -2px;\n}\n.mv-clear-icon[data-v-cbbe3986] {\n  width: 12px;\n  height: 12px;\n  stroke: currentColor;\n  stroke-width: 2.2;\n  fill: none;\n}\n.mv-records-count[data-v-cbbe3986] {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-records-empty[data-v-cbbe3986] {\n  padding: 40px 16px;\n  text-align: center;\n  color: var(--mv-soft);\n  font-size: 14px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 12px;\n}\n.mv-records-table-wrap[data-v-cbbe3986] {\n  overflow-x: auto;\n}\n.mv-records-table[data-v-cbbe3986] {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 14px;\n}\n.mv-records-table th[data-v-cbbe3986] {\n  text-align: left;\n  padding: 8px 12px;\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-soft);\n  border-bottom: 1px solid var(--mv-border);\n}\n.mv-records-table td[data-v-cbbe3986] {\n  padding: 10px 12px;\n  border-bottom: 1px solid var(--mv-border);\n  vertical-align: middle;\n}\n.mv-record-row[data-v-cbbe3986]:hover {\n  background: rgba(255, 255, 255, 0.02);\n}\n.col-code[data-v-cbbe3986] {\n  width: 110px;\n}\n.col-info[data-v-cbbe3986] {\n  min-width: 240px;\n}\n.col-progress[data-v-cbbe3986] {\n  width: 200px;\n}\n.col-date[data-v-cbbe3986] {\n  width: 110px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  font-variant-numeric: tabular-nums;\n}\n.col-actions[data-v-cbbe3986] {\n  width: 76px;\n  text-align: right;\n}\n.mv-code-link[data-v-cbbe3986] {\n  font-family: monospace;\n  font-weight: 600;\n  font-size: 14px;\n  color: var(--mv-text);\n  text-decoration: none;\n}\n.mv-code-link[data-v-cbbe3986]:hover {\n  color: var(--mv-accent);\n  text-decoration: underline;\n}\n.mv-record-title[data-v-cbbe3986] {\n  font-size: 14px;\n  color: var(--mv-text);\n  margin-bottom: 4px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  max-width: 420px;\n}\n.mv-record-tags[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n}\n.mv-tag-maker[data-v-cbbe3986],\n.mv-tag-actress[data-v-cbbe3986],\n.mv-tag-genre[data-v-cbbe3986] {\n  font-size: 12px;\n  padding: 2px 7px;\n  border-radius: var(--mv-radius);\n  background: var(--mv-hover);\n  color: var(--mv-soft);\n  border: 1px solid var(--mv-border);\n  white-space: nowrap;\n}\n.mv-tag-maker[data-v-cbbe3986] {\n  color: var(--mv-text);\n  background: rgba(255, 255, 255, 0.05);\n}\n\n/* Progress Column Styling */\n.mv-record-prog-info[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  font-size: 12px;\n  margin-bottom: 5px;\n  font-variant-numeric: tabular-nums;\n  gap: 6px;\n}\n.mv-prog-pct-wrap[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n}\n.mv-prog-pct[data-v-cbbe3986] {\n  font-weight: 600;\n  color: var(--mv-text);\n}\n.mv-badge-completed[data-v-cbbe3986] {\n  font-size: 12px;\n  line-height: 14px;\n  padding: 1px 5px;\n  border-radius: 2px;\n  background: var(--mv-emerald-soft);\n  color: var(--mv-emerald-text);\n  border: 1px solid color-mix(in srgb, var(--mv-emerald) 35%, transparent);\n  font-weight: 600;\n}\n.mv-prog-time[data-v-cbbe3986] {\n  color: var(--mv-soft);\n  white-space: nowrap;\n  font-size: 12px;\n}\n.mv-progress-bar.is-completed[data-v-cbbe3986] {\n  background: var(--mv-emerald);\n}\n\n/* Action Buttons (Strict reset overriding .mv-ui :is(button, .mv-btn)) */\n.mv-row-actions[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 6px;\n}\n.mv-ui :is(button, a).mv-action-btn[data-v-cbbe3986],\n.mv-action-btn[data-v-cbbe3986] {\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  width: 28px !important;\n  height: 28px !important;\n  min-width: 28px !important;\n  max-width: 28px !important;\n  min-height: 28px !important;\n  max-height: 28px !important;\n  padding: 0 !important;\n  margin: 0 !important;\n  box-sizing: border-box !important;\n  border-radius: var(--mv-radius) !important;\n  background: var(--mv-hover) !important;\n  border: 1px solid var(--mv-border) !important;\n  color: var(--mv-soft) !important;\n  cursor: pointer;\n  text-decoration: none;\n  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;\n  line-height: 1 !important;\n  flex-shrink: 0 !important;\n}\n.mv-ui :is(button, a).mv-action-btn[data-v-cbbe3986]:hover,\n.mv-action-btn[data-v-cbbe3986]:hover {\n  background: var(--mv-pressed) !important;\n  border-color: var(--mv-border-control) !important;\n  color: var(--mv-text) !important;\n}\n.mv-ui :is(button, a).mv-action-btn.is-delete[data-v-cbbe3986]:hover,\n.mv-action-btn.is-delete[data-v-cbbe3986]:hover {\n  background: rgba(255, 128, 128, 0.12) !important;\n  border-color: rgba(255, 128, 128, 0.35) !important;\n  color: var(--mv-danger) !important;\n}\n.mv-action-icon[data-v-cbbe3986] {\n  width: 14px;\n  height: 14px;\n  stroke: currentColor;\n  stroke-width: 2;\n  fill: none;\n  flex-shrink: 0;\n}\n.mv-records-more[data-v-cbbe3986] {\n  display: flex;\n  justify-content: center;\n  padding-top: 16px;\n}\n\n/* Mobile Record Cards */\n.is-desktop-table[data-v-cbbe3986] {\n  display: block;\n}\n.is-mobile-cards[data-v-cbbe3986] {\n  display: none;\n}\n.mv-record-card[data-v-cbbe3986] {\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius-card);\n  padding: 12px 14px;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-record-card-top[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.mv-record-card-code-date[data-v-cbbe3986] {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.mv-record-card-title[data-v-cbbe3986] {\n  font-size: 14px;\n  color: var(--mv-text);\n  font-weight: 500;\n  line-height: 1.4;\n  word-break: break-word;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.mv-record-card-progress[data-v-cbbe3986] {\n  margin-top: 2px;\n}\n\n/* Empty State */\n.mv-empty-state[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 80px 20px;\n  text-align: center;\n}\n.mv-empty-icon[data-v-cbbe3986] {\n  width: 48px;\n  height: 48px;\n  border-radius: var(--mv-radius-card);\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  margin-bottom: 16px;\n}\n.mv-empty-icon svg[data-v-cbbe3986] {\n  width: 24px;\n  height: 24px;\n  stroke: currentColor;\n  stroke-width: 2;\n  fill: none;\n}\n.mv-empty-state h2[data-v-cbbe3986] {\n  font-size: 16px;\n  font-weight: 600;\n  color: var(--mv-text);\n  margin: 0 0 8px 0;\n}\n.mv-empty-state p[data-v-cbbe3986] {\n  font-size: 14px;\n  color: var(--mv-soft);\n  max-width: 440px;\n  margin: 0;\n  line-height: 1.5;\n}\n\n/* Floating Tooltip - Anchored directly over target element */\n.mv-floating-tooltip[data-v-cbbe3986] {\n  position: fixed;\n  z-index: 1000;\n  background: var(--mv-panel);\n  color: var(--mv-text);\n  padding: 6px 12px;\n  border-radius: var(--mv-radius);\n  font-size: 12px;\n  font-weight: 500;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);\n  border: 1px solid var(--mv-border-control);\n  pointer-events: none;\n  width: max-content;\n  max-width: min(220px, calc(100vw - 24px));\n  overflow-wrap: anywhere;\n  line-height: 1.4;\n  user-select: none;\n  font-variant-numeric: tabular-nums;\n}\n.mv-floating-tooltip.is-top[data-v-cbbe3986] {\n  transform: translate(-50%, -100%);\n}\n.mv-floating-tooltip.is-bottom[data-v-cbbe3986] {\n  transform: translate(-50%, 0);\n}\n.mv-tooltip-text[data-v-cbbe3986] {\n  position: relative;\n  z-index: 1;\n}\n.mv-tooltip-arrow[data-v-cbbe3986] {\n  position: absolute;\n  width: 8px;\n  height: 8px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border-control);\n  pointer-events: none;\n  z-index: 0;\n}\n.mv-floating-tooltip.is-top .mv-tooltip-arrow[data-v-cbbe3986] {\n  bottom: -5px;\n  border-top: none;\n  border-left: none;\n  transform: translateX(-50%) rotate(45deg);\n}\n.mv-floating-tooltip.is-bottom .mv-tooltip-arrow[data-v-cbbe3986] {\n  top: -5px;\n  border-bottom: none;\n  border-right: none;\n  transform: translateX(-50%) rotate(45deg);\n}\n\n/* Theme Popover in Header */\n.mv-theme-popover-wrap[data-v-cbbe3986] {\n  position: relative;\n}\n.mv-theme-btn[data-v-cbbe3986] {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n}\n.mv-theme-color-indicator[data-v-cbbe3986] {\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);\n  flex-shrink: 0;\n  display: inline-block;\n}\n.mv-theme-popover[data-v-cbbe3986] {\n  position: absolute;\n  top: calc(100% + 8px);\n  right: 0;\n  width: 290px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius-card);\n  padding: 14px;\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);\n  z-index: 500;\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  box-sizing: border-box;\n}\n.mv-popover-title[data-v-cbbe3986] {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.2px;\n}\n.mv-popover-section[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-popover-subtitle[data-v-cbbe3986] {\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n.mv-reset-accent-btn[data-v-cbbe3986] {\n  background: transparent;\n  border: none;\n  color: var(--mv-soft);\n  font-size: 12px;\n  cursor: pointer;\n  padding: 0;\n  text-decoration: underline;\n}\n.mv-reset-accent-btn[data-v-cbbe3986]:hover {\n  color: var(--mv-text);\n}\n.mv-theme-preset-row[data-v-cbbe3986] {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 6px;\n}\n.mv-theme-preset[data-v-cbbe3986] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 4px;\n  background: var(--mv-canvas);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius);\n  cursor: pointer;\n  color: var(--mv-soft);\n  font-size: 12px;\n  transition: all 0.15s ease;\n}\n.mv-theme-preset[data-v-cbbe3986]:hover {\n  border-color: var(--mv-border-control);\n  color: var(--mv-text);\n}\n.mv-theme-preset.is-active[data-v-cbbe3986] {\n  border-color: var(--mv-accent);\n  color: var(--mv-text);\n  background: var(--mv-hover);\n}\n.mv-theme-swatch[data-v-cbbe3986] {\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  border: 1px solid transparent;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 2px;\n  overflow: hidden;\n}\n.mv-theme-swatch i[data-v-cbbe3986] {\n  width: 5px;\n  height: 12px;\n  border-radius: 2px;\n  display: block;\n}\n\n/* Tablet & Mobile Media Queries */\n@media (max-width: 1024px) {\n.mv-kpi-grid[data-v-cbbe3986] {\n    grid-template-columns: repeat(2, 1fr);\n}\n.mv-visual-row[data-v-cbbe3986] {\n    grid-template-columns: 1fr;\n}\n.mv-persona-body[data-v-cbbe3986] {\n    grid-template-columns: 1fr;\n    gap: 16px;\n}\n.mv-persona-traits-grid[data-v-cbbe3986] {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 10px;\n}\n}\n@media (min-width: 720px) and (max-width: 1024px) {\n.mv-rank-grid[data-v-cbbe3986] {\n    grid-template-columns: repeat(2, 1fr);\n}\n.mv-rank-card[data-v-cbbe3986]:last-child {\n    grid-column: span 2;\n}\n.mv-maker-list[data-v-cbbe3986] {\n    display: grid;\n    grid-template-columns: repeat(2, 1fr);\n    gap: 8px;\n}\n}\n@media (max-width: 768px) {\n.is-desktop-table[data-v-cbbe3986] {\n    display: none;\n}\n.is-mobile-cards[data-v-cbbe3986] {\n    display: flex;\n    flex-direction: column;\n    gap: 10px;\n}\n}\n@media (max-width: 720px) {\n.mv-rank-grid[data-v-cbbe3986] {\n    grid-template-columns: 1fr;\n}\n.mv-persona-traits-grid[data-v-cbbe3986] {\n    grid-template-columns: 1fr;\n    gap: 8px;\n}\n}\n@media (max-width: 640px) {\n.mv-persona-card[data-v-cbbe3986] {\n    padding: 14px;\n}\n.mv-persona-archetype[data-v-cbbe3986] {\n    font-size: 20px;\n}\n.mv-persona-head[data-v-cbbe3986] {\n    flex-direction: column;\n    align-items: flex-start;\n    gap: 8px;\n}\n.mv-theme-popover[data-v-cbbe3986] {\n    position: fixed;\n    top: auto;\n    bottom: 24px;\n    left: 14px;\n    right: 14px;\n    width: auto;\n    z-index: 1000;\n}\n.mv-range-segmented[data-v-cbbe3986] {\n    width: 100%;\n}\n.mv-range-segmented[data-v-cbbe3986] .mv-segmented-item {\n    flex: 1;\n}\n\n  /* Cards & Grid on Mobile */\n.mv-card[data-v-cbbe3986] {\n    padding: 14px;\n}\n.mv-kpi-grid[data-v-cbbe3986] {\n    gap: 10px;\n    margin-bottom: 16px;\n}\n.mv-kpi-card[data-v-cbbe3986] {\n    padding: 12px 14px;\n}\n.mv-kpi-num[data-v-cbbe3986] {\n    font-size: 20px;\n}\n\n  /* Search Controls on Mobile */\n.mv-records-controls[data-v-cbbe3986] {\n    width: 100%;\n    display: flex;\n    flex-direction: column;\n    align-items: stretch;\n    gap: 8px;\n}\n.mv-search-box[data-v-cbbe3986] {\n    width: 100%;\n}\n.mv-search-box input.mv-search-input[data-v-cbbe3986] {\n    width: 100%;\n}\n.mv-records-count[data-v-cbbe3986] {\n    text-align: right;\n    font-size: 12px;\n}\n.mv-action-btn[data-v-cbbe3986] {\n    width: 32px !important;\n    height: 32px !important;\n    min-width: 32px !important;\n    min-height: 32px !important;\n}\n}\n@media (max-width: 520px) {\n.mv-axis-desktop[data-v-cbbe3986] {\n    display: none;\n}\n.mv-axis-mobile[data-v-cbbe3986] {\n    display: block;\n}\n.mv-barchart-bars[data-v-cbbe3986] {\n    gap: 1px;\n}\n.mv-bar-track[data-v-cbbe3986] {\n    max-width: 10px;\n}\n}\n@media (pointer: coarse) {\n.mv-search-box[data-v-cbbe3986] {\n    --mv-search-clear-size: 44px;\n}\n}\n@media (prefers-reduced-motion: reduce) {\n.mv-card[data-v-cbbe3986],\n  .mv-action-btn[data-v-cbbe3986],\n  .mv-search-input[data-v-cbbe3986] {\n    transition: none !important;\n}\n}\n\n.mv-local-library { min-width: 0;\n}\n.mv-library-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 0 0 16px; border-bottom: 1px solid var(--mv-border); margin-bottom: 24px;\n}\n.mv-library-tabs { display: flex; flex-wrap: wrap; gap: 4px;\n}\n.mv-ui .mv-library-tabs button { gap: 8px; padding: 0 14px; border-color: transparent; background: transparent; color: var(--mv-soft); min-height: var(--mv-control);\n}\n.mv-ui .mv-library-tabs button[aria-selected=\"true\"] { background: var(--mv-panel); color: var(--mv-text); border-color: var(--mv-border-control);\n}\n.mv-ui .mv-library-tabs button:not([aria-selected=\"true\"]):hover { background: var(--mv-hover); color: var(--mv-text);\n}\n.mv-library-tabs button span { font-size: 12px; font-variant-numeric: tabular-nums;\n}\n.mv-tab-new-badge { padding: 1px 6px; border-radius: 9999px; background: var(--mv-accent); color: #ffffff; font-size: 11px; font-weight: 600; line-height: 15px;\n}\n.mv-follow-editor { flex-wrap: wrap;\n}\n.mv-follow-name-field { flex: 0 1 200px !important;\n}\n.mv-follow-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;\n}\n.mv-ui button.mv-follow-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border: 1px solid var(--mv-border); border-radius: 9999px; background: var(--mv-panel); color: var(--mv-body); font-size: 12px;\n}\n.mv-ui button.mv-follow-chip[aria-pressed=\"true\"] { border-color: var(--mv-accent); color: var(--mv-text); background: var(--mv-hover);\n}\n.mv-follow-chip small { color: var(--mv-soft); font-variant-numeric: tabular-nums;\n}\n.mv-follow-chip-new { padding: 0 5px; border-radius: 9999px; background: var(--mv-accent); color: #ffffff; font-size: 10px; font-weight: 600; line-height: 16px;\n}\n.mv-follow-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; align-items: start; margin: 0; padding: 0; list-style: none;\n}\n.mv-follow-card { min-width: 0; padding: 14px 16px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel); display: flex; flex-direction: column; gap: 10px; transition: border-color .15s ease-out;\n}\n.mv-follow-card.is-studio { border-left: 3px solid rgba(245, 166, 35, 0.55);\n}\n.mv-follow-card.is-tag { border-style: dashed; border-left: 3px solid color-mix(in srgb, var(--mv-emerald, #10b981) 55%, var(--mv-border));\n}\n.mv-follow-card:hover { border-color: var(--mv-border-control);\n}\n.mv-follow-card.has-fresh { border-color: color-mix(in srgb, var(--mv-accent) 45%, var(--mv-border));\n}\n.mv-follow-card.is-picked { outline: 2px solid var(--mv-accent); outline-offset: 2px;\n}\n.mv-follow-card-head { display: flex; align-items: center; gap: 10px; min-width: 0;\n}\n.mv-ui button.mv-follow-pick-btn { display: flex; align-items: center; gap: 10px; width: 100%; height: auto; padding: 0; border: 0; background: transparent; text-align: left;\n}\n.mv-follow-pick-btn .mv-tile-pick { position: static; flex-shrink: 0;\n}\n.mv-follow-card.is-picked .mv-tile-pick { background: var(--mv-primary); border-color: var(--mv-primary); color: var(--mv-primary-ink);\n}\n.mv-follow-emblem { flex-shrink: 0; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; text-decoration: none; border: 1px solid var(--mv-border-control); background: var(--mv-canvas); color: var(--mv-soft);\n}\n.mv-follow-emblem.is-person { border-radius: 50%;\n}\n.mv-follow-emblem.is-person img { width: 100%; height: 100%; object-fit: cover;\n}\n.mv-follow-emblem.is-person .mv-line-icon { width: 18px; height: 18px;\n}\n.mv-follow-emblem.is-studio { border-radius: 8px; background: linear-gradient(180deg, var(--mv-hover), var(--mv-canvas)); border-color: rgba(245, 166, 35, 0.35); color: #f5a623; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.04em;\n}\n.mv-follow-emblem.is-tag { width: 34px; height: 34px; border-radius: 9999px; border-style: dashed; border-color: color-mix(in srgb, var(--mv-emerald, #10b981) 45%, var(--mv-border)); background: var(--mv-emerald-soft, rgba(16, 185, 129, 0.1)); color: var(--mv-emerald-text, #34d399); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 700;\n}\n.mv-follow-title-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;\n}\n.mv-follow-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px;\n}\n.mv-follow-name { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mv-text); font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none;\n}\na.mv-follow-name:hover { text-decoration: underline;\n}\n.mv-follow-actions { --mv-follow-action-size: 32px; display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0;\n}\n.mv-ui .mv-follow-actions .mv-btn-icon { width: var(--mv-follow-action-size); height: var(--mv-follow-action-size); min-height: var(--mv-follow-action-size); flex-basis: var(--mv-follow-action-size);\n}\n.mv-follow-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0; font-size: 12px; color: var(--mv-soft);\n}\n.mv-follow-fresh { display: flex; flex-wrap: wrap; gap: 6px; max-height: 168px; overflow-y: auto; padding-top: 8px; border-top: 1px solid var(--mv-border);\n}\n.mv-follow-video-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 8px; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-canvas); color: var(--mv-text); font-size: 12px; text-decoration: none;\n}\n.mv-follow-video-chip:hover { border-color: var(--mv-accent); background: var(--mv-hover);\n}\n.mv-follow-video-chip strong { flex-shrink: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n}\n.mv-follow-video-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mv-soft);\n}\n.mv-library-tools { display: flex; align-items: center; gap: 8px; min-width: 0;\n}\n.mv-library-filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; margin: 0 0 20px; padding: 10px 12px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-library-filter-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto;\n}\n.mv-library-filter-select { flex: 0 1 auto; max-width: min(220px, 100%);\n}\n.mv-ui .mv-library-filter-select.is-active .mv-select { border-color: var(--mv-accent) !important; color: var(--mv-text); background: var(--mv-hover);\n}\n.mv-library-filter-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-shrink: 0;\n}\n.mv-library-filter-count { font-size: 12px; color: var(--mv-soft); font-variant-numeric: tabular-nums; white-space: nowrap;\n}\n.mv-ui .mv-library-filter-reset,\n.mv-ui .mv-library-filter-shuffle { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; height: 28px; padding: 0 10px; font-size: 12px;\n}\n.mv-ui .mv-library-filter-reset .mv-line-icon,\n.mv-ui .mv-library-filter-shuffle .mv-line-icon { width: 14px; height: 14px; flex: 0 0 14px;\n}\n.mv-ui .mv-library-filter-shuffle.is-shuffling { border-color: var(--mv-accent); color: var(--mv-accent);\n}\n.mv-movie-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;\n}\n@media (prefers-reduced-motion: no-preference) {\n.mv-library-filter-shuffle.is-shuffling > .mv-line-icon { animation: mv-library-shuffle 380ms ease-in-out;\n}\n}\n@keyframes mv-library-shuffle {\n25% { transform: rotate(-24deg) scale(.9);\n}\n55% { transform: rotate(28deg) scale(1.16);\n}\n80% { transform: rotate(-10deg);\n}\n}\n/* The input is the control: its global rule already draws the frame, so the\n   label only insets the icon into it. */\n.mv-library-search { position: relative; display: block; width: 260px; min-width: 0;\n}\n.mv-library-search > .mv-line-icon { position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--mv-soft); pointer-events: none;\n}\n.mv-ui .mv-local-library .mv-library-search input[type=\"search\"] { padding-left: 36px; appearance: none; -webkit-appearance: none;\n}\n.mv-library-search input::-webkit-search-cancel-button { appearance: none;\n}\n.mv-library-list-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; min-width: 0;\n}\n.mv-library-list-heading h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600;\n}\n.mv-library-list-heading small { font-size: 12px; color: var(--mv-soft); font-weight: 400; margin-left: 12px;\n}\n.mv-library-editor { display: flex; align-items: end; gap: 8px; padding: 16px; margin: 0 0 24px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-library-editor .mv-field { flex: 1; min-width: 0;\n}\n.mv-library-editor > button { flex-shrink: 0;\n}\n.mv-collection-grid {\n  --mv-tile-face-size: 28px;\n  --mv-tile-icon-size: 15px;\n  --mv-tile-hit-size: var(--mv-tile-face-size);\n  --mv-tile-hit-inset: 8px;\n  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; margin: 0; padding: 0; list-style: none;\n}\n.mv-collection-tile { position: relative; min-width: 0;\n}\n.mv-collection-tile > a { display: block; text-decoration: none; color: var(--mv-text);\n}\n.mv-collection-art { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: var(--mv-panel); border: 1px solid var(--mv-border); color: var(--mv-soft);\n}\n.mv-collection-art > .mv-line-icon { width: 40px; height: 40px;\n}\n.mv-collection-art img { width: 100%; height: 100%; object-fit: cover;\n}\n.mv-movie-placeholder { font-size: 20px; font-weight: 500; padding: 12px; overflow-wrap: anywhere;\n}\n.mv-collection-caption { display: block; padding-top: 10px;\n}\n.mv-collection-caption strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-size: 14px; line-height: 21px; font-weight: 500;\n}\n.mv-collection-caption small { display: block; color: var(--mv-soft); font-size: 12px; padding-top: 4px;\n}\n.mv-ui button.mv-tile-open { display: block; width: 100%; height: auto; padding: 0; text-align: left; background: transparent; border: 0;\n}\n.mv-ui button.mv-tile-open:hover { background: transparent;\n}\n.mv-local-library .mv-tile-action,\n.mv-local-library .mv-tile-menu { position: absolute; top: var(--mv-tile-hit-inset); right: var(--mv-tile-hit-inset);\n}\n.mv-tile-menu { z-index: 1;\n}\n/* The button stays large enough to tap even when its visible face shrinks. */\n.mv-ui .mv-local-library button.mv-tile-action,\n.mv-ui .mv-local-library .mv-tile-menu .mv-dropdown-trigger {\n  display: inline-flex; align-items: center; justify-content: center;\n  width: var(--mv-tile-hit-size); height: var(--mv-tile-hit-size); min-height: var(--mv-tile-hit-size);\n  padding: 0; gap: 0; border: 0; background: transparent; color: var(--mv-text);\n}\n.mv-tile-action-face {\n  display: grid; place-items: center; width: var(--mv-tile-face-size); height: var(--mv-tile-face-size);\n  border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-local-library :is(.mv-tile-action, .mv-tile-menu .mv-dropdown-trigger):is(:hover, [aria-expanded=\"true\"]) > .mv-tile-action-face {\n  background: var(--mv-hover); border-color: var(--mv-border-hover);\n}\n.mv-ui .mv-local-library .mv-tile-action-face > .mv-line-icon { width: var(--mv-tile-icon-size); height: var(--mv-tile-icon-size); stroke: var(--mv-accent);\n}\n.mv-tile-action.is-saved .mv-line-icon { fill: var(--mv-accent);\n}\n.mv-tile-menu .mv-dropdown-value, .mv-tile-menu .mv-dropdown-chevron { display: none;\n}\n.mv-ui .mv-local-library .mv-dropdown-trigger .mv-line-icon { stroke-width: 2.5;\n}\n.mv-tile-open:hover .mv-collection-art { border-color: var(--mv-soft);\n}\n.mv-playlist-preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px; background: var(--mv-canvas);\n}\n.mv-playlist-preview[data-count=\"1\"] { grid-template-columns: 1fr; grid-template-rows: 1fr;\n}\n.mv-playlist-preview[data-count=\"2\"] { grid-template-rows: 1fr;\n}\n.mv-playlist-film { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; height: 100%; overflow: hidden; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--mv-border);\n}\n.mv-playlist-film .mv-line-icon { width: 24px; height: 24px;\n}\n.mv-actress-grid .mv-collection-art { aspect-ratio: 1; width: min(100%, 160px); margin-inline: auto; border-radius: 50%;\n}\n.mv-actress-grid .mv-collection-caption { text-align: center;\n}\n.mv-actress-grid .mv-tile-action { right: max(0px, calc((100% - 160px) / 2));\n}\n.mv-actress-grid .mv-tile-action-face { border-radius: 50%;\n}\n.mv-library-selection { display: flex; align-items: center; gap: 8px; margin: -8px 0 20px; padding: 8px 12px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-selection-count { flex: 1; min-width: 0; color: var(--mv-soft); font-size: 12px; font-variant-numeric: tabular-nums;\n}\n.mv-tile-pick { position: absolute; left: 8px; top: 8px; z-index: 2; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--mv-border-control); background: var(--mv-panel); color: transparent; pointer-events: none;\n}\n.mv-tile-pick .mv-line-icon { width: 14px; height: 14px;\n}\n.mv-collection-tile.is-picked .mv-tile-pick { background: var(--mv-primary); border-color: var(--mv-primary); color: var(--mv-primary-ink);\n}\n.mv-collection-tile.is-picked .mv-collection-art { outline: 2px solid var(--mv-accent); outline-offset: 2px;\n}\n.mv-library-empty { display: grid; justify-items: center; text-align: center; gap: 16px; padding: 64px 24px; color: var(--mv-soft);\n}\n.mv-local-library.has-floating-pagination { padding-bottom: 84px;\n}\n.mv-library-pagination {\n  position: fixed;\n  bottom: max(16px, env(safe-area-inset-bottom));\n  left: 50%;\n  transform: translateX(-50%);\n  z-index: 2147483645;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  width: max-content;\n  max-width: calc(100vw - 24px);\n  margin: 0;\n  padding: 8px 12px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: 10px;\n  background: color-mix(in srgb, var(--mv-panel) 92%, transparent);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  box-shadow: var(--mv-shadow);\n}\n.mv-ui .mv-library-pagination .mv-page-nav,\n.mv-ui .mv-library-pagination .mv-page-num { min-width: 32px; height: 32px; min-height: 32px; padding: 0 8px; font-size: 12px; font-variant-numeric: tabular-nums;\n}\n.mv-ui .mv-library-pagination .mv-page-nav { gap: 4px; padding: 0 10px; white-space: nowrap;\n}\n.mv-library-pagination .mv-page-prev .mv-line-icon { transform: rotate(180deg);\n}\n.mv-library-pagination .mv-page-nav .mv-line-icon { width: 14px; height: 14px; flex: 0 0 14px;\n}\n.mv-page-ellipsis { padding: 0 4px; color: var(--mv-soft); font-size: 12px; user-select: none;\n}\n.mv-page-status { margin-left: 6px; color: var(--mv-soft); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap;\n}\n.mv-page-size-wrap { display: inline-flex; align-items: center; margin-left: 4px; padding-left: 8px; border-left: 1px solid var(--mv-border);\n}\n.mv-page-size-select { flex: 0 0 auto;\n}\n.mv-library-empty > .mv-line-icon { width: 36px; height: 36px;\n}\n.mv-library-empty p { margin: 0; max-width: 40ch; line-height: 1.6;\n}\n.mv-library-import { margin-top: 40px; border-top: 1px solid var(--mv-border);\n}\n/* The house summary expects a text node first; here an icon leads, so pack the\n   row from the start and push the chevron to the far edge. */\n.mv-ui .mv-library-import > summary { justify-content: flex-start; gap: 10px;\n}\n.mv-ui .mv-library-import > summary .mv-chevron { margin-left: auto;\n}\n.mv-library-import .mv-disclosure-body { display: grid; gap: 16px;\n}\n.mv-collection-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\n}\n.mv-collection-check { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; color: var(--mv-body);\n}\n.mv-collection-check input { width: 16px; height: 16px;\n}\n.mv-library-status { position: fixed; z-index: 2147483646; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); max-width: min(560px, calc(100vw - 32px)); padding: 12px 16px; margin: 0; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-panel); box-shadow: var(--mv-shadow);\n}\n.mv-local-library.has-floating-pagination .mv-library-status { bottom: max(76px, calc(64px + env(safe-area-inset-bottom)));\n}\n@media (pointer: coarse) {\n.mv-collection-grid { --mv-tile-hit-size: 44px; --mv-tile-hit-inset: 0px;\n}\n.mv-follow-actions { --mv-follow-action-size: 44px;\n}\n.mv-ui .mv-library-pagination .mv-page-nav,\n  .mv-ui .mv-library-pagination .mv-page-num { min-width: 36px; height: 36px; min-height: 36px;\n}\n.mv-ui .mv-library-pagination .mv-page-nav { padding: 0 12px;\n}\n}\n@media (max-width: 1000px) {\n.mv-collection-grid { --mv-tile-face-size: 26px; --mv-tile-icon-size: 14px; grid-template-columns: repeat(3, minmax(0, 1fr));\n}\n}\n@media (max-width: 640px) {\n.mv-library-topbar { gap: 12px; margin-bottom: 20px; padding-bottom: 16px;\n}\n.mv-library-tools { width: 100%;\n}\n.mv-library-search { flex: 1; width: auto;\n}\n.mv-library-filter-bar { padding: 10px; gap: 10px; margin-bottom: 16px;\n}\n.mv-library-filter-summary { width: 100%; justify-content: space-between;\n}\n.mv-library-pagination { bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100vw - 20px); padding: 8px 10px;\n}\n.mv-local-library.has-floating-pagination { padding-bottom: 124px;\n}\n.mv-local-library.has-floating-pagination .mv-library-status { bottom: max(116px, calc(108px + env(safe-area-inset-bottom)));\n}\n.mv-page-nav-label { display: none;\n}\n.mv-ui .mv-library-pagination .mv-page-nav { padding: 0 8px;\n}\n.mv-page-status { margin-left: 4px;\n}\n.mv-ui .mv-library-tools .mv-btn-icon { width: 44px; height: 44px; min-height: 44px; flex-basis: 44px;\n}\n.mv-collection-grid { --mv-tile-face-size: 24px; --mv-tile-icon-size: 13px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px;\n}\n.mv-follow-list { grid-template-columns: 1fr; gap: 12px;\n}\n.mv-library-editor { padding: 12px;\n}\n.mv-ui .mv-library-tabs button { min-height: 44px;\n}\n  /* Keep the actress grid dense on phones: more, smaller round portraits\n     instead of a couple of oversized tiles per row. */\n.mv-actress-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 10px;\n}\n.mv-actress-grid .mv-collection-caption strong { font-size: 13px; line-height: 18px;\n}\n}\n@media (max-width: 640px) and (pointer: coarse) {\n  /* Extend into the row gap so the middle of a small portrait still opens it. */\n.mv-ui .mv-local-library .mv-actress-grid .mv-tile-action { top: -12px; padding-top: 12px;\n}\n}\n\nbody.mv-collections-mode { margin: 0; padding: 0; background: var(--g-canvas, #0a0a0a);\n}\n/*$vite$:1*/ ");
 	function makeMap(str) {
 		const map = Object.create(null);
 		for (const key of str.split(",")) map[key] = 1;
@@ -5203,6 +5203,7 @@
 		if (isString(container)) return document.querySelector(container);
 		return container;
 	}
+	_css("@font-face {\n  font-family: \"Geist\";\n  font-style: normal;\n  font-weight: 100 900;\n  font-display: swap;\n  src: url(\"data:font/woff2;base64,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\") format(\"woff2\");\n}\n\n/* Tokens are scoped to the userscript, including its teleported surfaces. */\n.mv-ui, #mv-player-toolbar, #mv-toolbar-host, #mv-subtitle-host, .mv-cockpit {\n  --mv-font: \"Geist\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif;\n  --mv-text: var(--g-ink, #ededed);\n  --mv-body: var(--g-body, #b4b4b4);\n  --mv-soft: var(--g-mute, #a1a1a1);\n  --mv-faint: var(--g-faint, #707070);\n  --mv-border: var(--g-hairline, #262626);\n  --mv-border-hover: var(--g-hover-border, #666666);\n  --mv-border-control: var(--g-control-border, #3d3d3d);\n  --mv-canvas: var(--g-canvas, #0a0a0a);\n  --mv-panel: var(--g-panel, #111111);\n  --mv-scrollbar: var(--g-scrollbar, #444444);\n  --mv-pressed: var(--g-pressed, #2b2b2b);\n  --mv-hover: var(--g-hover, #1f1f1f);\n  --mv-primary: var(--g-ink, #ededed);\n  --mv-primary-ink: var(--g-canvas, #0a0a0a);\n  --mv-focus: var(--g-focus, #52a8ff);\n  --mv-accent: var(--g-link, #52a8ff);\n  --mv-accent-soft: var(--g-link-soft, rgba(82, 168, 255, 0.18));\n  --mv-accent-10: var(--g-link-10, color-mix(in srgb, var(--mv-accent, #52a8ff) 10%, transparent));\n  --mv-accent-20: var(--g-link-20, color-mix(in srgb, var(--mv-accent, #52a8ff) 22%, transparent));\n  --mv-accent-40: var(--g-link-40, color-mix(in srgb, var(--mv-accent, #52a8ff) 45%, transparent));\n  --mv-accent-70: var(--g-link-70, color-mix(in srgb, var(--mv-accent, #52a8ff) 72%, transparent));\n  --mv-danger: var(--g-error, #ff8080);\n  --mv-gold: var(--g-gold, #ffbe2e);\n  --mv-gold-soft: var(--g-gold-soft, rgba(245, 166, 35, 0.16));\n  --mv-emerald: var(--g-success, #10b981);\n  --mv-emerald-text: #34d399;\n  --mv-emerald-soft: var(--g-success-soft, rgba(16, 185, 129, 0.16));\n  --mv-control: 36px;\n  --mv-radius: 6px;\n  --mv-radius-card: var(--g-radius-card, 12px);\n  --mv-shadow: 0 2px 4px rgb(0 0 0 / 16%), 0 8px 24px -4px rgb(0 0 0 / 32%);\n}\n.mv-ui {\n  color-scheme: dark;\n  color: var(--mv-text);\n  font: 400 14px/1.45 var(--mv-font);\n  text-align: left;\n  letter-spacing: normal;\n  text-shadow: none;\n  -webkit-font-smoothing: antialiased;\n  accent-color: var(--mv-accent);\n  caret-color: var(--mv-accent);\n}\n.mv-ui, .mv-ui *, .mv-ui *::before, .mv-ui *::after { box-sizing: border-box; }\n.mv-ui ::selection { background: #164b7e; color: #ededed; }\n.mv-ui :is(button, input, select, summary, .mv-btn) { font: inherit; letter-spacing: normal; }\n.mv-ui :is(button, summary, .mv-btn) { touch-action: manipulation; }\n\n/* Unified Buttons (.mv-btn and button) */\n.mv-ui :where(button, .mv-btn),\n.mv-btn {\n  display: inline-flex; align-items: center; justify-content: center; gap: 6px;\n  min-height: var(--mv-control); padding: 0 12px; margin: 0;\n  border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius);\n  background: var(--mv-panel); color: var(--mv-text);\n  font-size: 14px; font-weight: 500; line-height: 20px;\n  box-shadow: none; text-decoration: none; cursor: pointer;\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out, opacity .15s ease-out;\n}\n.mv-ui :where(button, .mv-btn):hover,\n.mv-btn:hover { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-ui :where(button, .mv-btn):active,\n.mv-btn:active { background: var(--mv-pressed); }\n.mv-ui :where(button, .mv-btn):disabled,\n.mv-btn:disabled { background: var(--mv-hover); border-color: var(--mv-border); color: var(--mv-faint); cursor: not-allowed; }\n.mv-ui :is(button, .mv-btn).mv-primary,\n.mv-ui :is(button, .mv-btn).mv-btn-primary { background: var(--mv-primary); border-color: var(--mv-primary); color: var(--mv-primary-ink); }\n.mv-ui :is(button, .mv-btn).mv-primary:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-primary:hover { background: #ffffff; border-color: #ffffff; }\n.mv-ui :is(button, .mv-btn).mv-primary:disabled,\n.mv-ui :is(button, .mv-btn).mv-btn-primary:disabled { background: #262626; border-color: #262626; color: var(--mv-faint); }\n.mv-ui :is(button, .mv-btn).mv-secondary,\n.mv-ui :is(button, .mv-btn).mv-btn-secondary { background: var(--mv-panel); border-color: var(--mv-border-control); color: var(--mv-text); }\n.mv-ui :is(button, .mv-btn).mv-secondary:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-secondary:hover { background: var(--mv-hover); border-color: var(--mv-border-hover); color: #ffffff; }\n.mv-ui :is(button, .mv-btn).mv-quiet,\n.mv-ui :is(button, .mv-btn).mv-btn-quiet,\n.mv-ui :is(button, .mv-btn).mv-text-button,\n.mv-ui :is(button, .mv-btn).mv-btn-text { background: transparent; border-color: transparent; color: var(--mv-body); }\n.mv-ui :is(button, .mv-btn).mv-quiet:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-quiet:hover,\n.mv-ui :is(button, .mv-btn).mv-text-button:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-text:hover { background: var(--mv-hover); color: var(--mv-text); }\n.mv-ui :is(button, .mv-btn).mv-text-button,\n.mv-ui :is(button, .mv-btn).mv-btn-text { justify-content: flex-start; padding: 0 4px; font-size: 12px; }\n.mv-ui :is(button, .mv-btn).mv-text-button:disabled,\n.mv-ui :is(button, .mv-btn).mv-btn-text:disabled { color: var(--mv-faint); }\n.mv-ui :is(button, .mv-btn).mv-danger,\n.mv-ui :is(button, .mv-btn).mv-btn-danger,\n.mv-ui :is(button, .mv-btn).mv-danger-btn { background: rgba(255, 128, 128, 0.08); border-color: rgba(255, 128, 128, 0.25); color: var(--mv-danger); }\n.mv-ui :is(button, .mv-btn).mv-danger:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-danger:hover,\n.mv-ui :is(button, .mv-btn).mv-danger-btn:hover { background: rgba(255, 128, 128, 0.16); border-color: rgba(255, 128, 128, 0.45); color: color-mix(in srgb, var(--mv-danger) 80%, white); }\n.mv-ui :is(button, .mv-btn).mv-btn-sm { min-height: 28px; height: 28px; padding: 0 8px; font-size: 12px; }\n.mv-ui :is(button, .mv-btn).mv-btn-lg { min-height: 42px; height: 42px; padding: 0 16px; font-size: 15px; }\n.mv-ui :is(button, .mv-btn).mv-btn-icon,\n.mv-ui .mv-icon-button { flex: 0 0 var(--mv-control); width: var(--mv-control); height: var(--mv-control); padding: 0; }\n.mv-ui :is(button, .mv-btn).mv-btn-icon.mv-btn-sm { flex: 0 0 28px; width: 28px; height: 28px; min-height: 28px; }\n.mv-ui :is(button, .mv-btn).is-loading { opacity: 0.75; cursor: wait; }\n\n/* Unified Badges */\n.mv-badge {\n  display: inline-flex; align-items: center; justify-content: center; gap: 4px;\n  padding: 2px 8px; border-radius: var(--mv-radius);\n  font-size: 11px; font-weight: 550; line-height: 16px;\n  font-variant-numeric: tabular-nums; white-space: nowrap;\n  border: 1px solid var(--mv-border); background: var(--mv-hover); color: var(--mv-body);\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;\n}\n.mv-badge-pill { border-radius: 9999px; }\n.mv-badge-sm { padding: 1px 6px; font-size: 10px; line-height: 14px; }\n.mv-badge-md { padding: 3px 10px; font-size: 12px; line-height: 18px; }\n.mv-badge-neutral { background: var(--mv-hover); border-color: var(--mv-border); color: var(--mv-body); }\n.mv-badge-success { background: var(--mv-emerald-soft); border-color: color-mix(in srgb, var(--mv-emerald) 28%, transparent); color: var(--mv-emerald-text); }\n.mv-badge-accent { background: var(--mv-accent-soft); border-color: var(--mv-accent); color: #ffffff; }\n.mv-badge-warning { background: rgba(245, 166, 35, 0.12); border-color: rgba(245, 166, 35, 0.28); color: #f5a623; }\n.mv-badge-danger { background: rgba(255, 128, 128, 0.12); border-color: rgba(255, 128, 128, 0.28); color: var(--mv-danger); }\n.mv-badge-gold { background: var(--mv-gold-soft, rgba(245, 166, 35, 0.14)); border-color: rgba(245, 166, 35, 0.35); color: var(--mv-gold, #ffbe2e); }\n.mv-badge-mute { background: transparent; border-color: var(--mv-border); color: var(--mv-soft); }\n\n/* Unified Segmented Controls */\n.mv-segmented,\n.mv-range-segmented,\n.mv-hub-tabs {\n  display: inline-flex; align-items: center; flex-wrap: wrap; max-width: 100%;\n  background: var(--mv-canvas); border: 1px solid var(--mv-border);\n  border-radius: 8px; padding: 3px; gap: 2px;\n}\n.mv-segmented-item,\n.mv-range-segmented button,\n.mv-hub-tab {\n  display: inline-flex; align-items: center; justify-content: center; gap: 6px;\n  background: transparent; border: 1px solid transparent; border-radius: 6px;\n  color: var(--mv-soft); font-size: 13px; font-weight: 500;\n  padding: 6px 14px; min-height: 30px; cursor: pointer;\n  transition: background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out, box-shadow .15s ease-out;\n  white-space: nowrap; user-select: none;\n}\n.mv-segmented-item:hover,\n.mv-range-segmented button:hover,\n.mv-hub-tab:hover {\n  color: var(--mv-text); background: var(--mv-hover);\n}\n.mv-segmented-item.is-active,\n.mv-segmented-item.active,\n.mv-segmented-item[aria-selected=\"true\"],\n.mv-range-segmented button.active,\n.mv-range-segmented button[aria-selected=\"true\"],\n.mv-hub-tab.active,\n.mv-hub-tab[aria-selected=\"true\"] {\n  background: var(--mv-panel) !important;\n  border-color: var(--mv-border-control) !important;\n  color: var(--mv-text) !important;\n  font-weight: 600;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);\n}\n.mv-ui .mv-segmented-item:focus-visible,\n.mv-ui .mv-range-segmented button:focus-visible,\n.mv-ui .mv-hub-tab:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: 2px;\n}\n.mv-segmented-count {\n  font-size: 11px;\n  color: var(--mv-soft);\n  font-variant-numeric: tabular-nums;\n}\n.mv-segmented-item.is-active .mv-segmented-count,\n.mv-segmented-item.active .mv-segmented-count {\n  color: var(--mv-body);\n}\n\n/* Unified Cards */\n.mv-card {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 12px;\n  box-shadow: var(--mv-shadow);\n  transition: border-color .15s ease-out, box-shadow .15s ease-out;\n  position: relative;\n}\n.mv-card.is-hoverable:hover {\n  border-color: var(--mv-border-control);\n}\n.mv-card-padding-none { padding: 0; }\n.mv-card-padding-sm { padding: 12px; }\n.mv-card-padding-md { padding: 20px; }\n.mv-card-padding-lg { padding: 24px; }\n.mv-card-header { margin-bottom: 16px; }\n.mv-card-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--mv-text); letter-spacing: -0.2px; }\n.mv-card-subtitle { margin: 4px 0 0; font-size: 12px; color: var(--mv-soft); }\n\n.mv-ui :where(a, button, input, select, summary, textarea, .mv-btn):focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-ui :where(input:not([type=\"range\"]):not([type=\"checkbox\"]), select:not(.mv-select)) {\n  display: block; width: 100%; min-width: 0; min-height: var(--mv-control); margin: 0;\n  padding: 7px 10px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius);\n  background: var(--mv-panel); color: var(--mv-text); box-shadow: none;\n  font-size: 14px; font-weight: 400; line-height: 20px;\n}\n.mv-ui input::placeholder { color: var(--mv-soft); opacity: 1; }\n.mv-ui input:disabled { background: var(--mv-hover); color: var(--mv-faint); }\n.mv-ui [aria-invalid=\"true\"] { border-color: var(--mv-danger) !important; }\n.mv-ui .mv-error, .mv-ui.mv-error { color: var(--mv-danger) !important; font-size: 12px; }\n.mv-ui .mv-icon-button { flex: 0 0 var(--mv-control); width: var(--mv-control); padding: 0; }\n.mv-ui .mv-icon-button[aria-pressed=\"true\"] { color: var(--mv-accent); border-color: var(--mv-border-control); background: var(--mv-hover); }\n.mv-ui .mv-line-icon { display: block; width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }\n\n/* Player controls: navigation and tools have separate, stable alignment areas. */\n#mv-player-toolbar { position: relative; z-index: 2147483642; isolation: isolate; display: flex; container-type: inline-size; padding: 8px 0; margin: 0 -1rem; background: var(--mv-canvas); border-top: 1px solid var(--mv-border); pointer-events: auto; }\n#mv-toolbar-host { position: relative; display: flex; min-width: 0; width: 100%; pointer-events: auto; }\n.mv-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; min-width: 0; }\n.mv-controls > .mv-progress-area { grid-column: 2; grid-row: 1; }\n.mv-controls > .mv-inline-playback { grid-column: 1; grid-row: 1; }\n.mv-controls > .mv-toolbar-tools { grid-column: 3; grid-row: 1; justify-self: end; }\n.mv-progress-area { display: flex; justify-content: center; flex: 1; min-width: 0; }\n.mv-progress-cluster, .mv-toolbar-tools { display: flex; align-items: center; gap: 4px; }\n.mv-toolbar-tools { flex: 0 0 auto; gap: 8px; }\n.mv-external-link { display: inline-flex; vertical-align: middle; margin-left: 8px; }\n.mv-external-link img { width: 16px; height: 16px; }\n\n.mv-toolbar-tools .mv-icon-button,\n.mv-toolbar-tools .mv-subtitle-trigger { color: var(--mv-soft); border-color: var(--mv-border); }\n.mv-toolbar-tools .mv-icon-button:hover,\n.mv-toolbar-tools .mv-subtitle-trigger:hover,\n.mv-toolbar-tools .mv-subtitle-trigger[aria-expanded=\"true\"] { color: var(--mv-text); border-color: var(--mv-border-control); }\n.mv-progress-cluster button { min-width: 48px; padding: 0 8px; font-variant-numeric: tabular-nums; }\n.mv-controls .mv-play { display: inline-flex; min-width: var(--mv-control); padding: 0; background: var(--mv-primary); color: var(--mv-primary-ink); border-color: var(--mv-primary); }\n.mv-controls .mv-play:hover { background: #fff; border-color: #fff; }\n.mv-play svg { width: 18px; height: 18px; fill: currentColor; }\n.mv-subtitle-trigger[aria-expanded=\"true\"] { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-inline-playback {\n  display: flex; align-items: center; justify-self: start; flex: 0 0 auto; width: max-content;\n  gap: 6px;\n}\n.mv-playback-control { position: relative; flex: 0 0 auto; }\n.mv-rate-control { width: max-content; min-width: 84px; }\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger) {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: flex-start;\n  width: 100%;\n  min-height: var(--mv-control);\n  gap: 7px;\n  padding: 0 9px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  background: var(--mv-panel);\n  color: var(--mv-soft);\n  cursor: pointer;\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;\n  box-sizing: border-box;\n  text-align: left;\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger):hover,\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger)[aria-expanded=\"true\"],\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger).is-active {\n  background: var(--mv-hover);\n  border-color: var(--mv-border-hover);\n  color: var(--mv-text);\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger):focus-visible {\n  outline-offset: 2px;\n  border-color: var(--mv-focus);\n  color: var(--mv-text);\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger).is-active-filter {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.18)));\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  color: #ffffff !important;\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger).is-active-filter:hover {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.25)));\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  color: #ffffff !important;\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger):disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n:is(.mv-playback-trigger, .mv-dropdown-trigger) :is(.mv-line-icon, .mv-filter-svg) {\n  width: 16px;\n  height: 16px;\n  flex: 0 0 16px;\n  flex-shrink: 0;\n}\n:is(.mv-playback-value, .mv-dropdown-value) {\n  overflow: hidden;\n  color: var(--mv-text);\n  font-size: 13px;\n  font-weight: 550;\n  line-height: 20px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n  flex: 1 1 auto;\n}\n:is(.mv-playback-chevron, .mv-dropdown-chevron) {\n  display: block;\n  width: 8px;\n  height: 5px;\n  flex: 0 0 8px;\n  flex-shrink: 0;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.25;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  margin-left: auto;\n}\n:is(.mv-playback-menu, .mv-dropdown-menu) {\n  position: fixed;\n  z-index: 2147483646;\n  display: grid;\n  gap: 2px;\n  padding: 4px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  background: var(--mv-panel);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n}\n.mv-dropdown {\n  position: relative;\n  display: inline-block;\n}\n.mv-dropdown.is-auto-width {\n  width: max-content;\n}\n.mv-dropdown.is-auto-width .mv-dropdown-trigger {\n  width: max-content;\n}\n.mv-dropdown-sm :is(.mv-playback-trigger, .mv-dropdown-trigger) {\n  min-height: 30px;\n  height: 30px;\n  padding: 0 8px;\n  gap: 5px;\n  font-size: 12px;\n  border-radius: calc(var(--mv-radius) - 1px);\n}\n.mv-dropdown-sm :is(.mv-playback-value, .mv-dropdown-value) {\n  font-size: 12px;\n}\n.mv-dropdown-sm :is(.mv-playback-trigger, .mv-dropdown-trigger) :is(.mv-line-icon, .mv-filter-svg) {\n  width: 14px;\n  height: 14px;\n  flex-basis: 14px;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item) {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: flex-start;\n  gap: 8px;\n  width: 100%;\n  min-height: 30px;\n  padding: 0 26px 0 10px;\n  border: 0;\n  border-radius: calc(var(--mv-radius) - 2px);\n  background: transparent;\n  color: var(--mv-body);\n  font-size: 12px;\n  cursor: pointer;\n  white-space: nowrap;\n  transition: background-color .12s ease, color .12s ease;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item):hover,\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item):focus-visible {\n  background: var(--mv-hover);\n  color: var(--mv-text);\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item):focus-visible {\n  outline-offset: -2px;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item)[aria-selected=\"true\"] {\n  color: var(--mv-text);\n  font-weight: 600;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item)[aria-selected=\"true\"]::after {\n  content: \"\";\n  position: absolute;\n  right: 10px;\n  width: 5px;\n  height: 5px;\n  border-radius: 50%;\n  background: var(--mv-accent);\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item)[role=\"menuitem\"] { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }\n.mv-menu-divider { height: 1px; margin: 4px -4px; background: var(--mv-border); }\n\n/* Unified Form Select */\n.mv-select-wrap {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  width: 100%;\n  min-width: 0;\n}\n.mv-select-wrap.is-auto-width {\n  width: fit-content;\n  max-width: 100%;\n  display: inline-grid;\n  grid-template-columns: minmax(0, 1fr);\n  align-items: center;\n}\n.mv-select-sizer {\n  grid-area: 1 / 1;\n  visibility: hidden;\n  white-space: pre;\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  padding: 7px 28px 7px 10px;\n  font-family: inherit;\n  font-size: 14px;\n  font-weight: 400;\n  line-height: 20px;\n  box-sizing: border-box;\n  pointer-events: none;\n  min-width: 48px;\n}\n.mv-select-wrap.mv-select-sm .mv-select-sizer {\n  padding: 4px 24px 4px 8px;\n  font-size: 12px;\n  line-height: 18px;\n}\n.mv-select-wrap.is-auto-width .mv-select {\n  grid-area: 1 / 1;\n  width: 100%;\n}\n.mv-select-wrap .mv-select {\n  display: block;\n  width: 100%;\n  max-width: 100%;\n  min-width: 0;\n  min-height: var(--mv-control);\n  margin: 0;\n  padding: 7px 28px 7px 10px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  background: var(--mv-panel);\n  color: var(--mv-text);\n  box-shadow: none;\n  font-size: 14px;\n  font-weight: 400;\n  line-height: 20px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  cursor: pointer;\n  appearance: none;\n  -webkit-appearance: none;\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;\n}\n.mv-select-wrap .mv-select:hover:not(:disabled) {\n  background: var(--mv-hover);\n  border-color: var(--mv-border-hover);\n}\n.mv-select-wrap .mv-select:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: 2px;\n}\n.mv-select-wrap.mv-select-sm .mv-select {\n  min-height: 28px;\n  height: 28px;\n  padding: 4px 24px 4px 8px;\n  font-size: 12px;\n  line-height: 18px;\n}\n.mv-select-chevron {\n  position: absolute;\n  right: 10px;\n  width: 8px;\n  height: 5px;\n  fill: none;\n  stroke: var(--mv-soft);\n  stroke-width: 1.5;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  pointer-events: none;\n  transition: stroke .15s ease;\n}\n.mv-select-wrap.mv-select-sm .mv-select-chevron {\n  right: 8px;\n}\n.mv-select-wrap:hover .mv-select-chevron {\n  stroke: var(--mv-text);\n}\n.mv-ui .mv-subtitle-trigger { position: relative; width: var(--mv-control); padding: 0; white-space: nowrap; }\n.mv-status-dot { position: absolute; right: 5px; top: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--mv-accent); }\n.mv-ui .mv-fullscreen-drag-handle { display: none; width: 28px; min-width: 28px; padding: 0; border-color: transparent; color: var(--mv-soft); }\n.mv-fullscreen-drag-handle svg { width: 10px; height: 16px; fill: currentColor; }\n#mv-toolbar-host.mv-fullscreen-controls {\n  position: fixed; z-index: 2147483644; left: 50%; bottom: max(52px, calc(32px + env(safe-area-inset-bottom))); transform: translateX(-50%);\n  width: max-content; max-width: calc(100vw - 16px); padding: 8px;\n  border: 1px solid var(--mv-border); border-radius: 12px; background: var(--mv-panel); box-shadow: var(--mv-shadow);\n  transition: opacity .22s ease, transform .22s ease;\n}\n.plyr.plyr--hide-controls #mv-toolbar-host.mv-fullscreen-controls:not(.mv-dragging) {\n  opacity: 0;\n  pointer-events: none !important;\n  transform: translate(-50%, 16px);\n}\n#mv-toolbar-host.mv-fullscreen-hidden { display: none !important; }\n.mv-fs-cluster { display: none; }\n.mv-fullscreen-controls .mv-cinema-toggle { display: none; }\n\n/* Cinema mode is a browser-window stage, not a dimming filter. The player\n   block and toolbar are temporarily mounted here and restored on exit. */\nhtml.mv-cinema, html.mv-cinema body { overflow: hidden !important; overscroll-behavior: none; }\nhtml.mv-cinema .mv-fab-gear { display: none; }\n#mv-cinema-stage {\n  --mv-cinema-toolbar-height: 61px;\n  position: fixed; z-index: 2147483000; inset: 0; display: grid;\n  grid-template-rows: minmax(0, 1fr) auto; place-items: stretch center;\n  width: 100vw; height: 100dvh; overflow: hidden; background: #0a0a0a;\n  color-scheme: dark; isolation: isolate;\n}\n#mv-cinema-stage .mv-cinema-player {\n  display: grid !important; place-items: center; align-self: stretch;\n  width: 100% !important; min-width: 0; height: 100% !important; min-height: 0;\n  margin: 0 !important; padding: 0 !important; overflow: hidden; background: #000;\n}\n#mv-cinema-stage .mv-cinema-player > .aspect-w-16 {\n  position: relative !important; inset: auto !important; display: grid !important; place-items: stretch;\n  width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important;\n  aspect-ratio: auto !important; margin: 0 !important; padding: 0 !important; overflow: hidden;\n}\n#mv-cinema-stage .mv-cinema-player > .aspect-w-16::before { content: none !important; padding: 0 !important; }\n#mv-cinema-stage .mv-cinema-player > div:has(> .plyr) {\n  width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important;\n  margin: 0 !important; padding: 0 !important; overflow: hidden;\n}\n#mv-cinema-stage .mv-cinema-player > .plyr,\n#mv-cinema-stage .mv-cinema-player .plyr {\n  position: relative !important; inset: auto !important;\n  width: 100% !important; max-width: none !important; height: 100% !important;\n  max-height: none !important; aspect-ratio: auto !important; margin: 0 !important; background: #000;\n}\n#mv-cinema-stage .plyr__video-wrapper,\n#mv-cinema-stage video.player { width: 100% !important; height: 100% !important; max-height: none !important; background: #000; }\n#mv-cinema-stage video.player { object-fit: contain; }\n#mv-cinema-stage .plyr__poster { background-color: #000; background-size: contain; background-repeat: no-repeat; }\n#mv-cinema-stage #mv-player-toolbar {\n  position: relative; z-index: 2; align-self: end;\n  width: 100vw;\n  max-width: 100vw; min-height: var(--mv-cinema-toolbar-height); margin: 0 !important;\n  border: 1px solid var(--mv-border); border-bottom: 0; border-radius: 12px 12px 0 0;\n  background: var(--mv-canvas); box-shadow: 0 -10px 28px -20px rgba(0, 0, 0, .9);\n  padding-bottom: max(8px, env(safe-area-inset-bottom));\n  padding-left: max(12px, env(safe-area-inset-left));\n  padding-right: max(12px, env(safe-area-inset-right));\n}\n.mv-fullscreen-controls .mv-controls {\n  display: grid;\n  grid-template-columns: auto 1fr auto;\n  grid-template-rows: auto auto;\n  gap: 6px 8px;\n  align-items: center;\n  width: max-content;\n  max-width: 100%;\n}\n.mv-fullscreen-controls .mv-fullscreen-drag-handle {\n  grid-column: 1;\n  grid-row: 1 / span 2;\n  align-self: stretch;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 24px;\n  min-width: 24px;\n  padding: 0;\n  cursor: grab;\n  touch-action: none;\n  border-radius: var(--mv-radius);\n}\n.mv-fullscreen-controls .mv-progress-area {\n  grid-column: 2 / 4;\n  grid-row: 1;\n  display: flex;\n  justify-content: center;\n}\n.mv-fullscreen-controls .mv-inline-playback {\n  grid-column: 2;\n  grid-row: 2;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  justify-self: start;\n}\n.mv-fullscreen-controls .mv-toolbar-tools {\n  grid-column: 3;\n  grid-row: 2;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  justify-self: end;\n}\n.mv-fullscreen-controls .mv-play { display: inline-flex; }\n.mv-fullscreen-controls.mv-dragging, .mv-fullscreen-controls.mv-dragging .mv-fullscreen-drag-handle { cursor: grabbing; }\n\n/* The panel is non-modal: the video stays visible and operable. */\n.mv-drawer-layer {\n  position: fixed; z-index: 2147483645; inset: 0;\n  display: flex; align-items: flex-end; justify-content: flex-end;\n  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));\n  box-sizing: border-box; pointer-events: none;\n}\n#mv-panel-drawer {\n  position: relative; pointer-events: auto;\n  display: flex; flex-direction: column;\n  width: fit-content; min-width: min(320px, 100%); max-width: min(520px, 100%);\n  /* Size against the fixed inset-0 layer (100%) so dynamic mobile/tablet\n     browser bars and virtual keyboards never push the header off-screen. */\n  height: auto; max-height: min(720px, 100%); overflow: hidden;\n  background: var(--mv-panel); border: 1px solid var(--mv-border); border-radius: 12px; box-shadow: var(--mv-shadow);\n  text-align: left; color: var(--mv-text); font: 400 14px/1.45 var(--mv-font);\n}\n.mv-drawer-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px 16px; }\n.mv-drawer-header > div { min-width: 0; }\n.mv-drawer-header h2 { margin: 0; color: var(--mv-text); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.02em; }\n.mv-drawer-header p { margin: 4px 0 0; font-size: 12px; color: var(--mv-soft); font-weight: 400; }\n.mv-panel-content { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--mv-scrollbar) transparent; }\n.mv-panel-content::-webkit-scrollbar { width: 6px; }\n.mv-panel-content::-webkit-scrollbar-track { background: transparent; }\n.mv-panel-content::-webkit-scrollbar-thumb { background: var(--mv-scrollbar); border-radius: 6px; }\n.mv-panel-content::-webkit-scrollbar-thumb:hover { background: var(--mv-border-hover); }\n.mv-section { padding: 20px 24px; border-bottom: 1px solid var(--mv-border); }\n.mv-section:last-child { border-bottom: 0; }\n.mv-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }\n.mv-section-heading h3, .mv-results-header h3 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--mv-text); }\n.mv-status-badge { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mv-soft); font-size: 12px; font-weight: 400; }\n.mv-status-badge.success { color: var(--mv-accent); }\n.mv-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }\n.mv-field > span:first-child, .mv-shortcuts legend { color: var(--mv-body); font-size: 12px; font-weight: 500; }\n.mv-help, .mv-field small { color: var(--mv-soft); font-size: 12px; line-height: 18px; font-weight: 400; }\n.mv-field em { color: var(--mv-soft); font-style: normal; font-weight: 400; }\n.mv-video-id-row { display: flex; align-items: center; gap: 8px; }\n.mv-video-id-row input { flex: 1; }\n.mv-video-id-row button { flex: 0 0 auto; padding: 0 8px; font-size: 12px; }\n.mv-primary-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }\n.mv-ui .mv-web-search { margin-top: 8px; min-height: 28px; }\n.mv-web-search .mv-line-icon { width: 14px; height: 14px; flex-basis: 14px; }\n.mv-builtin-sites { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--mv-border); }\n.mv-builtin-sites-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; user-select: none; }\n.mv-builtin-sites-header::-webkit-details-marker { display: none; }\n.mv-builtin-sites-header > span { color: var(--mv-body); font-size: 12px; font-weight: 500; }\n.mv-builtin-sites-header:hover > span { color: var(--mv-text); }\n.mv-builtin-header-actions { display: flex; align-items: center; gap: 8px; }\n.mv-builtin-sites[open] .mv-site-list { margin-top: 10px; }\n.mv-ui button.mv-open-all-btn { font-size: 12px; padding: 0 4px; color: var(--mv-soft); min-height: 24px; }\n.mv-ui button.mv-open-all-btn:hover { color: var(--mv-text); }\n.mv-site-list { display: grid; grid-template-columns: 1fr; gap: 6px; }\n.mv-ui button.mv-site-card {\n  display: flex; flex-direction: column; align-items: stretch; justify-content: center;\n  min-height: auto; height: auto; padding: 8px 12px; gap: 2px;\n  background: var(--mv-canvas); border-color: var(--mv-border-control); border-radius: var(--mv-radius);\n  text-align: left; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out;\n}\n.mv-ui button.mv-site-card:hover:not(:disabled) { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-ui button.mv-site-card:disabled { opacity: 0.45; cursor: not-allowed; }\n.mv-site-card-title { display: flex; align-items: center; justify-content: space-between; width: 100%; font-size: 14px; font-weight: 500; color: var(--mv-text); }\n.mv-site-card-title .mv-line-icon { width: 13px; height: 13px; flex-basis: 13px; color: var(--mv-soft); }\n.mv-site-card-note { color: var(--mv-soft); font-size: 12px; line-height: 14px; }\n.mv-current-subtitle { display: flex; align-items: flex-start; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--mv-border); }\n.mv-current-subtitle > div { flex: 1; min-width: 0; }\n.mv-current-subtitle span { font-size: 12px; color: var(--mv-soft); }\n.mv-current-subtitle p { margin: 4px 0 0; font-size: 12px; overflow-wrap: anywhere; }\n.mv-offset-nudge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; }\n.mv-offset-nudge-badge { font-size: 11px; color: var(--mv-soft); font-variant-numeric: tabular-nums; margin-right: 4px; }\n.mv-subtitle-style-preview { margin-top: 14px; padding: 14px 12px; border: 1px solid var(--mv-border); border-radius: 6px; background: linear-gradient(135deg, #1b2230 0%, #3a4659 55%, #18181b 100%); display: flex; justify-content: center; align-items: center; min-height: 52px; text-align: center; }\n.mv-subtitle-style-preview span { color: #fff; font-weight: 600; line-height: 1.35; text-shadow: 0 2px 3px #000, 0 0 8px #000; }\n.mv-unit-input { display: flex; align-items: stretch; }\n.mv-ui .mv-unit-input input { border-radius: 6px 0 0 6px; font-variant-numeric: tabular-nums; }\n.mv-unit-input > span { display: grid; place-items: center; min-width: 40px; border: 1px solid var(--mv-border-control); border-left: 0; border-radius: 0 6px 6px 0; background: var(--mv-canvas); color: var(--mv-soft); font-size: 12px; }\n.mv-offset-field { display: grid; grid-template-columns: 1fr 124px; align-items: center; gap: 8px 16px; }\n.mv-offset-field small { grid-column: 1 / -1; }\n.mv-range-list { display: grid; gap: 12px; margin-top: 20px; }\n.mv-range-list label { display: flex; flex-direction: column; gap: 4px; }\n.mv-range-list label > span { display: flex; justify-content: space-between; color: var(--mv-body); font-size: 12px; }\n.mv-range-list input { width: 100%; height: 24px; margin: 0; padding: 0; cursor: pointer; accent-color: var(--mv-accent); }\n\n/* Settings Tabs Navigation */\n.mv-settings-tabs {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  padding: 8px 16px;\n  background: var(--mv-canvas);\n  border-bottom: 1px solid var(--mv-border);\n  flex-wrap: wrap;\n  flex: 0 0 auto;\n}\n.mv-settings-tab {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  flex: 1 1 auto;\n  min-width: max-content;\n  min-height: 34px;\n  padding: 6px 10px;\n  border-radius: var(--mv-radius, 6px);\n  border: 1px solid transparent;\n  background: transparent;\n  color: var(--mv-soft);\n  font: 500 12.5px/1 var(--mv-font);\n  cursor: pointer;\n  white-space: nowrap;\n  user-select: none;\n  touch-action: manipulation;\n  transition: background-color .15s ease, border-color .15s ease, color .15s ease;\n}\n.mv-settings-tab:hover {\n  color: var(--mv-text);\n  background: var(--mv-hover);\n}\n.mv-ui .mv-settings-tab:focus-visible {\n  outline-offset: -2px;\n  color: var(--mv-text);\n}\n.mv-settings-tab.is-active {\n  background: var(--mv-hover);\n  border-color: var(--mv-border-control);\n  color: #ffffff;\n  font-weight: 600;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);\n}\n.mv-settings-tab .mv-line-icon {\n  width: 14px;\n  height: 14px;\n  flex: 0 0 14px;\n  stroke-width: 1.8;\n  opacity: 0.75;\n}\n.mv-settings-tab.is-active .mv-line-icon {\n  opacity: 1;\n  color: var(--mv-accent);\n}\n\n/* Settings Tab Panel & Card Groups */\n.mv-settings-tab-panel {\n  display: flex;\n  flex-direction: column;\n}\n\n.mv-summary-badge {\n  display: inline-flex;\n  align-items: center;\n  margin-left: auto;\n  margin-right: 6px;\n  padding: 2px 8px;\n  border-radius: 9999px;\n  font-size: 11px;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  background: rgba(255, 255, 255, 0.06);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n  white-space: nowrap;\n}\n.mv-summary-badge.is-active {\n  background: rgba(82, 168, 255, 0.12);\n  border-color: rgba(82, 168, 255, 0.3);\n  color: var(--mv-accent);\n}\n\n.mv-setting-card-group {\n  display: flex;\n  flex-direction: column;\n  background: rgba(255, 255, 255, 0.02);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius, 8px);\n  padding: 12px 14px;\n  gap: 12px;\n}\n.mv-group-header {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 11.5px;\n  font-weight: 600;\n  color: var(--mv-soft);\n  letter-spacing: 0.03em;\n  padding-bottom: 2px;\n}\n.mv-group-header .mv-line-icon {\n  width: 13px;\n  height: 13px;\n  stroke-width: 1.8;\n  color: var(--mv-soft);\n}\n\n.mv-gesture-sub-stack {\n  display: grid;\n  gap: 12px;\n  padding: 12px;\n  background: rgba(255, 255, 255, 0.02);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius, 8px);\n}\n\n.mv-disclosure { border-bottom: 1px solid var(--mv-border); }\n.mv-disclosure:last-child { border-bottom: 0; }\n.mv-disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px 24px; cursor: pointer; list-style: none; }\n.mv-disclosure > summary::-webkit-details-marker { display: none; }\n.mv-disclosure > summary:hover { background: var(--mv-canvas); }\n.mv-disclosure > summary > span:first-child {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 3px;\n  font-weight: 500;\n  min-width: 0;\n  flex: 1 1 auto;\n}\n.mv-disclosure > summary small {\n  display: block;\n  margin-top: 2px;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 400;\n  line-height: 1.4;\n}\n.mv-chevron { flex: 0 0 6px; width: 6px; height: 6px; border-right: 1.5px solid var(--mv-soft); border-bottom: 1.5px solid var(--mv-soft); transform: rotate(45deg); transition: transform .15s ease; }\n.mv-disclosure[open] .mv-chevron, .mv-builtin-sites[open] .mv-chevron, .mv-chevron.is-open { transform: rotate(225deg); }\n.mv-disclosure-body { display: flex; flex-direction: column; gap: 16px; padding: 0 24px 20px; }\n.mv-field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n.mv-shortcuts { min-width: 0; margin: 0; padding: 0; border: 0; }\n.mv-shortcuts legend { margin-bottom: 8px; padding: 0; }\n.mv-shortcuts > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }\n.mv-shortcuts label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--mv-soft); }\n.mv-shortcuts input { text-align: center; }\n.mv-setting-stack { display: grid; gap: 16px; }\n.mv-theme-presets { min-width: 0; margin: 0; padding: 0; border: 0; }\n.mv-theme-presets legend { margin-bottom: 8px; padding: 0; font-size: 12px; color: var(--mv-soft); }\n.mv-theme-preset-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }\n.mv-theme-preset { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel); color: var(--mv-body); font-size: 12px; cursor: pointer; transition: border-color .15s ease-out, background-color .15s ease-out; }\n.mv-theme-preset:hover { background: var(--mv-hover); }\n.mv-theme-preset.is-active { border-color: var(--mv-accent); color: var(--mv-text); box-shadow: 0 0 0 1px var(--mv-accent); }\n.mv-theme-swatch { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 28px; border: 1px solid; border-radius: 4px; }\n.mv-theme-swatch i { width: 8px; height: 8px; border-radius: 50%; }\n.mv-accent-field { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--mv-soft); }\n.mv-accent-row {\n  --mv-swatch-target: 24px;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n}\n.mv-ui button.mv-accent-dot,\n.mv-accent-picker {\n  display: inline-grid;\n  place-items: center;\n  flex: 0 0 auto;\n  width: var(--mv-swatch-target);\n  height: var(--mv-swatch-target);\n  min-height: var(--mv-swatch-target);\n  padding: 0;\n  background: transparent;\n  border: 0;\n  border-radius: 50%;\n  cursor: pointer;\n}\n.mv-ui button.mv-accent-dot:is(:hover, :active) { background: transparent; }\n.mv-accent-dot::before,\n.mv-accent-picker::before {\n  content: \"\";\n  width: 22px;\n  height: 22px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: 50%;\n  background: var(--mv-swatch);\n}\n.mv-accent-dot:hover::before,\n.mv-accent-picker:hover::before { border-color: var(--mv-text); }\n.mv-accent-dot[aria-pressed=\"true\"]::before {\n  box-shadow: 0 0 0 2px var(--mv-panel), 0 0 0 4px var(--mv-text);\n}\n.mv-accent-picker {\n  position: relative;\n  --mv-swatch: conic-gradient(from 180deg, red, yellow, lime, aqua, blue, magenta, red);\n}\n.mv-ui .mv-accent-picker input[type=\"color\"] {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  padding: 0;\n  opacity: 0;\n  cursor: pointer;\n}\n.mv-accent-picker:has(input:focus-visible) { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-accent-warning { color: var(--mv-danger); }\n.mv-switch {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  min-height: 36px;\n  cursor: pointer;\n  color: var(--mv-text);\n  font-size: 14px;\n  user-select: none;\n}\n.mv-switch-text,\n.mv-switch > span {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 3px;\n  flex: 1 1 auto;\n  min-width: 0;\n}\n.mv-switch-label {\n  display: block;\n  color: var(--mv-text);\n  font-size: 13.5px;\n  font-weight: 500;\n  line-height: 1.35;\n}\n.mv-switch-desc,\n.mv-switch small {\n  display: block;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 400;\n  line-height: 1.4;\n}\n.mv-switch input { appearance: none; flex: 0 0 32px; width: 32px; height: 20px; padding: 2px; margin: 0; border: 0; border-radius: 9999px; background: var(--mv-border-control); cursor: pointer; transition: background-color .15s ease-out; }\n.mv-switch input::before { content: \"\"; display: block; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transition: transform .15s ease-out; }\n.mv-switch input:checked { background: var(--mv-accent, var(--g-link, #52a8ff)); }\n.mv-switch input:checked::before { background: #ffffff; transform: translateX(12px); }\n.mv-switch input:hover,\n.mv-switch:hover input { background: var(--mv-border-control); }\n.mv-switch input:checked:hover,\n.mv-switch:hover input:checked { background: var(--mv-accent, var(--g-link, #52a8ff)); }\n.mv-drawer-footer { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--mv-border); background: var(--mv-canvas); }\n.mv-drawer-footer p { margin: 0; color: var(--mv-soft); font-size: 12px; }\n.mv-drawer-footer > div { display: flex; flex-shrink: 0; gap: 8px; }\n.mv-drawer-footer button { font-size: 12px; padding: 0 10px; }\n.mv-results { padding: 16px 24px 24px; }\n.mv-results-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }\n.mv-results-header h3 { display: inline-flex; align-items: center; gap: 6px; }\n.mv-results-header h3 span { margin-left: 4px; font-weight: 400; color: var(--mv-soft); }\n:is(.mv-spinner-small, .mv-spinner-sm) { width: 10px; height: 10px; border-width: 1.2px; color: var(--mv-soft); }\n.mv-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }\n.mv-filters :is(label, .mv-filter-field) { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--mv-body); }\n.mv-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }\n.mv-source-statuses { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; font-size: 12px; color: var(--mv-soft); }\n.mv-source-statuses li { display: flex; flex-wrap: wrap; gap: 4px 8px; overflow-wrap: anywhere; }\n.mv-source-statuses strong { color: var(--mv-text); font-weight: 500; }\n.mv-source-error { flex-basis: 100%; color: var(--g-error, #ff8080); }\n.mv-result-count { margin: 16px 0 0; color: var(--mv-soft); font-size: 12px; font-variant-numeric: tabular-nums; }\n.mv-searching-hint { color: var(--mv-soft); font-size: 11px; margin-left: 6px; }\n.mv-result-item { padding: 16px 0; border-bottom: 1px solid var(--mv-border); }\n.mv-result-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }\n.mv-result-main > div:first-child { display: flex; flex-direction: column; gap: 4px; min-width: 0; }\n.mv-result-main strong { font-weight: 500; overflow-wrap: anywhere; }\n.mv-result-main small { color: var(--mv-soft); font-size: 12px; overflow-wrap: anywhere; }\n.mv-result-actions { display: flex; gap: 8px; }\n.mv-result-actions button { min-width: 64px; font-size: 12px; }\n.mv-preview { margin-top: 12px; padding: 12px; border-radius: 6px; background: var(--mv-canvas); }\n.mv-preview p { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; margin: 8px 0; font-size: 12px; }\n.mv-preview time { color: var(--mv-soft); font-variant-numeric: tabular-nums; }\n.mv-preview span { white-space: pre-line; overflow-wrap: anywhere; }\n.mv-preview p.mv-preview-empty { display: block; color: var(--mv-soft); }\n.mv-empty { padding: 40px 0; text-align: center; }\n.mv-empty strong { font-weight: 500; }\n.mv-empty p { margin: 8px 0 20px; color: var(--mv-soft); font-size: 12px; }\n.mv-empty-builtin-sites { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; align-items: center; }\n.mv-empty-sites-label { color: var(--mv-soft); font-size: 12px; }\n.mv-empty-site-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }\n.mv-ui button.mv-site-chip {\n  display: inline-flex; align-items: center; gap: 4px; min-height: 28px; height: auto;\n  padding: 4px 10px; border-radius: var(--mv-radius); border-color: var(--mv-border-control);\n  background: var(--mv-canvas); color: var(--mv-text); font-size: 12px; cursor: pointer;\n  transition: background-color .15s ease-out, border-color .15s ease-out;\n}\n.mv-ui button.mv-site-chip:hover { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-site-chip .mv-line-icon { width: 11px; height: 11px; flex-basis: 11px; color: var(--mv-soft); }\n.mv-inline-notice { margin: 12px 0 0; color: var(--mv-danger); font-size: 12px; }\n.mv-toast { position: fixed; z-index: 2147483647; top: 20px; left: 50%; transform: translateX(-50%); max-width: min(480px, calc(100vw - 32px)); padding: 12px 16px; border: 1px solid var(--mv-border); border-radius: 6px; background: var(--mv-panel); box-shadow: var(--mv-shadow); font-size: 14px; overflow-wrap: anywhere; }\nbutton.mv-return-video, button.mv-fab-gear { position: fixed; z-index: 2147483643; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-panel); color: var(--mv-text); box-shadow: var(--mv-shadow); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }\na.mv-fab-library { position: fixed; z-index: 2147483643; right: calc(max(16px, env(safe-area-inset-right)) + 52px); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-panel); color: var(--mv-text); box-shadow: var(--mv-shadow); text-decoration: none; }\na.mv-fab-library:hover { background: var(--mv-hover); }\na.mv-fab-library:focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-fab-badge { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9999px; background: var(--mv-accent); color: #ffffff; border: 1.5px solid var(--mv-canvas); font-size: 10px; font-weight: 600; line-height: 15px; text-align: center; font-variant-numeric: tabular-nums; pointer-events: none; }\nhtml.mv-cinema .mv-fab-library { display: none; }\nbutton.mv-fab-gear.mv-fab-raised { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 52px); }\nbutton.mv-return-video:hover, button.mv-fab-gear:hover { background: var(--mv-hover); }\nbutton.mv-return-video:focus-visible, button.mv-fab-gear:focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-spinner { display: inline-block; width: 12px; height: 12px; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: mv-spin .7s linear infinite; }\n@keyframes mv-spin { to { transform: rotate(360deg); } }\n@keyframes mv-loading-pulse { 50% { opacity: 0.45; } }\n.mv-sr-status { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n#mv-subtitle-host { position: absolute; inset: 0; pointer-events: none; z-index: 25; }\n#mv-subtitle-overlay { position: absolute; left: 50%; transform: translateX(-50%); width: max-content; color: #fff; text-align: center; white-space: pre-line; overflow-wrap: anywhere; font: 600 26px/1.35 var(--mv-font); text-shadow: 0 2px 3px #000, 0 0 8px #000; pointer-events: none; }\n#mv-hud-host { position: absolute; inset: 0; pointer-events: none; z-index: 26; display: flex; justify-content: center; align-items: flex-start; padding-top: 24px; }\n.plyr .plyr__video-wrapper {\n  z-index: 1;\n}\n.plyr .plyr__controls,\n.plyr .plyr__control--overlaid {\n  z-index: 30 !important;\n}\n.plyr .plyr__menu__container {\n  z-index: 31 !important;\n}\n.plyr .plyr__tooltip {\n  z-index: 32 !important;\n}\n.plyr.plyr--hide-controls .plyr__controls {\n  pointer-events: none !important;\n}\n.plyr.plyr--playing .plyr__control--overlaid,\n.plyr.plyr--hide-controls .plyr__control--overlaid,\n.plyr:not(.plyr--paused) .plyr__control--overlaid,\nhtml[data-mv-accelerating=\"1\"] .plyr__control--overlaid {\n  pointer-events: none !important;\n  opacity: 0 !important;\n}\n/* Completely hide Plyr controls and menus while user is holding speed acceleration */\nhtml[data-mv-accelerating=\"1\"] .plyr__controls,\nhtml[data-mv-accelerating=\"1\"] .plyr__menu,\nhtml[data-mv-accelerating=\"1\"] .plyr__menu__container,\nhtml[data-mv-accelerating=\"1\"] #mv-player-toolbar,\nhtml[data-mv-accelerating=\"1\"] #mv-toolbar-host,\nhtml[data-mv-accelerating=\"1\"] .mv-playback-menu {\n  pointer-events: none !important;\n  opacity: 0 !important;\n  visibility: hidden !important;\n}\n.plyr,\n.plyr *,\n.plyr__video-wrapper,\n.plyr__video-wrapper video,\n.mv-gesture-surface,\n#mv-hud-host,\n#mv-speed-hud,\n#mv-gesture-hud {\n  -webkit-touch-callout: none;\n  -webkit-user-select: none;\n  user-select: none;\n  -webkit-tap-highlight-color: transparent;\n}\n.plyr__video-wrapper {\n  touch-action: manipulation;\n}\nhtml[data-mv-touching=\"1\"],\nhtml[data-mv-touching=\"1\"] *,\nhtml[data-mv-accelerating=\"1\"],\nhtml[data-mv-accelerating=\"1\"] * {\n  -webkit-touch-callout: none !important;\n  -webkit-user-select: none !important;\n  user-select: none !important;\n}\nhtml[data-mv-touching=\"1\"] .plyr,\nhtml[data-mv-touching=\"1\"] .plyr *,\nhtml[data-mv-accelerating=\"1\"] .plyr,\nhtml[data-mv-accelerating=\"1\"] .plyr *,\nhtml[data-mv-accelerating=\"1\"] .plyr__video-wrapper,\n.mv-gesture-surface {\n  touch-action: none !important;\n}\nhtml[data-mv-touching=\"1\"] video,\nhtml[data-mv-accelerating=\"1\"] video {\n  pointer-events: none !important;\n}\n.mv-gesture-surface {\n  position: absolute; inset: 0; z-index: 2;\n  background: rgba(0, 0, 0, 0.001); touch-action: none;\n  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;\n}\n.mv-gesture-surface[hidden] { display: none; }\n.mv-speed-hud {\n  pointer-events: none; user-select: none;\n  display: inline-flex; align-items: center; justify-content: center;\n  background: rgba(10, 10, 10, 0.85);\n  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 9999px;\n  padding: 8px 18px; color: #ededed; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);\n  animation: mv-hud-pulse 1.2s ease-in-out infinite alternate;\n  transition: border-color .15s ease-out, background-color .15s ease-out;\n}\n.mv-speed-hud-content { display: flex; align-items: center; gap: 8px; font: 500 14px/1 var(--mv-font); letter-spacing: -0.2px; }\n.mv-speed-hud-rate { font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 14px; font-weight: 600; color: var(--mv-accent, #52a8ff); }\n.mv-speed-hud-arrows { font-size: 12px; letter-spacing: -1px; opacity: 0.85; }\n.mv-hud-fade-enter-active, .mv-hud-fade-leave-active { transition: opacity .15s ease-out, transform .15s ease-out; }\n.mv-hud-fade-enter-from, .mv-hud-fade-leave-to { opacity: 0; transform: translateY(-8px) scale(0.96); }\n@keyframes mv-hud-pulse { from { transform: scale(1); } to { transform: scale(1.03); } }\n.mv-gesture-hud {\n  pointer-events: none;\n  user-select: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  background: rgba(10, 10, 10, 0.85);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  border-radius: 9999px;\n  height: 38px;\n  padding: 0 16px;\n  color: #ededed;\n  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);\n  z-index: 27;\n  position: absolute;\n  box-sizing: border-box;\n  white-space: nowrap;\n}\n.mv-gesture-hud.mv-pos-middle {\n  top: 50%;\n  left: 50%;\n  --mv-hud-x: -50%;\n  --mv-hud-y: -50%;\n  transform: translate(-50%, -50%);\n}\n.mv-gesture-hud.mv-pos-top {\n  top: 24px;\n  left: 50%;\n  --mv-hud-x: -50%;\n  --mv-hud-y: 0px;\n  transform: translateX(-50%);\n}\n.mv-gesture-hud.mv-pos-bottom {\n  bottom: 80px;\n  left: 50%;\n  --mv-hud-x: -50%;\n  --mv-hud-y: 0px;\n  transform: translateX(-50%);\n}\n.mv-gesture-hud.mv-hud-fade-enter-from,\n.mv-gesture-hud.mv-hud-fade-leave-to {\n  opacity: 0;\n  transform: translate(var(--mv-hud-x, -50%), calc(var(--mv-hud-y, -50%) - 8px)) scale(0.96);\n}\n.mv-gesture-hud-icon {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex: 0 0 auto;\n  color: var(--mv-accent, #52a8ff);\n}\n.mv-gesture-hud-icon .mv-line-icon {\n  width: 16px;\n  height: 16px;\n  flex: 0 0 16px;\n  stroke-width: 1.8;\n}\n.mv-hud-icon-text {\n  font-size: 15px;\n  line-height: 1;\n}\n.mv-gesture-hud-content {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font: 500 13px/1 var(--mv-font);\n  letter-spacing: -0.2px;\n}\n.mv-gesture-hud-title {\n  color: #ededed;\n  font-weight: 500;\n  font-size: 13px;\n  line-height: 1;\n}\n.mv-gesture-hud-mini-bar {\n  width: 44px;\n  height: 4px;\n  background: rgba(255, 255, 255, 0.18);\n  border-radius: 9999px;\n  overflow: hidden;\n  flex: 0 0 44px;\n  margin-left: 2px;\n}\n.mv-gesture-hud-mini-fill {\n  height: 100%;\n  background: var(--mv-accent, #52a8ff);\n  border-radius: 9999px;\n  transition: width 0.06s ease-out;\n}\n.mv-orientation-unlock-btn {\n  position: absolute;\n  top: 20px;\n  right: 20px;\n  z-index: 29;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 36px;\n  padding: 0 14px;\n  background: rgba(10, 10, 10, 0.85);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  border-radius: 9999px;\n  font: 500 13px/1 var(--mv-font);\n  letter-spacing: -0.2px;\n  color: #ededed;\n  cursor: pointer;\n  pointer-events: auto;\n  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);\n  transition: background-color .15s ease-out, border-color .15s ease-out, transform .15s ease-out, color .15s ease-out;\n}\n.mv-orientation-unlock-btn:hover {\n  background: rgba(255, 255, 255, 0.12);\n  border-color: rgba(255, 255, 255, 0.3);\n  color: #ffffff;\n}\n.mv-orientation-unlock-btn:active {\n  transform: scale(0.96);\n}\n.mv-orientation-unlock-btn .mv-line-icon {\n  width: 15px;\n  height: 15px;\n  flex: 0 0 15px;\n  color: var(--mv-accent, #52a8ff);\n}\n.mv-fade-enter-active, .mv-fade-leave-active, .mv-return-enter-active, .mv-return-leave-active { transition: opacity .15s ease-out; }\n.mv-fade-enter-from, .mv-fade-leave-to, .mv-return-enter-from, .mv-return-leave-to { opacity: 0; }\n.mv-panel-enter-active #mv-panel-drawer, .mv-panel-leave-active #mv-panel-drawer { transition: transform .18s cubic-bezier(.16,1,.3,1), opacity .18s ease-out; }\n.mv-panel-enter-from #mv-panel-drawer, .mv-panel-leave-to #mv-panel-drawer { transform: translateY(8px); opacity: 0; }\n.mv-show-full-titles .mv-full-title { display: block !important; max-height: none !important; overflow: visible !important; white-space: normal !important; text-overflow: clip !important; }\n.mv-full-title { overflow: hidden; text-overflow: ellipsis; }\n\n@media (min-width: 640px) { #mv-player-toolbar { margin: 0; border-radius: 0 0 12px 12px; } }\n@container (max-width: 960px) {\n  .mv-controls { gap: 8px; }\n  .mv-progress-cluster button { min-width: 44px; padding: 0 6px; }\n  .mv-inline-playback { gap: 4px; }\n  .mv-ui .mv-playback-trigger { gap: 6px; padding: 0 8px; }\n  .mv-rate-control { width: 84px; }\n}\n\n/* Seek steps leave by priority as the toolbar narrows instead of being crushed\n   into the side columns (with only the rate selector on the left): ±5m needs\n   ~635px of bar, ±1m ~515px, and ±10s ~390px. Play/pause stays centred until\n   ~320px, where the three-column grid flattens. */\n@container (max-width: 640px) {\n  .mv-progress-cluster [data-seek=\"300\"] { display: none; }\n}\n@container (max-width: 520px) {\n  .mv-progress-cluster [data-seek=\"60\"] { display: none; }\n}\n@container (max-width: 395px) {\n  .mv-progress-cluster [data-seek=\"10\"] { display: none; }\n}\n.mv-drawer-grab-handle {\n  display: none;\n  width: 36px;\n  height: 4px;\n  margin: 8px auto -4px;\n  background: rgba(255, 255, 255, 0.25);\n  border-radius: 9999px;\n}\n\n.mv-small-screen .mv-progress-area,\n.mv-small-screen .mv-progress-cluster,\n.mv-small-screen .mv-fs-cluster,\n.mv-small-screen .mv-fullscreen-drag-handle,\n.mv-small-screen .mv-cinema-toggle { display: none !important; }\n.mv-small-screen .mv-controls {\n  display: flex;\n  justify-content: space-between;\n  width: 100%;\n}\n\n@media (max-width: 720px) {\n  .mv-ui { --mv-control: 36px; }\n  /* The fullscreen host sits outside the toolbar's query container, so it\n     degrades on viewport width in the block below instead. */\n  .mv-fs-cluster,\n  .mv-fullscreen-drag-handle,\n  .mv-cinema-toggle { display: none !important; }\n  .mv-controls { gap: 6px; }\n  .mv-ui .mv-playback-trigger { grid-template-columns: 16px minmax(0, 1fr) 8px; gap: 6px; }\n  .mv-toolbar-tools { gap: 4px; }\n  .mv-progress-cluster { gap: 2px; }\n  .mv-progress-cluster button { min-width: 34px; padding: 0 4px; }\n  .mv-rate-control { width: 78px; }\n  .mv-drawer-layer { justify-content: center; padding: max(16px, env(safe-area-inset-top)) 0 0 0; }\n  #mv-panel-drawer { width: 100%; min-width: 0; max-width: 100%; height: auto; max-height: 85%; border-radius: 14px 14px 0 0; border-bottom: 0; }\n  .mv-drawer-grab-handle { display: block; }\n  .mv-settings-tabs { padding: 6px 14px; gap: 4px; }\n  .mv-settings-tab { padding: 5px 8px; font-size: 12px; min-height: 32px; }\n  .mv-summary-badge { font-size: 10.5px; padding: 1px 6px; }\n  .mv-setting-card-group { padding: 10px 12px; gap: 10px; }\n  .mv-section { padding: 16px 20px; }\n  .mv-disclosure > summary { padding: 16px 20px; }\n  .mv-disclosure-body { padding: 0 20px 20px; }\n  .mv-results { padding: 16px 20px; }\n  .mv-drawer-footer { padding: 12px 20px max(12px, env(safe-area-inset-bottom)); }\n  .mv-drawer-footer > p { max-width: 110px; }\n  .mv-ui .mv-web-search { min-height: 36px; margin-top: 4px; }\n  .mv-range-list input { height: 32px; }\n  .mv-switch { min-height: 36px; }\n  .mv-result-actions button { min-height: 36px; flex: 1; }\n  #mv-toolbar-host.mv-fullscreen-controls { padding: 8px; width: max-content; max-width: calc(100vw - 16px); }\n  .mv-fullscreen-controls .mv-progress-cluster { gap: 2px; }\n  button.mv-return-video, button.mv-fab-gear { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }\n  a.mv-fab-library { right: calc(max(12px, env(safe-area-inset-right)) + 52px); bottom: max(12px, env(safe-area-inset-bottom)); }\n  button.mv-fab-gear.mv-fab-raised { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 52px); }\n  #mv-cinema-stage { --mv-cinema-toolbar-height: 56px; }\n  #mv-cinema-stage #mv-player-toolbar { border-left: 0; border-right: 0; border-radius: 0; }\n}\n\n/* Tablets (both landscape and portrait) adapt panel size to content and\n   available viewport while giving touch inputs roomier bounds. */\n@media (any-pointer: coarse) and (min-width: 721px) {\n  #mv-panel-drawer {\n    min-width: min(340px, 100%);\n    max-width: min(560px, 100%);\n    max-height: 100%;\n  }\n  .mv-drawer-footer { padding-bottom: max(16px, env(safe-area-inset-bottom)); }\n}\n\n@container (max-width: 320px) {\n  /* Below this the three-column grid can no longer keep the seek cluster\n     centred, so the bar flattens; play/pause stays, the steps are already gone. */\n  .mv-fs-cluster,\n  .mv-fullscreen-drag-handle,\n  .mv-cinema-toggle { display: none !important; }\n  .mv-controls {\n    display: flex !important;\n    justify-content: space-between !important;\n    align-items: center !important;\n    width: 100% !important;\n    min-width: 0 !important;\n    gap: 6px !important;\n  }\n}\n@container (max-width: 280px) {\n  .mv-progress-area { display: none !important; }\n}\n/* The fullscreen host is moved outside the toolbar's query container, so its\n   seek steps degrade on viewport width instead of container width. */\n@media (max-width: 460px) {\n  .mv-fullscreen-controls .mv-progress-cluster [data-seek=\"300\"] { display: none; }\n}\n@media (max-width: 345px) {\n  .mv-fullscreen-controls .mv-progress-cluster [data-seek=\"60\"] { display: none; }\n}\n@media (max-width: 230px) {\n  .mv-fullscreen-controls .mv-progress-cluster [data-seek=\"10\"] { display: none; }\n}\n@media (max-width: 360px) {\n  .mv-progress-cluster button { min-width: 34px; padding: 0 3px; }\n  .mv-drawer-header, .mv-section, .mv-disclosure > summary, .mv-results { padding-left: 16px; padding-right: 16px; }\n  .mv-disclosure-body { padding-left: 16px; padding-right: 16px; }\n  .mv-drawer-footer { flex-wrap: wrap; padding-left: 16px; padding-right: 16px; }\n  .mv-drawer-footer > div { margin-left: auto; }\n  .mv-field-grid { grid-template-columns: 1fr; }\n  .mv-info-hub-body { padding: 12px; }\n  .mv-ui .mv-info-hub-header-toggle { padding: 10px 12px; }\n  .mv-review-card { padding: 10px 12px; }\n  .mv-list-movies-container { padding: 10px 12px; }\n}\n@media (pointer: coarse) {\n  .mv-ui { --mv-control: 44px; }\n  .mv-accent-row { --mv-swatch-target: 44px; gap: 4px; }\n  .mv-ui .mv-playback-option,\n  .mv-ui .mv-text-button,\n  .mv-switch,\n  .mv-result-actions button { min-height: 44px; }\n  .mv-ui .mv-hub-tab,\n  .mv-ui .mv-list-action-btn,\n  .mv-ui .mv-list-retry-btn,\n  .mv-ui .mv-list-fallback-action { min-height: 44px; }\n  .mv-ui .mv-lightbox-close { width: 44px; height: 44px; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .mv-ui, .mv-ui *, .mv-ui *::before, .mv-ui *::after, #mv-panel-drawer { animation: none !important; transition: none !important; scroll-behavior: auto !important; }\n  .mv-ui :is(.mv-spinner, .mv-resume-spinner) { animation: mv-loading-pulse 1.8s ease-in-out infinite !important; }\n}\n\n/* Existing site cleanup and title behavior. */\n.ads,.ad,.advertisement,.banner,.popup,.popunder,.floating-ad,.video-ad,.sticky-ad,.right-bottom-ad,.bottom-ad,.top-ad,.ts-outstream-video,iframe[src*=\"exoclick\" i],iframe[src*=\"juicyads\" i],iframe[src*=\"trafficjunky\" i],iframe[src*=\"trafficfactory\" i],iframe[src*=\"tsyndicate\" i],iframe[src*=\"adsterra\" i],iframe[src*=\"popads\" i],iframe[src*=\"popcash\" i],iframe[src*=\"doubleclick\" i],iframe[src*=\"googlesyndication\" i],iframe[src*=\"myavlive\" i],iframe[src*=\"wy2026\" i],iframe[src*=\"mavrtracktor\" i],iframe[src*=\"snaptrckr\" i],iframe[src*=\"mayzaent\" i],iframe[src*=\"smartpop\" i],img[alt=\"MissAV takeover Fanza\"],[id^=\"ads-\"],[id*=\"_ads\"],[id*=\"ad_\"],[id^=\"ad-\"],[class~=\"ads\"],[class^=\"ads-\"],[class*=\" ads-\"],[class^=\"popup\"],[class*=\" popup\"],[class^=\"banner\"],[class*=\" banner\"],[class^=\"sponsor\"],[class*=\" sponsor\"],[id^=\"ts_t_\"],[id^=\"ts_ms_\"]{display:none!important}\nhtml.mv-show-full-titles .truncate{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}\nhtml.mv-show-full-titles .video-img-box .detail .title,\nhtml.mv-show-full-titles .video-img-box .detail .title a,\nhtml.mv-show-full-titles .card__title{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;max-height:none!important;height:auto!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important}\n\n/* Privacy blur lives in the Site Cleanup switches (src/polish.ts): covers and\n   titles blur independently, and press-and-hold still peeks. The InfoHub\n   lightbox stays clear on purpose — opening it is an explicit view action. */\n\n/* ==========================================================================\n   Community Info Hub & Lightbox & Badges\n   ========================================================================== */\n\n#mv-hub-host { margin: 12px -1rem; }\n@media (min-width: 640px) { #mv-hub-host { margin-left: 0; margin-right: 0; } }\n\n.mv-info-hub {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 0;\n  overflow: hidden;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);\n  transition: border-color .15s ease;\n}\n\n@media (min-width: 640px) { .mv-info-hub { border-radius: 0 0 12px 12px; } }\n\n.mv-info-hub:hover {\n  border-color: rgba(255, 255, 255, 0.2);\n}\n\n.mv-info-hub-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 0;\n  cursor: pointer;\n  user-select: none;\n  background: rgba(255, 255, 255, 0.02);\n  transition: background .15s ease;\n}\n\n.mv-info-hub-header:hover {\n  background: rgba(255, 255, 255, 0.05);\n}\n\n.mv-ui .mv-info-hub-header-toggle {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: center;\n  gap: 12px;\n  width: 100%;\n  min-height: 0;\n  margin: 0;\n  justify-content: space-between;\n  padding: 10px 16px;\n  border: 0;\n  border-radius: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.mv-ui .mv-info-hub-header-toggle:hover {\n  background: rgba(255, 255, 255, 0.05);\n}\n\n.mv-ui .mv-info-hub-header-toggle:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: -2px;\n}\n\n.mv-info-hub-title {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.01em;\n}\n\n.mv-info-hub-title .mv-line-icon {\n  width: 16px;\n  height: 16px;\n  stroke: var(--mv-soft);\n}\n\n.mv-info-hub-meta {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-hub-badge {\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: rgba(255, 255, 255, 0.06);\n  border: 1px solid var(--mv-border);\n  padding: 2px 8px;\n  border-radius: 9999px;\n  line-height: 1.3;\n}\n\n.mv-info-hub-body {\n  border-top: 1px solid var(--mv-border);\n  padding: 14px 16px;\n  background: var(--mv-canvas);\n}\n\n.mv-hub-tabs {\n  display: flex;\n  gap: 8px;\n  margin-bottom: 14px;\n}\n\n.mv-hub-tab {\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  padding: 6px 14px;\n  border-radius: 6px;\n  cursor: pointer;\n  transition: all .15s ease;\n}\n\n.mv-hub-tab:hover {\n  color: var(--mv-text);\n  border-color: rgba(255, 255, 255, 0.25);\n}\n\n.mv-hub-tab.active {\n  color: #fff;\n  background: rgba(255, 255, 255, 0.1);\n  border-color: rgba(255, 255, 255, 0.35);\n}\n\n.mv-stills-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));\n  gap: 10px;\n}\n\n.mv-still-item {\n  margin: 0;\n  position: relative;\n  aspect-ratio: 16 / 10;\n  border-radius: 12px;\n  overflow: hidden;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  cursor: zoom-in;\n  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;\n}\n\n.mv-still-item:hover {\n  transform: translateY(-2px);\n  border-color: rgba(255, 255, 255, 0.35);\n  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n}\n\n.mv-still-item img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  transition: transform .2s ease;\n}\n\n.mv-still-item:hover img {\n  transform: scale(1.04);\n}\n\n.mv-ui .mv-still-open {\n  display: block;\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  border-radius: inherit;\n  overflow: hidden;\n  background: transparent;\n  cursor: zoom-in;\n}\n\n.mv-ui .mv-still-open:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: -2px;\n}\n\n.mv-ui .mv-still-open:focus-visible img {\n  transform: scale(1.04);\n}\n\n.mv-reviews-list {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: 420px;\n  overflow-y: auto;\n  padding-right: 4px;\n}\n\n.mv-review-card {\n  padding: 10px 14px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 12px;\n}\n\n.mv-review-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 6px;\n  font-size: 12px;\n}\n\n.mv-review-header strong {\n  color: var(--mv-text);\n  font-weight: 600;\n}\n\n.mv-review-meta-group {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-review-score {\n  color: var(--mv-gold, #ffbe2e);\n  font-size: 11.5px;\n  font-weight: 600;\n}\n\n.mv-review-header time {\n  color: var(--mv-soft);\n}\n\n.mv-review-text {\n  font-size: 12px;\n  line-height: 1.5;\n  color: var(--mv-soft);\n  word-break: break-word;\n  white-space: pre-wrap;\n  margin: 0;\n}\n\n.mv-hub-empty {\n  text-align: center;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 28px 0;\n  margin: 0;\n}\n\n.mv-hub-loading-state {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 28px 0;\n}\n\n.mv-hub-load-more-wrap {\n  display: flex;\n  justify-content: center;\n  padding: 10px 0 6px;\n}\n\n.mv-hub-load-more-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  min-width: 140px;\n  padding: 7px 18px;\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--mv-text);\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 9999px;\n  cursor: pointer;\n  transition: all 0.18s ease;\n  user-select: none;\n}\n\n.mv-hub-load-more-btn:hover:not(:disabled) {\n  border-color: rgba(255, 255, 255, 0.3);\n  background: rgba(255, 255, 255, 0.08);\n  transform: translateY(-1px);\n}\n\n.mv-hub-load-more-btn:disabled {\n  opacity: 0.65;\n  cursor: not-allowed;\n  transform: none;\n}\n\n.mv-hub-load-more-btn .mv-spinner {\n  width: 12px;\n  height: 12px;\n}\n\n.mv-hub-no-more {\n  text-align: center;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 12px 0 6px;\n  opacity: 0.8;\n}\n\n/* Lists Tab */\n.mv-lists-section {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: 480px;\n  overflow-y: auto;\n  padding-right: 4px;\n}\n\n.mv-lists-list {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.mv-list-card {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 12px;\n  overflow: hidden;\n  transition: border-color .15s ease, background .15s ease;\n}\n\n.mv-list-card:hover {\n  border-color: rgba(255, 255, 255, 0.22);\n}\n\n.mv-list-card.is-expanded {\n  border-color: rgba(255, 255, 255, 0.3);\n  background: rgba(255, 255, 255, 0.03);\n}\n\n.mv-list-card-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 10px 14px;\n  cursor: pointer;\n  user-select: none;\n}\n\n.mv-list-title-wrap {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  flex: 1;\n}\n\n.mv-list-icon {\n  display: inline-flex;\n  align-items: center;\n  font-size: 14px;\n  flex-shrink: 0;\n}\n\n.mv-list-icon .mv-line-icon {\n  width: 14px;\n  height: 14px;\n  flex: 0 0 14px;\n}\n\n.mv-list-title {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.mv-list-meta-wrap {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-shrink: 0;\n}\n\n.mv-list-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  background: rgba(255, 255, 255, 0.05);\n  border: 1px solid var(--mv-border);\n  padding: 2px 7px;\n  border-radius: 9999px;\n  white-space: nowrap;\n}\n\n.mv-list-pill .mv-line-icon {\n  width: 12px;\n  height: 12px;\n  flex: 0 0 12px;\n}\n\n.mv-list-pill-count {\n  color: var(--mv-text);\n  background: var(--mv-hover);\n  border-color: var(--mv-border-control);\n  font-weight: 600;\n}\n\n.mv-list-action-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  font-weight: 500;\n  padding: 3px 9px;\n  border-radius: 6px;\n  cursor: pointer;\n  text-decoration: none;\n  transition: all .15s ease;\n  line-height: 1.3;\n}\n\n.mv-list-expand-btn {\n  background: rgba(255, 255, 255, 0.08);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-text);\n}\n\n.mv-list-expand-btn:hover {\n  background: rgba(255, 255, 255, 0.15);\n  border-color: rgba(255, 255, 255, 0.3);\n}\n\n.mv-list-out-btn {\n  background: transparent;\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n}\n\n.mv-list-out-btn:hover {\n  color: var(--mv-text);\n  border-color: rgba(255, 255, 255, 0.25);\n  background: rgba(255, 255, 255, 0.05);\n}\n\n.mv-list-movies-container {\n  border-top: 1px solid var(--mv-border);\n  padding: 12px 14px;\n  background: rgba(0, 0, 0, 0.15);\n}\n\n.mv-list-movies-wrapper {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.mv-list-movies-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));\n  gap: 8px;\n}\n\n.mv-list-movie-card {\n  display: flex;\n  flex-direction: column;\n  border-radius: 6px;\n  overflow: hidden;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  text-decoration: none;\n  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;\n}\n\n.mv-list-movie-card:hover {\n  transform: translateY(-2px);\n  border-color: rgba(255, 255, 255, 0.35);\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);\n}\n\n.mv-list-movie-cover {\n  position: relative;\n  aspect-ratio: 16 / 10;\n  background: rgba(0, 0, 0, 0.25);\n  overflow: hidden;\n}\n\n.mv-list-movie-cover img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  transition: transform .2s ease;\n}\n\n.mv-list-movie-card:hover .mv-list-movie-cover img {\n  transform: scale(1.05);\n}\n\n.mv-list-movie-no-cover {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 100%;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 600;\n}\n\n.mv-list-movie-score {\n  position: absolute;\n  top: 4px;\n  right: 4px;\n  font-size: 12px;\n  font-weight: 700;\n  color: #f5a623;\n  background: rgba(0, 0, 0, 0.7);\n  padding: 1px 5px;\n  border-radius: 6px;\n}\n\n.mv-list-movie-info {\n  display: flex;\n  flex-direction: column;\n  padding: 6px 8px;\n  gap: 2px;\n}\n\n.mv-list-movie-code {\n  font-size: 12px;\n  font-weight: 700;\n  color: var(--mv-text);\n  line-height: 1.2;\n}\n\n.mv-list-movie-title {\n  font-size: 12px;\n  color: var(--mv-soft);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  line-height: 1.2;\n}\n\n.mv-list-movies-footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding-top: 4px;\n}\n\n.mv-list-footer-link {\n  color: var(--mv-accent);\n  text-decoration: none;\n  font-weight: 500;\n}\n\n.mv-list-footer-link:hover {\n  text-decoration: underline;\n}\n\n/* Fallback & error states */\n.mv-list-fallback-box {\n  padding: 12px;\n  background: rgba(255, 255, 255, 0.02);\n  border: 1px dashed var(--mv-border);\n  border-radius: 6px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.mv-list-fallback-header {\n  display: flex;\n  gap: 10px;\n  align-items: flex-start;\n}\n\n.mv-list-fallback-icon {\n  font-size: 20px;\n  line-height: 1;\n  flex-shrink: 0;\n}\n\n.mv-list-fallback-text strong {\n  display: block;\n  font-size: 12px;\n  color: var(--mv-text);\n  margin-bottom: 2px;\n}\n\n.mv-list-fallback-text p {\n  font-size: 12px;\n  line-height: 1.4;\n  color: var(--mv-soft);\n  margin: 0;\n}\n\n.mv-list-fallback-action {\n  align-self: flex-start;\n  display: inline-flex;\n  align-items: center;\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-accent);\n  background: rgba(82, 168, 255, 0.1);\n  border: 1px solid rgba(82, 168, 255, 0.25);\n  padding: 5px 12px;\n  border-radius: 6px;\n  text-decoration: none;\n  transition: all .15s ease;\n}\n\n.mv-list-fallback-action:hover {\n  background: rgba(82, 168, 255, 0.18);\n  border-color: rgba(82, 168, 255, 0.4);\n}\n\n.mv-list-fallback-actions {\n  display: flex;\n  gap: 8px;\n  align-items: center;\n}\n\n.mv-list-retry-btn {\n  font-size: 12px;\n  font-weight: 500;\n  padding: 4px 10px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 6px;\n  color: var(--mv-text);\n  cursor: pointer;\n}\n\n.mv-list-retry-btn:hover {\n  background: rgba(255, 255, 255, 0.1);\n}\n\n/* Touch devices have no hover: effects bound to :hover would stick after a\n   tap until the pointer lands elsewhere. Tap feedback comes from the base\n   styles and the site's own :active handling instead. */\n@media (hover: none) {\n  .mv-still-item:hover, .mv-list-movie-card:hover, .mv-lightbox-close:hover { transform: none; box-shadow: none; }\n  .mv-still-item:hover img, .mv-list-movie-card:hover .mv-list-movie-cover img { transform: none; }\n  .mv-lightbox-nav:hover { transform: translateY(-50%); }\n  .mv-ui .mv-info-hub-header-toggle:hover { background: transparent; }\n  .mv-info-hub-header:hover { background: rgba(255, 255, 255, 0.02); }\n  .mv-info-hub:hover, .mv-list-card:hover, .mv-list-expand-btn:hover { border-color: var(--mv-border); }\n  .mv-list-expand-btn:hover { background: rgba(255, 255, 255, 0.08); }\n}\n\n@media (max-width: 640px) {\n  .mv-info-hub-body { padding: 12px 14px; }\n  .mv-ui .mv-info-hub-header-toggle {\n    position: relative;\n    display: flex;\n    flex-direction: column;\n    align-items: flex-start;\n    gap: 8px;\n    padding: 12px 14px;\n    width: 100%;\n  }\n  .mv-info-hub-title {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    width: calc(100% - 28px);\n    font-size: 13.5px;\n    font-weight: 600;\n  }\n  .mv-info-hub-meta {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    flex-wrap: wrap;\n    width: 100%;\n    margin-left: 0;\n  }\n  .mv-info-hub-header-toggle .mv-chevron {\n    position: absolute;\n    right: 14px;\n    top: 14px;\n  }\n  .mv-hub-tabs { gap: 6px; margin-bottom: 12px; }\n  .mv-hub-tab {\n    flex: 1 1 0;\n    min-width: 0;\n    min-height: 38px;\n    padding: 0 4px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 12px;\n    text-align: center;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    border-radius: 8px;\n    touch-action: manipulation;\n    -webkit-tap-highlight-color: transparent;\n  }\n  .mv-stills-grid {\n    grid-template-columns: repeat(2, 1fr);\n    gap: 8px;\n  }\n  .mv-still-item {\n    border-radius: 8px;\n  }\n  .mv-reviews-list { max-height: min(420px, 52dvh); }\n  .mv-review-text { font-size: 13.5px; line-height: 1.5; }\n  .mv-lists-section { max-height: min(480px, 56dvh); }\n  .mv-list-card-header { flex-direction: column; align-items: flex-start; gap: 8px; }\n  .mv-list-meta-wrap { width: 100%; flex-wrap: wrap; row-gap: 6px; justify-content: flex-start; }\n  .mv-list-expand-btn { margin-left: auto; min-height: 34px; padding: 0 10px; }\n  .mv-list-movies-grid { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 8px; }\n}\n\n@media (min-width: 641px) and (max-width: 1024px) {\n  .mv-reviews-list { max-height: min(520px, 50dvh); }\n  .mv-lists-section { max-height: min(560px, 55dvh); }\n  .mv-stills-grid {\n    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));\n    gap: 10px;\n  }\n}\n\n/* Lightbox Modal */\n.mv-lightbox-layer {\n  position: fixed;\n  inset: 0;\n  z-index: 2147483647;\n  background: rgba(0, 0, 0, 0.94);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  user-select: none;\n  touch-action: none;\n  cursor: grab;\n}\n\n.mv-lightbox-layer.is-dragging {\n  cursor: grabbing;\n}\n\n.mv-lightbox-topbar {\n  position: absolute;\n  top: max(16px, env(safe-area-inset-top));\n  left: max(20px, env(safe-area-inset-left));\n  right: max(20px, env(safe-area-inset-right));\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  z-index: 10;\n  pointer-events: auto;\n}\n\n.mv-lightbox-meta {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n\n.mv-lightbox-counter {\n  font-size: 14px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: rgba(0, 0, 0, 0.6);\n  padding: 4px 12px;\n  border-radius: 9999px;\n  border: 1px solid rgba(255, 255, 255, 0.15);\n}\n\n.mv-lightbox-hint {\n  font-size: 12px;\n  color: rgba(255, 255, 255, 0.4);\n  letter-spacing: 0.2px;\n  user-select: none;\n}\n\n@media (max-width: 480px) {\n  .mv-lightbox-hint {\n    font-size: 11px;\n    opacity: 0.8;\n  }\n}\n\n/* Phones: keep the counter clear of the notch and let the arrows sit at the bottom corners\n   so they never obstruct the center of photos; swipe gestures carry the rest. */\n@media (max-width: 600px) {\n  .mv-lightbox-topbar {\n    top: max(14px, env(safe-area-inset-top));\n    left: max(14px, env(safe-area-inset-left));\n    right: max(14px, env(safe-area-inset-right));\n  }\n  .mv-lightbox-counter { font-size: 12px; padding: 4px 12px; }\n  .mv-lightbox-nav {\n    width: 40px !important;\n    height: 40px !important;\n    min-height: 0 !important;\n    padding: 0 !important;\n    border-radius: 50% !important;\n    top: auto !important;\n    bottom: max(20px, env(safe-area-inset-bottom)) !important;\n    transform: none !important;\n    background: rgba(0, 0, 0, 0.65) !important;\n    border: 1px solid rgba(255, 255, 255, 0.25) !important;\n    opacity: 0.85;\n    touch-action: manipulation;\n    -webkit-tap-highlight-color: transparent;\n  }\n  .mv-lightbox-nav:hover {\n    transform: scale(1.05) !important;\n  }\n  .mv-lightbox-nav.prev { left: max(20px, env(safe-area-inset-left)) !important; }\n  .mv-lightbox-nav.next { right: max(20px, env(safe-area-inset-right)) !important; }\n}\n\n.mv-lightbox-close {\n  width: 42px;\n  height: 42px;\n  min-height: 0;\n  padding: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.12);\n  border: 1px solid rgba(255, 255, 255, 0.25);\n  color: #fff;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  touch-action: manipulation;\n  -webkit-tap-highlight-color: transparent;\n  transition: all .15s ease;\n}\n\n.mv-lightbox-close:hover {\n  background: rgba(255, 255, 255, 0.2);\n  transform: scale(1.06);\n}\n\n.mv-lightbox-nav {\n  position: absolute;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 44px;\n  height: 44px;\n  min-height: 0;\n  padding: 0;\n  border-radius: 50%;\n  background: rgba(0, 0, 0, 0.6);\n  border: 1px solid rgba(255, 255, 255, 0.2);\n  color: #fff;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  z-index: 10;\n  transition: all .15s ease;\n}\n\n.mv-lightbox-nav:hover {\n  background: rgba(255, 255, 255, 0.18);\n  border-color: rgba(255, 255, 255, 0.35);\n  transform: translateY(-50%) scale(1.08);\n}\n\n.mv-lightbox-nav.prev {\n  left: max(20px, env(safe-area-inset-left));\n}\n\n.mv-lightbox-nav.next {\n  right: max(20px, env(safe-area-inset-right));\n}\n\n.mv-lightbox-stage {\n  margin: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  max-width: 92vw;\n  max-height: 86vh;\n  touch-action: none;\n}\n\n.mv-lightbox-img {\n  max-width: 92vw;\n  max-height: 86vh;\n  object-fit: contain;\n  border-radius: 12px;\n  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  user-select: none;\n  -webkit-user-drag: none;\n  will-change: transform, opacity;\n}\n\n/* Actress social media badges */\n.mv-social-badges {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  margin-left: 6px;\n  vertical-align: middle;\n}\n\n.mv-social-badge {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 20px;\n  height: 20px;\n  border-radius: 6px;\n  font-size: 12px;\n  text-decoration: none !important;\n  font-weight: 600;\n  line-height: 1;\n  background: rgba(255, 255, 255, 0.08);\n  border: 1px solid rgba(255, 255, 255, 0.15);\n  transition: all .15s ease;\n}\n\n.mv-social-badge svg { width: 13px; height: 13px; display: block; }\n\n.mv-social-x {\n  color: #ededed !important;\n}\n\n.mv-social-x:hover {\n  background: #000;\n  border-color: rgba(255, 255, 255, 0.4);\n  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);\n}\n\n.mv-social-ig {\n  color: #f43f5e !important;\n}\n\n.mv-social-ig:hover {\n  background: #e1306c;\n  border-color: #e1306c;\n  color: #fff !important;\n}\n\n/* Animation */\n.mv-hub-expand-enter-active, .mv-hub-expand-leave-active {\n  transition: opacity .2s ease, transform .2s ease;\n}\n\n.mv-hub-expand-enter-from, .mv-hub-expand-leave-to {\n  opacity: 0;\n  transform: translateY(-4px);\n}\n\n/* Storage status card & roaming badge */\n.mv-storage-status-card {\n  padding: 10px 12px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius);\n  margin-bottom: 12px;\n}\n\n.mv-storage-status-info p {\n  margin: 6px 0 0;\n  font-size: 12px;\n  line-height: 1.45;\n  color: var(--mv-soft);\n}\n\n.mv-storage-badge {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 8px;\n  font-size: 12px;\n  font-weight: 600;\n  border-radius: 9999px;\n  background: rgba(255, 255, 255, 0.08);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n}\n\n.mv-storage-badge.is-gm {\n  background: var(--mv-accent-soft, rgba(82, 168, 255, 0.12));\n  border-color: rgba(82, 168, 255, 0.35);\n  color: var(--mv-accent, #52a8ff);\n}\n\n/* ==========================================================================\n   In-Page Video Content Filter (Integrated into Native Header & Geist/Nord Dark)\n   ========================================================================== */\n\n.mv-filter-host {\n  display: inline-flex;\n  align-items: center;\n  max-width: 100%;\n}\n\n.mv-filter-native-slot {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n}\n\n.mv-filter-injected-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 10px 0;\n  border-bottom: 1px solid var(--g-hairline, rgba(255, 255, 255, 0.08));\n  margin-bottom: 16px;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.mv-filter-injected-title {\n  color: var(--g-body, #b4b4b4);\n  font-size: 13px;\n  font-weight: 600;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-filter-actress-badge {\n  display: inline-flex;\n  align-items: center;\n  padding: 2px 8px;\n  border-radius: 6px;\n  background: rgba(255, 255, 255, 0.06);\n  border: 1px solid var(--g-hairline, rgba(255, 255, 255, 0.08));\n  color: var(--g-ink, #ededed);\n  font-size: 12px;\n}\n\n.mv-filter-bar {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  width: auto;\n  max-width: 100%;\n  box-sizing: border-box;\n}\n\n.mv-filter-row {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  width: auto;\n}\n\n.mv-filter-label {\n  display: inline;\n}\n\n.mv-filter-text-short {\n  display: none;\n}\n\n.mv-filter-text-full {\n  display: inline;\n}\n\n.mv-filter-bar .mv-dropdown-trigger {\n  gap: 5px;\n}\n\n.mv-filter-bar .mv-dropdown-value {\n  flex: 0 1 auto;\n}\n\n.mv-filter-bar .mv-dropdown-chevron {\n  margin-left: 2px;\n}\n\n.mv-filter-mini-badge {\n  display: none;\n}\n\n.mv-ui :is(button, a, div, span).mv-filter-chip,\n.mv-ui button.mv-filter-chip,\n.mv-filter-chip {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 5px;\n  padding: 0 10px;\n  height: 30px;\n  min-height: 30px;\n  max-height: 30px;\n  border-radius: var(--g-radius-control, 6px);\n  font-size: 12px;\n  font-weight: 500;\n  line-height: 28px;\n  font-family: inherit;\n  color: var(--mv-text, #ededed);\n  background: var(--mv-panel, #111111);\n  border: 1px solid var(--mv-border-control, #3d3d3d);\n  cursor: pointer;\n  white-space: nowrap;\n  box-sizing: border-box;\n  flex-shrink: 0;\n  position: relative;\n  vertical-align: middle;\n  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;\n  user-select: none;\n  touch-action: manipulation;\n  text-decoration: none;\n}\n\n.mv-filter-chip:hover:not(:disabled) {\n  background: var(--mv-hover, #1f1f1f);\n  border-color: var(--mv-border-hover);\n  color: #ffffff;\n}\n\n.mv-filter-chip:active:not(:disabled) {\n  transform: scale(0.96);\n}\n\n.mv-filter-chip:disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n\n.mv-ui :is(button, a, div, span).mv-filter-chip.active,\n.mv-filter-chip.active {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.18)));\n  color: #ffffff !important;\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  font-weight: 550;\n}\n\n.mv-filter-chip.active:hover:not(:disabled) {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.18)));\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  color: #ffffff !important;\n}\n\n.mv-filter-chip.active .mv-filter-svg {\n  stroke: var(--mv-accent, var(--g-link, #52a8ff));\n}\n\n.mv-filter-chip.active.mv-filter-master {\n  background: var(--mv-accent-soft) !important;\n  border-color: var(--mv-accent) !important;\n}\n\n.mv-filter-chip.active.mv-filter-master .mv-filter-svg {\n  fill: var(--mv-accent) !important;\n  stroke: none;\n}\n\n.mv-ui :is(button, a, div, span).mv-filter-blacklist-chip.active,\n.mv-filter-chip.mv-filter-blacklist-chip.active {\n  background: rgba(255, 128, 128, 0.14) !important;\n  border-color: rgba(255, 128, 128, 0.5) !important;\n  color: #ffffff !important;\n}\n\n.mv-filter-chip.mv-filter-blacklist-chip.active .mv-filter-svg {\n  stroke: var(--mv-danger, #ff8080) !important;\n}\n\n.mv-filter-master.paused {\n  background: var(--mv-panel, #111111);\n  color: var(--mv-soft);\n  border-color: var(--mv-border, #262626);\n}\n\n.mv-filter-master.paused:hover {\n  background: var(--mv-hover, #1f1f1f);\n  border-color: var(--mv-border-hover);\n  color: #ffffff;\n}\n\n.mv-filter-svg {\n  width: 14px;\n  height: 14px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 2px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  flex-shrink: 0;\n}\n\n.mv-filter-master .mv-filter-svg {\n  fill: currentColor;\n  stroke: none;\n}\n\n.mv-ui div.mv-filter-select-wrap,\n.mv-filter-select-wrap {\n  position: relative;\n  padding-left: 10px;\n  padding-right: 22px;\n}\n\n.mv-ui select.mv-filter-select,\n.mv-ui select.mv-filter-badge-select,\n.mv-filter-select,\n.mv-filter-badge-select {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  max-height: 100%;\n  opacity: 0;\n  cursor: pointer;\n  appearance: none;\n  -webkit-appearance: none;\n  border: none;\n  margin: 0;\n  padding: 0;\n}\n\n.mv-select-arrow {\n  width: 8px;\n  height: 5px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.5px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  position: absolute;\n  right: 8px;\n  pointer-events: none;\n}\n\n.mv-ui :is(button, span).mv-filter-stat-chip,\n.mv-filter-stat-chip {\n  background: var(--mv-accent-10) !important;\n  border: 1px solid rgba(82, 168, 255, 0.35) !important;\n  color: #ffffff;\n  cursor: pointer;\n  gap: 5px;\n  padding: 0 10px;\n  height: 30px;\n  min-height: 30px;\n  max-height: 30px;\n  line-height: 28px;\n}\n\n.mv-ui button.mv-filter-stat-chip.is-bypassed,\n.mv-filter-stat-chip.is-bypassed {\n  background: rgba(245, 166, 35, 0.16) !important;\n  border-color: rgba(245, 166, 35, 0.55) !important;\n}\n\n.mv-filter-stat-chip.is-bypassed .mv-filter-stat-num,\n.mv-filter-stat-chip.is-bypassed .mv-filter-stat-icon {\n  color: #f5a623 !important;\n  stroke: #f5a623 !important;\n}\n\n.mv-filter-stat-chip:hover {\n  background: var(--mv-accent-soft) !important;\n  border-color: rgba(82, 168, 255, 0.5) !important;\n}\n\n.mv-filter-search-wrap {\n  display: inline-flex;\n  align-items: center;\n  position: relative;\n  height: 30px;\n  min-width: 132px;\n  max-width: 200px;\n  border-radius: var(--g-radius-control, 6px);\n  border: 1px solid var(--mv-border-control, #3d3d3d);\n  background: var(--mv-panel, #111111);\n  padding: 0 8px;\n  gap: 6px;\n  box-sizing: border-box;\n  transition: border-color 0.15s ease;\n}\n\n.mv-filter-search-wrap:focus-within {\n  border-color: var(--mv-focus, #52a8ff);\n}\n\n.mv-filter-search-icon {\n  color: var(--mv-soft, #a1a1a1);\n  pointer-events: none;\n}\n\n.mv-ui .mv-filter-search-input {\n  width: 100%;\n  min-width: 0;\n  height: 100%;\n  padding: 0;\n  margin: 0;\n  border: none !important;\n  background: transparent !important;\n  color: var(--mv-text, #ededed);\n  font-size: 12px;\n  outline: none !important;\n  box-shadow: none !important;\n}\n\n.mv-filter-search-input::placeholder {\n  color: var(--mv-soft, #a1a1a1);\n}\n\n.mv-ui button.mv-filter-search-clear {\n  width: 16px;\n  height: 16px;\n  min-height: 16px;\n  padding: 0;\n  border: none;\n  border-radius: 9999px;\n  background: rgba(255, 255, 255, 0.12);\n  color: var(--mv-text, #ededed);\n  font-size: 12px;\n  line-height: 16px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  flex-shrink: 0;\n}\n\n.mv-filter-empty-banner {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 10px;\n  width: 100%;\n  margin-top: 8px;\n  padding: 10px 12px;\n  border-radius: var(--g-radius-control, 6px);\n  border: 1px solid var(--mv-border, #262626);\n  background: var(--mv-panel, #111111);\n  color: var(--mv-body, #b4b4b4);\n  font-size: 12px;\n  box-sizing: border-box;\n}\n\n.mv-filter-empty-actions {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.mv-filter-stat-icon {\n  color: var(--mv-accent);\n}\n\n.mv-filter-stat-num {\n  font-weight: 700;\n  color: var(--mv-accent, #52a8ff) !important;\n  font-variant-numeric: tabular-nums;\n}\n\n.mv-filter-stat-label {\n  font-size: 11px;\n  color: #ffffff;\n  opacity: 0.9;\n}\n\n.mv-filter-ext-arrow {\n  width: 8px;\n  height: 8px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.5px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  opacity: 0.7;\n}\n\n/* Card Filter States */\n.thumbnail.mv-card-hidden,\n.mv-card-hidden {\n  display: none !important;\n}\n\n/* Watched Tag / Badge on Video Cards (deprecated / hidden) */\n.mv-watched-badge {\n  display: none !important;\n}\n\n/* Drawer Filter Styles */\n.mv-filter-textarea {\n  width: 100%;\n  box-sizing: border-box;\n  border: 1px solid var(--mv-border);\n  color: var(--mv-text);\n  background: var(--mv-panel);\n  border-radius: var(--mv-radius);\n  padding: 8px 10px;\n  font-family: inherit;\n  font-size: 12px;\n  line-height: 1.5;\n  resize: vertical;\n}\n\n.mv-filter-textarea:focus {\n  border-color: var(--mv-focus);\n}\n\n.mv-watched-stat-card {\n  border-top: 1px solid var(--mv-border);\n  padding-top: 12px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n\n.mv-watched-stat-info {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n\n.mv-watched-stat-info span {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n\n.mv-watched-stat-info strong {\n  font-size: 15px;\n  color: var(--mv-text);\n  font-variant-numeric: tabular-nums;\n}\n\n.mv-danger-btn {\n  color: var(--mv-danger, #ff8080) !important;\n  border-color: transparent !important;\n}\n\n.mv-danger-btn:hover:not(:disabled) {\n  background: rgba(255, 128, 128, 0.12) !important;\n}\n\n.mv-watched-stat-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-analytics-banner {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 12px 14px;\n  border-radius: var(--mv-radius, 8px);\n  background: var(--mv-panel);\n  border: 1px solid rgba(82, 168, 255, 0.25);\n}\n\n.mv-analytics-banner-content {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.mv-analytics-banner-title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--mv-text, #ededed);\n  font-size: 13px;\n  font-weight: 600;\n}\n\n.mv-analytics-banner-icon {\n  width: 16px;\n  height: 16px;\n  fill: none;\n  stroke: var(--mv-accent, var(--g-link, #52a8ff));\n  stroke-width: 2px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  flex-shrink: 0;\n}\n\n.mv-analytics-banner-desc {\n  margin: 0;\n  font-size: 11px;\n  line-height: 1.4;\n  color: var(--mv-soft);\n}\n\n.mv-analytics-banner-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  background: var(--mv-accent, var(--g-link, #52a8ff)) !important;\n  color: #0b0c10 !important;\n  border: 1px solid var(--mv-accent, var(--g-link, #52a8ff)) !important;\n  border-radius: 6px;\n  padding: 6px 12px;\n  font-size: 12px;\n  font-weight: 600;\n  white-space: nowrap;\n  text-decoration: none !important;\n  flex-shrink: 0;\n  transition: opacity 0.15s ease, transform 0.1s ease;\n}\n\n.mv-analytics-banner-btn:hover {\n  opacity: 0.9;\n  transform: translateY(-1px);\n}\n\n.mv-analytics-link-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  background: var(--mv-accent-soft, rgba(82, 168, 255, 0.12)) !important;\n  color: var(--mv-accent, #52a8ff) !important;\n  border: 1px solid rgba(82, 168, 255, 0.28) !important;\n  border-radius: 6px;\n  padding: 6px 12px;\n  font-size: 12px;\n  font-weight: 550;\n  text-decoration: none !important;\n  transition: all 0.15s ease;\n}\n\n.mv-analytics-link-btn:hover {\n  background: rgba(82, 168, 255, 0.22) !important;\n  border-color: var(--mv-accent, #52a8ff) !important;\n  color: #ffffff !important;\n}\n\n.mv-filter-ext-arrow {\n  width: 9px;\n  height: 9px;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  fill: none;\n  opacity: 0.7;\n}\n\n#mv-analytics-root {\n  width: 100%;\n  min-height: 100vh;\n  margin: 0;\n  padding: 0;\n  background-color: #090a0f;\n}\n\n/* Tablet & Mobile Section Header Wrapping (Allows filter bar to wrap gracefully on tablets & phones) */\n@media (max-width: 1280px) {\n  .mv-filter-section-header,\n  .flex:has(> .mv-filter-native-slot),\n  .flex:has(> #mv-filter-host),\n  .flex:has(> div > #mv-filter-host),\n  .mv-filter-injected-header {\n    flex-wrap: wrap !important;\n    gap: 8px !important;\n  }\n}\n\n@media (max-width: 720px) {\n\n  .mv-filter-native-slot {\n    width: 100% !important;\n    flex: 1 1 100% !important;\n    justify-content: flex-start !important;\n    margin-top: 6px !important;\n  }\n\n  .mv-filter-host {\n    width: 100% !important;\n    flex: 1 1 100% !important;\n    display: block !important;\n  }\n\n  .mv-filter-bar {\n    width: 100% !important;\n    max-width: 100% !important;\n    margin: 6px 0 10px !important;\n    padding: 0 !important;\n  }\n\n  /* Mobile Filter Grid: Row 1 has 3 toggle buttons (each 33.3% = span 2/6),\n     Row 2 has 2 dropdown buttons (each 50% = span 3/6),\n     Row 3 has filtered status chip (100% = span 6/6) */\n  .mv-filter-row {\n    display: grid !important;\n    grid-template-columns: repeat(6, 1fr) !important;\n    width: 100% !important;\n    gap: 6px !important;\n    align-items: stretch !important;\n  }\n\n  /* Row 1: The 3 quick toggles (Master, Watched, Blacklist) */\n  .mv-filter-bar .mv-filter-master {\n    order: 1 !important;\n    grid-column: span 2 !important;\n  }\n\n  .mv-filter-bar .mv-filter-watched-chip {\n    order: 2 !important;\n    grid-column: span 2 !important;\n  }\n\n  .mv-filter-bar .mv-filter-blacklist-chip {\n    order: 3 !important;\n    grid-column: span 2 !important;\n  }\n\n  /* Row 2: The 2 selection dropdowns (Badge/Tag & Duration) */\n  .mv-filter-bar .mv-filter-badge-dropdown {\n    order: 4 !important;\n    grid-column: span 3 !important;\n  }\n\n  .mv-filter-bar .mv-filter-duration-dropdown {\n    order: 5 !important;\n    grid-column: span 3 !important;\n  }\n\n  /* Row 3: Quick search & Stat chip span full width */\n  .mv-filter-bar .mv-filter-search-wrap {\n    order: 6 !important;\n    grid-column: 1 / -1 !important;\n    width: 100% !important;\n    max-width: none !important;\n    height: 36px !important;\n    border-radius: 8px !important;\n  }\n\n  .mv-ui .mv-filter-bar .mv-filter-stat-chip {\n    order: 7 !important;\n    grid-column: 1 / -1 !important;\n    width: 100% !important;\n    height: 28px !important;\n    min-height: 28px !important;\n    max-height: 28px !important;\n    line-height: 26px !important;\n    font-size: 11.5px !important;\n    border-radius: 6px !important;\n    justify-content: center !important;\n    margin-top: 2px !important;\n  }\n\n  /* All mobile filter buttons adopt 36px touch height, 8px radius, centered content */\n  .mv-filter-bar .mv-dropdown,\n  .mv-filter-bar .mv-dropdown.is-auto-width {\n    width: 100% !important;\n    display: flex !important;\n  }\n\n  .mv-ui :is(button, a, div, span).mv-filter-chip,\n  .mv-ui button.mv-filter-chip,\n  .mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    width: 100% !important;\n    max-width: 100% !important;\n    height: 36px !important;\n    min-height: 36px !important;\n    max-height: 36px !important;\n    line-height: 34px !important;\n    padding: 0 6px !important;\n    font-size: 12px !important;\n    border-radius: 8px !important;\n    justify-content: center !important;\n    gap: 4px !important;\n    touch-action: manipulation !important;\n    -webkit-tap-highlight-color: transparent !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-value {\n    font-size: 12px !important;\n    max-width: calc(100% - 24px) !important;\n    text-overflow: ellipsis !important;\n    overflow: hidden !important;\n    white-space: nowrap !important;\n  }\n\n  .mv-filter-svg {\n    width: 14px !important;\n    height: 14px !important;\n    flex-basis: 14px !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-chevron {\n    width: 7px !important;\n    height: 4px !important;\n    flex-basis: 7px !important;\n    margin-left: 2px !important;\n  }\n\n  /* Mobile Dropdown Menu: touch-friendly sizing */\n  :is(.mv-playback-menu, .mv-dropdown-menu) {\n    border-radius: 10px !important;\n    padding: 6px !important;\n  }\n\n  .mv-ui :is(.mv-playback-option, .mv-dropdown-item) {\n    min-height: 38px !important;\n    font-size: 13px !important;\n    padding: 0 28px 0 12px !important;\n    border-radius: 6px !important;\n  }\n}\n\n/* Mobile screens <= 480px: swap to concise short labels so buttons never cramp or truncate */\n@media (max-width: 480px) {\n  .mv-filter-row {\n    gap: 5px !important;\n  }\n\n  .mv-filter-text-full {\n    display: none !important;\n  }\n\n  .mv-filter-text-short {\n    display: inline !important;\n  }\n\n  .mv-ui :is(button, a, div, span).mv-filter-chip,\n  .mv-ui button.mv-filter-chip,\n  .mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    font-size: 11.5px !important;\n    padding: 0 4px !important;\n    gap: 3px !important;\n    height: 36px !important;\n    min-height: 36px !important;\n    max-height: 36px !important;\n    line-height: 34px !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-value {\n    font-size: 11.5px !important;\n  }\n\n  .mv-filter-svg {\n    width: 13.5px !important;\n    height: 13.5px !important;\n    flex-basis: 13.5px !important;\n  }\n}\n\n/* Ultra-compact screens <= 360px */\n@media (max-width: 360px) {\n  .mv-filter-row {\n    gap: 3px !important;\n  }\n\n  .mv-ui :is(button, a, div, span).mv-filter-chip,\n  .mv-ui button.mv-filter-chip,\n  .mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    font-size: 11px !important;\n    padding: 0 2px !important;\n    gap: 2px !important;\n    height: 34px !important;\n    min-height: 34px !important;\n    max-height: 34px !important;\n    line-height: 32px !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-value {\n    font-size: 10.5px !important;\n  }\n\n  .mv-filter-svg {\n    width: 12px !important;\n    height: 12px !important;\n    flex-basis: 12px !important;\n  }\n}\n\n/* Keep the injected toolbar independent of native dropdown widths. */\n.mv-filter-section-header > #mv-filter-host { min-width: 0; }\n@media (min-width: 721px) {\n  .mv-filter-section-header { flex-wrap: wrap; }\n  .mv-filter-section-header > #mv-filter-host {\n    flex: 0 0 100%;\n    margin-top: 8px;\n  }\n}\n@media (max-width: 720px) {\n  .mv-filter-section-header > #mv-filter-host {\n    flex: 1 1 100% !important;\n    width: 100% !important;\n    margin-left: 0 !important;\n  }\n  .mv-filter-row { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }\n}\n@media (pointer: coarse), (max-width: 720px) {\n  .mv-filter-bar button.mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    height: 44px !important;\n    min-height: 44px !important;\n    max-height: none !important;\n    line-height: 1.4 !important;\n  }\n  .mv-dropdown-menu .mv-dropdown-item { min-height: 44px !important; }\n}\n\n/* Embedded player frame: the video fills the iframe, so our toolbar floats over\n   its bottom edge instead of being appended below the fold. */\n/* Reserve a band under the video instead of painting over it: the player\n   shrinks by the toolbar's height, so neither the picture nor Plyr's own\n   controls are covered. */\nhtml.mv-embedded-player .plyr { height: calc(100% - 61px); }\nhtml.mv-embedded-player #mv-player-toolbar {\n  position: fixed;\n  margin: 0;\n  left: 8px;\n  right: 8px;\n  bottom: 8px;\n  z-index: 2147483000;\n}\n");
 	function hasGmStorage() {
 		try {
 			return typeof GM_getValue === "function" && typeof GM_setValue === "function";
@@ -5355,6 +5356,7 @@
 		subtitleFontSize: "missavSubtitleFontSize",
 		subtitleBottom: "missavSubtitleBottom",
 		subtitleMaxWidth: "missavSubtitleMaxWidth",
+		subtitleBgOpacity: "missavSubtitleBgOpacity",
 		basePlaybackRate: "missavBasePlaybackRate",
 		volumePreset: "missavVolumePreset",
 		openVideoInNewTab: "missavOpenVideoInNewTab",
@@ -5370,6 +5372,7 @@
 		themePreset: "missavThemePreset",
 		themeAccent: "missavThemeAccent",
 		autoRestoreSubtitles: "missavAutoRestoreSubtitles",
+		autoLoadSubtitles: "missavAutoLoadSubtitles",
 		screenHoldAccelerate: "missavScreenHoldAccelerate",
 		autoPlay: "missavAutoPlay",
 		keepPlayingInBackground: "missavKeepPlayingInBackground",
@@ -5382,10 +5385,13 @@
 		filterBadgeType: "missavFilterBadgeType",
 		filterChineseSubOnly: "missavFilterChineseSubOnly",
 		filterMinDuration: "missavFilterMinDuration",
+		filterMaxDuration: "missavFilterMaxDuration",
+		filterHideUnknownDuration: "missavFilterHideUnknownDuration",
 		filterHideWatched: "missavFilterHideWatched",
 		filterEnableBlacklist: "missavFilterEnableBlacklist",
 		filterKeywords: "missavFilterKeywords",
 		filterPrefixes: "missavFilterPrefixes",
+		filterWhitelist: "missavFilterWhitelist",
 		filterTrackWatched: "missavFilterTrackWatched",
 		filterBarPosition: "missavFilterBarPosition",
 		touchGestures: "missavTouchGestures",
@@ -5403,7 +5409,13 @@
 	var savedLocale = storageGetString(keys.locale, "auto");
 	var initialLocale = savedLocale === "auto" || savedLocale === "en" || savedLocale === "ja" || savedLocale === "zh" ? savedLocale : "auto";
 	var savedBadgeType = storageGetString(keys.filterBadgeType, "");
-	var initialBadgeType = savedBadgeType === "chinese" || savedBadgeType === "uncensored" || savedBadgeType === "all" ? savedBadgeType : storageGetBoolean(keys.filterChineseSubOnly, false) ? "chinese" : "all";
+	var initialBadgeType = new Set([
+		"all",
+		"chinese",
+		"uncensored",
+		"both",
+		"standard"
+	]).has(savedBadgeType) ? savedBadgeType : storageGetBoolean(keys.filterChineseSubOnly, false) ? "chinese" : "all";
 	var savedToastPos = storageGetString(keys.touchToastPosition, "middle");
 	var initialToastPos = savedToastPos === "top" || savedToastPos === "bottom" ? savedToastPos : "middle";
 	var verticalSwipeActions = [
@@ -5433,6 +5445,7 @@
 		subtitleFontSize: storageGetNumber(keys.subtitleFontSize, 26),
 		subtitleBottom: storageGetNumber(keys.subtitleBottom, 13),
 		subtitleMaxWidth: storageGetNumber(keys.subtitleMaxWidth, 78),
+		subtitleBgOpacity: Math.max(0, Math.min(85, storageGetNumber(keys.subtitleBgOpacity, 0))),
 		basePlaybackRate: storageGetNumber(keys.basePlaybackRate, 1),
 		volumePreset: savedVolumeNumber === null || Number.isNaN(savedVolumeNumber) ? null : Math.max(0, Math.min(1, savedVolumeNumber)),
 		openVideoInNewTab: storageGetBoolean(keys.openVideoInNewTab, false),
@@ -5444,6 +5457,7 @@
 		themePreset: storageGetString(keys.themePreset, "geist"),
 		themeAccent: storageGetString(keys.themeAccent, ""),
 		autoRestoreSubtitles: storageGetBoolean(keys.autoRestoreSubtitles, true),
+		autoLoadSubtitles: storageGetBoolean(keys.autoLoadSubtitles, false),
 		screenHoldAccelerate: storageGetBoolean(keys.screenHoldAccelerate, true),
 		autoPlay: storageGetBoolean(keys.autoPlay, true),
 		keepPlayingInBackground: storageGetBoolean(keys.keepPlayingInBackground, false),
@@ -5460,10 +5474,13 @@
 		filterBadgeType: initialBadgeType,
 		filterChineseSubOnly: initialBadgeType === "chinese",
 		filterMinDuration: storageGetNumber(keys.filterMinDuration, 0),
+		filterMaxDuration: storageGetNumber(keys.filterMaxDuration, 0),
+		filterHideUnknownDuration: storageGetBoolean(keys.filterHideUnknownDuration, false),
 		filterHideWatched: storageGetBoolean(keys.filterHideWatched, false),
 		filterEnableBlacklist: storageGetBoolean(keys.filterEnableBlacklist, true),
 		filterKeywords: storageGetString(keys.filterKeywords, ""),
 		filterPrefixes: storageGetString(keys.filterPrefixes, ""),
+		filterWhitelist: storageGetString(keys.filterWhitelist, ""),
 		filterTrackWatched: storageGetBoolean(keys.filterTrackWatched, true),
 		filterBarPosition: storageGetString(keys.filterBarPosition, "top") === "bottom" ? "bottom" : "top",
 		touchGestures: storageGetBoolean(keys.touchGestures, true),
@@ -5482,6 +5499,7 @@
 			"showFullscreenToolbar",
 			"customEnabled",
 			"autoRestoreSubtitles",
+			"autoLoadSubtitles",
 			"screenHoldAccelerate",
 			"autoPlay",
 			"keepPlayingInBackground",
@@ -5494,6 +5512,7 @@
 			"subSourceAvSubtitles",
 			"filterEnabled",
 			"filterChineseSubOnly",
+			"filterHideUnknownDuration",
 			"filterHideWatched",
 			"filterEnableBlacklist",
 			"filterTrackWatched",
@@ -5559,17 +5578,93 @@
 		}).replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&quot;/gi, "\"").replace(/&apos;|&#39;/gi, "'").split("\n").map((line) => line.trim()).filter(Boolean).join("\n");
 	}
 	function parseTime(value) {
-		const match = value.trim().match(/^(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})/);
+		const token = value.trim().split(/\s+/)[0] ?? "";
+		const hmsMatch = token.match(/^(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})$/);
+		if (hmsMatch) {
+			const [, h = "0", m = "0", s = "0", ms = "0"] = hmsMatch;
+			return Number(h) * 3600 + Number(m) * 60 + Number(s) + Number(ms.padEnd(3, "0")) / 1e3;
+		}
+		const msMatch = token.match(/^(\d{1,3}):(\d{2})[.,](\d{1,3})$/);
+		if (msMatch) {
+			const [, m = "0", s = "0", ms = "0"] = msMatch;
+			return Number(m) * 60 + Number(s) + Number(ms.padEnd(3, "0")) / 1e3;
+		}
+		return NaN;
+	}
+	function parseAssTime(value) {
+		const match = value.trim().match(/^(\d{1,2}):(\d{2}):(\d{2})[.](\d{1,2})$/);
 		if (!match) return NaN;
-		const [, h = "0", m = "0", s = "0", ms = "0"] = match;
-		return Number(h) * 3600 + Number(m) * 60 + Number(s) + Number(ms.padEnd(3, "0")) / 1e3;
+		const [, h = "0", m = "0", s = "0", cs = "0"] = match;
+		return Number(h) * 3600 + Number(m) * 60 + Number(s) + Number(cs.padEnd(2, "0")) / 100;
 	}
 	function normalizeSubtitleText(text) {
 		return String(text || "").replace(/^\uFEFF/, "").replace(/\0/g, "").replace(/\r\n?/g, "\n").trim();
 	}
+	function parseAssSubtitles(normalized, offset) {
+		const lines = normalized.split("\n");
+		let inEvents = false;
+		let formatCols = [
+			"layer",
+			"start",
+			"end",
+			"style",
+			"name",
+			"marginl",
+			"marginr",
+			"marginv",
+			"effect",
+			"text"
+		];
+		const cues = [];
+		for (const rawLine of lines) {
+			const line = rawLine.trim();
+			if (!line) continue;
+			if (/^\[.+\]$/.test(line)) {
+				inEvents = /^\[events\]$/i.test(line);
+				continue;
+			}
+			if (inEvents && /^format\s*:/i.test(line)) {
+				formatCols = line.slice(line.indexOf(":") + 1).split(",").map((c) => c.trim().toLowerCase());
+				continue;
+			}
+			if (!/^dialogue\s*:/i.test(line)) continue;
+			const payload = line.slice(line.indexOf(":") + 1).trimStart();
+			const parts = [];
+			let cursor = 0;
+			for (let i = 0; i < formatCols.length - 1; i++) {
+				const comma = payload.indexOf(",", cursor);
+				if (comma < 0) break;
+				parts.push(payload.slice(cursor, comma));
+				cursor = comma + 1;
+			}
+			parts.push(payload.slice(cursor));
+			if (parts.length < formatCols.length) continue;
+			const startIdx = formatCols.indexOf("start");
+			const endIdx = formatCols.indexOf("end");
+			const textIdx = formatCols.indexOf("text");
+			if (startIdx < 0 || endIdx < 0 || textIdx < 0) continue;
+			const rawText = parts[textIdx] ?? "";
+			if (/\{[^}]*\\p[1-9]\d*[^}]*\}/.test(rawText)) continue;
+			const start = parseAssTime(parts[startIdx] ?? "") + offset;
+			const end = parseAssTime(parts[endIdx] ?? "") + offset;
+			const cueText = cleanCueText(rawText.replace(/\\N|\\n/g, "\n").replace(/\\h/g, " "));
+			if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start || !cueText) continue;
+			cues.push({
+				start,
+				end,
+				text: cueText
+			});
+		}
+		return cues.sort((a, b) => a.start - b.start);
+	}
 	function parseSrt(text, offset = 0) {
-		return normalizeSubtitleText(text).split(/\n[ \t]*\n+/).map((block) => {
+		const normalized = normalizeSubtitleText(text);
+		if (!normalized) return [];
+		if (/^\[script info\]/im.test(normalized) || /^\[events\]/im.test(normalized) && /^dialogue\s*:/im.test(normalized)) return parseAssSubtitles(normalized, offset);
+		return normalized.replace(/^WEBVTT(?:[ \t][^\n]*)?(?:\n|$)/i, "").split(/\n[ \t]*\n+/).map((block) => {
 			const lines = block.split("\n").map((line) => line.trimEnd());
+			const firstLine = lines[0]?.trim() ?? "";
+			if (/^(?:NOTE|STYLE|REGION)(?:\s|$)/i.test(firstLine)) return null;
 			const timeIndex = lines.findIndex((line) => line.includes("-->"));
 			if (timeIndex < 0) return null;
 			const [startRaw, endRaw = ""] = lines[timeIndex].split("-->").map((part) => part.trim());
@@ -5889,8 +5984,34 @@
 		const target = code.replace(/[-_\s]/g, "").toUpperCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 		return Boolean(target) && new RegExp(`(^|[^A-Z0-9])${target}(?![0-9])`).test(compact);
 	}
+	var BILINGUAL_RE = /(双语|雙語|中英|简英|繁英|chinese\s*[+/&-]\s*english|english\s*[+/&-]\s*chinese)/i;
+	var ZH_CN_RE = /(?:zh[-_]?cn|chs|simple|简体|简中|簡中)/i;
+	var ZH_TW_RE = /(?:zh[-_]?tw|zh[-_]?hk|cht|traditional|繁体|繁體|繁中)/i;
+	var ZH_GENERIC_RE = /(?:中文|中字|chinese|(?<![a-z])zh(?![a-z]))/i;
+	var EN_RE = /(?:英文|英語|英语|(?<![a-z])(?:en|eng|english)(?![a-z]))/i;
+	var JA_RE = /(?:日文|日本語|日语|(?<![a-z])(?:ja|jp|jpn|japanese)(?![a-z]))/i;
+	function detectSubtitleLanguage(text) {
+		if (BILINGUAL_RE.test(text)) return "双语";
+		if (ZH_CN_RE.test(text)) return "简中";
+		if (ZH_TW_RE.test(text)) return "繁中";
+		if (ZH_GENERIC_RE.test(text)) return "中文";
+		if (EN_RE.test(text)) return "英文";
+		if (JA_RE.test(text)) return "日文";
+		return "其他";
+	}
+	function matchesSubtitleLanguage(item, filterLang) {
+		if (filterLang === "all") return true;
+		const combined = `${(item.language ?? "").trim()} ${item.name}`;
+		const isBilingual = BILINGUAL_RE.test(combined);
+		const isZh = isBilingual || ZH_CN_RE.test(combined) || ZH_TW_RE.test(combined) || ZH_GENERIC_RE.test(combined);
+		const isEn = EN_RE.test(combined);
+		if (filterLang === "bilingual") return isBilingual;
+		if (filterLang === "zh") return isZh && !isBilingual;
+		if (filterLang === "en") return isEn;
+		return !isZh && !isEn;
+	}
 	function rankSubtitleResults(items, code) {
-		const chinese = (item) => /中文|简|繁|中英|chinese|chs|cht|zh(?:[-_]|$)/i.test(`${item.language ?? ""} ${item.name}`);
+		const chinese = (item) => matchesSubtitleLanguage(item, "zh") || matchesSubtitleLanguage(item, "bilingual");
 		return items.map((item) => ({
 			...item,
 			exactMatch: item.exactMatch ?? matchesSubtitleCode(item.name, code)
@@ -5899,22 +6020,15 @@
 	var loading = ref(false);
 	var status = ref("未加载");
 	var currentTime = ref(0);
+	var activeOffset = ref(0);
 	var searchToken = 0;
 	var searchCache = new Map();
 	var contentCache = new Map();
 	var contentRequests = new Map();
 	var loadToken = 0;
-	var activeCue = computed(() => {
-		let low = 0;
-		let high = cues.value.length - 1;
-		while (low <= high) {
-			const mid = low + high >> 1;
-			const cue = cues.value[mid];
-			if (currentTime.value < cue.start) high = mid - 1;
-			else if (currentTime.value > cue.end) low = mid + 1;
-			else return cue;
-		}
-		return null;
+	var activeCues = computed(() => {
+		const t = currentTime.value;
+		return cues.value.filter((cue) => t >= cue.start && t <= cue.end);
 	});
 	function isHtml(text) {
 		return /^\s*<!doctype html/i.test(text) || /^\s*<html[\s>]/i.test(text);
@@ -5931,33 +6045,98 @@
 			return proxyFallback(url, mode, error, timeout);
 		});
 	}
+	async function decompressZipPayload(data, compression, charset) {
+		if (compression === 0) return decodeSubtitleBytes(data, charset);
+		if (compression === 8 && typeof DecompressionStream === "function") {
+			const ds = new DecompressionStream("deflate-raw");
+			const writer = ds.writable.getWriter();
+			const writing = writer.write(data).then(() => writer.close());
+			let timer;
+			try {
+				return decodeSubtitleBytes(await new Promise((resolve, reject) => {
+					timer = setTimeout(() => reject(new Error("字幕解压超时，请解压后导入")), 5e3);
+					Promise.all([new Response(ds.readable).arrayBuffer(), writing]).then(([buf]) => resolve(buf), reject);
+				}), charset);
+			} finally {
+				clearTimeout(timer);
+			}
+		}
+		throw new Error("不支持此字幕 ZIP 压缩格式，请解压后导入");
+	}
+	function parseZipCentralDirectory(buffer, view) {
+		const minScan = Math.max(0, buffer.byteLength - 65557);
+		let eocdOffset = -1;
+		for (let i = buffer.byteLength - 22; i >= minScan; i--) if (view.getUint32(i, true) === 101010256) {
+			eocdOffset = i;
+			break;
+		}
+		if (eocdOffset < 0) return null;
+		const cdSize = view.getUint32(eocdOffset + 12, true);
+		const cdOffset = view.getUint32(eocdOffset + 16, true);
+		if (cdOffset + cdSize > eocdOffset) return null;
+		const decoder = new TextDecoder("utf-8");
+		const entries = [];
+		let cursor = cdOffset;
+		while (cursor + 46 <= cdOffset + cdSize) {
+			if (view.getUint32(cursor, true) !== 33639248) break;
+			const compression = view.getUint16(cursor + 10, true);
+			const compSize = view.getUint32(cursor + 20, true);
+			const uncompSize = view.getUint32(cursor + 24, true);
+			const fnLen = view.getUint16(cursor + 28, true);
+			const extraLen = view.getUint16(cursor + 30, true);
+			const commentLen = view.getUint16(cursor + 32, true);
+			const localOffset = view.getUint32(cursor + 42, true);
+			const headerEnd = cursor + 46 + fnLen + extraLen + commentLen;
+			if (headerEnd > cdOffset + cdSize) break;
+			const filename = decoder.decode(new Uint8Array(buffer, cursor + 46, fnLen));
+			if (!filename.endsWith("/") && (compSize > 0 || uncompSize > 0)) entries.push({
+				filename,
+				compression,
+				compSize,
+				localOffset
+			});
+			cursor = headerEnd;
+		}
+		return entries.length ? entries : null;
+	}
+	function scoreZipSubtitleEntry(filename) {
+		const extMatch = filename.match(/\.(srt|vtt|ass|ssa)$/i);
+		if (!extMatch) return -1;
+		let score = 0;
+		if (ZH_CN_RE.test(filename) || ZH_TW_RE.test(filename) || ZH_GENERIC_RE.test(filename)) score += 10;
+		const ext = extMatch[1].toLowerCase();
+		if (ext === "srt") score += 3;
+		else if (ext === "ass" || ext === "ssa") score += 2;
+		else score += 1;
+		return score;
+	}
 	async function extractSrtFromBuffer(buffer, charset) {
 		const view = new DataView(buffer);
 		if (buffer.byteLength >= 4 && view.getUint32(0, true) === 67324752) {
 			if (buffer.byteLength < 30) throw new Error("字幕 ZIP 文件不完整");
+			const cdEntries = parseZipCentralDirectory(buffer, view);
+			if (cdEntries) {
+				const candidates = cdEntries.map((entry) => ({
+					entry,
+					score: scoreZipSubtitleEntry(entry.filename)
+				})).filter((item) => item.score >= 0).sort((a, b) => b.score - a.score);
+				if (!candidates.length) throw new Error("字幕 ZIP 压缩包内未找到字幕文件");
+				const best = candidates[0].entry;
+				if (best.localOffset + 30 > buffer.byteLength || view.getUint32(best.localOffset, true) !== 67324752) throw new Error("字幕 ZIP 文件无法解析，请解压后导入");
+				const lfhFnLen = view.getUint16(best.localOffset + 26, true);
+				const lfhExtraLen = view.getUint16(best.localOffset + 28, true);
+				const dataOffset = best.localOffset + 30 + lfhFnLen + lfhExtraLen;
+				const compSize = view.getUint32(best.localOffset + 18, true) || best.compSize;
+				if (!compSize || dataOffset + compSize > buffer.byteLength) throw new Error("字幕 ZIP 文件无法解析，请解压后导入");
+				return decompressZipPayload(new Uint8Array(buffer, dataOffset, compSize), best.compression, charset);
+			}
 			const compression = view.getUint16(8, true);
 			const compSize = view.getUint32(18, true);
 			const fnLen = view.getUint16(26, true);
 			const extraLen = view.getUint16(28, true);
 			const dataOffset = 30 + fnLen + extraLen;
 			if (!compSize || dataOffset + compSize > buffer.byteLength) throw new Error("字幕 ZIP 文件无法解析，请解压后导入");
-			const data = new Uint8Array(buffer, dataOffset, compSize);
-			if (compression === 0) return decodeSubtitleBytes(data, charset);
-			if (compression === 8 && typeof DecompressionStream === "function") {
-				const ds = new DecompressionStream("deflate-raw");
-				const writer = ds.writable.getWriter();
-				const writing = writer.write(data).then(() => writer.close());
-				let timer;
-				try {
-					return decodeSubtitleBytes(await new Promise((resolve, reject) => {
-						timer = setTimeout(() => reject(new Error("字幕解压超时，请解压后导入")), 5e3);
-						Promise.all([new Response(ds.readable).arrayBuffer(), writing]).then(([buffer]) => resolve(buffer), reject);
-					}), charset);
-				} finally {
-					clearTimeout(timer);
-				}
-			}
-			throw new Error("不支持此字幕 ZIP 压缩格式，请解压后导入");
+			return decompressZipPayload(new Uint8Array(buffer, dataOffset, compSize), compression, charset);
 		}
 		return decodeSubtitleBytes(buffer, charset);
 	}
@@ -6122,12 +6301,7 @@
 					const relPath = m[1];
 					const rawFileName = decodeURIComponent(m[2]);
 					const fullUrl = new URL(relPath, "https://www.subtitlecat.com/").href;
-					let lang = "其他";
-					if (/zh-cn|chs|simple|简体/i.test(rawFileName)) lang = "简中";
-					else if (/zh-tw|cht|traditional|繁体/i.test(rawFileName)) lang = "繁中";
-					else if (/zh|chinese/i.test(rawFileName)) lang = "中文";
-					else if (/en|eng|english/i.test(rawFileName)) lang = "英文";
-					else if (/ja|jap|japanese/i.test(rawFileName)) lang = "日文";
+					const lang = detectSubtitleLanguage(rawFileName);
 					return {
 						url: fullUrl,
 						name: `${rawFileName}.srt`,
@@ -6206,7 +6380,7 @@
 		let prefetched = false;
 		const prefetchFirstSubtitle = () => {
 			const item = results.value[0];
-			if (prefetched || !item || !/^https:\/\/(?:subtitle\.v\.geilijiasu\.com|(?:www\.)?subtitlecat\.com)\/[^?#]*\.srt(?:[?#]|$)/i.test(item.url)) return;
+			if (prefetched || !item || !/^https:\/\/(?:subtitle\.v\.geilijiasu\.com|(?:www\.)?subtitlecat\.com)\/[^?#]*\.(?:srt|vtt|ass|ssa)(?:[?#]|$)/i.test(item.url)) return;
 			prefetched = true;
 			requestSubtitle(item.url).catch(() => {});
 		};
@@ -6261,7 +6435,7 @@
 			return payload.data.flatMap((row) => {
 				const url = String(row.url ?? "");
 				const name = String(row.name ?? "字幕");
-				return url.toLowerCase().includes(".srt") && matchesSubtitleCode(name, targetCode) ? [{
+				return /\.(srt|vtt|ass|ssa)(?:$|[?#])/i.test(url) && matchesSubtitleCode(name, targetCode) ? [{
 					url,
 					name,
 					language: String(row.language ?? ""),
@@ -6301,8 +6475,12 @@
 		const text = await requestJson(url, false);
 		return mapCustom(JSON.parse(text), url, custom.name, custom.path).length;
 	}
+	var CREDIT_NOISE_RE = /(字幕组|制作|压制|翻译|校对|时间轴|仅供交流|禁止商业|公众号|https?:\/\/)/i;
 	async function previewSubtitle(url) {
-		return parseSrt(await requestSubtitle(url), 0).slice(0, 5);
+		const all = parseSrt(await requestSubtitle(url), 0);
+		if (all.length <= 6) return all;
+		const filtered = all.filter((cue, idx) => !(idx < 4 && cue.start < 30 && CREDIT_NOISE_RE.test(cue.text)));
+		return (filtered.length >= 3 ? filtered : all).slice(0, 6);
 	}
 	async function loadSubtitle(url, offset) {
 		const token = ++loadToken;
@@ -6314,6 +6492,7 @@
 			const parsed = parseSrt(text, offset);
 			if (!parsed.length) throw new Error("字幕格式无法解析");
 			originalSubtitle.value = text;
+			activeOffset.value = offset;
 			cues.value = parsed;
 			status.value = `已加载 ${parsed.length} 条`;
 		} catch (error) {
@@ -6329,17 +6508,21 @@
 		const parsed = parseSrt(normalized, offset);
 		if (!parsed.length) throw new Error("字幕格式无法解析");
 		originalSubtitle.value = normalized;
+		activeOffset.value = offset;
 		cues.value = parsed;
 		status.value = `已加载 ${parsed.length} 条`;
 	}
 	function applyOffset(offset) {
-		if (originalSubtitle.value) cues.value = parseSrt(originalSubtitle.value, offset);
+		const safe = Number.isFinite(offset) ? Math.max(-60, Math.min(60, Math.round(offset * 10) / 10)) : 0;
+		activeOffset.value = safe;
+		if (originalSubtitle.value) cues.value = parseSrt(originalSubtitle.value, safe);
 	}
 	function clearSubtitles() {
 		loadToken += 1;
 		loading.value = false;
 		cues.value = [];
 		originalSubtitle.value = "";
+		activeOffset.value = 0;
 		status.value = "未加载";
 	}
 	var SUB_CACHE_PREFIX = "missav_sub_cache_";
@@ -7019,7 +7202,7 @@
 			"subtitles.restorePageCodeTitle": "恢复页面番号",
 			"subtitles.searchBtn": "搜索字幕",
 			"subtitles.searchingBtn": "正在搜索…",
-			"subtitles.importSrt": "导入 SRT",
+			"subtitles.importSrt": "导入字幕",
 			"subtitles.searchWeb": "在网页中搜索",
 			"subtitles.noIdNotice": "未识别到番号，请手动输入。",
 			"subtitles.promptInputId": "请先输入要搜索的番号。",
@@ -7073,6 +7256,12 @@
 			"subtitles.fontSize": "字号",
 			"subtitles.bottomDistance": "底部距离",
 			"subtitles.maxWidth": "最大宽度",
+			"subtitles.bgOpacity": "背景透明度",
+			"subtitles.stylePreviewSample": "示例台词 · Subtitle Preview 字幕预览",
+			"subtitles.quickSyncAria": "当前字幕微调",
+			"subtitles.offsetBadge": "当前偏移 {offset}",
+			"subtitles.offsetAdjustedToast": "字幕延迟：{offset}",
+			"subtitles.autoLoadedToast": "已自动匹配字幕：{name}",
 			"subtitles.backToSubs": "返回字幕",
 			"subtitles.searchResults": "搜索结果",
 			"subtitles.filterSubs": "筛选字幕",
@@ -7125,6 +7314,8 @@
 			"settings.showFullscreenToolbarDesc": "全屏播放状态下悬浮展示进度条与控制工具",
 			"settings.autoRestoreSubtitles": "自动恢复历史字幕",
 			"settings.autoRestoreSubtitlesDesc": "打开曾看过的影片时，自动挂载上次使用的字幕",
+			"settings.autoLoadSubtitles": "自动搜索并挂载字幕",
+			"settings.autoLoadSubtitlesDesc": "无历史字幕时自动检索并加载首个精确匹配的中文字幕",
 			"settings.stepRateParams": "步长与倍率参数",
 			"settings.accelerationRate": "按住加速倍率",
 			"settings.accelerationRangeHelp": "范围 1.0 ~ 16.0 倍",
@@ -7250,13 +7441,26 @@
 			"settings.badgeAll": "全部",
 			"settings.badgeChinese": "中文字幕",
 			"settings.badgeUncensored": "无码流出",
+			"settings.maxDurationFilter": "时长上限",
+			"settings.maxDurationNone": "不限制",
+			"settings.maxDuration30": "≤ 30 分钟（短片）",
+			"settings.maxDuration90": "≤ 90 分钟",
+			"settings.maxDuration120": "≤ 120 分钟",
+			"settings.maxDuration180": "≤ 180 分钟（排除合集）",
+			"settings.maxDuration240": "≤ 240 分钟",
+			"settings.maxDurationHelp": "隐藏超过此时长的合集或长视频",
+			"settings.hideUnknownDuration": "隐藏无时长标记影片",
+			"settings.hideUnknownDurationDesc": "启用时长过滤时同时隐藏未标注时长的条目",
 			"settings.blacklistRules": "黑名单规则",
 			"settings.keywordsBlacklist": "标题关键词黑名单",
-			"settings.keywordsPlaceholder": "例如：VR, 熟女, 动画, 3D（逗号或换行分隔）",
-			"settings.keywordsHelp": "标题中包含任意关键词的视频将被过滤",
+			"settings.keywordsPlaceholder": "例如：VR, 熟女, /3D|动画/i（逗号或换行分隔）",
+			"settings.keywordsHelp": "支持普通关键词或 /正则表达式/i，匹配标题将被过滤",
 			"settings.prefixesBlacklist": "番号前缀黑名单",
 			"settings.prefixesPlaceholder": "例如：FC2, SIRO, LUXU（逗号或换行分隔）",
-			"settings.prefixesHelp": "以这些前缀开头的番号将被过滤",
+			"settings.prefixesHelp": "精确匹配番号开头（支持 /正则/），避免误杀其他前缀",
+			"settings.whitelistRules": "白名单例外规则",
+			"settings.whitelistPlaceholder": "例如：三上悠亜, JUQ-275（逗号或换行分隔）",
+			"settings.whitelistHelp": "命中白名单标题关键词或番号的作品不受黑名单屏蔽",
 			"settings.historyCockpit": "观影历史与行为大屏",
 			"settings.historyCockpitDesc": "本地播放记录、观影统计与偏好分析",
 			"settings.watchedRecordsCount": "{count} 部记录",
@@ -7314,6 +7518,10 @@
 			"filter.tagAll": "全部",
 			"filter.tagChinese": "中文字幕",
 			"filter.tagUncensored": "无码流出",
+			"filter.tagBoth": "中字+无码",
+			"filter.tagBothShort": "双标",
+			"filter.tagStandard": "标准有码",
+			"filter.tagStandardShort": "标准",
 			"filter.tagPrefix": "标签: ",
 			"filter.tagAria": "按标签过滤",
 			"filter.tagTitleFiltered": "标签过滤: {label}",
@@ -7324,10 +7532,13 @@
 			"filter.durationAll": "全部时长",
 			"filter.durationAllShort": "时长: 全部",
 			"filter.durationShortPrefix": "时长",
+			"filter.durationUnder30": "< 30 分钟",
 			"filter.durationOver30": "> 30 分钟",
 			"filter.durationOver60": "> 60 分钟",
 			"filter.durationOver90": "> 90 分钟",
 			"filter.durationOver120": "> 120 分钟",
+			"filter.durationSingle": "30–120 分钟（正片）",
+			"filter.durationMax180": "≤ 180 分钟（排除合集）",
 			"filter.hideWatched": "隐藏已看",
 			"filter.hideWatchedShort": "已看",
 			"filter.hideWatchedAria": "隐藏已看过的视频",
@@ -7338,6 +7549,20 @@
 			"filter.blacklistInactiveTitle": "黑名单尚未配置，可在偏好设置中设置",
 			"filter.filteredCountTitle": "当前已过滤视频数",
 			"filter.filtered": "已过滤",
+			"filter.bypassed": "已放行",
+			"filter.reasonBadge": "标签",
+			"filter.reasonDuration": "时长",
+			"filter.reasonWatched": "已看",
+			"filter.reasonBlacklist": "黑名单",
+			"filter.reasonSearch": "搜索",
+			"filter.bypassedTooltip": "已临时放行所有被过滤影片 — 点击恢复过滤",
+			"filter.clickToBypass": "点击临时查看全部",
+			"filter.quickSearchAria": "筛选当前页面影片",
+			"filter.quickSearchPlaceholder": "搜本页番号/标题…",
+			"filter.clearQuickSearch": "清空当前页搜索",
+			"filter.allFilteredNotice": "当前列表 {total} 部影片已被过滤规则全部隐藏",
+			"filter.revealAllBtn": "临时显示全部",
+			"filter.resetBtn": "重置当前页筛选",
 			"hub.aria": "作品情报与剧照短评",
 			"hub.title": "官方剧照与社区短评",
 			"hub.loadingAria": "正在获取情报",
@@ -7773,7 +7998,7 @@
 			"subtitles.restorePageCodeTitle": "Restore Page Video ID",
 			"subtitles.searchBtn": "Search Subtitles",
 			"subtitles.searchingBtn": "Searching…",
-			"subtitles.importSrt": "Import SRT",
+			"subtitles.importSrt": "Import Sub",
 			"subtitles.searchWeb": "Search on Web",
 			"subtitles.noIdNotice": "Video ID not detected. Please enter manually.",
 			"subtitles.promptInputId": "Please enter a video ID first.",
@@ -7827,6 +8052,12 @@
 			"subtitles.fontSize": "Font Size",
 			"subtitles.bottomDistance": "Bottom Distance",
 			"subtitles.maxWidth": "Max Width",
+			"subtitles.bgOpacity": "Background Opacity",
+			"subtitles.stylePreviewSample": "Subtitle Preview · 示例台词",
+			"subtitles.quickSyncAria": "Quick subtitle sync",
+			"subtitles.offsetBadge": "Offset {offset}",
+			"subtitles.offsetAdjustedToast": "Subtitle offset: {offset}",
+			"subtitles.autoLoadedToast": "Auto-loaded subtitle: {name}",
 			"subtitles.backToSubs": "Back to Subtitles",
 			"subtitles.searchResults": "Search Results",
 			"subtitles.filterSubs": "Filter Subtitles",
@@ -7879,6 +8110,8 @@
 			"settings.showFullscreenToolbarDesc": "Show floating controls and progress in fullscreen",
 			"settings.autoRestoreSubtitles": "Auto-restore Subtitles",
 			"settings.autoRestoreSubtitlesDesc": "Automatically re-attach previous subtitle when re-opening a video",
+			"settings.autoLoadSubtitles": "Auto-search & load subtitles",
+			"settings.autoLoadSubtitlesDesc": "Automatically fetch and load the first exact Chinese subtitle when no history exists",
 			"settings.stepRateParams": "Step & Rate Parameters",
 			"settings.accelerationRate": "Hold Speed Rate",
 			"settings.accelerationRangeHelp": "Range: 1.0× to 16.0×",
@@ -8004,13 +8237,26 @@
 			"settings.badgeAll": "All",
 			"settings.badgeChinese": "Chinese Subs",
 			"settings.badgeUncensored": "Uncensored",
+			"settings.maxDurationFilter": "Max Duration",
+			"settings.maxDurationNone": "Unlimited",
+			"settings.maxDuration30": "≤ 30 min (Clips)",
+			"settings.maxDuration90": "≤ 90 min",
+			"settings.maxDuration120": "≤ 120 min",
+			"settings.maxDuration180": "≤ 180 min (No Compilations)",
+			"settings.maxDuration240": "≤ 240 min",
+			"settings.maxDurationHelp": "Hide long compilations exceeding this duration",
+			"settings.hideUnknownDuration": "Hide unknown duration",
+			"settings.hideUnknownDurationDesc": "Also hide items without a duration badge when duration filter is active",
 			"settings.blacklistRules": "Blacklist Rules",
 			"settings.keywordsBlacklist": "Title Keywords Blacklist",
-			"settings.keywordsPlaceholder": "e.g. VR, mature, anime, 3D (comma or newline separated)",
-			"settings.keywordsHelp": "Videos with any matching keyword in title will be hidden",
+			"settings.keywordsPlaceholder": "e.g. VR, mature, /3D|anime/i (comma or newline separated)",
+			"settings.keywordsHelp": "Supports plain keywords or /regex/i; matching titles will be hidden",
 			"settings.prefixesBlacklist": "Code Prefix Blacklist",
 			"settings.prefixesPlaceholder": "e.g. FC2, SIRO, LUXU (comma or newline separated)",
-			"settings.prefixesHelp": "Videos starting with these prefixes will be hidden",
+			"settings.prefixesHelp": "Matches exact code prefixes (supports /regex/) without false positives",
+			"settings.whitelistRules": "Whitelist Exceptions",
+			"settings.whitelistPlaceholder": "e.g. Yua Mikami, JUQ-275 (comma or newline separated)",
+			"settings.whitelistHelp": "Titles or codes matching the whitelist bypass blacklist rules",
 			"settings.historyCockpit": "Viewing History & Analytics",
 			"settings.historyCockpitDesc": "Local playback logs, statistics & user profiling",
 			"settings.watchedRecordsCount": "{count} records",
@@ -8068,6 +8314,10 @@
 			"filter.tagAll": "All",
 			"filter.tagChinese": "Chinese Subs",
 			"filter.tagUncensored": "Uncensored",
+			"filter.tagBoth": "Sub + Uncensored",
+			"filter.tagBothShort": "Both",
+			"filter.tagStandard": "Standard",
+			"filter.tagStandardShort": "Std",
 			"filter.tagPrefix": "Badge: ",
 			"filter.tagAria": "Filter by badge",
 			"filter.tagTitleFiltered": "Badge filter: {label}",
@@ -8078,10 +8328,13 @@
 			"filter.durationAll": "All Durations",
 			"filter.durationAllShort": "Duration: All",
 			"filter.durationShortPrefix": "Duration",
+			"filter.durationUnder30": "< 30 min",
 			"filter.durationOver30": "> 30 min",
 			"filter.durationOver60": "> 60 min",
 			"filter.durationOver90": "> 90 min",
 			"filter.durationOver120": "> 120 min",
+			"filter.durationSingle": "30–120 min (Single)",
+			"filter.durationMax180": "≤ 180 min (No Compilations)",
 			"filter.hideWatched": "Hide Watched",
 			"filter.hideWatchedShort": "Watched",
 			"filter.hideWatchedAria": "Hide watched videos",
@@ -8092,6 +8345,20 @@
 			"filter.blacklistInactiveTitle": "Blacklist not configured yet; set up in Preferences",
 			"filter.filteredCountTitle": "Number of filtered videos",
 			"filter.filtered": "Filtered",
+			"filter.bypassed": "Bypassed",
+			"filter.reasonBadge": "Badge",
+			"filter.reasonDuration": "Duration",
+			"filter.reasonWatched": "Watched",
+			"filter.reasonBlacklist": "Blacklist",
+			"filter.reasonSearch": "Search",
+			"filter.bypassedTooltip": "Filtering temporarily bypassed — click to re-enable",
+			"filter.clickToBypass": "Click to temporarily show all",
+			"filter.quickSearchAria": "Filter current page videos",
+			"filter.quickSearchPlaceholder": "Filter page code/title…",
+			"filter.clearQuickSearch": "Clear page filter",
+			"filter.allFilteredNotice": "All {total} videos on this page are hidden by active filters",
+			"filter.revealAllBtn": "Show All Temporarily",
+			"filter.resetBtn": "Reset Page Filters",
 			"hub.aria": "Official Stills & Community Reviews",
 			"hub.title": "Official Stills & Community Reviews",
 			"hub.loadingAria": "Fetching info",
@@ -8527,7 +8794,7 @@
 			"subtitles.restorePageCodeTitle": "ページの品番に復元",
 			"subtitles.searchBtn": "字幕を検索",
 			"subtitles.searchingBtn": "検索中…",
-			"subtitles.importSrt": "SRT読込",
+			"subtitles.importSrt": "字幕読込",
 			"subtitles.searchWeb": "ウェブで検索",
 			"subtitles.noIdNotice": "品番を検出できませんでした。手動で入力してください。",
 			"subtitles.promptInputId": "検索する品番を入力してください。",
@@ -8581,6 +8848,12 @@
 			"subtitles.fontSize": "フォントサイズ",
 			"subtitles.bottomDistance": "下部余白",
 			"subtitles.maxWidth": "最大幅",
+			"subtitles.bgOpacity": "背景の不透明度",
+			"subtitles.stylePreviewSample": "字幕プレビュー · サンプルセリフ",
+			"subtitles.quickSyncAria": "現在の字幕同期微調整",
+			"subtitles.offsetBadge": "オフセット {offset}",
+			"subtitles.offsetAdjustedToast": "字幕遅延：{offset}",
+			"subtitles.autoLoadedToast": "字幕を自動読込しました：{name}",
 			"subtitles.backToSubs": "字幕一覧へ戻る",
 			"subtitles.searchResults": "検索結果",
 			"subtitles.filterSubs": "字幕を絞り込み",
@@ -8633,6 +8906,8 @@
 			"settings.showFullscreenToolbarDesc": "フルスクリーン時に操作バーとプログレスをフローティング表示",
 			"settings.autoRestoreSubtitles": "字幕の自動復元",
 			"settings.autoRestoreSubtitlesDesc": "過去に視聴した作品を開いた際、前回の字幕を自動装着",
+			"settings.autoLoadSubtitles": "字幕の自動検索と装着",
+			"settings.autoLoadSubtitlesDesc": "履歴がない場合、品番完全一致の中国語字幕を自動で検索して読み込みます",
 			"settings.stepRateParams": "倍率・ステップ設定",
 			"settings.accelerationRate": "長押し倍速レート",
 			"settings.accelerationRangeHelp": "範囲: 1.0〜16.0倍",
@@ -8758,13 +9033,26 @@
 			"settings.badgeAll": "すべて",
 			"settings.badgeChinese": "中国語字幕",
 			"settings.badgeUncensored": "無修正流出",
+			"settings.maxDurationFilter": "時間の上限",
+			"settings.maxDurationNone": "制限なし",
+			"settings.maxDuration30": "≤ 30 分（ショート）",
+			"settings.maxDuration90": "≤ 90 分",
+			"settings.maxDuration120": "≤ 120 分",
+			"settings.maxDuration180": "≤ 180 分（総集編除外）",
+			"settings.maxDuration240": "≤ 240 分",
+			"settings.maxDurationHelp": "指定時間を超える総集編や長尺動画を非表示にします",
+			"settings.hideUnknownDuration": "時間不明の動画を隠す",
+			"settings.hideUnknownDurationDesc": "時間フィルタ有効時、再生時間表記がない動画も非表示にします",
 			"settings.blacklistRules": "除外（ブラックリスト）ルール",
 			"settings.keywordsBlacklist": "タイトルキーワード除外",
-			"settings.keywordsPlaceholder": "例: VR, 熟女, アニメ, 3D（カンマまたは改行区切り）",
-			"settings.keywordsHelp": "指定したキーワードを含む動画を自動的に非表示にします",
+			"settings.keywordsPlaceholder": "例: VR, 熟女, /3D|アニメ/i（カンマまたは改行区切り）",
+			"settings.keywordsHelp": "キーワードまたは /正規表現/i に一致するタイトルを非表示にします",
 			"settings.prefixesBlacklist": "品番プレフィックス除外",
 			"settings.prefixesPlaceholder": "例: FC2, SIRO, LUXU（カンマまたは改行区切り）",
-			"settings.prefixesHelp": "指定した品番接頭辞で始まる作品を非表示にします",
+			"settings.prefixesHelp": "品番の先頭一致（/正規表現/ 対応）で他の品番を誤爆せず除外します",
+			"settings.whitelistRules": "ホワイトリスト例外ルール",
+			"settings.whitelistPlaceholder": "例: 三上悠亜, JUQ-275（カンマまたは改行区切り）",
+			"settings.whitelistHelp": "ホワイトリストに一致するタイトルや品番はブラックリストで除外されません",
 			"settings.historyCockpit": "視聴履歴と分析ダッシュボード",
 			"settings.historyCockpitDesc": "ローカル再生履歴・統計・嗜好プロファイル",
 			"settings.watchedRecordsCount": "{count} 件の記録",
@@ -8822,6 +9110,10 @@
 			"filter.tagAll": "すべて",
 			"filter.tagChinese": "中国語字幕",
 			"filter.tagUncensored": "無修正流出",
+			"filter.tagBoth": "字幕+無修正",
+			"filter.tagBothShort": "両方",
+			"filter.tagStandard": "通常版",
+			"filter.tagStandardShort": "通常",
 			"filter.tagPrefix": "バッジ: ",
 			"filter.tagAria": "バッジで絞り込み",
 			"filter.tagTitleFiltered": "バッジ絞り込み: {label}",
@@ -8832,10 +9124,13 @@
 			"filter.durationAll": "すべての時間",
 			"filter.durationAllShort": "時間: すべて",
 			"filter.durationShortPrefix": "時間",
+			"filter.durationUnder30": "< 30 分",
 			"filter.durationOver30": "> 30 分",
 			"filter.durationOver60": "> 60 分",
 			"filter.durationOver90": "> 90 分",
 			"filter.durationOver120": "> 120 分",
+			"filter.durationSingle": "30–120 分（単体）",
+			"filter.durationMax180": "≤ 180 分（総集編除外）",
 			"filter.hideWatched": "視聴済みを隠す",
 			"filter.hideWatchedShort": "既読",
 			"filter.hideWatchedAria": "視聴済み動画を非表示",
@@ -8846,6 +9141,20 @@
 			"filter.blacklistInactiveTitle": "除外ルール未設定（環境設定で登録可能）",
 			"filter.filteredCountTitle": "現在の除外件数",
 			"filter.filtered": "除外済み",
+			"filter.bypassed": "一時解除中",
+			"filter.reasonBadge": "バッジ",
+			"filter.reasonDuration": "時間",
+			"filter.reasonWatched": "視聴済",
+			"filter.reasonBlacklist": "除外",
+			"filter.reasonSearch": "検索",
+			"filter.bypassedTooltip": "フィルタを一時解除中 — クリックで再適用",
+			"filter.clickToBypass": "クリックで一時的にすべて表示",
+			"filter.quickSearchAria": "このページの動画を絞り込み",
+			"filter.quickSearchPlaceholder": "ページ内検索…",
+			"filter.clearQuickSearch": "検索をクリア",
+			"filter.allFilteredNotice": "このページの {total} 本の動画はすべてフィルタで非表示になっています",
+			"filter.revealAllBtn": "一時的にすべて表示",
+			"filter.resetBtn": "絞り込みをリセット",
 			"hub.aria": "公式スチールとコミュニティレビュー",
 			"hub.title": "公式スチールとコミュニティレビュー",
 			"hub.loadingAria": "情報を取得中",
@@ -12365,8 +12674,8 @@
     -webkit-text-fill-color: currentColor !important;
   }
 
-  input[type="text"], input[type="email"], input[type="password"],
-  input[type="search"], input[type="number"], select, textarea {
+  input[type="text"]:where(:not(.mv-ui *)), input[type="email"]:where(:not(.mv-ui *)), input[type="password"]:where(:not(.mv-ui *)),
+  input[type="search"]:where(:not(.mv-ui *)), input[type="number"]:where(:not(.mv-ui *)), select:where(:not(.mv-ui *)), textarea:where(:not(.mv-ui *)) {
     background: var(--g-panel) !important;
     color: var(--g-ink) !important;
     border: 1px solid var(--g-control-border) !important;
@@ -12374,14 +12683,14 @@
     font-family: var(--g-sans) !important;
     box-shadow: none !important;
   }
-  input::placeholder, textarea::placeholder { color: var(--g-mute) !important; opacity: 1; }
-  :is(input, select, textarea):focus-visible:not(.mv-ui *) {
+  input:where(:not(.mv-ui *))::placeholder, textarea:where(:not(.mv-ui *))::placeholder { color: var(--g-mute) !important; opacity: 1; }
+  :is(input, select, textarea):focus-visible:where(:not(.mv-ui *)) {
     outline: 2px solid var(--g-focus) !important;
     outline-offset: 2px !important;
     border-color: var(--g-focus) !important;
     box-shadow: none !important;
   }
-  input, textarea { caret-color: var(--g-link) !important; }
+  input:where(:not(.mv-ui *)), textarea:where(:not(.mv-ui *)) { caret-color: var(--g-link) !important; }
   /* Grouped fields draw their border around the label and input together. */
   .text-group {
     background: var(--g-panel) !important;
@@ -12574,7 +12883,7 @@
 
   @media (prefers-reduced-motion: no-preference) {
     nav a, footer a, .thumbnail .aspect-w-16, .thumbnail a.mv-full-title,
-    button, input, select, textarea {
+    button:where(:not(.mv-ui, .mv-ui *)), input:where(:not(.mv-ui *)), select:where(:not(.mv-ui *)), textarea:where(:not(.mv-ui *)) {
       transition: color 120ms ease, background-color 120ms ease,
         border-color 120ms ease, opacity 120ms ease !important;
     }
@@ -13123,7 +13432,18 @@
 	var filterStats = reactive({
 		total: 0,
 		filtered: 0,
-		visible: 0
+		visible: 0,
+		breakdown: {
+			badge: 0,
+			duration: 0,
+			watched: 0,
+			blacklist: 0,
+			search: 0
+		}
+	});
+	var filterSession = reactive({
+		bypassed: false,
+		quickQuery: ""
 	});
 	function parseDurationSeconds(text) {
 		if (!text) return 0;
@@ -13149,7 +13469,7 @@
 	}
 	function detectChineseSubtitle(card, code, title, anchorHref = "") {
 		if (/-chinese-subtitle\b|-ch\b/i.test(code) || /-chinese-subtitle\b|-ch\b/i.test(anchorHref)) return true;
-		if (/中文字幕|双语字幕|中字/i.test(title)) return true;
+		if (/中文字幕|双语字幕|中字|中国語字幕/i.test(title)) return true;
 		const anchors = card.querySelectorAll("a[href]");
 		for (const a of anchors) {
 			const href = a.getAttribute("href") || "";
@@ -13159,16 +13479,16 @@
 		for (const badge of badges) {
 			if (isElementHidden(badge)) continue;
 			const text = badge.textContent?.trim() || "";
-			if (/^(Chinese subtitle|Chinese subtitles|中文字幕|中文|雙語字幕|双语字幕|中字)$/i.test(text)) return true;
+			if (/^(Chinese subtitle|Chinese subtitles|中文字幕|中文|雙語字幕|双语字幕|中字|中国語字幕)$/i.test(text)) return true;
 			if (badge.classList.contains("bg-red-800") || badge.className.includes("bg-red-")) {
-				if (/chinese|中文|字幕|中字/i.test(text)) return true;
+				if (/chinese|中文|字幕|中字|中国語/i.test(text)) return true;
 			}
 		}
 		return false;
 	}
 	function detectUncensoredLeak(card, code, title, anchorHref = "") {
 		if (/-uncensored-leak(?:ed)?\b|-uncensored\b|-leak\b/i.test(code) || /-uncensored-leak(?:ed)?\b|-uncensored\b|-leak\b/i.test(anchorHref)) return true;
-		if (/无码流出|無碼流出|无码破解|無碼破解|uncensored[\s-_]?leak/i.test(title)) return true;
+		if (/无码流出|無碼流出|无码破解|無碼破解|無修正流出|無修正|モザイク破壊|uncensored[\s-_]?leak/i.test(title)) return true;
 		const anchors = card.querySelectorAll("a[href]");
 		for (const a of anchors) {
 			const href = a.getAttribute("href") || "";
@@ -13178,9 +13498,9 @@
 		for (const badge of badges) {
 			if (isElementHidden(badge)) continue;
 			const text = badge.textContent?.trim() || "";
-			if (/^(Uncensored|Uncensored leak|无码流出|無碼流出|无码破解|無碼破解|无码|無碼|流出)$/i.test(text)) return true;
+			if (/^(Uncensored|Uncensored leak|无码流出|無碼流出|无码破解|無碼破解|无码|無碼|流出|無修正流出|無修正|モザイク破壊)$/i.test(text)) return true;
 			if (badge.classList.contains("bg-blue-800") || badge.className.includes("bg-blue-")) {
-				if (/uncensored|无码|無碼|流出|破解/i.test(text)) return true;
+				if (/uncensored|无码|無碼|流出|破解|無修正|モザイク/i.test(text)) return true;
 			}
 		}
 		return false;
@@ -13263,36 +13583,120 @@
 	}
 	function effectiveBadgeFilter() {
 		const badges = availableBadgeFilters();
-		if ((settings.filterBadgeType === "chinese" || settings.filterChineseSubOnly) && badges.chinese) return "chinese";
-		if (settings.filterBadgeType === "uncensored" && badges.uncensored) return "uncensored";
+		const chosen = settings.filterBadgeType;
+		if (chosen === "both" && badges.chinese && badges.uncensored) return "both";
+		if (chosen === "standard" && (badges.chinese || badges.uncensored)) return "standard";
+		if (chosen === "uncensored" && badges.uncensored) return "uncensored";
+		if ((chosen === "chinese" || chosen === "all" && settings.filterChineseSubOnly) && badges.chinese) return "chinese";
 		return "all";
+	}
+	function splitRuleTokens(raw) {
+		const tokens = [];
+		let current = "";
+		let inRegex = false;
+		let escaped = false;
+		for (let i = 0; i < raw.length; i++) {
+			const ch = raw[i];
+			if (escaped) {
+				current += ch;
+				escaped = false;
+				continue;
+			}
+			if (ch === "\\" && inRegex) {
+				current += ch;
+				escaped = true;
+				continue;
+			}
+			if (ch === "/" && (!inRegex ? current.trim() === "" : true)) {
+				inRegex = !inRegex;
+				current += ch;
+				continue;
+			}
+			if (!inRegex && (ch === "," || ch === "，" || ch === "\n" || ch === "\r")) {
+				const trimmed = current.trim();
+				if (trimmed) tokens.push(trimmed);
+				current = "";
+				continue;
+			}
+			current += ch;
+		}
+		const tail = current.trim();
+		if (tail) tokens.push(tail);
+		return tokens;
+	}
+	function tryCompileRegex(token) {
+		const match = token.match(/^\/(.+)\/([gimsuy]*)$/);
+		if (!match) return null;
+		try {
+			const flags = (match[2] ?? "").replace(/g/g, "") || "i";
+			return new RegExp(match[1], flags);
+		} catch {
+			return null;
+		}
 	}
 	function matchesBlacklist(meta, keywordsStr, prefixesStr) {
 		if (keywordsStr) {
-			const keywords = keywordsStr.split(/[,，\n]/).map((k) => k.trim().toLowerCase()).filter(Boolean);
+			const keywords = splitRuleTokens(keywordsStr);
 			if (keywords.length > 0) {
 				const lowerTitle = meta.title.toLowerCase();
-				for (const kw of keywords) if (lowerTitle.includes(kw)) return true;
+				for (const kw of keywords) {
+					const regex = tryCompileRegex(kw);
+					if (regex) {
+						if (regex.test(meta.title)) return true;
+					} else if (lowerTitle.includes(kw.toLowerCase())) return true;
+				}
 			}
 		}
 		if (prefixesStr && meta.code) {
-			const prefixes = prefixesStr.split(/[,，\n]/).map((p) => p.trim().toUpperCase()).filter(Boolean);
+			const prefixes = splitRuleTokens(prefixesStr);
 			if (prefixes.length > 0) {
 				const upperCode = meta.code.toUpperCase();
-				for (const prefix of prefixes) if (upperCode.startsWith(prefix) || upperCode.includes(prefix)) return true;
+				for (const prefix of prefixes) {
+					const regex = tryCompileRegex(prefix);
+					if (regex) {
+						if (regex.test(upperCode)) return true;
+					} else if (upperCode.startsWith(prefix.toUpperCase())) return true;
+				}
 			}
 		}
 		return false;
 	}
-	function evaluateCard(meta) {
-		if (!settings.filterEnabled) return false;
-		const badge = effectiveBadgeFilter();
-		if (badge === "chinese" && !meta.hasChineseSub) return true;
-		if (badge === "uncensored" && !meta.hasUncensoredLeak) return true;
-		if (settings.filterMinDuration > 0 && meta.duration > 0 && meta.duration < settings.filterMinDuration) return true;
-		if (settings.filterHideWatched && meta.isWatched) return true;
-		if (settings.filterEnableBlacklist && matchesBlacklist(meta, settings.filterKeywords, settings.filterPrefixes)) return true;
+	function matchesWhitelist(meta, whitelistStr) {
+		if (!whitelistStr) return false;
+		const tokens = splitRuleTokens(whitelistStr);
+		if (!tokens.length) return false;
+		const lowerTitle = meta.title.toLowerCase();
+		const upperCode = meta.code.toUpperCase();
+		const combined = `${meta.code} ${meta.title}`;
+		for (const token of tokens) {
+			const regex = tryCompileRegex(token);
+			if (regex) {
+				if (regex.test(combined)) return true;
+			} else if (lowerTitle.includes(token.toLowerCase()) || upperCode && upperCode.startsWith(token.toUpperCase())) return true;
+		}
 		return false;
+	}
+	function evaluateCardReason(meta) {
+		if (!settings.filterEnabled) return null;
+		const query = filterSession.quickQuery.trim().toLowerCase();
+		if (query) {
+			const tokens = query.split(/\s+/).filter(Boolean);
+			const haystack = `${meta.code} ${meta.title}`.toLowerCase();
+			if (!tokens.every((token) => haystack.includes(token))) return "search";
+		}
+		const badge = effectiveBadgeFilter();
+		if (badge === "chinese" && !meta.hasChineseSub) return "badge";
+		if (badge === "uncensored" && !meta.hasUncensoredLeak) return "badge";
+		if (badge === "both" && (!meta.hasChineseSub || !meta.hasUncensoredLeak)) return "badge";
+		if (badge === "standard" && (meta.hasChineseSub || meta.hasUncensoredLeak)) return "badge";
+		if ((settings.filterMinDuration > 0 || settings.filterMaxDuration > 0) && settings.filterHideUnknownDuration && meta.duration <= 0) return "duration";
+		if (settings.filterMinDuration > 0 && meta.duration > 0 && meta.duration < settings.filterMinDuration) return "duration";
+		if (settings.filterMaxDuration > 0 && meta.duration > 0 && meta.duration > settings.filterMaxDuration) return "duration";
+		if (settings.filterHideWatched && meta.isWatched) return "watched";
+		if (settings.filterEnableBlacklist && matchesBlacklist(meta, settings.filterKeywords, settings.filterPrefixes)) {
+			if (!matchesWhitelist(meta, settings.filterWhitelist)) return "blacklist";
+		}
+		return null;
 	}
 	function removeWatchedBadge(card) {
 		const existing = card.querySelector(".mv-watched-badge");
@@ -13303,24 +13707,37 @@
 		const cards = root.querySelectorAll(source.selector);
 		let total = 0;
 		let filtered = 0;
+		const breakdown = {
+			badge: 0,
+			duration: 0,
+			watched: 0,
+			blacklist: 0,
+			search: 0
+		};
 		for (const card of cards) {
 			if (card.getAttribute("x-show")?.includes("!")) continue;
 			const meta = source.parse(card);
 			if (!meta) continue;
 			total++;
-			if (evaluateCard(meta)) {
+			const reason = evaluateCardReason(meta);
+			if (reason) {
 				filtered++;
-				meta.el.classList.add(CARD_HIDDEN_CLASS);
-			} else meta.el.classList.remove(CARD_HIDDEN_CLASS);
+				breakdown[reason]++;
+			}
+			if (reason && !filterSession.bypassed) meta.el.classList.add(CARD_HIDDEN_CLASS);
+			else meta.el.classList.remove(CARD_HIDDEN_CLASS);
 			removeWatchedBadge(card);
 		}
+		const visible = filterSession.bypassed ? total : total - filtered;
 		filterStats.total = total;
 		filterStats.filtered = filtered;
-		filterStats.visible = total - filtered;
+		filterStats.visible = visible;
+		filterStats.breakdown = breakdown;
 		return {
 			total,
 			filtered,
-			visible: total - filtered
+			visible,
+			breakdown
 		};
 	}
 	var filterDebounceTimer = null;
@@ -13337,10 +13754,15 @@
 			settings.filterBadgeType,
 			settings.filterChineseSubOnly,
 			settings.filterMinDuration,
+			settings.filterMaxDuration,
+			settings.filterHideUnknownDuration,
 			settings.filterHideWatched,
 			settings.filterEnableBlacklist,
 			settings.filterKeywords,
-			settings.filterPrefixes
+			settings.filterPrefixes,
+			settings.filterWhitelist,
+			filterSession.bypassed,
+			filterSession.quickQuery
 		], () => {
 			prepareHost();
 			refreshFilters();
@@ -13965,7 +14387,8 @@
 		enhanceVideoTitles(root);
 		syncExternalLinkHost();
 		prepareFilterHost$2();
-		applyFiltersToCards(document);
+		if (root === document) applyFiltersToCards(document);
+		else if (root instanceof Element && (root.matches(".thumbnail") || root.querySelector(".thumbnail"))) refreshFilters();
 	}
 	function onBoot$3(settings) {
 		Object.assign(settings.polish, loadPolishState());
@@ -13980,19 +14403,7 @@
 			preset: settings.themePreset,
 			accent: settings.themeAccent
 		}));
-		watch(() => [
-			settings.filterEnabled,
-			settings.filterBadgeType,
-			settings.filterChineseSubOnly,
-			settings.filterMinDuration,
-			settings.filterHideWatched,
-			settings.filterEnableBlacklist,
-			settings.filterKeywords,
-			settings.filterPrefixes
-		], () => {
-			prepareFilterHost$2();
-			refreshFilters();
-		});
+		installFilterWatcher(prepareFilterHost$2);
 	}
 	function onSettings(settings) {
 		document.documentElement.classList.toggle("mv-show-full-titles", settings.showFullTitles);
@@ -16019,7 +16430,7 @@
 		class: "mv-menu-divider",
 		role: "separator"
 	};
-	var _hoisted_5$9 = [
+	var _hoisted_5$8 = [
 		"role",
 		"aria-selected",
 		"disabled",
@@ -16238,7 +16649,7 @@
 							tabindex: "-1",
 							disabled: item.disabled,
 							onClick: ($event) => selectItem(item)
-						}, [createBaseVNode("span", null, toDisplayString(item.label), 1)], 8, _hoisted_5$9))], 64);
+						}, [createBaseVNode("span", null, toDisplayString(item.label), 1)], 8, _hoisted_5$8))], 64);
 					}), 128))])], 44, _hoisted_3$10)) : createCommentVNode("", true)]),
 					_: 3
 				})], 8, ["to"]))], 6);
@@ -16268,7 +16679,7 @@
 	var _hoisted_2$10 = { class: "mv-info-hub-header" };
 	var _hoisted_3$9 = ["aria-expanded", "aria-controls"];
 	var _hoisted_4$9 = { class: "mv-info-hub-title" };
-	var _hoisted_5$8 = { class: "mv-info-hub-meta" };
+	var _hoisted_5$7 = { class: "mv-info-hub-meta" };
 	var _hoisted_6$7 = ["aria-label"];
 	var _hoisted_7$7 = {
 		key: 0,
@@ -16320,20 +16731,20 @@
 		class: "mv-review-score"
 	};
 	var _hoisted_23$4 = { key: 1 };
-	var _hoisted_24$3 = { class: "mv-review-text" };
-	var _hoisted_25$3 = {
+	var _hoisted_24$4 = { class: "mv-review-text" };
+	var _hoisted_25$4 = {
 		key: 0,
 		class: "mv-hub-load-more-wrap"
 	};
-	var _hoisted_26$3 = {
+	var _hoisted_26$4 = {
 		key: 1,
 		class: "mv-hub-no-more"
 	};
-	var _hoisted_27$3 = {
+	var _hoisted_27$4 = {
 		key: 1,
 		class: "mv-hub-empty"
 	};
-	var _hoisted_28$3 = {
+	var _hoisted_28$4 = {
 		key: 2,
 		class: "mv-hub-loading-state"
 	};
@@ -16396,7 +16807,11 @@
 	var _hoisted_53$3 = { class: "mv-list-movies-grid" };
 	var _hoisted_54$3 = ["href", "title"];
 	var _hoisted_55$3 = { class: "mv-list-movie-cover" };
-	var _hoisted_56$3 = ["src", "alt"];
+	var _hoisted_56$3 = [
+		"src",
+		"alt",
+		"onError"
+	];
 	var _hoisted_57$3 = {
 		key: 1,
 		class: "mv-list-movie-no-cover"
@@ -16497,10 +16912,12 @@
 			}
 			const listMoviesCache = reactive({});
 			const expandedListId = ref(null);
+			const failedListCovers = reactive({});
 			watch(() => playbackState.videoId, () => {
 				releaseStillBlobs();
 				closeLightbox();
 				expandedListId.value = null;
+				for (const key of Object.keys(failedListCovers)) delete failedListCovers[key];
 			});
 			async function toggleListExpand(listId) {
 				if (expandedListId.value === listId) {
@@ -16707,7 +17124,7 @@
 						"aria-expanded": isOpen.value,
 						"aria-controls": isOpen.value ? "mv-info-hub-body" : void 0,
 						onClick: toggleOpen
-					}, [createBaseVNode("span", _hoisted_4$9, [_cache[5] || (_cache[5] = createBaseVNode("svg", {
+					}, [createBaseVNode("span", _hoisted_4$9, [_cache[4] || (_cache[4] = createBaseVNode("svg", {
 						class: "mv-line-icon",
 						viewBox: "0 0 24 24",
 						"aria-hidden": "true"
@@ -16725,7 +17142,7 @@
 							r: "1.5"
 						}),
 						createBaseVNode("polyline", { points: "21 15 16 10 5 21" })
-					], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("hub.title")), 1)]), createBaseVNode("span", _hoisted_5$8, [
+					], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("hub.title")), 1)]), createBaseVNode("span", _hoisted_5$7, [
 						unref(hubLoading) ? (openBlock(), createElementBlock("span", {
 							key: 0,
 							class: "mv-spinner",
@@ -16831,13 +17248,13 @@
 									alt: unref(t)("hub.stillAlt", { index: idx + 1 }),
 									onError: ($event) => handleStillError(imgUrl)
 								}, null, 40, _hoisted_15$4)], 8, _hoisted_14$4)]);
-							}), 128))])) : !unref(hubLoading) ? (openBlock(), createElementBlock("p", _hoisted_16$4, toDisplayString(unref(t)("hub.noStills")), 1)) : (openBlock(), createElementBlock("div", _hoisted_17$4, [_cache[6] || (_cache[6] = createBaseVNode("span", { class: "mv-spinner" }, null, -1)), createBaseVNode("span", null, toDisplayString(unref(t)("hub.loadingStills")), 1)]))], 512), [[vShow, activeTab.value === "stills"]]),
+							}), 128))])) : !unref(hubLoading) ? (openBlock(), createElementBlock("p", _hoisted_16$4, toDisplayString(unref(t)("hub.noStills")), 1)) : (openBlock(), createElementBlock("div", _hoisted_17$4, [_cache[5] || (_cache[5] = createBaseVNode("span", { class: "mv-spinner" }, null, -1)), createBaseVNode("span", null, toDisplayString(unref(t)("hub.loadingStills")), 1)]))], 512), [[vShow, activeTab.value === "stills"]]),
 							withDirectives(createBaseVNode("div", _hoisted_18$4, [reviews.value.length ? (openBlock(), createElementBlock("div", _hoisted_19$4, [(openBlock(true), createElementBlock(Fragment, null, renderList(reviews.value, (rev, rIdx) => {
 								return openBlock(), createElementBlock("article", {
 									key: rIdx,
 									class: "mv-review-card"
-								}, [createBaseVNode("header", _hoisted_20$4, [createBaseVNode("strong", null, toDisplayString(rev.user), 1), createBaseVNode("div", _hoisted_21$4, [rev.score ? (openBlock(), createElementBlock("span", _hoisted_22$4, "★ " + toDisplayString(rev.score), 1)) : createCommentVNode("", true), rev.date ? (openBlock(), createElementBlock("time", _hoisted_23$4, toDisplayString(rev.date), 1)) : createCommentVNode("", true)])]), createBaseVNode("p", _hoisted_24$3, toDisplayString(rev.content), 1)]);
-							}), 128)), unref(reviewsHasMore) || unref(reviewsLoadingMore) ? (openBlock(), createElementBlock("div", _hoisted_25$3, [createVNode(unref(MvButton_default), {
+								}, [createBaseVNode("header", _hoisted_20$4, [createBaseVNode("strong", null, toDisplayString(rev.user), 1), createBaseVNode("div", _hoisted_21$4, [rev.score ? (openBlock(), createElementBlock("span", _hoisted_22$4, "★ " + toDisplayString(rev.score), 1)) : createCommentVNode("", true), rev.date ? (openBlock(), createElementBlock("time", _hoisted_23$4, toDisplayString(rev.date), 1)) : createCommentVNode("", true)])]), createBaseVNode("p", _hoisted_24$4, toDisplayString(rev.content), 1)]);
+							}), 128)), unref(reviewsHasMore) || unref(reviewsLoadingMore) ? (openBlock(), createElementBlock("div", _hoisted_25$4, [createVNode(unref(MvButton_default), {
 								variant: "secondary",
 								size: "sm",
 								class: "mv-hub-load-more-btn",
@@ -16851,12 +17268,12 @@
 								"disabled",
 								"loading",
 								"onClick"
-							])])) : reviews.value.length >= 20 ? (openBlock(), createElementBlock("div", _hoisted_26$3, [createBaseVNode("span", null, toDisplayString(unref(t)("hub.allReviewsLoaded", { count: reviews.value.length })), 1)])) : createCommentVNode("", true)])) : !unref(hubLoading) ? (openBlock(), createElementBlock("p", _hoisted_27$3, toDisplayString(unref(t)("hub.noReviews")), 1)) : (openBlock(), createElementBlock("div", _hoisted_28$3, [_cache[7] || (_cache[7] = createBaseVNode("span", { class: "mv-spinner" }, null, -1)), createBaseVNode("span", null, toDisplayString(unref(t)("hub.loadingReviews")), 1)]))], 512), [[vShow, activeTab.value === "reviews"]]),
+							])])) : reviews.value.length >= 20 ? (openBlock(), createElementBlock("div", _hoisted_26$4, [createBaseVNode("span", null, toDisplayString(unref(t)("hub.allReviewsLoaded", { count: reviews.value.length })), 1)])) : createCommentVNode("", true)])) : !unref(hubLoading) ? (openBlock(), createElementBlock("p", _hoisted_27$4, toDisplayString(unref(t)("hub.noReviews")), 1)) : (openBlock(), createElementBlock("div", _hoisted_28$4, [_cache[6] || (_cache[6] = createBaseVNode("span", { class: "mv-spinner" }, null, -1)), createBaseVNode("span", null, toDisplayString(unref(t)("hub.loadingReviews")), 1)]))], 512), [[vShow, activeTab.value === "reviews"]]),
 							withDirectives(createBaseVNode("div", _hoisted_29$3, [relatedLists.value.length ? (openBlock(), createElementBlock("div", _hoisted_30$3, [(openBlock(true), createElementBlock(Fragment, null, renderList(relatedLists.value, (item) => {
 								return openBlock(), createElementBlock("article", {
 									key: item.id,
 									class: normalizeClass(["mv-list-card", { "is-expanded": expandedListId.value === item.id }])
-								}, [createBaseVNode("header", _hoisted_31$3, [createBaseVNode("div", _hoisted_32$3, [_cache[8] || (_cache[8] = createBaseVNode("span", {
+								}, [createBaseVNode("header", _hoisted_31$3, [createBaseVNode("div", _hoisted_32$3, [_cache[7] || (_cache[7] = createBaseVNode("span", {
 									class: "mv-list-icon",
 									"aria-hidden": "true"
 								}, [createBaseVNode("svg", {
@@ -16873,12 +17290,12 @@
 									title: item.name
 								}, toDisplayString(item.name), 9, _hoisted_33$3)]), createBaseVNode("div", _hoisted_34$3, [
 									createBaseVNode("span", _hoisted_35$3, toDisplayString(unref(t)("hub.moviesCount", { count: item.movieCount })), 1),
-									item.collectionsCount ? (openBlock(), createElementBlock("span", _hoisted_36$3, [_cache[9] || (_cache[9] = createBaseVNode("svg", {
+									item.collectionsCount ? (openBlock(), createElementBlock("span", _hoisted_36$3, [_cache[8] || (_cache[8] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
 									}, [createBaseVNode("path", { d: "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" })], -1)), createTextVNode(" " + toDisplayString(formatCount(item.collectionsCount)), 1)])) : createCommentVNode("", true),
-									item.viewsCount ? (openBlock(), createElementBlock("span", _hoisted_37$3, [_cache[10] || (_cache[10] = createBaseVNode("svg", {
+									item.viewsCount ? (openBlock(), createElementBlock("span", _hoisted_37$3, [_cache[9] || (_cache[9] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
@@ -16904,7 +17321,7 @@
 										title: unref(t)("hub.viewInJavDb"),
 										onClick: _cache[3] || (_cache[3] = withModifiers(() => {}, ["stop"]))
 									}, toDisplayString(unref(t)("hub.originalSite")), 9, _hoisted_39$3)
-								])]), expandedListId.value === item.id ? (openBlock(), createElementBlock("div", _hoisted_40$3, [listMoviesCache[item.id]?.loading ? (openBlock(), createElementBlock("div", _hoisted_41$3, [_cache[11] || (_cache[11] = createBaseVNode("span", { class: "mv-spinner" }, null, -1)), createBaseVNode("span", null, toDisplayString(unref(t)("hub.loadingListMovies")), 1)])) : listMoviesCache[item.id]?.error === "cloudflare" ? (openBlock(), createElementBlock("div", _hoisted_42$3, [createBaseVNode("div", _hoisted_43$3, [_cache[12] || (_cache[12] = createBaseVNode("span", {
+								])]), expandedListId.value === item.id ? (openBlock(), createElementBlock("div", _hoisted_40$3, [listMoviesCache[item.id]?.loading ? (openBlock(), createElementBlock("div", _hoisted_41$3, [_cache[10] || (_cache[10] = createBaseVNode("span", { class: "mv-spinner" }, null, -1)), createBaseVNode("span", null, toDisplayString(unref(t)("hub.loadingListMovies")), 1)])) : listMoviesCache[item.id]?.error === "cloudflare" ? (openBlock(), createElementBlock("div", _hoisted_42$3, [createBaseVNode("div", _hoisted_43$3, [_cache[11] || (_cache[11] = createBaseVNode("span", {
 									class: "mv-list-fallback-icon",
 									"aria-hidden": "true"
 								}, [createBaseVNode("svg", {
@@ -16937,13 +17354,13 @@
 											code: m.number,
 											title: m.title ? " - " + m.title : ""
 										})
-									}, [createBaseVNode("div", _hoisted_55$3, [m.cover ? (openBlock(), createElementBlock("img", {
+									}, [createBaseVNode("div", _hoisted_55$3, [m.cover && !failedListCovers[m.cover] ? (openBlock(), createElementBlock("img", {
 										key: 0,
 										src: m.cover,
 										loading: "lazy",
 										referrerpolicy: "no-referrer",
 										alt: m.number,
-										onError: _cache[4] || (_cache[4] = ($event) => $event.target.style.display = "none")
+										onError: ($event) => failedListCovers[m.cover] = true
 									}, null, 40, _hoisted_56$3)) : (openBlock(), createElementBlock("div", _hoisted_57$3, toDisplayString(m.number), 1)), m.score ? (openBlock(), createElementBlock("span", _hoisted_58$3, "★ " + toDisplayString(m.score.toFixed(1)), 1)) : createCommentVNode("", true)]), createBaseVNode("div", _hoisted_59$3, [createBaseVNode("strong", _hoisted_60$3, toDisplayString(m.number), 1), m.title ? (openBlock(), createElementBlock("span", _hoisted_61$3, toDisplayString(m.title), 1)) : createCommentVNode("", true)])], 8, _hoisted_54$3);
 								}), 128))]), createBaseVNode("footer", _hoisted_62$3, [createBaseVNode("span", null, toDisplayString(unref(t)("hub.shownFirstMovies", { count: listMoviesCache[item.id].movies.length })), 1), createBaseVNode("a", {
 									href: item.shareUrl,
@@ -16965,7 +17382,7 @@
 								"disabled",
 								"loading",
 								"onClick"
-							])])) : relatedLists.value.length >= 20 ? (openBlock(), createElementBlock("div", _hoisted_65$3, [createBaseVNode("span", null, toDisplayString(unref(t)("hub.allListsLoaded", { count: relatedLists.value.length })), 1)])) : createCommentVNode("", true)])) : !unref(hubLoading) ? (openBlock(), createElementBlock("p", _hoisted_66$3, toDisplayString(unref(t)("hub.noLists")), 1)) : (openBlock(), createElementBlock("div", _hoisted_67$3, [_cache[13] || (_cache[13] = createBaseVNode("span", { class: "mv-spinner" }, null, -1)), createBaseVNode("span", null, toDisplayString(unref(t)("hub.loadingLists")), 1)]))], 512), [[vShow, activeTab.value === "lists"]])
+							])])) : relatedLists.value.length >= 20 ? (openBlock(), createElementBlock("div", _hoisted_65$3, [createBaseVNode("span", null, toDisplayString(unref(t)("hub.allListsLoaded", { count: relatedLists.value.length })), 1)])) : createCommentVNode("", true)])) : !unref(hubLoading) ? (openBlock(), createElementBlock("p", _hoisted_66$3, toDisplayString(unref(t)("hub.noLists")), 1)) : (openBlock(), createElementBlock("div", _hoisted_67$3, [_cache[12] || (_cache[12] = createBaseVNode("span", { class: "mv-spinner" }, null, -1)), createBaseVNode("span", null, toDisplayString(unref(t)("hub.loadingLists")), 1)]))], 512), [[vShow, activeTab.value === "lists"]])
 						])) : createCommentVNode("", true)]),
 						_: 1
 					}),
@@ -16990,7 +17407,7 @@
 								"aria-label": unref(t)("hub.lightboxCloseAria"),
 								title: unref(t)("hub.lightboxCloseTitle"),
 								onClick: withModifiers(closeLightbox, ["stop"])
-							}, [..._cache[14] || (_cache[14] = [createBaseVNode("svg", {
+							}, [..._cache[13] || (_cache[13] = [createBaseVNode("svg", {
 								class: "mv-line-icon",
 								viewBox: "0 0 24 24",
 								"aria-hidden": "true"
@@ -17001,7 +17418,7 @@
 								"aria-label": unref(t)("hub.lightboxPrevAria"),
 								title: unref(t)("hub.lightboxPrevTitle"),
 								onClick: withModifiers(prevLightbox, ["stop"])
-							}, [..._cache[15] || (_cache[15] = [createBaseVNode("svg", {
+							}, [..._cache[14] || (_cache[14] = [createBaseVNode("svg", {
 								class: "mv-line-icon",
 								viewBox: "0 0 24 24",
 								"aria-hidden": "true"
@@ -17020,7 +17437,7 @@
 								"aria-label": unref(t)("hub.lightboxNextAria"),
 								title: unref(t)("hub.lightboxNextTitle"),
 								onClick: withModifiers(nextLightbox, ["stop"])
-							}, [..._cache[16] || (_cache[16] = [createBaseVNode("svg", {
+							}, [..._cache[15] || (_cache[15] = [createBaseVNode("svg", {
 								class: "mv-line-icon",
 								viewBox: "0 0 24 24",
 								"aria-hidden": "true"
@@ -17036,7 +17453,7 @@
 	var _hoisted_2$9 = { class: "mv-filter-row" };
 	var _hoisted_3$8 = ["title", "aria-label"];
 	var _hoisted_4$8 = { class: "mv-filter-label" };
-	var _hoisted_5$7 = { class: "mv-filter-text-full" };
+	var _hoisted_5$6 = { class: "mv-filter-text-full" };
 	var _hoisted_6$6 = { class: "mv-filter-text-short" };
 	var _hoisted_7$6 = { class: "mv-filter-text-full" };
 	var _hoisted_8$5 = { class: "mv-filter-text-short" };
@@ -17060,9 +17477,18 @@
 		"aria-label"
 	];
 	var _hoisted_20$3 = { class: "mv-filter-label" };
-	var _hoisted_21$3 = ["title"];
-	var _hoisted_22$3 = { class: "mv-filter-stat-num" };
-	var _hoisted_23$3 = { class: "mv-filter-stat-label" };
+	var _hoisted_21$3 = ["aria-label"];
+	var _hoisted_22$3 = ["placeholder"];
+	var _hoisted_23$3 = ["aria-label"];
+	var _hoisted_24$3 = ["aria-pressed", "title"];
+	var _hoisted_25$3 = { class: "mv-filter-stat-num" };
+	var _hoisted_26$3 = { class: "mv-filter-stat-label" };
+	var _hoisted_27$3 = {
+		key: 0,
+		class: "mv-filter-empty-banner",
+		role: "status"
+	};
+	var _hoisted_28$3 = { class: "mv-filter-empty-actions" };
 	var FilterBar_default = defineComponent({
 		__name: "FilterBar",
 		setup(__props) {
@@ -17083,6 +17509,16 @@
 					value: "uncensored",
 					label: t("filter.tagUncensored"),
 					short: t("filter.tagUncensored")
+				}] : [],
+				...badgeSupport.chinese && badgeSupport.uncensored ? [{
+					value: "both",
+					label: t("filter.tagBoth"),
+					short: t("filter.tagBothShort")
+				}] : [],
+				...hasBadgeFilter ? [{
+					value: "standard",
+					label: t("filter.tagStandard"),
+					short: t("filter.tagStandardShort")
 				}] : []
 			]);
 			const activeBadge = computed(() => effectiveBadgeFilter());
@@ -17092,43 +17528,79 @@
 			});
 			const durationOptions = computed(() => [
 				{
-					value: 0,
+					value: "0",
 					label: t("filter.durationAll"),
 					short: t("filter.durationAllShort"),
 					mobile: t("filter.tagAll")
 				},
 				{
-					value: 1800,
+					value: "short",
+					label: t("filter.durationUnder30"),
+					short: "< 30m",
+					mobile: "< 30m"
+				},
+				{
+					value: "1800",
 					label: t("filter.durationOver30"),
 					short: "> 30m",
 					mobile: "> 30m"
 				},
 				{
-					value: 3600,
+					value: "3600",
 					label: t("filter.durationOver60"),
 					short: "> 60m",
 					mobile: "> 60m"
 				},
 				{
-					value: 5400,
+					value: "5400",
 					label: t("filter.durationOver90"),
 					short: "> 90m",
 					mobile: "> 90m"
 				},
 				{
-					value: 7200,
+					value: "7200",
 					label: t("filter.durationOver120"),
 					short: "> 120m",
 					mobile: "> 120m"
+				},
+				{
+					value: "range:1800-7200",
+					label: t("filter.durationSingle"),
+					short: "30–120m",
+					mobile: "30–120m"
+				},
+				{
+					value: "max:10800",
+					label: t("filter.durationMax180"),
+					short: "≤ 180m",
+					mobile: "≤ 180m"
 				}
 			]);
+			const activeDurationKey = computed(() => {
+				const min = settings.filterMinDuration;
+				const max = settings.filterMaxDuration;
+				if (min === 0 && max === 0) return "0";
+				if (min === 0 && max === 1800) return "short";
+				if (min === 1800 && max === 7200) return "range:1800-7200";
+				if (min === 0 && max === 10800) return "max:10800";
+				if (max === 0 && [
+					1800,
+					3600,
+					5400,
+					7200
+				].includes(min)) return String(min);
+				if (min > 0 && max > 0) return `${Math.round(min / 60)}–${Math.round(max / 60)}m`;
+				if (max > 0) return `≤ ${Math.round(max / 60)}m`;
+				return `> ${Math.round(min / 60)}m`;
+			});
+			const hasDurationFilter = computed(() => settings.filterMinDuration > 0 || settings.filterMaxDuration > 0 || settings.filterHideUnknownDuration);
 			const currentDurationLabel = computed(() => {
-				const opt = durationOptions.value.find((o) => o.value === settings.filterMinDuration);
-				return opt ? opt.short : t("filter.durationShortPrefix");
+				const opt = durationOptions.value.find((o) => o.value === activeDurationKey.value);
+				return opt ? opt.short : activeDurationKey.value;
 			});
 			const currentDurationShortLabel = computed(() => {
-				const opt = durationOptions.value.find((o) => o.value === settings.filterMinDuration);
-				return opt ? opt.mobile : t("filter.tagAll");
+				const opt = durationOptions.value.find((o) => o.value === activeDurationKey.value);
+				return opt ? opt.mobile : activeDurationKey.value;
 			});
 			const hasBlacklistRules = computed(() => {
 				return Boolean(settings.filterKeywords.trim() || settings.filterPrefixes.trim());
@@ -17136,35 +17608,74 @@
 			const isPlayerActive = computed(() => {
 				return Boolean(playbackState.video && playbackState.video.isConnected);
 			});
+			const filteredStatTooltip = computed(() => {
+				const b = filterStats.breakdown;
+				const parts = [];
+				if (b.badge) parts.push(`${t("filter.reasonBadge")} ${b.badge}`);
+				if (b.duration) parts.push(`${t("filter.reasonDuration")} ${b.duration}`);
+				if (b.watched) parts.push(`${t("filter.reasonWatched")} ${b.watched}`);
+				if (b.blacklist) parts.push(`${t("filter.reasonBlacklist")} ${b.blacklist}`);
+				if (b.search) parts.push(`${t("filter.reasonSearch")} ${b.search}`);
+				const detail = parts.length ? `（${parts.join(" · ")}）` : "";
+				return filterSession.bypassed ? `${t("filter.bypassedTooltip")}${detail}` : `${t("filter.filteredCountTitle")}${detail} — ${t("filter.clickToBypass")}`;
+			});
 			function toggleFilterEnabled() {
 				settings.filterEnabled = !settings.filterEnabled;
 				persist();
 				refreshFilters();
 			}
-			function onBadgeSelect(item) {
-				const value = item.value || "all";
+			function toggleBypass() {
+				filterSession.bypassed = !filterSession.bypassed;
+				refreshFilters();
+			}
+			function resetQuickFilters() {
+				filterSession.quickQuery = "";
+				filterSession.bypassed = false;
+				settings.filterBadgeType = "all";
+				settings.filterChineseSubOnly = false;
+				settings.filterMinDuration = 0;
+				settings.filterMaxDuration = 0;
+				settings.filterHideWatched = false;
+				persist();
+				refreshFilters();
+			}
+			function applyBadgeValue(raw) {
+				const value = raw || "all";
 				settings.filterBadgeType = value;
 				settings.filterChineseSubOnly = value === "chinese";
 				persist();
 				refreshFilters();
 			}
+			function onBadgeSelect(item) {
+				applyBadgeValue(String(item.value || "all"));
+			}
 			function setBadgeType(event) {
-				const value = event.target.value || "all";
-				settings.filterBadgeType = value;
-				settings.filterChineseSubOnly = value === "chinese";
+				const target = event.target;
+				applyBadgeValue(target.value);
+			}
+			function applyDurationValue(raw) {
+				if (raw === "short") {
+					settings.filterMinDuration = 0;
+					settings.filterMaxDuration = 1800;
+				} else if (raw === "range:1800-7200") {
+					settings.filterMinDuration = 1800;
+					settings.filterMaxDuration = 7200;
+				} else if (raw.startsWith("max:")) {
+					settings.filterMinDuration = 0;
+					settings.filterMaxDuration = Number(raw.slice(4)) || 0;
+				} else {
+					settings.filterMinDuration = Number(raw) || 0;
+					settings.filterMaxDuration = 0;
+				}
 				persist();
 				refreshFilters();
 			}
 			function setMinDuration(event) {
 				const target = event.target;
-				settings.filterMinDuration = Number(target.value) || 0;
-				persist();
-				refreshFilters();
+				applyDurationValue(target.value);
 			}
 			function onDurationSelect(item) {
-				settings.filterMinDuration = Number(item.value ?? 0);
-				persist();
-				refreshFilters();
+				applyDurationValue(String(item.value ?? "0"));
 			}
 			function toggleHideWatched() {
 				settings.filterHideWatched = !settings.filterHideWatched;
@@ -17192,11 +17703,11 @@
 						title: unref(settings).filterEnabled ? unref(t)("filter.masterTitleOn") : unref(t)("filter.masterTitleOff"),
 						"aria-label": unref(t)("filter.masterAria"),
 						onClick: toggleFilterEnabled
-					}, [_cache[0] || (_cache[0] = createBaseVNode("svg", {
+					}, [_cache[2] || (_cache[2] = createBaseVNode("svg", {
 						viewBox: "0 0 24 24",
 						class: "mv-filter-svg",
 						"aria-hidden": "true"
-					}, [createBaseVNode("path", { d: "M13 2 4 14h7l-2 8 11-12h-7l2-8z" })], -1)), createBaseVNode("span", _hoisted_4$8, [createBaseVNode("span", _hoisted_5$7, toDisplayString(unref(settings).filterEnabled ? unref(t)("filter.filterOnFull") : unref(t)("filter.filterOffFull")), 1), createBaseVNode("span", _hoisted_6$6, toDisplayString(unref(settings).filterEnabled ? unref(t)("filter.filterOnShort") : unref(t)("filter.filterOffShort")), 1)])], 10, _hoisted_3$8),
+					}, [createBaseVNode("path", { d: "M13 2 4 14h7l-2 8 11-12h-7l2-8z" })], -1)), createBaseVNode("span", _hoisted_4$8, [createBaseVNode("span", _hoisted_5$6, toDisplayString(unref(settings).filterEnabled ? unref(t)("filter.filterOnFull") : unref(t)("filter.filterOffFull")), 1), createBaseVNode("span", _hoisted_6$6, toDisplayString(unref(settings).filterEnabled ? unref(t)("filter.filterOnShort") : unref(t)("filter.filterOffShort")), 1)])], 10, _hoisted_3$8),
 					unref(hasBadgeFilter) ? (openBlock(), createBlock(unref(MvDropdown_default), {
 						key: 0,
 						"model-value": activeBadge.value,
@@ -17210,7 +17721,7 @@
 						class: "mv-filter-dropdown mv-filter-badge-dropdown",
 						onSelect: onBadgeSelect
 					}, {
-						prefix: withCtx(() => [..._cache[1] || (_cache[1] = [createBaseVNode("svg", {
+						prefix: withCtx(() => [..._cache[3] || (_cache[3] = [createBaseVNode("svg", {
 							viewBox: "0 0 24 24",
 							class: "mv-filter-svg mv-line-icon",
 							"aria-hidden": "true"
@@ -17245,18 +17756,18 @@
 						}, toDisplayString(opt.label), 9, _hoisted_10$4);
 					}), 128))], 40, _hoisted_9$5)) : createCommentVNode("", true),
 					createVNode(unref(MvDropdown_default), {
-						"model-value": unref(settings).filterMinDuration,
+						"model-value": activeDurationKey.value,
 						options: durationOptions.value,
 						"trigger-label": currentDurationLabel.value,
-						"trigger-title": unref(settings).filterMinDuration > 0 ? unref(t)("filter.durationTitleFiltered", { label: currentDurationLabel.value }) : unref(t)("filter.durationTitleDefault"),
+						"trigger-title": hasDurationFilter.value ? unref(t)("filter.durationTitleFiltered", { label: currentDurationLabel.value }) : unref(t)("filter.durationTitleDefault"),
 						"aria-label": unref(t)("filter.durationAria"),
 						disabled: !unref(settings).filterEnabled,
-						active: unref(settings).filterEnabled && unref(settings).filterMinDuration > 0,
+						active: unref(settings).filterEnabled && hasDurationFilter.value,
 						size: "sm",
 						class: "mv-filter-dropdown mv-filter-duration-dropdown",
 						onSelect: onDurationSelect
 					}, {
-						prefix: withCtx(() => [..._cache[2] || (_cache[2] = [createBaseVNode("svg", {
+						prefix: withCtx(() => [..._cache[4] || (_cache[4] = [createBaseVNode("svg", {
 							viewBox: "0 0 24 24",
 							class: "mv-filter-svg mv-line-icon",
 							"aria-hidden": "true"
@@ -17277,7 +17788,7 @@
 						"active"
 					]),
 					createBaseVNode("select", {
-						value: unref(settings).filterMinDuration,
+						value: activeDurationKey.value,
 						class: "mv-filter-select",
 						style: { "display": "none" },
 						"aria-hidden": "true",
@@ -17296,7 +17807,7 @@
 						title: unref(t)("filter.hideWatchedTitle"),
 						"aria-label": unref(t)("filter.hideWatchedAria"),
 						onClick: toggleHideWatched
-					}, [_cache[3] || (_cache[3] = createBaseVNode("svg", {
+					}, [_cache[5] || (_cache[5] = createBaseVNode("svg", {
 						viewBox: "0 0 24 24",
 						class: "mv-filter-svg",
 						"aria-hidden": "true"
@@ -17312,7 +17823,7 @@
 						title: hasBlacklistRules.value ? unref(t)("filter.blacklistActiveTitle") : unref(t)("filter.blacklistInactiveTitle"),
 						"aria-label": unref(t)("filter.blacklistAria"),
 						onClick: toggleBlacklist
-					}, [_cache[4] || (_cache[4] = createBaseVNode("svg", {
+					}, [_cache[6] || (_cache[6] = createBaseVNode("svg", {
 						viewBox: "0 0 24 24",
 						class: "mv-filter-svg",
 						"aria-hidden": "true"
@@ -17321,20 +17832,58 @@
 						cy: "12",
 						r: "9"
 					}), createBaseVNode("path", { d: "m5 5 14 14" })], -1)), createBaseVNode("span", _hoisted_20$3, toDisplayString(unref(t)("filter.blacklist")), 1)], 10, _hoisted_19$3),
-					unref(settings).filterEnabled && unref(filterStats).filtered > 0 ? (openBlock(), createElementBlock("span", {
-						key: 2,
-						class: "mv-filter-chip mv-filter-stat-chip",
-						title: unref(t)("filter.filteredCountTitle")
+					createBaseVNode("label", {
+						class: "mv-filter-search-wrap",
+						"aria-label": unref(t)("filter.quickSearchAria")
 					}, [
-						_cache[5] || (_cache[5] = createBaseVNode("svg", {
+						_cache[7] || (_cache[7] = createBaseVNode("svg", {
+							viewBox: "0 0 24 24",
+							class: "mv-filter-svg mv-filter-search-icon",
+							"aria-hidden": "true"
+						}, [createBaseVNode("circle", {
+							cx: "11",
+							cy: "11",
+							r: "7"
+						}), createBaseVNode("path", { d: "m20 20-3.5-3.5" })], -1)),
+						withDirectives(createBaseVNode("input", {
+							"onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => unref(filterSession).quickQuery = $event),
+							type: "search",
+							class: "mv-filter-search-input",
+							placeholder: unref(t)("filter.quickSearchPlaceholder")
+						}, null, 8, _hoisted_22$3), [[vModelText, unref(filterSession).quickQuery]]),
+						unref(filterSession).quickQuery ? (openBlock(), createElementBlock("button", {
+							key: 0,
+							type: "button",
+							class: "mv-filter-search-clear",
+							"aria-label": unref(t)("filter.clearQuickSearch"),
+							onClick: _cache[1] || (_cache[1] = ($event) => unref(filterSession).quickQuery = "")
+						}, "×", 8, _hoisted_23$3)) : createCommentVNode("", true)
+					], 8, _hoisted_21$3),
+					unref(settings).filterEnabled && unref(filterStats).filtered > 0 ? (openBlock(), createElementBlock("button", {
+						key: 2,
+						type: "button",
+						class: normalizeClass(["mv-filter-chip mv-filter-stat-chip", { "is-bypassed": unref(filterSession).bypassed }]),
+						"aria-pressed": unref(filterSession).bypassed,
+						title: filteredStatTooltip.value,
+						onClick: toggleBypass
+					}, [
+						_cache[8] || (_cache[8] = createBaseVNode("svg", {
 							viewBox: "0 0 24 24",
 							class: "mv-filter-svg mv-filter-stat-icon",
 							"aria-hidden": "true"
 						}, [createBaseVNode("path", { d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" })], -1)),
-						createBaseVNode("span", _hoisted_22$3, toDisplayString(unref(filterStats).filtered), 1),
-						createBaseVNode("span", _hoisted_23$3, toDisplayString(unref(t)("filter.filtered")), 1)
-					], 8, _hoisted_21$3)) : createCommentVNode("", true)
-				])], 8, _hoisted_1$9)) : createCommentVNode("", true);
+						createBaseVNode("span", _hoisted_25$3, toDisplayString(unref(filterStats).filtered), 1),
+						createBaseVNode("span", _hoisted_26$3, toDisplayString(unref(filterSession).bypassed ? unref(t)("filter.bypassed") : unref(t)("filter.filtered")), 1)
+					], 10, _hoisted_24$3)) : createCommentVNode("", true)
+				]), !unref(filterSession).bypassed && unref(filterStats).total > 0 && unref(filterStats).visible === 0 ? (openBlock(), createElementBlock("div", _hoisted_27$3, [createBaseVNode("span", null, toDisplayString(unref(t)("filter.allFilteredNotice", { total: unref(filterStats).total })), 1), createBaseVNode("div", _hoisted_28$3, [createBaseVNode("button", {
+					type: "button",
+					class: "mv-filter-chip",
+					onClick: toggleBypass
+				}, toDisplayString(unref(t)("filter.revealAllBtn")), 1), createBaseVNode("button", {
+					type: "button",
+					class: "mv-filter-chip",
+					onClick: resetQuickFilters
+				}, toDisplayString(unref(t)("filter.resetBtn")), 1)])])) : createCommentVNode("", true)], 8, _hoisted_1$9)) : createCommentVNode("", true);
 			};
 		}
 	});
@@ -17541,7 +18090,7 @@
 		for: "mv-login-account"
 	};
 	var _hoisted_4$6 = ["disabled", "aria-invalid"];
-	var _hoisted_5$6 = {
+	var _hoisted_5$5 = {
 		class: "mv-field",
 		for: "mv-login-password"
 	};
@@ -17603,7 +18152,7 @@
 						"aria-invalid": draft.enabled && !draft.account.trim(),
 						"aria-describedby": "mv-login-help"
 					}, null, 8, _hoisted_4$6), [[vModelText, draft.account]])]),
-					createBaseVNode("label", _hoisted_5$6, [createBaseVNode("span", null, toDisplayString(unref(t)("login.password")), 1), withDirectives(createBaseVNode("input", {
+					createBaseVNode("label", _hoisted_5$5, [createBaseVNode("span", null, toDisplayString(unref(t)("login.password")), 1), withDirectives(createBaseVNode("input", {
 						id: "mv-login-password",
 						"onUpdate:modelValue": _cache[2] || (_cache[2] = ($event) => draft.password = $event),
 						type: "password",
@@ -18501,7 +19050,7 @@
 		key: 0,
 		class: "mv-quick-list-picker"
 	};
-	var _hoisted_5$5 = [
+	var _hoisted_5$4 = [
 		"aria-expanded",
 		"aria-label",
 		"title"
@@ -18819,7 +19368,7 @@
 								"aria-label": unref(t)("library.chooseList"),
 								title: unref(t)("library.chooseList"),
 								onClick: _cache[2] || (_cache[2] = withModifiers(($event) => openLists.value = !openLists.value, ["prevent", "stop"]))
-							}, [createBaseVNode("span", null, toDisplayString(selectedList.value?.name), 1), createVNode(MvIcon_default, { name: "chevron" })], 8, _hoisted_5$5),
+							}, [createBaseVNode("span", null, toDisplayString(selectedList.value?.name), 1), createVNode(MvIcon_default, { name: "chevron" })], 8, _hoisted_5$4),
 							createVNode(unref(MvButton_default), {
 								type: "button",
 								class: "mv-quick-toggle",
@@ -18963,7 +19512,7 @@
 	var _hoisted_2$4 = ["title", "aria-label"];
 	var _hoisted_3$4 = ["aria-label"];
 	var _hoisted_4$4 = ["title", "aria-label"];
-	var _hoisted_5$4 = ["aria-label"];
+	var _hoisted_5$3 = ["aria-label"];
 	var _hoisted_6$3 = {
 		key: 0,
 		viewBox: "0 0 24 24",
@@ -19197,223 +19746,239 @@
 		key: 1,
 		class: "mv-current-subtitle"
 	};
-	var _hoisted_99$1 = { class: "mv-disclosure-body" };
-	var _hoisted_100$1 = {
+	var _hoisted_99$1 = ["aria-label"];
+	var _hoisted_100$1 = { class: "mv-offset-nudge-badge" };
+	var _hoisted_101$1 = { class: "mv-disclosure-body" };
+	var _hoisted_102$1 = {
 		class: "mv-field",
 		for: "mv-source-name"
 	};
-	var _hoisted_101$1 = [
+	var _hoisted_103$1 = [
 		"disabled",
 		"aria-invalid",
 		"aria-describedby"
 	];
-	var _hoisted_102$1 = {
+	var _hoisted_104$1 = {
 		key: 0,
 		id: "mv-source-name-error",
 		class: "mv-error"
 	};
-	var _hoisted_103$1 = {
+	var _hoisted_105$1 = {
 		class: "mv-field",
 		for: "mv-source-url"
 	};
-	var _hoisted_104$1 = [
+	var _hoisted_106$1 = [
 		"disabled",
 		"aria-invalid",
 		"aria-describedby",
 		"placeholder"
 	];
-	var _hoisted_105$1 = { id: "mv-source-url-help" };
-	var _hoisted_106$1 = {
+	var _hoisted_107$1 = { id: "mv-source-url-help" };
+	var _hoisted_108$1 = {
 		key: 0,
 		id: "mv-source-url-error",
 		class: "mv-error"
 	};
-	var _hoisted_107$1 = {
+	var _hoisted_109$1 = {
 		class: "mv-field",
 		for: "mv-source-path"
 	};
-	var _hoisted_108$1 = ["disabled", "placeholder"];
-	var _hoisted_109$1 = { class: "mv-help" };
-	var _hoisted_110$1 = { class: "mv-disclosure" };
-	var _hoisted_111$1 = { class: "mv-disclosure-body" };
-	var _hoisted_112$1 = { class: "mv-help" };
+	var _hoisted_110$1 = ["disabled", "placeholder"];
+	var _hoisted_111$1 = { class: "mv-help" };
+	var _hoisted_112$1 = { class: "mv-disclosure" };
 	var _hoisted_113$1 = { class: "mv-disclosure-body" };
-	var _hoisted_114$1 = {
+	var _hoisted_114$1 = { class: "mv-help" };
+	var _hoisted_115$1 = { class: "mv-disclosure-body" };
+	var _hoisted_116$1 = {
 		class: "mv-field mv-offset-field",
 		for: "mv-offset"
 	};
-	var _hoisted_115$1 = { class: "mv-unit-input" };
-	var _hoisted_116$1 = ["aria-invalid", "aria-describedby"];
-	var _hoisted_117$1 = { id: "mv-offset-help" };
-	var _hoisted_118$1 = {
+	var _hoisted_117$1 = { class: "mv-unit-input" };
+	var _hoisted_118$1 = ["aria-invalid", "aria-describedby"];
+	var _hoisted_119$1 = { id: "mv-offset-help" };
+	var _hoisted_120$1 = {
 		key: 0,
 		id: "mv-offset-error",
 		class: "mv-error"
 	};
-	var _hoisted_119$1 = { class: "mv-range-list" };
-	var _hoisted_120$1 = { for: "mv-font-size" };
-	var _hoisted_121$1 = ["aria-valuetext"];
-	var _hoisted_122$1 = { for: "mv-bottom" };
+	var _hoisted_121$1 = { class: "mv-range-list" };
+	var _hoisted_122$1 = { for: "mv-font-size" };
 	var _hoisted_123$1 = ["aria-valuetext"];
-	var _hoisted_124$1 = { for: "mv-max-width" };
+	var _hoisted_124$1 = { for: "mv-bottom" };
 	var _hoisted_125$1 = ["aria-valuetext"];
-	var _hoisted_126$1 = ["aria-label"];
-	var _hoisted_127$1 = { class: "mv-summary-badge" };
-	var _hoisted_128$1 = { class: "mv-disclosure-body" };
-	var _hoisted_129$1 = { class: "mv-setting-card-group" };
-	var _hoisted_130$1 = { class: "mv-group-header" };
-	var _hoisted_131$1 = { class: "mv-setting-stack" };
-	var _hoisted_132$1 = { class: "mv-setting-card-group" };
-	var _hoisted_133$1 = { class: "mv-group-header" };
-	var _hoisted_134$1 = { class: "mv-field-grid" };
-	var _hoisted_135$1 = {
+	var _hoisted_126$1 = { for: "mv-max-width" };
+	var _hoisted_127$1 = ["aria-valuetext"];
+	var _hoisted_128$1 = { for: "mv-bg-opacity" };
+	var _hoisted_129$1 = ["aria-valuetext"];
+	var _hoisted_130$1 = {
+		class: "mv-subtitle-style-preview",
+		"aria-hidden": "true"
+	};
+	var _hoisted_131$1 = ["aria-label"];
+	var _hoisted_132$1 = { class: "mv-summary-badge" };
+	var _hoisted_133$1 = { class: "mv-disclosure-body" };
+	var _hoisted_134$1 = { class: "mv-setting-card-group" };
+	var _hoisted_135$1 = { class: "mv-group-header" };
+	var _hoisted_136$1 = { class: "mv-setting-stack" };
+	var _hoisted_137$1 = { class: "mv-setting-card-group" };
+	var _hoisted_138$1 = { class: "mv-group-header" };
+	var _hoisted_139$1 = { class: "mv-field-grid" };
+	var _hoisted_140$1 = {
 		class: "mv-field",
 		for: "mv-acceleration"
 	};
-	var _hoisted_136$1 = ["aria-invalid", "aria-describedby"];
-	var _hoisted_137$1 = {
+	var _hoisted_141$1 = ["aria-invalid", "aria-describedby"];
+	var _hoisted_142$1 = {
 		key: 0,
 		id: "mv-acceleration-error",
 		class: "mv-error"
 	};
-	var _hoisted_138$1 = {
+	var _hoisted_143$1 = {
 		key: 1,
 		class: "mv-help"
 	};
-	var _hoisted_139$1 = {
+	var _hoisted_144$1 = {
 		class: "mv-field",
 		for: "mv-skip"
 	};
-	var _hoisted_140$1 = ["aria-invalid", "aria-describedby"];
-	var _hoisted_141$1 = {
+	var _hoisted_145$1 = ["aria-invalid", "aria-describedby"];
+	var _hoisted_146$1 = {
 		key: 0,
 		id: "mv-skip-error",
 		class: "mv-error"
 	};
-	var _hoisted_142$1 = {
+	var _hoisted_147$1 = {
 		key: 1,
 		class: "mv-help"
 	};
-	var _hoisted_143$1 = { class: "mv-shortcuts" };
-	var _hoisted_144$1 = { for: "mv-key-acceleration" };
-	var _hoisted_145$1 = ["aria-invalid", "aria-describedby"];
-	var _hoisted_146$1 = { for: "mv-key-forward" };
-	var _hoisted_147$1 = ["aria-invalid", "aria-describedby"];
-	var _hoisted_148$1 = { for: "mv-key-backward" };
-	var _hoisted_149$1 = ["aria-invalid", "aria-describedby"];
-	var _hoisted_150$1 = {
+	var _hoisted_148$1 = { class: "mv-shortcuts" };
+	var _hoisted_149$1 = { for: "mv-key-acceleration" };
+	var _hoisted_150$1 = ["aria-invalid", "aria-describedby"];
+	var _hoisted_151$1 = { for: "mv-key-forward" };
+	var _hoisted_152$1 = ["aria-invalid", "aria-describedby"];
+	var _hoisted_153$1 = { for: "mv-key-backward" };
+	var _hoisted_154$1 = ["aria-invalid", "aria-describedby"];
+	var _hoisted_155$1 = {
 		key: 0,
 		id: "mv-shortcuts-error",
 		class: "mv-error"
 	};
-	var _hoisted_151$1 = { class: "mv-disclosure" };
-	var _hoisted_152$1 = { class: "mv-disclosure-body" };
-	var _hoisted_153$1 = { class: "mv-setting-stack" };
-	var _hoisted_154$1 = {
+	var _hoisted_156$1 = { class: "mv-disclosure" };
+	var _hoisted_157$1 = { class: "mv-disclosure-body" };
+	var _hoisted_158$1 = { class: "mv-setting-stack" };
+	var _hoisted_159$1 = {
 		key: 0,
 		class: "mv-gesture-sub-stack"
 	};
-	var _hoisted_155$1 = { class: "mv-field" };
-	var _hoisted_156$1 = { class: "mv-help" };
-	var _hoisted_157$1 = { class: "mv-field" };
-	var _hoisted_158$1 = { class: "mv-help" };
-	var _hoisted_159$1 = { class: "mv-field" };
-	var _hoisted_160$1 = { class: "mv-help" };
-	var _hoisted_161$1 = ["aria-label"];
-	var _hoisted_162$1 = { class: "mv-disclosure" };
-	var _hoisted_163$1 = { class: "mv-disclosure-body" };
-	var _hoisted_164$1 = { class: "mv-setting-card-group" };
-	var _hoisted_165$1 = { class: "mv-group-header" };
-	var _hoisted_166$1 = { class: "mv-setting-stack" };
-	var _hoisted_167$1 = { class: "mv-field" };
-	var _hoisted_168$1 = { class: "mv-help" };
-	var _hoisted_169$1 = {
+	var _hoisted_160$1 = { class: "mv-field" };
+	var _hoisted_161$1 = { class: "mv-help" };
+	var _hoisted_162$1 = { class: "mv-field" };
+	var _hoisted_163$1 = { class: "mv-help" };
+	var _hoisted_164$1 = { class: "mv-field" };
+	var _hoisted_165$1 = { class: "mv-help" };
+	var _hoisted_166$1 = ["aria-label"];
+	var _hoisted_167$1 = { class: "mv-disclosure" };
+	var _hoisted_168$1 = { class: "mv-disclosure-body" };
+	var _hoisted_169$1 = { class: "mv-setting-card-group" };
+	var _hoisted_170$1 = { class: "mv-group-header" };
+	var _hoisted_171$1 = { class: "mv-setting-stack" };
+	var _hoisted_172$1 = { class: "mv-field" };
+	var _hoisted_173$1 = { class: "mv-help" };
+	var _hoisted_174$1 = {
 		key: 0,
 		class: "mv-setting-card-group"
 	};
-	var _hoisted_170$1 = { class: "mv-group-header" };
-	var _hoisted_171$1 = { class: "mv-setting-stack" };
-	var _hoisted_172$1 = { class: "mv-theme-presets" };
-	var _hoisted_173$1 = { class: "mv-theme-preset-row" };
-	var _hoisted_174$1 = ["aria-pressed", "onClick"];
-	var _hoisted_175$1 = { class: "mv-accent-field" };
-	var _hoisted_176$1 = { class: "mv-accent-row" };
-	var _hoisted_177$1 = [
+	var _hoisted_175$1 = { class: "mv-group-header" };
+	var _hoisted_176$1 = { class: "mv-setting-stack" };
+	var _hoisted_177$1 = { class: "mv-theme-presets" };
+	var _hoisted_178$1 = { class: "mv-theme-preset-row" };
+	var _hoisted_179$1 = ["aria-pressed", "onClick"];
+	var _hoisted_180$1 = { class: "mv-accent-field" };
+	var _hoisted_181$1 = { class: "mv-accent-row" };
+	var _hoisted_182$1 = [
 		"aria-pressed",
 		"aria-label",
 		"onClick"
 	];
-	var _hoisted_178$1 = ["title"];
-	var _hoisted_179$1 = ["value", "aria-label"];
-	var _hoisted_180$1 = {
+	var _hoisted_183$1 = ["title"];
+	var _hoisted_184$1 = ["value", "aria-label"];
+	var _hoisted_185$1 = {
 		key: 0,
 		class: "mv-accent-warning"
 	};
-	var _hoisted_181$1 = { class: "mv-setting-card-group" };
-	var _hoisted_182$1 = { class: "mv-group-header" };
-	var _hoisted_183$1 = { class: "mv-setting-stack" };
-	var _hoisted_184$1 = {
+	var _hoisted_186$1 = { class: "mv-setting-card-group" };
+	var _hoisted_187$1 = { class: "mv-group-header" };
+	var _hoisted_188$1 = { class: "mv-setting-stack" };
+	var _hoisted_189$1 = {
 		key: 0,
 		class: "mv-disclosure"
 	};
-	var _hoisted_185$1 = { class: "mv-disclosure-body" };
-	var _hoisted_186$1 = { class: "mv-primary-actions" };
-	var _hoisted_187$1 = { class: "mv-group-header" };
-	var _hoisted_188$1 = { class: "mv-setting-stack" };
-	var _hoisted_189$1 = ["aria-label"];
-	var _hoisted_190$1 = { class: "mv-disclosure" };
-	var _hoisted_191$1 = { class: "mv-disclosure-body" };
-	var _hoisted_192$1 = { class: "mv-setting-card-group" };
-	var _hoisted_193$1 = { class: "mv-group-header" };
-	var _hoisted_194$1 = { class: "mv-setting-stack" };
-	var _hoisted_195$1 = {
-		key: 0,
-		class: "mv-field"
-	};
-	var _hoisted_196$1 = { class: "mv-help" };
-	var _hoisted_197$1 = {
-		key: 0,
-		class: "mv-setting-card-group"
-	};
+	var _hoisted_190$1 = { class: "mv-disclosure-body" };
+	var _hoisted_191$1 = { class: "mv-primary-actions" };
+	var _hoisted_192$1 = { class: "mv-group-header" };
+	var _hoisted_193$1 = { class: "mv-setting-stack" };
+	var _hoisted_194$1 = ["aria-label"];
+	var _hoisted_195$1 = { class: "mv-disclosure" };
+	var _hoisted_196$1 = { class: "mv-disclosure-body" };
+	var _hoisted_197$1 = { class: "mv-setting-card-group" };
 	var _hoisted_198$1 = { class: "mv-group-header" };
 	var _hoisted_199$1 = { class: "mv-setting-stack" };
 	var _hoisted_200$1 = {
+		key: 0,
+		class: "mv-field"
+	};
+	var _hoisted_201 = { class: "mv-help" };
+	var _hoisted_202 = { class: "mv-field" };
+	var _hoisted_203 = { class: "mv-help" };
+	var _hoisted_204 = {
+		key: 0,
+		class: "mv-setting-card-group"
+	};
+	var _hoisted_205 = { class: "mv-group-header" };
+	var _hoisted_206 = { class: "mv-setting-stack" };
+	var _hoisted_207 = {
 		class: "mv-field",
 		for: "mv-filter-keywords"
 	};
-	var _hoisted_201 = ["placeholder"];
-	var _hoisted_202 = { class: "mv-help" };
-	var _hoisted_203 = {
+	var _hoisted_208 = ["placeholder"];
+	var _hoisted_209 = { class: "mv-help" };
+	var _hoisted_210 = {
 		class: "mv-field",
 		for: "mv-filter-prefixes"
 	};
-	var _hoisted_204 = ["placeholder"];
-	var _hoisted_205 = { class: "mv-help" };
-	var _hoisted_206 = ["aria-label"];
-	var _hoisted_207 = { class: "mv-disclosure" };
-	var _hoisted_208 = { class: "mv-summary-badge is-active" };
-	var _hoisted_209 = { class: "mv-disclosure-body" };
-	var _hoisted_210 = { class: "mv-setting-stack" };
-	var _hoisted_211 = { class: "mv-analytics-banner" };
-	var _hoisted_212 = { class: "mv-analytics-banner-content" };
-	var _hoisted_213 = { class: "mv-analytics-banner-title" };
-	var _hoisted_214 = { class: "mv-analytics-banner-desc" };
-	var _hoisted_215 = ["href", "title"];
-	var _hoisted_216 = { class: "mv-watched-stat-card" };
-	var _hoisted_217 = { class: "mv-watched-stat-info" };
-	var _hoisted_218 = { class: "mv-disclosure" };
+	var _hoisted_211 = ["placeholder"];
+	var _hoisted_212 = { class: "mv-help" };
+	var _hoisted_213 = {
+		class: "mv-field",
+		for: "mv-filter-whitelist"
+	};
+	var _hoisted_214 = ["placeholder"];
+	var _hoisted_215 = { class: "mv-help" };
+	var _hoisted_216 = ["aria-label"];
+	var _hoisted_217 = { class: "mv-disclosure" };
+	var _hoisted_218 = { class: "mv-summary-badge is-active" };
 	var _hoisted_219 = { class: "mv-disclosure-body" };
-	var _hoisted_220 = { class: "mv-storage-status-card" };
-	var _hoisted_221 = { class: "mv-storage-status-info" };
-	var _hoisted_222 = { class: "mv-primary-actions" };
-	var _hoisted_223 = { class: "mv-drawer-footer" };
-	var _hoisted_224 = [
+	var _hoisted_220 = { class: "mv-setting-stack" };
+	var _hoisted_221 = { class: "mv-analytics-banner" };
+	var _hoisted_222 = { class: "mv-analytics-banner-content" };
+	var _hoisted_223 = { class: "mv-analytics-banner-title" };
+	var _hoisted_224 = { class: "mv-analytics-banner-desc" };
+	var _hoisted_225 = ["href", "title"];
+	var _hoisted_226 = { class: "mv-watched-stat-card" };
+	var _hoisted_227 = { class: "mv-watched-stat-info" };
+	var _hoisted_228 = { class: "mv-disclosure" };
+	var _hoisted_229 = { class: "mv-disclosure-body" };
+	var _hoisted_230 = { class: "mv-storage-status-card" };
+	var _hoisted_231 = { class: "mv-storage-status-info" };
+	var _hoisted_232 = { class: "mv-primary-actions" };
+	var _hoisted_233 = { class: "mv-drawer-footer" };
+	var _hoisted_234 = [
 		"href",
 		"title",
 		"aria-label"
 	];
-	var _hoisted_225 = ["aria-label"];
-	var _hoisted_226 = ["title", "aria-label"];
+	var _hoisted_235 = ["aria-label"];
+	var _hoisted_236 = ["title", "aria-label"];
 	var App_default = defineComponent({
 		__name: "App",
 		setup(__props) {
@@ -19591,12 +20156,30 @@
 				return t(`theme.${found.id}`);
 			});
 			const currentVideoId = computed(() => normalizeVideoCode(editableVideoId.value.trim().replace(/\s+/g, " ") || playbackState.videoId));
-			const filteredResults = computed(() => results.value.filter((item) => {
-				const haystack = `${item.name} ${item.language ?? ""} ${item.description ?? ""} ${item.source}`.toLowerCase();
-				const lang = `${item.language ?? ""} ${item.name}`.toLowerCase();
-				const languageMatch = language.value === "all" || language.value === "bilingual" && /(双语|中英|简英|繁英|chinese\s*[+/&-]\s*english|english\s*[+/&-]\s*chinese)/i.test(lang) || language.value === "zh" && /(中|简|繁|chinese|chs|cht|zh)/i.test(lang) && !/(双语|中英|简英|繁英)/i.test(lang) || language.value === "en" && /(英|english|\ben\b)/i.test(lang) || language.value === "other" && !/(中|简|繁|chinese|chs|cht|zh|英|english|\ben\b)/i.test(lang);
-				return haystack.includes(filter.value.toLowerCase()) && languageMatch;
+			const activeCueDisplay = computed(() => {
+				if (!activeCues.value.length) return "";
+				const seen = new Set();
+				const parts = [];
+				for (const cue of activeCues.value) if (!seen.has(cue.text)) {
+					seen.add(cue.text);
+					parts.push(cue.text);
+				}
+				return parts.join("\n");
+			});
+			const subtitleOverlayStyle = computed(() => ({
+				fontSize: `${settings.subtitleFontSize}px`,
+				bottom: `${settings.subtitleBottom}%`,
+				maxWidth: `${settings.subtitleMaxWidth}%`,
+				...settings.subtitleBgOpacity > 0 ? {
+					background: `rgba(10, 10, 10, ${(settings.subtitleBgOpacity / 100).toFixed(2)})`,
+					padding: "4px 12px",
+					borderRadius: "6px"
+				} : {}
 			}));
+			const filteredResults = computed(() => results.value.filter((item) => {
+				return `${item.name} ${item.language ?? ""} ${item.description ?? ""} ${item.source}`.toLowerCase().includes(filter.value.toLowerCase()) && matchesSubtitleLanguage(item, language.value);
+			}));
+			let drawerOffsetSnapshot = 0;
 			function toast(message) {
 				toastText.value = message;
 				window.clearTimeout(toastTimer);
@@ -19608,6 +20191,7 @@
 				if (!drawerOpen.value) {
 					returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 					drawerSnapshot.value = JSON.stringify(settings);
+					drawerOffsetSnapshot = activeOffset.value;
 				}
 				drawerMode.value = mode;
 				modalOpen.value = false;
@@ -19619,11 +20203,17 @@
 			function closeDrawer(saveChanges = false) {
 				if (!saveChanges && drawerSnapshot.value) {
 					Object.assign(settings, JSON.parse(drawerSnapshot.value));
-					applyOffset(settings.subtitleOffset);
+					applyOffset(loadedSubtitle.value ? drawerOffsetSnapshot : settings.subtitleOffset);
 				}
 				drawerOpen.value = false;
 				modalOpen.value = false;
 				nextTick(() => (returnFocus?.isConnected ? returnFocus : drawerTrigger.value)?.focus());
+			}
+			function applyActiveSubtitleOffset(nextOffset, showToast = false) {
+				const clamped = Math.max(-60, Math.min(60, Math.round(nextOffset * 10) / 10));
+				applyOffset(clamped);
+				if (currentVideoId.value) updateSubtitleHistoryOffset(currentVideoId.value, clamped);
+				if (showToast) toast(t("subtitles.offsetAdjustedToast", { offset: `${clamped > 0 ? "+" : ""}${clamped}s` }));
 			}
 			async function focusFirstError() {
 				modalOpen.value = false;
@@ -19760,13 +20350,16 @@
 					focusFirstError();
 					return toast(t("drawer.fixErrorsToast"));
 				}
+				const prevOffset = drawerSnapshot.value ? JSON.parse(drawerSnapshot.value).subtitleOffset : void 0;
 				settings.accelerateKey = settings.accelerateKey.trim().toLowerCase();
 				settings.forwardKey = settings.forwardKey.trim().toLowerCase();
 				settings.backwardKey = settings.backwardKey.trim().toLowerCase();
 				persist();
 				refreshFilters();
-				applyOffset(settings.subtitleOffset);
-				if (currentVideoId.value) updateSubtitleHistoryOffset(currentVideoId.value, settings.subtitleOffset);
+				if (prevOffset === void 0 || prevOffset !== settings.subtitleOffset) {
+					applyOffset(settings.subtitleOffset);
+					if (currentVideoId.value) updateSubtitleHistoryOffset(currentVideoId.value, settings.subtitleOffset);
+				}
 				applyPlayback(settings.basePlaybackRate);
 				triggerQualityAdaptation(settings);
 				closeDrawer(true);
@@ -19986,6 +20579,12 @@
 					togglePiP();
 					return;
 				}
+				if (!editing && !event.repeat && !event.ctrlKey && !event.altKey && !event.metaKey && cues.value.length > 0 && (event.key === "[" || event.key === "]")) {
+					event.preventDefault();
+					event.stopImmediatePropagation();
+					applyActiveSubtitleOffset(activeOffset.value + (event.key === "]" ? .5 : -.5), true);
+					return;
+				}
 				if (event.altKey && event.key.toLowerCase() === "s") {
 					event.preventDefault();
 					if (!drawerOpen.value) openDrawer();
@@ -19997,27 +20596,76 @@
 				else if (drawerOpen.value) closeDrawer();
 				else if (settings.cinemaMode) setCinema(false);
 			}
+			let lastSubtitleVideoId = "";
+			let autoLoadedVideoId = "";
+			async function tryAutoLoadSubtitle(videoId) {
+				const code = normalizeVideoCode(videoId);
+				if (!code || autoLoadedVideoId === code || cues.value.length > 0) return;
+				autoLoadedVideoId = code;
+				try {
+					await searchSubtitles(code, {
+						enabled: settings.customEnabled,
+						name: settings.customName,
+						url: settings.customUrl,
+						path: settings.customPath
+					}, {
+						xunlei: settings.subSourceXunlei,
+						subtitleCat: settings.subSourceSubtitleCat,
+						avsubtitles: settings.subSourceAvSubtitles
+					});
+					if (normalizeVideoCode(playbackState.videoId) !== code || cues.value.length > 0) return;
+					const best = results.value.find((item) => item.exactMatch && (matchesSubtitleLanguage(item, "zh") || matchesSubtitleLanguage(item, "bilingual")));
+					if (!best) return;
+					await loadSubtitle(best.url, settings.subtitleOffset);
+					if (normalizeVideoCode(playbackState.videoId) !== code) {
+						clearSubtitles();
+						return;
+					}
+					loadedSubtitle.value = `${best.name} · ${best.source}`;
+					if (originalSubtitle.value) saveSubtitleHistory(code, best.name, best.source, originalSubtitle.value, settings.subtitleOffset);
+					toast(t("subtitles.autoLoadedToast", { name: best.name }));
+				} catch {}
+			}
 			watch(() => [playbackState.video, playbackState.videoId], ([video, videoId]) => {
 				videoObserver?.disconnect();
 				videoOutOfView.value = false;
+				const normalizedCode = normalizeVideoCode(videoId);
 				if (!video) {
 					if (settings.cinemaMode) setCinema(false);
+					if (lastSubtitleVideoId || cues.value.length) {
+						clearSubtitles();
+						loadedSubtitle.value = "";
+						lastSubtitleVideoId = "";
+						autoLoadedVideoId = "";
+					}
 					return;
+				}
+				if (lastSubtitleVideoId && normalizedCode && lastSubtitleVideoId !== normalizedCode) {
+					clearSubtitles();
+					loadedSubtitle.value = "";
+					editableVideoId.value = normalizedCode;
+					autoLoadedVideoId = "";
+					if (modalOpen.value) closeModal();
+				}
+				if (normalizedCode) {
+					lastSubtitleVideoId = normalizedCode;
+					if (!editableVideoId.value) editableVideoId.value = normalizedCode;
 				}
 				videoObserver = new IntersectionObserver(([entry]) => {
 					videoOutOfView.value = !entry?.isIntersecting;
 				}, { threshold: .15 });
 				videoObserver.observe(video.closest(".plyr") ?? video);
-				if (settings.autoRestoreSubtitles && videoId && !cues.value.length) {
-					const cached = getCachedSubtitle(videoId);
+				if (settings.autoRestoreSubtitles && normalizedCode && !cues.value.length) {
+					const cached = getCachedSubtitle(normalizedCode);
 					if (cached && cached.content) try {
 						const offset = Number.isFinite(cached.offset) ? cached.offset : settings.subtitleOffset;
 						loadLocalSubtitle(cached.content, offset);
-						settings.subtitleOffset = offset;
 						loadedSubtitle.value = `${cached.name} · ${cached.source}`;
 						toast(t("subtitles.autoRestoredToast", { name: cached.name }));
+						return;
 					} catch {}
 				}
+				if (settings.autoLoadSubtitles && normalizedCode && !cues.value.length) tryAutoLoadSubtitle(normalizedCode);
 			}, { immediate: true });
 			const javdbDetailUrl = ref("");
 			const resolvedJavdbUrl = computed(() => {
@@ -20100,7 +20748,7 @@
 							class: "mv-fullscreen-drag-handle",
 							title: unref(t)("toolbar.dragHandleTitle"),
 							"aria-label": unref(t)("toolbar.dragHandleAria")
-						}, [..._cache[82] || (_cache[82] = [createBaseVNode("svg", {
+						}, [..._cache[93] || (_cache[93] = [createBaseVNode("svg", {
 							viewBox: "0 0 10 16",
 							"aria-hidden": "true"
 						}, [
@@ -20146,21 +20794,21 @@
 								"aria-label": unref(t)("toolbar.seekBack", { seconds: 10 }),
 								onPointerdown: _cache[0] || (_cache[0] = ($event) => reliablePointerdown($event, () => seek(-10))),
 								onClick: _cache[1] || (_cache[1] = ($event) => reliableClick($event, () => seek(-10)))
-							}, [..._cache[83] || (_cache[83] = [createBaseVNode("span", null, "−10s", -1)])], 40, _hoisted_4$4),
+							}, [..._cache[94] || (_cache[94] = [createBaseVNode("span", null, "−10s", -1)])], 40, _hoisted_4$4),
 							createBaseVNode("button", {
 								type: "button",
 								class: "mv-play",
 								"aria-label": unref(playbackState).paused ? unref(t)("toolbar.play") : unref(t)("toolbar.pause"),
 								onPointerdown: _cache[2] || (_cache[2] = ($event) => reliablePointerdown($event, togglePlay)),
 								onClick: _cache[3] || (_cache[3] = ($event) => reliableClick($event, togglePlay))
-							}, [unref(playbackState).paused ? (openBlock(), createElementBlock("svg", _hoisted_6$3, [..._cache[84] || (_cache[84] = [createBaseVNode("path", { d: "M8 5v14l11-7z" }, null, -1)])])) : (openBlock(), createElementBlock("svg", _hoisted_7$3, [..._cache[85] || (_cache[85] = [createBaseVNode("path", { d: "M7 5h4v14H7zm6 0h4v14h-4z" }, null, -1)])]))], 40, _hoisted_5$4),
+							}, [unref(playbackState).paused ? (openBlock(), createElementBlock("svg", _hoisted_6$3, [..._cache[95] || (_cache[95] = [createBaseVNode("path", { d: "M8 5v14l11-7z" }, null, -1)])])) : (openBlock(), createElementBlock("svg", _hoisted_7$3, [..._cache[96] || (_cache[96] = [createBaseVNode("path", { d: "M7 5h4v14H7zm6 0h4v14h-4z" }, null, -1)])]))], 40, _hoisted_5$3),
 							createBaseVNode("button", {
 								type: "button",
 								title: unref(t)("toolbar.seekForward", { seconds: 10 }),
 								"aria-label": unref(t)("toolbar.seekForward", { seconds: 10 }),
 								onPointerdown: _cache[4] || (_cache[4] = ($event) => reliablePointerdown($event, () => seek(10))),
 								onClick: _cache[5] || (_cache[5] = ($event) => reliableClick($event, () => seek(10)))
-							}, [..._cache[86] || (_cache[86] = [createBaseVNode("span", null, "+10s", -1)])], 40, _hoisted_8$2)
+							}, [..._cache[97] || (_cache[97] = [createBaseVNode("span", null, "+10s", -1)])], 40, _hoisted_8$2)
 						], 8, _hoisted_3$4),
 						createBaseVNode("div", _hoisted_9$2, [createBaseVNode("div", {
 							class: "mv-progress-cluster",
@@ -20196,7 +20844,7 @@
 								"aria-label": unref(playbackState).paused ? unref(t)("toolbar.play") : unref(t)("toolbar.pause"),
 								onPointerdown: _cache[6] || (_cache[6] = ($event) => reliablePointerdown($event, togglePlay)),
 								onClick: _cache[7] || (_cache[7] = ($event) => reliableClick($event, togglePlay))
-							}, [unref(playbackState).paused ? (openBlock(), createElementBlock("svg", _hoisted_13$2, [..._cache[87] || (_cache[87] = [createBaseVNode("path", { d: "M8 5v14l11-7z" }, null, -1)])])) : (openBlock(), createElementBlock("svg", _hoisted_14$2, [..._cache[88] || (_cache[88] = [createBaseVNode("path", { d: "M7 5h4v14H7zm6 0h4v14h-4z" }, null, -1)])]))], 40, _hoisted_12$2),
+							}, [unref(playbackState).paused ? (openBlock(), createElementBlock("svg", _hoisted_13$2, [..._cache[98] || (_cache[98] = [createBaseVNode("path", { d: "M8 5v14l11-7z" }, null, -1)])])) : (openBlock(), createElementBlock("svg", _hoisted_14$2, [..._cache[99] || (_cache[99] = [createBaseVNode("path", { d: "M7 5h4v14H7zm6 0h4v14h-4z" }, null, -1)])]))], 40, _hoisted_12$2),
 							(openBlock(), createElementBlock(Fragment, null, renderList([
 								{
 									seconds: 10,
@@ -20240,7 +20888,7 @@
 							onClick: _cache[9] || (_cache[9] = ($event) => reliableClick($event, () => openPlaybackMenu("rate"))),
 							onKeydown: _cache[10] || (_cache[10] = ($event) => handlePlaybackTriggerKeydown($event, "rate"))
 						}, [
-							_cache[89] || (_cache[89] = createBaseVNode("svg", {
+							_cache[100] || (_cache[100] = createBaseVNode("svg", {
 								class: "mv-line-icon",
 								viewBox: "0 0 24 24",
 								"aria-hidden": "true"
@@ -20250,7 +20898,7 @@
 								r: "1.5"
 							})], -1)),
 							createBaseVNode("span", _hoisted_19$2, toDisplayString(unref(settings).basePlaybackRate) + "×", 1),
-							_cache[90] || (_cache[90] = createBaseVNode("svg", {
+							_cache[101] || (_cache[101] = createBaseVNode("svg", {
 								class: "mv-playback-chevron",
 								viewBox: "0 0 8 5",
 								"aria-hidden": "true"
@@ -20270,7 +20918,7 @@
 								"aria-keyshortcuts": "T",
 								onPointerdown: _cache[13] || (_cache[13] = ($event) => reliablePointerdown($event, toggleCinema)),
 								onClick: _cache[14] || (_cache[14] = ($event) => reliableClick($event, toggleCinema))
-							}, [..._cache[91] || (_cache[91] = [createBaseVNode("svg", {
+							}, [..._cache[102] || (_cache[102] = [createBaseVNode("svg", {
 								class: "mv-line-icon",
 								viewBox: "0 0 24 24",
 								"aria-hidden": "true"
@@ -20293,7 +20941,7 @@
 								"aria-keyshortcuts": "Alt+S",
 								onPointerdown: _cache[15] || (_cache[15] = ($event) => reliablePointerdown($event, () => openDrawer("subtitles"))),
 								onClick: _cache[16] || (_cache[16] = ($event) => reliableClick($event, () => openDrawer("subtitles")))
-							}, [_cache[92] || (_cache[92] = createBaseVNode("svg", {
+							}, [_cache[103] || (_cache[103] = createBaseVNode("svg", {
 								class: "mv-line-icon",
 								viewBox: "0 0 24 24",
 								"aria-hidden": "true"
@@ -20364,7 +21012,7 @@
 							default: withCtx(() => [unref(playbackState).holdingSpeed ? (openBlock(), createElementBlock("div", _hoisted_30$2, [createBaseVNode("div", _hoisted_31$2, [
 								createBaseVNode("span", _hoisted_32$2, toDisplayString(unref(playbackState).holdRate || unref(settings).accelerationRate) + "×", 1),
 								createBaseVNode("span", _hoisted_33$2, toDisplayString(unref(playbackState).holdRate === 4 ? unref(t)("toolbar.twoFingerSpeed") : unref(t)("toolbar.holdingSpeed")), 1),
-								_cache[93] || (_cache[93] = createBaseVNode("span", {
+								_cache[104] || (_cache[104] = createBaseVNode("span", {
 									class: "mv-speed-hud-arrows",
 									"aria-hidden": "true"
 								}, "▶▶", -1))
@@ -20377,19 +21025,19 @@
 								id: "mv-gesture-hud",
 								class: normalizeClass(["mv-gesture-hud mv-ui", `mv-pos-${unref(settings).touchToastPosition || "middle"}`]),
 								"aria-live": "polite"
-							}, [createBaseVNode("div", _hoisted_34$2, [unref(playbackState).hud.iconType === "seek-forward" ? (openBlock(), createElementBlock("svg", _hoisted_35$2, [..._cache[94] || (_cache[94] = [createBaseVNode("path", { d: "m5 4 9 8-9 8V4zm9 0 9 8-9 8V4z" }, null, -1)])])) : unref(playbackState).hud.iconType === "seek-backward" ? (openBlock(), createElementBlock("svg", _hoisted_36$2, [..._cache[95] || (_cache[95] = [createBaseVNode("path", { d: "m11 20-9-8 9-8v16zm9 0-9-8 9-8v16z" }, null, -1)])])) : unref(playbackState).hud.iconType === "brightness" ? (openBlock(), createElementBlock("svg", _hoisted_37$2, [..._cache[96] || (_cache[96] = [createBaseVNode("circle", {
+							}, [createBaseVNode("div", _hoisted_34$2, [unref(playbackState).hud.iconType === "seek-forward" ? (openBlock(), createElementBlock("svg", _hoisted_35$2, [..._cache[105] || (_cache[105] = [createBaseVNode("path", { d: "m5 4 9 8-9 8V4zm9 0 9 8-9 8V4z" }, null, -1)])])) : unref(playbackState).hud.iconType === "seek-backward" ? (openBlock(), createElementBlock("svg", _hoisted_36$2, [..._cache[106] || (_cache[106] = [createBaseVNode("path", { d: "m11 20-9-8 9-8v16zm9 0-9-8 9-8v16z" }, null, -1)])])) : unref(playbackState).hud.iconType === "brightness" ? (openBlock(), createElementBlock("svg", _hoisted_37$2, [..._cache[107] || (_cache[107] = [createBaseVNode("circle", {
 								cx: "12",
 								cy: "12",
 								r: "4"
-							}, null, -1), createBaseVNode("path", { d: "M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m14.14-14.14l-1.41 1.41" }, null, -1)])])) : unref(playbackState).hud.iconType === "volume-high" ? (openBlock(), createElementBlock("svg", _hoisted_38$2, [..._cache[97] || (_cache[97] = [createBaseVNode("polygon", {
+							}, null, -1), createBaseVNode("path", { d: "M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m14.14-14.14l-1.41 1.41" }, null, -1)])])) : unref(playbackState).hud.iconType === "volume-high" ? (openBlock(), createElementBlock("svg", _hoisted_38$2, [..._cache[108] || (_cache[108] = [createBaseVNode("polygon", {
 								points: "11 5 6 9 2 9 2 15 6 15 11 19 11 5",
 								fill: "none",
 								stroke: "currentColor"
-							}, null, -1), createBaseVNode("path", { d: "M15.54 8.46a5 5 0 0 1 0 7.07m3.53-10.6a10 10 0 0 1 0 14.14" }, null, -1)])])) : unref(playbackState).hud.iconType === "volume-low" ? (openBlock(), createElementBlock("svg", _hoisted_39$2, [..._cache[98] || (_cache[98] = [createBaseVNode("polygon", {
+							}, null, -1), createBaseVNode("path", { d: "M15.54 8.46a5 5 0 0 1 0 7.07m3.53-10.6a10 10 0 0 1 0 14.14" }, null, -1)])])) : unref(playbackState).hud.iconType === "volume-low" ? (openBlock(), createElementBlock("svg", _hoisted_39$2, [..._cache[109] || (_cache[109] = [createBaseVNode("polygon", {
 								points: "11 5 6 9 2 9 2 15 6 15 11 19 11 5",
 								fill: "none",
 								stroke: "currentColor"
-							}, null, -1), createBaseVNode("path", { d: "M15.54 8.46a5 5 0 0 1 0 7.07" }, null, -1)])])) : unref(playbackState).hud.iconType === "volume-mute" ? (openBlock(), createElementBlock("svg", _hoisted_40$2, [..._cache[99] || (_cache[99] = [
+							}, null, -1), createBaseVNode("path", { d: "M15.54 8.46a5 5 0 0 1 0 7.07" }, null, -1)])])) : unref(playbackState).hud.iconType === "volume-mute" ? (openBlock(), createElementBlock("svg", _hoisted_40$2, [..._cache[110] || (_cache[110] = [
 								createBaseVNode("polygon", {
 									points: "11 5 6 9 2 9 2 15 6 15 11 19 11 5",
 									fill: "none",
@@ -20407,11 +21055,11 @@
 									x2: "22",
 									y2: "15"
 								}, null, -1)
-							])])) : unref(playbackState).hud.iconType === "speed" ? (openBlock(), createElementBlock("svg", _hoisted_41$2, [..._cache[100] || (_cache[100] = [createBaseVNode("path", { d: "M4 17a9 9 0 1 1 16 0M12 12l4-4" }, null, -1), createBaseVNode("circle", {
+							])])) : unref(playbackState).hud.iconType === "speed" ? (openBlock(), createElementBlock("svg", _hoisted_41$2, [..._cache[111] || (_cache[111] = [createBaseVNode("path", { d: "M4 17a9 9 0 1 1 16 0M12 12l4-4" }, null, -1), createBaseVNode("circle", {
 								cx: "12",
 								cy: "12",
 								r: "1.5"
-							}, null, -1)])])) : unref(playbackState).hud.iconType === "status" ? (openBlock(), createElementBlock("svg", _hoisted_42$2, [..._cache[101] || (_cache[101] = [createBaseVNode("circle", {
+							}, null, -1)])])) : unref(playbackState).hud.iconType === "status" ? (openBlock(), createElementBlock("svg", _hoisted_42$2, [..._cache[112] || (_cache[112] = [createBaseVNode("circle", {
 								cx: "12",
 								cy: "12",
 								r: "9"
@@ -20429,7 +21077,7 @@
 								class: "mv-orientation-unlock-btn mv-ui",
 								title: unref(t)("toolbar.unlockLandscapeTitle"),
 								onClick: _cache[17] || (_cache[17] = (...args) => unref(unlockScreenOrientation) && unref(unlockScreenOrientation)(...args))
-							}, [_cache[102] || (_cache[102] = createBaseVNode("svg", {
+							}, [_cache[113] || (_cache[113] = createBaseVNode("svg", {
 								class: "mv-line-icon",
 								viewBox: "0 0 24 24",
 								"aria-hidden": "true"
@@ -20444,16 +21092,12 @@
 							_: 1
 						})
 					], 8, ["to"])),
-					(openBlock(), createBlock(Teleport, { to: subtitleTarget.value }, [unref(playbackState).video && unref(activeCue) ? (openBlock(), createElementBlock("div", {
+					(openBlock(), createBlock(Teleport, { to: subtitleTarget.value }, [unref(playbackState).video && activeCueDisplay.value ? (openBlock(), createElementBlock("div", {
 						key: 0,
 						id: "mv-subtitle-overlay",
 						"aria-live": "off",
-						style: normalizeStyle({
-							fontSize: `${unref(settings).subtitleFontSize}px`,
-							bottom: `${unref(settings).subtitleBottom}%`,
-							maxWidth: `${unref(settings).subtitleMaxWidth}%`
-						})
-					}, toDisplayString(unref(activeCue).text), 5)) : createCommentVNode("", true)], 8, ["to"])),
+						style: normalizeStyle(subtitleOverlayStyle.value)
+					}, toDisplayString(activeCueDisplay.value), 5)) : createCommentVNode("", true)], 8, ["to"])),
 					(openBlock(), createBlock(Teleport, { to: overlayTarget.value }, [
 						createBaseVNode("div", _hoisted_48$2, toDisplayString(unref(loading) ? unref(t)("subtitles.statusProcessing") : unref(status)), 1),
 						createVNode(Transition, { name: "mv-fade" }, {
@@ -20468,7 +21112,7 @@
 								title: unref(t)("toolbar.returnToVideo"),
 								"aria-label": unref(t)("toolbar.returnToVideo"),
 								onClick: returnToVideo
-							}, [..._cache[103] || (_cache[103] = [createBaseVNode("svg", {
+							}, [..._cache[114] || (_cache[114] = [createBaseVNode("svg", {
 								class: "mv-line-icon",
 								viewBox: "0 0 24 24",
 								"aria-hidden": "true"
@@ -20480,7 +21124,7 @@
 							ref: fileInput,
 							hidden: "",
 							type: "file",
-							accept: ".srt,text/plain",
+							accept: ".srt,.vtt,.ass,.ssa,text/plain",
 							onChange: readLocal
 						}, null, 544),
 						createVNode(Transition, { name: "mv-panel" }, {
@@ -20492,7 +21136,7 @@
 								"aria-modal": "false",
 								"aria-labelledby": "mv-drawer-title"
 							}, [
-								_cache[134] || (_cache[134] = createBaseVNode("div", {
+								_cache[150] || (_cache[150] = createBaseVNode("div", {
 									class: "mv-drawer-grab-handle",
 									"aria-hidden": "true"
 								}, null, -1)),
@@ -20503,7 +21147,7 @@
 									class: "mv-icon-button mv-quiet",
 									"aria-label": unref(t)("drawer.closeAria"),
 									onClick: _cache[18] || (_cache[18] = ($event) => closeDrawer())
-								}, [..._cache[104] || (_cache[104] = [createBaseVNode("svg", {
+								}, [..._cache[115] || (_cache[115] = [createBaseVNode("svg", {
 									class: "mv-line-icon",
 									viewBox: "0 0 24 24",
 									"aria-hidden": "true"
@@ -20524,7 +21168,7 @@
 										"aria-controls": "mv-tab-playback",
 										tabindex: "0",
 										onClick: _cache[19] || (_cache[19] = ($event) => setSettingsTab("playback"))
-									}, [_cache[105] || (_cache[105] = createBaseVNode("svg", {
+									}, [_cache[116] || (_cache[116] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
@@ -20537,7 +21181,7 @@
 										"aria-controls": "mv-tab-interface",
 										tabindex: "0",
 										onClick: _cache[20] || (_cache[20] = ($event) => setSettingsTab("interface"))
-									}, [_cache[106] || (_cache[106] = createBaseVNode("svg", {
+									}, [_cache[117] || (_cache[117] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
@@ -20555,7 +21199,7 @@
 										"aria-controls": "mv-tab-filter",
 										tabindex: "0",
 										onClick: _cache[21] || (_cache[21] = ($event) => setSettingsTab("filter"))
-									}, [_cache[107] || (_cache[107] = createBaseVNode("svg", {
+									}, [_cache[118] || (_cache[118] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
@@ -20568,7 +21212,7 @@
 										"aria-controls": "mv-tab-data",
 										tabindex: "0",
 										onClick: _cache[22] || (_cache[22] = ($event) => setSettingsTab("data"))
-									}, [_cache[108] || (_cache[108] = createBaseVNode("svg", {
+									}, [_cache[119] || (_cache[119] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
@@ -20590,7 +21234,7 @@
 										variant: "text",
 										onClick: closeModal
 									}, {
-										default: withCtx(() => [_cache[109] || (_cache[109] = createBaseVNode("svg", {
+										default: withCtx(() => [_cache[120] || (_cache[120] = createBaseVNode("svg", {
 											class: "mv-line-icon",
 											viewBox: "0 0 24 24",
 											"aria-hidden": "true"
@@ -20700,7 +21344,7 @@
 												class: "mv-site-chip",
 												title: site.note,
 												onClick: ($event) => openWebSearch(site)
-											}, [createTextVNode(toDisplayString(site.name), 1), _cache[110] || (_cache[110] = createBaseVNode("svg", {
+											}, [createTextVNode(toDisplayString(site.name), 1), _cache[121] || (_cache[121] = createBaseVNode("svg", {
 												class: "mv-line-icon",
 												viewBox: "0 0 24 24",
 												"aria-hidden": "true"
@@ -20754,7 +21398,7 @@
 											disabled: !currentVideoId.value,
 											onClick: _cache[31] || (_cache[31] = ($event) => openWebSearch())
 										}, {
-											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("subtitles.searchWeb")), 1), _cache[111] || (_cache[111] = createBaseVNode("svg", {
+											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("subtitles.searchWeb")), 1), _cache[122] || (_cache[122] = createBaseVNode("svg", {
 												class: "mv-line-icon",
 												viewBox: "0 0 24 24",
 												"aria-hidden": "true"
@@ -20768,7 +21412,7 @@
 											class: "mv-text-button mv-open-all-btn",
 											title: unref(t)("subtitles.openAllSitesTitle"),
 											onClick: withModifiers(openAllSubtitleSites, ["stop"])
-										}, toDisplayString(unref(t)("subtitles.openAllSites", { count: unref(BUILTIN_SUBTITLE_SITES).length })), 9, _hoisted_93$1)) : createCommentVNode("", true), _cache[112] || (_cache[112] = createBaseVNode("span", {
+										}, toDisplayString(unref(t)("subtitles.openAllSites", { count: unref(BUILTIN_SUBTITLE_SITES).length })), 9, _hoisted_93$1)) : createCommentVNode("", true), _cache[123] || (_cache[123] = createBaseVNode("span", {
 											class: "mv-chevron",
 											"aria-hidden": "true"
 										}, null, -1))])]), createBaseVNode("div", _hoisted_94$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(unref(BUILTIN_SUBTITLE_SITES), (site) => {
@@ -20782,13 +21426,64 @@
 													code: currentVideoId.value || unref(t)("subtitles.videoIdPlaceholder")
 												}),
 												onClick: ($event) => openWebSearch(site)
-											}, [createBaseVNode("div", _hoisted_96$1, [createBaseVNode("strong", null, toDisplayString(site.name), 1), _cache[113] || (_cache[113] = createBaseVNode("svg", {
+											}, [createBaseVNode("div", _hoisted_96$1, [createBaseVNode("strong", null, toDisplayString(site.name), 1), _cache[124] || (_cache[124] = createBaseVNode("svg", {
 												class: "mv-line-icon",
 												viewBox: "0 0 24 24",
 												"aria-hidden": "true"
 											}, [createBaseVNode("path", { d: "M14 4h6v6m0-6L10 14M10 4H4v16h16v-6" })], -1))]), createBaseVNode("small", _hoisted_97$1, toDisplayString(site.note), 1)], 8, _hoisted_95$1);
 										}), 128))])]),
-										loadedSubtitle.value ? (openBlock(), createElementBlock("div", _hoisted_98$1, [createBaseVNode("div", null, [createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.currentSub")), 1), createBaseVNode("p", null, toDisplayString(loadedSubtitle.value), 1)]), createVNode(unref(MvButton_default), {
+										loadedSubtitle.value ? (openBlock(), createElementBlock("div", _hoisted_98$1, [createBaseVNode("div", null, [
+											createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.currentSub")), 1),
+											createBaseVNode("p", null, toDisplayString(loadedSubtitle.value), 1),
+											createBaseVNode("div", {
+												class: "mv-offset-nudge-row",
+												role: "group",
+												"aria-label": unref(t)("subtitles.quickSyncAria")
+											}, [
+												createBaseVNode("span", _hoisted_100$1, toDisplayString(unref(t)("subtitles.offsetBadge", { offset: `${unref(activeOffset) > 0 ? "+" : ""}${unref(activeOffset)}s` })), 1),
+												createVNode(unref(MvButton_default), {
+													size: "sm",
+													variant: "quiet",
+													onClick: _cache[32] || (_cache[32] = ($event) => applyActiveSubtitleOffset(unref(activeOffset) - 1))
+												}, {
+													default: withCtx(() => [..._cache[125] || (_cache[125] = [createTextVNode("−1s", -1)])]),
+													_: 1
+												}),
+												createVNode(unref(MvButton_default), {
+													size: "sm",
+													variant: "quiet",
+													onClick: _cache[33] || (_cache[33] = ($event) => applyActiveSubtitleOffset(unref(activeOffset) - .5))
+												}, {
+													default: withCtx(() => [..._cache[126] || (_cache[126] = [createTextVNode("−0.5s", -1)])]),
+													_: 1
+												}),
+												createVNode(unref(MvButton_default), {
+													size: "sm",
+													variant: "quiet",
+													disabled: unref(activeOffset) === 0,
+													onClick: _cache[34] || (_cache[34] = ($event) => applyActiveSubtitleOffset(0))
+												}, {
+													default: withCtx(() => [..._cache[127] || (_cache[127] = [createTextVNode("0s", -1)])]),
+													_: 1
+												}, 8, ["disabled"]),
+												createVNode(unref(MvButton_default), {
+													size: "sm",
+													variant: "quiet",
+													onClick: _cache[35] || (_cache[35] = ($event) => applyActiveSubtitleOffset(unref(activeOffset) + .5))
+												}, {
+													default: withCtx(() => [..._cache[128] || (_cache[128] = [createTextVNode("+0.5s", -1)])]),
+													_: 1
+												}),
+												createVNode(unref(MvButton_default), {
+													size: "sm",
+													variant: "quiet",
+													onClick: _cache[36] || (_cache[36] = ($event) => applyActiveSubtitleOffset(unref(activeOffset) + 1))
+												}, {
+													default: withCtx(() => [..._cache[129] || (_cache[129] = [createTextVNode("+1s", -1)])]),
+													_: 1
+												})
+											], 8, _hoisted_99$1)
+										]), createVNode(unref(MvButton_default), {
 											variant: "text",
 											size: "sm",
 											onClick: clearCurrentSubtitle
@@ -20801,49 +21496,49 @@
 										ref_key: "customDetails",
 										ref: customDetails,
 										class: "mv-disclosure"
-									}, [createBaseVNode("summary", null, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.customSource")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("subtitles.customSourceDesc")), 1)]), _cache[114] || (_cache[114] = createBaseVNode("span", {
+									}, [createBaseVNode("summary", null, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.customSource")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("subtitles.customSourceDesc")), 1)]), _cache[130] || (_cache[130] = createBaseVNode("span", {
 										class: "mv-chevron",
 										"aria-hidden": "true"
-									}, null, -1))]), createBaseVNode("div", _hoisted_99$1, [
+									}, null, -1))]), createBaseVNode("div", _hoisted_101$1, [
 										createVNode(unref(MvSwitch_default), {
 											modelValue: unref(settings).customEnabled,
-											"onUpdate:modelValue": _cache[32] || (_cache[32] = ($event) => unref(settings).customEnabled = $event)
+											"onUpdate:modelValue": _cache[37] || (_cache[37] = ($event) => unref(settings).customEnabled = $event)
 										}, {
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("subtitles.enableCustomSource")), 1)]),
 											_: 1
 										}, 8, ["modelValue"]),
-										createBaseVNode("label", _hoisted_100$1, [
+										createBaseVNode("label", _hoisted_102$1, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.sourceName")), 1),
 											withDirectives(createBaseVNode("input", {
 												id: "mv-source-name",
-												"onUpdate:modelValue": _cache[33] || (_cache[33] = ($event) => unref(settings).customName = $event),
+												"onUpdate:modelValue": _cache[38] || (_cache[38] = ($event) => unref(settings).customName = $event),
 												disabled: !unref(settings).customEnabled,
 												"aria-invalid": Boolean(validationErrors.value.customName),
 												"aria-describedby": validationErrors.value.customName ? "mv-source-name-error" : void 0
-											}, null, 8, _hoisted_101$1), [[vModelText, unref(settings).customName]]),
-											validationErrors.value.customName ? (openBlock(), createElementBlock("small", _hoisted_102$1, toDisplayString(validationErrors.value.customName), 1)) : createCommentVNode("", true)
+											}, null, 8, _hoisted_103$1), [[vModelText, unref(settings).customName]]),
+											validationErrors.value.customName ? (openBlock(), createElementBlock("small", _hoisted_104$1, toDisplayString(validationErrors.value.customName), 1)) : createCommentVNode("", true)
 										]),
-										createBaseVNode("label", _hoisted_103$1, [
+										createBaseVNode("label", _hoisted_105$1, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.sourceUrl")), 1),
 											withDirectives(createBaseVNode("input", {
 												id: "mv-source-url",
-												"onUpdate:modelValue": _cache[34] || (_cache[34] = ($event) => unref(settings).customUrl = $event),
+												"onUpdate:modelValue": _cache[39] || (_cache[39] = ($event) => unref(settings).customUrl = $event),
 												disabled: !unref(settings).customEnabled,
 												"aria-invalid": Boolean(validationErrors.value.customUrl),
 												"aria-describedby": validationErrors.value.customUrl ? "mv-source-url-help mv-source-url-error" : "mv-source-url-help",
 												placeholder: unref(t)("subtitles.sourceUrlPlaceholder")
-											}, null, 8, _hoisted_104$1), [[vModelText, unref(settings).customUrl]]),
-											createBaseVNode("small", _hoisted_105$1, toDisplayString(unref(t)("subtitles.sourceUrlHelp")), 1),
-											validationErrors.value.customUrl ? (openBlock(), createElementBlock("small", _hoisted_106$1, toDisplayString(validationErrors.value.customUrl), 1)) : createCommentVNode("", true)
+											}, null, 8, _hoisted_106$1), [[vModelText, unref(settings).customUrl]]),
+											createBaseVNode("small", _hoisted_107$1, toDisplayString(unref(t)("subtitles.sourceUrlHelp")), 1),
+											validationErrors.value.customUrl ? (openBlock(), createElementBlock("small", _hoisted_108$1, toDisplayString(validationErrors.value.customUrl), 1)) : createCommentVNode("", true)
 										]),
-										createBaseVNode("label", _hoisted_107$1, [
+										createBaseVNode("label", _hoisted_109$1, [
 											createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.sourcePath")) + " ", 1), createBaseVNode("em", null, toDisplayString(unref(t)("subtitles.sourcePathOptional")), 1)]),
 											withDirectives(createBaseVNode("input", {
 												id: "mv-source-path",
-												"onUpdate:modelValue": _cache[35] || (_cache[35] = ($event) => unref(settings).customPath = $event),
+												"onUpdate:modelValue": _cache[40] || (_cache[40] = ($event) => unref(settings).customPath = $event),
 												disabled: !unref(settings).customEnabled,
 												placeholder: unref(t)("subtitles.sourcePathPlaceholder")
-											}, null, 8, _hoisted_108$1), [[vModelText, unref(settings).customPath]]),
+											}, null, 8, _hoisted_110$1), [[vModelText, unref(settings).customPath]]),
 											createBaseVNode("small", null, toDisplayString(unref(t)("subtitles.sourcePathHelp")), 1)
 										]),
 										createVNode(unref(MvButton_default), {
@@ -20855,15 +21550,15 @@
 											default: withCtx(() => [createTextVNode(toDisplayString(sourceTesting.value ? unref(t)("subtitles.testingSourceBtn") : unref(t)("subtitles.testSourceBtn")), 1)]),
 											_: 1
 										}, 8, ["disabled", "loading"]),
-										createBaseVNode("small", _hoisted_109$1, toDisplayString(unref(t)("subtitles.customTip")), 1)
+										createBaseVNode("small", _hoisted_111$1, toDisplayString(unref(t)("subtitles.customTip")), 1)
 									])], 512),
-									createBaseVNode("details", _hoisted_110$1, [createBaseVNode("summary", null, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.builtinSourcesTitle")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("subtitles.builtinSourcesDesc")), 1)]), _cache[115] || (_cache[115] = createBaseVNode("span", {
+									createBaseVNode("details", _hoisted_112$1, [createBaseVNode("summary", null, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.builtinSourcesTitle")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("subtitles.builtinSourcesDesc")), 1)]), _cache[131] || (_cache[131] = createBaseVNode("span", {
 										class: "mv-chevron",
 										"aria-hidden": "true"
-									}, null, -1))]), createBaseVNode("div", _hoisted_111$1, [
+									}, null, -1))]), createBaseVNode("div", _hoisted_113$1, [
 										createVNode(unref(MvSwitch_default), {
 											modelValue: unref(settings).subSourceXunlei,
-											"onUpdate:modelValue": _cache[36] || (_cache[36] = ($event) => unref(settings).subSourceXunlei = $event),
+											"onUpdate:modelValue": _cache[41] || (_cache[41] = ($event) => unref(settings).subSourceXunlei = $event),
 											description: unref(t)("subtitles.sourceXunleiDesc")
 										}, {
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("subtitles.sourceXunlei")), 1)]),
@@ -20871,7 +21566,7 @@
 										}, 8, ["modelValue", "description"]),
 										createVNode(unref(MvSwitch_default), {
 											modelValue: unref(settings).subSourceSubtitleCat,
-											"onUpdate:modelValue": _cache[37] || (_cache[37] = ($event) => unref(settings).subSourceSubtitleCat = $event),
+											"onUpdate:modelValue": _cache[42] || (_cache[42] = ($event) => unref(settings).subSourceSubtitleCat = $event),
 											description: unref(t)("subtitles.sourceSubtitleCatDesc")
 										}, {
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("subtitles.sourceSubtitleCat")), 1)]),
@@ -20879,82 +21574,107 @@
 										}, 8, ["modelValue", "description"]),
 										createVNode(unref(MvSwitch_default), {
 											modelValue: unref(settings).subSourceAvSubtitles,
-											"onUpdate:modelValue": _cache[38] || (_cache[38] = ($event) => unref(settings).subSourceAvSubtitles = $event),
+											"onUpdate:modelValue": _cache[43] || (_cache[43] = ($event) => unref(settings).subSourceAvSubtitles = $event),
 											description: unref(t)("subtitles.sourceAvSubtitlesDesc")
 										}, {
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("subtitles.sourceAvSubtitles")), 1)]),
 											_: 1
 										}, 8, ["modelValue", "description"]),
-										createBaseVNode("small", _hoisted_112$1, toDisplayString(unref(t)("subtitles.builtinSourcesTip")), 1)
+										createBaseVNode("small", _hoisted_114$1, toDisplayString(unref(t)("subtitles.builtinSourcesTip")), 1)
 									])]),
 									createBaseVNode("details", {
 										ref_key: "syncDetails",
 										ref: syncDetails,
 										class: "mv-disclosure"
-									}, [createBaseVNode("summary", null, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.syncAppearance")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("subtitles.syncAppearanceDesc")), 1)]), _cache[116] || (_cache[116] = createBaseVNode("span", {
+									}, [createBaseVNode("summary", null, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.syncAppearance")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("subtitles.syncAppearanceDesc")), 1)]), _cache[132] || (_cache[132] = createBaseVNode("span", {
 										class: "mv-chevron",
 										"aria-hidden": "true"
-									}, null, -1))]), createBaseVNode("div", _hoisted_113$1, [createBaseVNode("label", _hoisted_114$1, [
-										createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.offset")), 1),
-										createBaseVNode("div", _hoisted_115$1, [withDirectives(createBaseVNode("input", {
-											id: "mv-offset",
-											"onUpdate:modelValue": _cache[39] || (_cache[39] = ($event) => unref(settings).subtitleOffset = $event),
-											type: "number",
-											min: "-60",
-											max: "60",
-											step: "0.5",
-											"aria-invalid": Boolean(validationErrors.value.subtitleOffset),
-											"aria-describedby": validationErrors.value.subtitleOffset ? "mv-offset-help mv-offset-error" : "mv-offset-help",
-											onChange: _cache[40] || (_cache[40] = ($event) => unref(applyOffset)(unref(settings).subtitleOffset))
-										}, null, 40, _hoisted_116$1), [[
-											vModelText,
-											unref(settings).subtitleOffset,
-											void 0,
-											{ number: true }
-										]]), createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.offsetUnit")), 1)]),
-										createBaseVNode("small", _hoisted_117$1, toDisplayString(unref(t)("subtitles.offsetHelp")), 1),
-										validationErrors.value.subtitleOffset ? (openBlock(), createElementBlock("small", _hoisted_118$1, toDisplayString(validationErrors.value.subtitleOffset), 1)) : createCommentVNode("", true)
-									]), createBaseVNode("div", _hoisted_119$1, [
-										createBaseVNode("label", _hoisted_120$1, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.fontSize")), 1), createBaseVNode("output", null, toDisplayString(unref(settings).subtitleFontSize) + " px", 1)]), withDirectives(createBaseVNode("input", {
-											id: "mv-font-size",
-											"onUpdate:modelValue": _cache[41] || (_cache[41] = ($event) => unref(settings).subtitleFontSize = $event),
-											type: "range",
-											min: "18",
-											max: "42",
-											"aria-valuetext": `${unref(settings).subtitleFontSize} 像素`
-										}, null, 8, _hoisted_121$1), [[
-											vModelText,
-											unref(settings).subtitleFontSize,
-											void 0,
-											{ number: true }
-										]])]),
-										createBaseVNode("label", _hoisted_122$1, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.bottomDistance")), 1), createBaseVNode("output", null, toDisplayString(unref(settings).subtitleBottom) + "%", 1)]), withDirectives(createBaseVNode("input", {
-											id: "mv-bottom",
-											"onUpdate:modelValue": _cache[42] || (_cache[42] = ($event) => unref(settings).subtitleBottom = $event),
-											type: "range",
-											min: "6",
-											max: "24",
-											"aria-valuetext": `${unref(settings).subtitleBottom}%`
-										}, null, 8, _hoisted_123$1), [[
-											vModelText,
-											unref(settings).subtitleBottom,
-											void 0,
-											{ number: true }
-										]])]),
-										createBaseVNode("label", _hoisted_124$1, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.maxWidth")), 1), createBaseVNode("output", null, toDisplayString(unref(settings).subtitleMaxWidth) + "%", 1)]), withDirectives(createBaseVNode("input", {
-											id: "mv-max-width",
-											"onUpdate:modelValue": _cache[43] || (_cache[43] = ($event) => unref(settings).subtitleMaxWidth = $event),
-											type: "range",
-											min: "50",
-											max: "92",
-											"aria-valuetext": `${unref(settings).subtitleMaxWidth}%`
-										}, null, 8, _hoisted_125$1), [[
-											vModelText,
-											unref(settings).subtitleMaxWidth,
-											void 0,
-											{ number: true }
-										]])])
-									])])], 512)
+									}, null, -1))]), createBaseVNode("div", _hoisted_115$1, [
+										createBaseVNode("label", _hoisted_116$1, [
+											createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.offset")), 1),
+											createBaseVNode("div", _hoisted_117$1, [withDirectives(createBaseVNode("input", {
+												id: "mv-offset",
+												"onUpdate:modelValue": _cache[44] || (_cache[44] = ($event) => unref(settings).subtitleOffset = $event),
+												type: "number",
+												min: "-60",
+												max: "60",
+												step: "0.5",
+												"aria-invalid": Boolean(validationErrors.value.subtitleOffset),
+												"aria-describedby": validationErrors.value.subtitleOffset ? "mv-offset-help mv-offset-error" : "mv-offset-help",
+												onChange: _cache[45] || (_cache[45] = ($event) => unref(applyOffset)(unref(settings).subtitleOffset))
+											}, null, 40, _hoisted_118$1), [[
+												vModelText,
+												unref(settings).subtitleOffset,
+												void 0,
+												{ number: true }
+											]]), createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.offsetUnit")), 1)]),
+											createBaseVNode("small", _hoisted_119$1, toDisplayString(unref(t)("subtitles.offsetHelp")), 1),
+											validationErrors.value.subtitleOffset ? (openBlock(), createElementBlock("small", _hoisted_120$1, toDisplayString(validationErrors.value.subtitleOffset), 1)) : createCommentVNode("", true)
+										]),
+										createBaseVNode("div", _hoisted_121$1, [
+											createBaseVNode("label", _hoisted_122$1, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.fontSize")), 1), createBaseVNode("output", null, toDisplayString(unref(settings).subtitleFontSize) + " px", 1)]), withDirectives(createBaseVNode("input", {
+												id: "mv-font-size",
+												"onUpdate:modelValue": _cache[46] || (_cache[46] = ($event) => unref(settings).subtitleFontSize = $event),
+												type: "range",
+												min: "18",
+												max: "42",
+												"aria-valuetext": `${unref(settings).subtitleFontSize} 像素`
+											}, null, 8, _hoisted_123$1), [[
+												vModelText,
+												unref(settings).subtitleFontSize,
+												void 0,
+												{ number: true }
+											]])]),
+											createBaseVNode("label", _hoisted_124$1, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.bottomDistance")), 1), createBaseVNode("output", null, toDisplayString(unref(settings).subtitleBottom) + "%", 1)]), withDirectives(createBaseVNode("input", {
+												id: "mv-bottom",
+												"onUpdate:modelValue": _cache[47] || (_cache[47] = ($event) => unref(settings).subtitleBottom = $event),
+												type: "range",
+												min: "6",
+												max: "24",
+												"aria-valuetext": `${unref(settings).subtitleBottom}%`
+											}, null, 8, _hoisted_125$1), [[
+												vModelText,
+												unref(settings).subtitleBottom,
+												void 0,
+												{ number: true }
+											]])]),
+											createBaseVNode("label", _hoisted_126$1, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.maxWidth")), 1), createBaseVNode("output", null, toDisplayString(unref(settings).subtitleMaxWidth) + "%", 1)]), withDirectives(createBaseVNode("input", {
+												id: "mv-max-width",
+												"onUpdate:modelValue": _cache[48] || (_cache[48] = ($event) => unref(settings).subtitleMaxWidth = $event),
+												type: "range",
+												min: "50",
+												max: "92",
+												"aria-valuetext": `${unref(settings).subtitleMaxWidth}%`
+											}, null, 8, _hoisted_127$1), [[
+												vModelText,
+												unref(settings).subtitleMaxWidth,
+												void 0,
+												{ number: true }
+											]])]),
+											createBaseVNode("label", _hoisted_128$1, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.bgOpacity")), 1), createBaseVNode("output", null, toDisplayString(unref(settings).subtitleBgOpacity) + "%", 1)]), withDirectives(createBaseVNode("input", {
+												id: "mv-bg-opacity",
+												"onUpdate:modelValue": _cache[49] || (_cache[49] = ($event) => unref(settings).subtitleBgOpacity = $event),
+												type: "range",
+												min: "0",
+												max: "85",
+												step: "5",
+												"aria-valuetext": `${unref(settings).subtitleBgOpacity}%`
+											}, null, 8, _hoisted_129$1), [[
+												vModelText,
+												unref(settings).subtitleBgOpacity,
+												void 0,
+												{ number: true }
+											]])])
+										]),
+										createBaseVNode("div", _hoisted_130$1, [createBaseVNode("span", { style: normalizeStyle({
+											fontSize: `${Math.min(28, Math.max(14, Math.round(unref(settings).subtitleFontSize * .65)))}px`,
+											...unref(settings).subtitleBgOpacity > 0 ? {
+												background: `rgba(10, 10, 10, ${(unref(settings).subtitleBgOpacity / 100).toFixed(2)})`,
+												padding: "3px 10px",
+												borderRadius: "6px"
+											} : {}
+										}) }, toDisplayString(unref(t)("subtitles.stylePreviewSample")), 5)])
+									])], 512)
 								], 64))], 512), [[vShow, drawerMode.value === "subtitles"]]), withDirectives(createBaseVNode("div", null, [
 									unref(hasPlayer) ? withDirectives((openBlock(), createElementBlock("div", {
 										key: 0,
@@ -20968,13 +21688,13 @@
 										class: "mv-disclosure"
 									}, [createBaseVNode("summary", null, [
 										createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("settings.playbackShortcut")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("settings.playbackShortcutDesc")), 1)]),
-										createBaseVNode("span", _hoisted_127$1, toDisplayString(unref(settings).accelerationRate) + "× · " + toDisplayString(unref(settings).skipTime) + "s", 1),
-										_cache[117] || (_cache[117] = createBaseVNode("span", {
+										createBaseVNode("span", _hoisted_132$1, toDisplayString(unref(settings).accelerationRate) + "× · " + toDisplayString(unref(settings).skipTime) + "s", 1),
+										_cache[133] || (_cache[133] = createBaseVNode("span", {
 											class: "mv-chevron",
 											"aria-hidden": "true"
 										}, null, -1))
-									]), createBaseVNode("div", _hoisted_128$1, [
-										createBaseVNode("div", _hoisted_129$1, [createBaseVNode("div", _hoisted_130$1, [_cache[118] || (_cache[118] = createBaseVNode("svg", {
+									]), createBaseVNode("div", _hoisted_133$1, [
+										createBaseVNode("div", _hoisted_134$1, [createBaseVNode("div", _hoisted_135$1, [_cache[134] || (_cache[134] = createBaseVNode("svg", {
 											class: "mv-line-icon",
 											viewBox: "0 0 24 24",
 											"aria-hidden": "true"
@@ -20982,11 +21702,11 @@
 											cx: "12",
 											cy: "12",
 											r: "10"
-										}), createBaseVNode("polygon", { points: "10 8 16 12 10 16 10 8" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.commonBehaviors")), 1)]), createBaseVNode("div", _hoisted_131$1, [
+										}), createBaseVNode("polygon", { points: "10 8 16 12 10 16 10 8" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.commonBehaviors")), 1)]), createBaseVNode("div", _hoisted_136$1, [
 											createVNode(unref(MvSwitch_default), {
 												id: "mv-remember-playback",
 												modelValue: unref(settings).rememberPlayback,
-												"onUpdate:modelValue": _cache[44] || (_cache[44] = ($event) => unref(settings).rememberPlayback = $event),
+												"onUpdate:modelValue": _cache[50] || (_cache[50] = ($event) => unref(settings).rememberPlayback = $event),
 												description: unref(t)("resume.enabledDescription")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("resume.title")), 1)]),
@@ -20995,7 +21715,7 @@
 											createVNode(unref(MvSwitch_default), {
 												id: "mv-autoplay",
 												modelValue: unref(settings).autoPlay,
-												"onUpdate:modelValue": _cache[45] || (_cache[45] = ($event) => unref(settings).autoPlay = $event),
+												"onUpdate:modelValue": _cache[51] || (_cache[51] = ($event) => unref(settings).autoPlay = $event),
 												description: unref(t)("settings.autoPlayDesc")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.autoPlay")), 1)]),
@@ -21004,7 +21724,7 @@
 											createVNode(unref(MvSwitch_default), {
 												id: "mv-keep-playing",
 												modelValue: unref(settings).keepPlayingInBackground,
-												"onUpdate:modelValue": _cache[46] || (_cache[46] = ($event) => unref(settings).keepPlayingInBackground = $event),
+												"onUpdate:modelValue": _cache[52] || (_cache[52] = ($event) => unref(settings).keepPlayingInBackground = $event),
 												description: unref(t)("settings.keepPlayingInBackgroundDesc")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.keepPlayingInBackground")), 1)]),
@@ -21014,7 +21734,7 @@
 												key: 0,
 												id: "mv-wifi-auto-quality",
 												modelValue: unref(settings).wifiAutoHighQuality,
-												"onUpdate:modelValue": _cache[47] || (_cache[47] = ($event) => unref(settings).wifiAutoHighQuality = $event),
+												"onUpdate:modelValue": _cache[53] || (_cache[53] = ($event) => unref(settings).wifiAutoHighQuality = $event),
 												description: unref(t)("settings.wifiAutoHighQualityDesc")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.wifiAutoHighQuality")), 1)]),
@@ -21022,7 +21742,7 @@
 											}, 8, ["modelValue", "description"])) : createCommentVNode("", true),
 											createVNode(unref(MvSwitch_default), {
 												modelValue: unref(settings).screenHoldAccelerate,
-												"onUpdate:modelValue": _cache[48] || (_cache[48] = ($event) => unref(settings).screenHoldAccelerate = $event),
+												"onUpdate:modelValue": _cache[54] || (_cache[54] = ($event) => unref(settings).screenHoldAccelerate = $event),
 												description: unref(t)("settings.screenHoldAccelerateDesc")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.screenHoldAccelerate")), 1)]),
@@ -21030,7 +21750,7 @@
 											}, 8, ["modelValue", "description"]),
 											createVNode(unref(MvSwitch_default), {
 												modelValue: unref(settings).showFullscreenToolbar,
-												"onUpdate:modelValue": _cache[49] || (_cache[49] = ($event) => unref(settings).showFullscreenToolbar = $event),
+												"onUpdate:modelValue": _cache[55] || (_cache[55] = ($event) => unref(settings).showFullscreenToolbar = $event),
 												description: unref(t)("settings.showFullscreenToolbarDesc")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.showFullscreenToolbar")), 1)]),
@@ -21038,14 +21758,22 @@
 											}, 8, ["modelValue", "description"]),
 											createVNode(unref(MvSwitch_default), {
 												modelValue: unref(settings).autoRestoreSubtitles,
-												"onUpdate:modelValue": _cache[50] || (_cache[50] = ($event) => unref(settings).autoRestoreSubtitles = $event),
+												"onUpdate:modelValue": _cache[56] || (_cache[56] = ($event) => unref(settings).autoRestoreSubtitles = $event),
 												description: unref(t)("settings.autoRestoreSubtitlesDesc")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.autoRestoreSubtitles")), 1)]),
 												_: 1
+											}, 8, ["modelValue", "description"]),
+											createVNode(unref(MvSwitch_default), {
+												modelValue: unref(settings).autoLoadSubtitles,
+												"onUpdate:modelValue": _cache[57] || (_cache[57] = ($event) => unref(settings).autoLoadSubtitles = $event),
+												description: unref(t)("settings.autoLoadSubtitlesDesc")
+											}, {
+												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.autoLoadSubtitles")), 1)]),
+												_: 1
 											}, 8, ["modelValue", "description"])
 										])]),
-										createBaseVNode("div", _hoisted_132$1, [createBaseVNode("div", _hoisted_133$1, [_cache[119] || (_cache[119] = createBaseVNode("svg", {
+										createBaseVNode("div", _hoisted_137$1, [createBaseVNode("div", _hoisted_138$1, [_cache[135] || (_cache[135] = createBaseVNode("svg", {
 											class: "mv-line-icon",
 											viewBox: "0 0 24 24",
 											"aria-hidden": "true"
@@ -21053,117 +21781,117 @@
 											cx: "12",
 											cy: "12",
 											r: "10"
-										}), createBaseVNode("polyline", { points: "12 6 12 12 16 14" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.stepRateParams")), 1)]), createBaseVNode("div", _hoisted_134$1, [createBaseVNode("label", _hoisted_135$1, [
+										}), createBaseVNode("polyline", { points: "12 6 12 12 16 14" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.stepRateParams")), 1)]), createBaseVNode("div", _hoisted_139$1, [createBaseVNode("label", _hoisted_140$1, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("settings.accelerationRate")), 1),
 											withDirectives(createBaseVNode("input", {
 												id: "mv-acceleration",
-												"onUpdate:modelValue": _cache[51] || (_cache[51] = ($event) => unref(settings).accelerationRate = $event),
+												"onUpdate:modelValue": _cache[58] || (_cache[58] = ($event) => unref(settings).accelerationRate = $event),
 												type: "number",
 												min: "1",
 												max: "16",
 												step: "0.25",
 												"aria-invalid": Boolean(validationErrors.value.accelerationRate),
 												"aria-describedby": validationErrors.value.accelerationRate ? "mv-acceleration-error" : void 0
-											}, null, 8, _hoisted_136$1), [[
+											}, null, 8, _hoisted_141$1), [[
 												vModelText,
 												unref(settings).accelerationRate,
 												void 0,
 												{ number: true }
 											]]),
-											validationErrors.value.accelerationRate ? (openBlock(), createElementBlock("small", _hoisted_137$1, toDisplayString(validationErrors.value.accelerationRate), 1)) : (openBlock(), createElementBlock("small", _hoisted_138$1, toDisplayString(unref(t)("settings.accelerationRangeHelp")), 1))
-										]), createBaseVNode("label", _hoisted_139$1, [
+											validationErrors.value.accelerationRate ? (openBlock(), createElementBlock("small", _hoisted_142$1, toDisplayString(validationErrors.value.accelerationRate), 1)) : (openBlock(), createElementBlock("small", _hoisted_143$1, toDisplayString(unref(t)("settings.accelerationRangeHelp")), 1))
+										]), createBaseVNode("label", _hoisted_144$1, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("settings.skipTime")), 1),
 											withDirectives(createBaseVNode("input", {
 												id: "mv-skip",
-												"onUpdate:modelValue": _cache[52] || (_cache[52] = ($event) => unref(settings).skipTime = $event),
+												"onUpdate:modelValue": _cache[59] || (_cache[59] = ($event) => unref(settings).skipTime = $event),
 												type: "number",
 												min: "1",
 												max: "120",
 												"aria-invalid": Boolean(validationErrors.value.skipTime),
 												"aria-describedby": validationErrors.value.skipTime ? "mv-skip-error" : void 0
-											}, null, 8, _hoisted_140$1), [[
+											}, null, 8, _hoisted_145$1), [[
 												vModelText,
 												unref(settings).skipTime,
 												void 0,
 												{ number: true }
 											]]),
-											validationErrors.value.skipTime ? (openBlock(), createElementBlock("small", _hoisted_141$1, toDisplayString(validationErrors.value.skipTime), 1)) : (openBlock(), createElementBlock("small", _hoisted_142$1, toDisplayString(unref(t)("settings.skipTimeRangeHelp")), 1))
+											validationErrors.value.skipTime ? (openBlock(), createElementBlock("small", _hoisted_146$1, toDisplayString(validationErrors.value.skipTime), 1)) : (openBlock(), createElementBlock("small", _hoisted_147$1, toDisplayString(unref(t)("settings.skipTimeRangeHelp")), 1))
 										])])]),
-										createBaseVNode("fieldset", _hoisted_143$1, [
+										createBaseVNode("fieldset", _hoisted_148$1, [
 											createBaseVNode("legend", null, toDisplayString(unref(t)("settings.shortcutsTitle")), 1),
 											createBaseVNode("div", null, [
-												createBaseVNode("label", _hoisted_144$1, [createTextVNode(toDisplayString(unref(t)("settings.accelerateKey")), 1), withDirectives(createBaseVNode("input", {
+												createBaseVNode("label", _hoisted_149$1, [createTextVNode(toDisplayString(unref(t)("settings.accelerateKey")), 1), withDirectives(createBaseVNode("input", {
 													id: "mv-key-acceleration",
-													"onUpdate:modelValue": _cache[53] || (_cache[53] = ($event) => unref(settings).accelerateKey = $event),
+													"onUpdate:modelValue": _cache[60] || (_cache[60] = ($event) => unref(settings).accelerateKey = $event),
 													maxlength: "1",
 													"aria-invalid": Boolean(validationErrors.value.shortcutKeys),
 													"aria-describedby": validationErrors.value.shortcutKeys ? "mv-shortcuts-error" : void 0
-												}, null, 8, _hoisted_145$1), [[vModelText, unref(settings).accelerateKey]])]),
-												createBaseVNode("label", _hoisted_146$1, [createTextVNode(toDisplayString(unref(t)("settings.forwardKey")), 1), withDirectives(createBaseVNode("input", {
+												}, null, 8, _hoisted_150$1), [[vModelText, unref(settings).accelerateKey]])]),
+												createBaseVNode("label", _hoisted_151$1, [createTextVNode(toDisplayString(unref(t)("settings.forwardKey")), 1), withDirectives(createBaseVNode("input", {
 													id: "mv-key-forward",
-													"onUpdate:modelValue": _cache[54] || (_cache[54] = ($event) => unref(settings).forwardKey = $event),
+													"onUpdate:modelValue": _cache[61] || (_cache[61] = ($event) => unref(settings).forwardKey = $event),
 													maxlength: "1",
 													"aria-invalid": Boolean(validationErrors.value.shortcutKeys),
 													"aria-describedby": validationErrors.value.shortcutKeys ? "mv-shortcuts-error" : void 0
-												}, null, 8, _hoisted_147$1), [[vModelText, unref(settings).forwardKey]])]),
-												createBaseVNode("label", _hoisted_148$1, [createTextVNode(toDisplayString(unref(t)("settings.backwardKey")), 1), withDirectives(createBaseVNode("input", {
+												}, null, 8, _hoisted_152$1), [[vModelText, unref(settings).forwardKey]])]),
+												createBaseVNode("label", _hoisted_153$1, [createTextVNode(toDisplayString(unref(t)("settings.backwardKey")), 1), withDirectives(createBaseVNode("input", {
 													id: "mv-key-backward",
-													"onUpdate:modelValue": _cache[55] || (_cache[55] = ($event) => unref(settings).backwardKey = $event),
+													"onUpdate:modelValue": _cache[62] || (_cache[62] = ($event) => unref(settings).backwardKey = $event),
 													maxlength: "1",
 													"aria-invalid": Boolean(validationErrors.value.shortcutKeys),
 													"aria-describedby": validationErrors.value.shortcutKeys ? "mv-shortcuts-error" : void 0
-												}, null, 8, _hoisted_149$1), [[vModelText, unref(settings).backwardKey]])])
+												}, null, 8, _hoisted_154$1), [[vModelText, unref(settings).backwardKey]])])
 											]),
-											validationErrors.value.shortcutKeys ? (openBlock(), createElementBlock("small", _hoisted_150$1, toDisplayString(validationErrors.value.shortcutKeys), 1)) : createCommentVNode("", true)
+											validationErrors.value.shortcutKeys ? (openBlock(), createElementBlock("small", _hoisted_155$1, toDisplayString(validationErrors.value.shortcutKeys), 1)) : createCommentVNode("", true)
 										])
-									])], 512), createBaseVNode("details", _hoisted_151$1, [createBaseVNode("summary", null, [
+									])], 512), createBaseVNode("details", _hoisted_156$1, [createBaseVNode("summary", null, [
 										createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("settings.touchGestures")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("settings.touchGesturesDesc")), 1)]),
 										createBaseVNode("span", { class: normalizeClass(["mv-summary-badge", { "is-active": unref(settings).touchGestures }]) }, toDisplayString(unref(settings).touchGestures ? unref(t)("settings.touchGesturesActive") : unref(t)("settings.touchGesturesInactive")), 3),
-										_cache[120] || (_cache[120] = createBaseVNode("span", {
+										_cache[136] || (_cache[136] = createBaseVNode("span", {
 											class: "mv-chevron",
 											"aria-hidden": "true"
 										}, null, -1))
-									]), createBaseVNode("div", _hoisted_152$1, [createBaseVNode("div", _hoisted_153$1, [createVNode(unref(MvSwitch_default), {
+									]), createBaseVNode("div", _hoisted_157$1, [createBaseVNode("div", _hoisted_158$1, [createVNode(unref(MvSwitch_default), {
 										modelValue: unref(settings).touchGestures,
-										"onUpdate:modelValue": _cache[56] || (_cache[56] = ($event) => unref(settings).touchGestures = $event),
+										"onUpdate:modelValue": _cache[63] || (_cache[63] = ($event) => unref(settings).touchGestures = $event),
 										description: unref(t)("settings.enableTouchMasterDesc")
 									}, {
 										default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.enableTouchMaster")), 1)]),
 										_: 1
-									}, 8, ["modelValue", "description"]), unref(settings).touchGestures ? (openBlock(), createElementBlock("div", _hoisted_154$1, [
+									}, 8, ["modelValue", "description"]), unref(settings).touchGestures ? (openBlock(), createElementBlock("div", _hoisted_159$1, [
 										createVNode(unref(MvSwitch_default), {
 											modelValue: unref(settings).touchSeek,
-											"onUpdate:modelValue": _cache[57] || (_cache[57] = ($event) => unref(settings).touchSeek = $event),
+											"onUpdate:modelValue": _cache[64] || (_cache[64] = ($event) => unref(settings).touchSeek = $event),
 											description: unref(t)("settings.touchSeekDesc")
 										}, {
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.touchSeek")), 1)]),
 											_: 1
 										}, 8, ["modelValue", "description"]),
-										createBaseVNode("label", _hoisted_155$1, [
+										createBaseVNode("label", _hoisted_160$1, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("settings.touchLeftSwipe")), 1),
 											createVNode(unref(MvSelect_default), {
 												"model-value": unref(settings).touchLeftSwipe,
 												options: swipeActionOptions.value,
-												"onUpdate:modelValue": _cache[58] || (_cache[58] = (val) => {
+												"onUpdate:modelValue": _cache[65] || (_cache[65] = (val) => {
 													unref(settings).touchLeftSwipe = val;
 												})
 											}, null, 8, ["model-value", "options"]),
-											createBaseVNode("small", _hoisted_156$1, toDisplayString(unref(t)("settings.touchLeftSwipeHelp")), 1)
+											createBaseVNode("small", _hoisted_161$1, toDisplayString(unref(t)("settings.touchLeftSwipeHelp")), 1)
 										]),
-										createBaseVNode("label", _hoisted_157$1, [
+										createBaseVNode("label", _hoisted_162$1, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("settings.touchRightSwipe")), 1),
 											createVNode(unref(MvSelect_default), {
 												"model-value": unref(settings).touchRightSwipe,
 												options: swipeActionOptions.value,
-												"onUpdate:modelValue": _cache[59] || (_cache[59] = (val) => {
+												"onUpdate:modelValue": _cache[66] || (_cache[66] = (val) => {
 													unref(settings).touchRightSwipe = val;
 												})
 											}, null, 8, ["model-value", "options"]),
-											createBaseVNode("small", _hoisted_158$1, toDisplayString(unref(t)("settings.touchRightSwipeHelp")), 1)
+											createBaseVNode("small", _hoisted_163$1, toDisplayString(unref(t)("settings.touchRightSwipeHelp")), 1)
 										]),
 										createVNode(unref(MvSwitch_default), {
 											modelValue: unref(settings).touchSpeed,
-											"onUpdate:modelValue": _cache[60] || (_cache[60] = ($event) => unref(settings).touchSpeed = $event),
+											"onUpdate:modelValue": _cache[67] || (_cache[67] = ($event) => unref(settings).touchSpeed = $event),
 											description: unref(t)("settings.touchSpeedDesc")
 										}, {
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.touchSpeed")), 1)]),
@@ -21171,13 +21899,13 @@
 										}, 8, ["modelValue", "description"]),
 										createVNode(unref(MvSwitch_default), {
 											modelValue: unref(settings).touchOrientationLock,
-											"onUpdate:modelValue": _cache[61] || (_cache[61] = ($event) => unref(settings).touchOrientationLock = $event),
+											"onUpdate:modelValue": _cache[68] || (_cache[68] = ($event) => unref(settings).touchOrientationLock = $event),
 											description: unref(t)("settings.touchOrientationLockDesc")
 										}, {
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.touchOrientationLock")), 1)]),
 											_: 1
 										}, 8, ["modelValue", "description"]),
-										createBaseVNode("label", _hoisted_159$1, [
+										createBaseVNode("label", _hoisted_164$1, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("settings.touchToastPos")), 1),
 											createVNode(unref(MvSelect_default), {
 												"model-value": unref(settings).touchToastPosition,
@@ -21195,30 +21923,30 @@
 														label: unref(t)("settings.posBottom")
 													}
 												],
-												"onUpdate:modelValue": _cache[62] || (_cache[62] = (val) => {
+												"onUpdate:modelValue": _cache[69] || (_cache[69] = (val) => {
 													unref(settings).touchToastPosition = val;
 												})
 											}, null, 8, ["model-value", "options"]),
-											createBaseVNode("small", _hoisted_160$1, toDisplayString(unref(t)("settings.touchToastPosHelp")), 1)
+											createBaseVNode("small", _hoisted_165$1, toDisplayString(unref(t)("settings.touchToastPosHelp")), 1)
 										])
-									])) : createCommentVNode("", true)])])])], 8, _hoisted_126$1)), [[vShow, settingsTab.value === "playback"]]) : createCommentVNode("", true),
+									])) : createCommentVNode("", true)])])])], 8, _hoisted_131$1)), [[vShow, settingsTab.value === "playback"]]) : createCommentVNode("", true),
 									withDirectives(createBaseVNode("div", {
 										id: "mv-tab-interface",
 										class: "mv-settings-tab-panel",
 										role: "tabpanel",
 										"aria-label": unref(t)("drawer.tabInterface")
-									}, [createBaseVNode("details", _hoisted_162$1, [createBaseVNode("summary", null, [
+									}, [createBaseVNode("details", _hoisted_167$1, [createBaseVNode("summary", null, [
 										createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("settings.interfaceBrowsing")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("settings.interfaceBrowsingDesc")), 1)]),
 										unref(siteProfile).capabilities.siteTheme ? (openBlock(), createElementBlock("span", {
 											key: 0,
 											class: normalizeClass(["mv-summary-badge", { "is-active": unref(settings).themeBeautify }])
 										}, toDisplayString(unref(settings).themeBeautify ? currentThemeLabel.value : unref(t)("settings.defaultTheme")), 3)) : createCommentVNode("", true),
-										_cache[121] || (_cache[121] = createBaseVNode("span", {
+										_cache[137] || (_cache[137] = createBaseVNode("span", {
 											class: "mv-chevron",
 											"aria-hidden": "true"
 										}, null, -1))
-									]), createBaseVNode("div", _hoisted_163$1, [
-										createBaseVNode("div", _hoisted_164$1, [createBaseVNode("div", _hoisted_165$1, [_cache[122] || (_cache[122] = createBaseVNode("svg", {
+									]), createBaseVNode("div", _hoisted_168$1, [
+										createBaseVNode("div", _hoisted_169$1, [createBaseVNode("div", _hoisted_170$1, [_cache[138] || (_cache[138] = createBaseVNode("svg", {
 											class: "mv-line-icon",
 											viewBox: "0 0 24 24",
 											"aria-hidden": "true"
@@ -21226,21 +21954,21 @@
 											cx: "12",
 											cy: "12",
 											r: "10"
-										}), createBaseVNode("path", { d: "M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.interfaceLanguage")), 1)]), createBaseVNode("div", _hoisted_166$1, [createBaseVNode("label", _hoisted_167$1, [
+										}), createBaseVNode("path", { d: "M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.interfaceLanguage")), 1)]), createBaseVNode("div", _hoisted_171$1, [createBaseVNode("label", _hoisted_172$1, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("settings.interfaceLanguage")), 1),
 											createVNode(unref(MvSegmented_default), {
 												"model-value": unref(settings).locale,
 												options: unref(localeOptions),
 												"aria-label": unref(t)("settings.interfaceLanguage"),
-												onChange: _cache[63] || (_cache[63] = (val) => onLocaleChange(val))
+												onChange: _cache[70] || (_cache[70] = (val) => onLocaleChange(val))
 											}, null, 8, [
 												"model-value",
 												"options",
 												"aria-label"
 											]),
-											createBaseVNode("small", _hoisted_168$1, toDisplayString(unref(t)("settings.interfaceLanguageDesc")), 1)
+											createBaseVNode("small", _hoisted_173$1, toDisplayString(unref(t)("settings.interfaceLanguageDesc")), 1)
 										])])]),
-										unref(siteProfile).capabilities.siteTheme ? (openBlock(), createElementBlock("div", _hoisted_169$1, [createBaseVNode("div", _hoisted_170$1, [_cache[123] || (_cache[123] = createBaseVNode("svg", {
+										unref(siteProfile).capabilities.siteTheme ? (openBlock(), createElementBlock("div", _hoisted_174$1, [createBaseVNode("div", _hoisted_175$1, [_cache[139] || (_cache[139] = createBaseVNode("svg", {
 											class: "mv-line-icon",
 											viewBox: "0 0 24 24",
 											"aria-hidden": "true"
@@ -21248,14 +21976,14 @@
 											cx: "12",
 											cy: "12",
 											r: "9"
-										}), createBaseVNode("path", { d: "M12 3a9 9 0 0 1 0 18v-18z" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.siteVisualTheme")), 1)]), createBaseVNode("div", _hoisted_171$1, [createVNode(unref(MvSwitch_default), {
+										}), createBaseVNode("path", { d: "M12 3a9 9 0 0 1 0 18v-18z" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.siteVisualTheme")), 1)]), createBaseVNode("div", _hoisted_176$1, [createVNode(unref(MvSwitch_default), {
 											modelValue: unref(settings).themeBeautify,
-											"onUpdate:modelValue": _cache[64] || (_cache[64] = ($event) => unref(settings).themeBeautify = $event),
+											"onUpdate:modelValue": _cache[71] || (_cache[71] = ($event) => unref(settings).themeBeautify = $event),
 											description: unref(t)("settings.themeBeautifyDesc")
 										}, {
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.themeBeautify")), 1)]),
 											_: 1
-										}, 8, ["modelValue", "description"]), unref(settings).themeBeautify ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [createBaseVNode("fieldset", _hoisted_172$1, [createBaseVNode("legend", null, toDisplayString(unref(t)("settings.siteTheme")), 1), createBaseVNode("div", _hoisted_173$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(unref(themePresetOptions), (preset) => {
+										}, 8, ["modelValue", "description"]), unref(settings).themeBeautify ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [createBaseVNode("fieldset", _hoisted_177$1, [createBaseVNode("legend", null, toDisplayString(unref(t)("settings.siteTheme")), 1), createBaseVNode("div", _hoisted_178$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(unref(themePresetOptions), (preset) => {
 											return openBlock(), createElementBlock("button", {
 												key: preset.id,
 												type: "button",
@@ -21268,10 +21996,10 @@
 													background: preset.tokens.canvas,
 													borderColor: preset.tokens.hairline
 												})
-											}, [createBaseVNode("i", { style: normalizeStyle({ background: preset.tokens.ink }) }, null, 4), createBaseVNode("i", { style: normalizeStyle({ background: unref(settings).themeAccent || preset.tokens.link }) }, null, 4)], 4), createBaseVNode("span", null, toDisplayString(unref(t)(`theme.${preset.id}`)), 1)], 10, _hoisted_174$1);
-										}), 128))])]), createBaseVNode("div", _hoisted_175$1, [
+											}, [createBaseVNode("i", { style: normalizeStyle({ background: preset.tokens.ink }) }, null, 4), createBaseVNode("i", { style: normalizeStyle({ background: unref(settings).themeAccent || preset.tokens.link }) }, null, 4)], 4), createBaseVNode("span", null, toDisplayString(unref(t)(`theme.${preset.id}`)), 1)], 10, _hoisted_179$1);
+										}), 128))])]), createBaseVNode("div", _hoisted_180$1, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("settings.accentColor")), 1),
-											createBaseVNode("div", _hoisted_176$1, [
+											createBaseVNode("div", _hoisted_181$1, [
 												(openBlock(), createElementBlock(Fragment, null, renderList(accentSwatches, (color) => {
 													return createBaseVNode("button", {
 														key: color,
@@ -21281,31 +22009,30 @@
 														style: normalizeStyle({ "--mv-swatch": color }),
 														"aria-label": unref(t)("settings.setAccentAria", { color }),
 														onClick: ($event) => unref(settings).themeAccent = color
-													}, null, 12, _hoisted_177$1);
+													}, null, 12, _hoisted_182$1);
 												}), 64)),
 												createBaseVNode("label", {
 													class: "mv-accent-picker",
-													style: normalizeStyle({ "--mv-swatch": unref(settings).themeAccent || effectiveAccent.value }),
 													title: unref(t)("settings.customAccent")
 												}, [createBaseVNode("input", {
 													type: "color",
 													value: unref(settings).themeAccent || effectiveAccent.value,
 													"aria-label": unref(t)("settings.customAccent"),
-													onInput: _cache[65] || (_cache[65] = ($event) => setAccent($event))
-												}, null, 40, _hoisted_179$1)], 12, _hoisted_178$1),
+													onInput: _cache[72] || (_cache[72] = ($event) => setAccent($event))
+												}, null, 40, _hoisted_184$1)], 8, _hoisted_183$1),
 												unref(settings).themeAccent ? (openBlock(), createBlock(unref(MvButton_default), {
 													key: 0,
 													variant: "text",
 													size: "sm",
-													onClick: _cache[66] || (_cache[66] = ($event) => unref(settings).themeAccent = "")
+													onClick: _cache[73] || (_cache[73] = ($event) => unref(settings).themeAccent = "")
 												}, {
 													default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.restoreDefaultAccent")), 1)]),
 													_: 1
 												})) : createCommentVNode("", true)
 											]),
-											accentHint.value ? (openBlock(), createElementBlock("small", _hoisted_180$1, toDisplayString(unref(t)("settings.accentLowContrast")), 1)) : createCommentVNode("", true)
+											accentHint.value ? (openBlock(), createElementBlock("small", _hoisted_185$1, toDisplayString(unref(t)("settings.accentLowContrast")), 1)) : createCommentVNode("", true)
 										])], 64)) : createCommentVNode("", true)])])) : createCommentVNode("", true),
-										createBaseVNode("div", _hoisted_181$1, [createBaseVNode("div", _hoisted_182$1, [_cache[124] || (_cache[124] = createBaseVNode("svg", {
+										createBaseVNode("div", _hoisted_186$1, [createBaseVNode("div", _hoisted_187$1, [_cache[140] || (_cache[140] = createBaseVNode("svg", {
 											class: "mv-line-icon",
 											viewBox: "0 0 24 24",
 											"aria-hidden": "true"
@@ -21313,10 +22040,10 @@
 											cx: "12",
 											cy: "12",
 											r: "3"
-										})], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.browsingPrivacy")), 1)]), createBaseVNode("div", _hoisted_183$1, [
+										})], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.browsingPrivacy")), 1)]), createBaseVNode("div", _hoisted_188$1, [
 											createVNode(unref(MvSwitch_default), {
 												modelValue: unref(settings).showExternalLinks,
-												"onUpdate:modelValue": _cache[67] || (_cache[67] = ($event) => unref(settings).showExternalLinks = $event),
+												"onUpdate:modelValue": _cache[74] || (_cache[74] = ($event) => unref(settings).showExternalLinks = $event),
 												description: unref(t)("settings.showExternalLinksDesc")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.showExternalLinks")), 1)]),
@@ -21324,7 +22051,7 @@
 											}, 8, ["modelValue", "description"]),
 											createVNode(unref(MvSwitch_default), {
 												modelValue: unref(settings).openVideoInNewTab,
-												"onUpdate:modelValue": _cache[68] || (_cache[68] = ($event) => unref(settings).openVideoInNewTab = $event),
+												"onUpdate:modelValue": _cache[75] || (_cache[75] = ($event) => unref(settings).openVideoInNewTab = $event),
 												description: unref(t)("settings.openInNewTabDesc")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.openInNewTab")), 1)]),
@@ -21332,7 +22059,7 @@
 											}, 8, ["modelValue", "description"]),
 											createVNode(unref(MvSwitch_default), {
 												modelValue: unref(settings).showFullTitles,
-												"onUpdate:modelValue": _cache[69] || (_cache[69] = ($event) => unref(settings).showFullTitles = $event),
+												"onUpdate:modelValue": _cache[76] || (_cache[76] = ($event) => unref(settings).showFullTitles = $event),
 												description: unref(t)("settings.showFullTitlesDesc")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.showFullTitles")), 1)]),
@@ -21342,23 +22069,23 @@
 												key: 0,
 												"model-value": unref(settings).polish.fullDetails ?? false,
 												description: unref(t)("polish.fullDetailsHint"),
-												"onUpdate:modelValue": _cache[70] || (_cache[70] = (value) => setPolish("fullDetails", value))
+												"onUpdate:modelValue": _cache[77] || (_cache[77] = (value) => setPolish("fullDetails", value))
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("polish.fullDetails")), 1)]),
 												_: 1
 											}, 8, ["model-value", "description"])) : createCommentVNode("", true)
 										])])
-									])]), unref(siteProfile).capabilities.polish ? (openBlock(), createElementBlock("details", _hoisted_184$1, [createBaseVNode("summary", null, [
+									])]), unref(siteProfile).capabilities.polish ? (openBlock(), createElementBlock("details", _hoisted_189$1, [createBaseVNode("summary", null, [
 										createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("settings.polishTitle")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("settings.polishDesc")), 1)]),
 										createBaseVNode("span", { class: normalizeClass(["mv-summary-badge", { "is-active": polishActiveCount.value > 0 }]) }, toDisplayString(unref(t)("settings.polishActive", { count: polishActiveCount.value })), 3),
-										_cache[125] || (_cache[125] = createBaseVNode("span", {
+										_cache[141] || (_cache[141] = createBaseVNode("span", {
 											class: "mv-chevron",
 											"aria-hidden": "true"
 										}, null, -1))
-									]), createBaseVNode("div", _hoisted_185$1, [createBaseVNode("div", _hoisted_186$1, [createVNode(unref(MvButton_default), {
+									]), createBaseVNode("div", _hoisted_190$1, [createBaseVNode("div", _hoisted_191$1, [createVNode(unref(MvButton_default), {
 										variant: "secondary",
 										size: "sm",
-										onClick: _cache[71] || (_cache[71] = ($event) => setAllPolish(true))
+										onClick: _cache[78] || (_cache[78] = ($event) => setAllPolish(true))
 									}, {
 										default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.polishEnableAll")), 1)]),
 										_: 1
@@ -21366,7 +22093,7 @@
 										variant: "quiet",
 										size: "sm",
 										disabled: polishActiveCount.value === 0,
-										onClick: _cache[72] || (_cache[72] = ($event) => setAllPolish(false))
+										onClick: _cache[79] || (_cache[79] = ($event) => setAllPolish(false))
 									}, {
 										default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.polishDisableAll")), 1)]),
 										_: 1
@@ -21374,11 +22101,11 @@
 										return openBlock(), createElementBlock("div", {
 											key: group.id,
 											class: "mv-setting-card-group"
-										}, [createBaseVNode("div", _hoisted_187$1, [_cache[126] || (_cache[126] = createBaseVNode("svg", {
+										}, [createBaseVNode("div", _hoisted_192$1, [_cache[142] || (_cache[142] = createBaseVNode("svg", {
 											class: "mv-line-icon",
 											viewBox: "0 0 24 24",
 											"aria-hidden": "true"
-										}, [createBaseVNode("path", { d: "M3 3v18h18" }), createBaseVNode("path", { d: "M7 15h10" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)(group.labelKey)), 1)]), createBaseVNode("div", _hoisted_188$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(group.items, (feature) => {
+										}, [createBaseVNode("path", { d: "M3 3v18h18" }), createBaseVNode("path", { d: "M7 15h10" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)(group.labelKey)), 1)]), createBaseVNode("div", _hoisted_193$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(group.items, (feature) => {
 											return openBlock(), createBlock(unref(MvSwitch_default), {
 												key: feature.id,
 												"model-value": unref(settings).polish[feature.id] ?? feature.defaultOn ?? false,
@@ -21393,63 +22120,124 @@
 												"onUpdate:modelValue"
 											]);
 										}), 128))])]);
-									}), 128))])])) : createCommentVNode("", true)], 8, _hoisted_161$1), [[vShow, settingsTab.value === "interface"]]),
+									}), 128))])])) : createCommentVNode("", true)], 8, _hoisted_166$1), [[vShow, settingsTab.value === "interface"]]),
 									unref(siteProfile).capabilities.filter ? withDirectives((openBlock(), createElementBlock("div", {
 										key: 1,
 										id: "mv-tab-filter",
 										class: "mv-settings-tab-panel",
 										role: "tabpanel",
 										"aria-label": unref(t)("drawer.tabFilter")
-									}, [createBaseVNode("details", _hoisted_190$1, [createBaseVNode("summary", null, [
+									}, [createBaseVNode("details", _hoisted_195$1, [createBaseVNode("summary", null, [
 										createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("settings.filterTitle")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("settings.filterDesc")), 1)]),
 										createBaseVNode("span", { class: normalizeClass(["mv-summary-badge", { "is-active": unref(settings).filterEnabled }]) }, toDisplayString(unref(settings).filterEnabled ? unref(t)("settings.filteringActive") : unref(t)("settings.filteringInactive")), 3),
-										_cache[127] || (_cache[127] = createBaseVNode("span", {
+										_cache[143] || (_cache[143] = createBaseVNode("span", {
 											class: "mv-chevron",
 											"aria-hidden": "true"
 										}, null, -1))
-									]), createBaseVNode("div", _hoisted_191$1, [createBaseVNode("div", _hoisted_192$1, [createBaseVNode("div", _hoisted_193$1, [_cache[128] || (_cache[128] = createBaseVNode("svg", {
+									]), createBaseVNode("div", _hoisted_196$1, [createBaseVNode("div", _hoisted_197$1, [createBaseVNode("div", _hoisted_198$1, [_cache[144] || (_cache[144] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
-									}, [createBaseVNode("polygon", { points: "22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.filterMaster")), 1)]), createBaseVNode("div", _hoisted_194$1, [createVNode(unref(MvSwitch_default), {
-										modelValue: unref(settings).filterEnabled,
-										"onUpdate:modelValue": _cache[73] || (_cache[73] = ($event) => unref(settings).filterEnabled = $event),
-										description: unref(t)("settings.enableFilterDesc"),
-										onChange: unref(refreshFilters)
-									}, {
-										default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.enableFilter")), 1)]),
-										_: 1
-									}, 8, [
-										"modelValue",
-										"description",
-										"onChange"
-									]), unref(settings).filterEnabled && (unref(badgeSupport).chinese || unref(badgeSupport).uncensored) ? (openBlock(), createElementBlock("label", _hoisted_195$1, [
-										createBaseVNode("span", null, toDisplayString(unref(t)("settings.badgeFilter")), 1),
-										createVNode(unref(MvSelect_default), {
-											"model-value": unref(effectiveBadgeFilter)(),
-											options: [
-												{
-													value: "all",
-													label: unref(t)("settings.badgeAll")
-												},
-												...unref(badgeSupport).chinese ? [{
-													value: "chinese",
-													label: unref(t)("settings.badgeChinese")
-												}] : [],
-												...unref(badgeSupport).uncensored ? [{
-													value: "uncensored",
-													label: unref(t)("settings.badgeUncensored")
-												}] : []
-											],
-											"onUpdate:modelValue": _cache[74] || (_cache[74] = (val) => {
-												unref(settings).filterBadgeType = val;
-												unref(settings).filterChineseSubOnly = val === "chinese";
-												unref(persist)();
-												unref(refreshFilters)();
-											})
-										}, null, 8, ["model-value", "options"]),
-										createBaseVNode("small", _hoisted_196$1, toDisplayString(unref(t)("settings.badgeFilterHelp")), 1)
-									])) : createCommentVNode("", true)])]), unref(settings).filterEnabled ? (openBlock(), createElementBlock("div", _hoisted_197$1, [createBaseVNode("div", _hoisted_198$1, [_cache[129] || (_cache[129] = createBaseVNode("svg", {
+									}, [createBaseVNode("polygon", { points: "22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.filterMaster")), 1)]), createBaseVNode("div", _hoisted_199$1, [
+										createVNode(unref(MvSwitch_default), {
+											modelValue: unref(settings).filterEnabled,
+											"onUpdate:modelValue": _cache[80] || (_cache[80] = ($event) => unref(settings).filterEnabled = $event),
+											description: unref(t)("settings.enableFilterDesc"),
+											onChange: unref(refreshFilters)
+										}, {
+											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.enableFilter")), 1)]),
+											_: 1
+										}, 8, [
+											"modelValue",
+											"description",
+											"onChange"
+										]),
+										unref(settings).filterEnabled && (unref(badgeSupport).chinese || unref(badgeSupport).uncensored) ? (openBlock(), createElementBlock("label", _hoisted_200$1, [
+											createBaseVNode("span", null, toDisplayString(unref(t)("settings.badgeFilter")), 1),
+											createVNode(unref(MvSelect_default), {
+												"model-value": unref(effectiveBadgeFilter)(),
+												options: [
+													{
+														value: "all",
+														label: unref(t)("settings.badgeAll")
+													},
+													...unref(badgeSupport).chinese ? [{
+														value: "chinese",
+														label: unref(t)("settings.badgeChinese")
+													}] : [],
+													...unref(badgeSupport).uncensored ? [{
+														value: "uncensored",
+														label: unref(t)("settings.badgeUncensored")
+													}] : [],
+													...unref(badgeSupport).chinese && unref(badgeSupport).uncensored ? [{
+														value: "both",
+														label: unref(t)("filter.tagBoth")
+													}] : [],
+													{
+														value: "standard",
+														label: unref(t)("filter.tagStandard")
+													}
+												],
+												"onUpdate:modelValue": _cache[81] || (_cache[81] = (val) => {
+													unref(settings).filterBadgeType = val;
+													unref(settings).filterChineseSubOnly = val === "chinese";
+													unref(persist)();
+													unref(refreshFilters)();
+												})
+											}, null, 8, ["model-value", "options"]),
+											createBaseVNode("small", _hoisted_201, toDisplayString(unref(t)("settings.badgeFilterHelp")), 1)
+										])) : createCommentVNode("", true),
+										unref(settings).filterEnabled ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [createBaseVNode("label", _hoisted_202, [
+											createBaseVNode("span", null, toDisplayString(unref(t)("settings.maxDurationFilter")), 1),
+											createVNode(unref(MvSelect_default), {
+												"model-value": String(unref(settings).filterMaxDuration),
+												options: [
+													{
+														value: "0",
+														label: unref(t)("settings.maxDurationNone")
+													},
+													{
+														value: "1800",
+														label: unref(t)("settings.maxDuration30")
+													},
+													{
+														value: "5400",
+														label: unref(t)("settings.maxDuration90")
+													},
+													{
+														value: "7200",
+														label: unref(t)("settings.maxDuration120")
+													},
+													{
+														value: "10800",
+														label: unref(t)("settings.maxDuration180")
+													},
+													{
+														value: "14400",
+														label: unref(t)("settings.maxDuration240")
+													}
+												],
+												"onUpdate:modelValue": _cache[82] || (_cache[82] = (val) => {
+													unref(settings).filterMaxDuration = Number(val) || 0;
+													unref(persist)();
+													unref(refreshFilters)();
+												})
+											}, null, 8, ["model-value", "options"]),
+											createBaseVNode("small", _hoisted_203, toDisplayString(unref(t)("settings.maxDurationHelp")), 1)
+										]), createVNode(unref(MvSwitch_default), {
+											modelValue: unref(settings).filterHideUnknownDuration,
+											"onUpdate:modelValue": _cache[83] || (_cache[83] = ($event) => unref(settings).filterHideUnknownDuration = $event),
+											description: unref(t)("settings.hideUnknownDurationDesc"),
+											onChange: unref(refreshFilters)
+										}, {
+											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.hideUnknownDuration")), 1)]),
+											_: 1
+										}, 8, [
+											"modelValue",
+											"description",
+											"onChange"
+										])], 64)) : createCommentVNode("", true)
+									])]), unref(settings).filterEnabled ? (openBlock(), createElementBlock("div", _hoisted_204, [createBaseVNode("div", _hoisted_205, [_cache[145] || (_cache[145] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
@@ -21462,29 +22250,44 @@
 										y1: "4.93",
 										x2: "19.07",
 										y2: "19.07"
-									})], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.blacklistRules")), 1)]), createBaseVNode("div", _hoisted_199$1, [createBaseVNode("label", _hoisted_200$1, [
-										createBaseVNode("span", null, toDisplayString(unref(t)("settings.keywordsBlacklist")), 1),
-										withDirectives(createBaseVNode("textarea", {
-											id: "mv-filter-keywords",
-											"onUpdate:modelValue": _cache[75] || (_cache[75] = ($event) => unref(settings).filterKeywords = $event),
-											class: "mv-filter-textarea",
-											rows: "3",
-											placeholder: unref(t)("settings.keywordsPlaceholder"),
-											onInput: _cache[76] || (_cache[76] = (...args) => unref(refreshFilters) && unref(refreshFilters)(...args))
-										}, null, 40, _hoisted_201), [[vModelText, unref(settings).filterKeywords]]),
-										createBaseVNode("small", _hoisted_202, toDisplayString(unref(t)("settings.keywordsHelp")), 1)
-									]), createBaseVNode("label", _hoisted_203, [
-										createBaseVNode("span", null, toDisplayString(unref(t)("settings.prefixesBlacklist")), 1),
-										withDirectives(createBaseVNode("textarea", {
-											id: "mv-filter-prefixes",
-											"onUpdate:modelValue": _cache[77] || (_cache[77] = ($event) => unref(settings).filterPrefixes = $event),
-											class: "mv-filter-textarea",
-											rows: "2",
-											placeholder: unref(t)("settings.prefixesPlaceholder"),
-											onInput: _cache[78] || (_cache[78] = (...args) => unref(refreshFilters) && unref(refreshFilters)(...args))
-										}, null, 40, _hoisted_204), [[vModelText, unref(settings).filterPrefixes]]),
-										createBaseVNode("small", _hoisted_205, toDisplayString(unref(t)("settings.prefixesHelp")), 1)
-									])])])) : createCommentVNode("", true)])])], 8, _hoisted_189$1)), [[vShow, settingsTab.value === "filter"]]) : createCommentVNode("", true),
+									})], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.blacklistRules")), 1)]), createBaseVNode("div", _hoisted_206, [
+										createBaseVNode("label", _hoisted_207, [
+											createBaseVNode("span", null, toDisplayString(unref(t)("settings.keywordsBlacklist")), 1),
+											withDirectives(createBaseVNode("textarea", {
+												id: "mv-filter-keywords",
+												"onUpdate:modelValue": _cache[84] || (_cache[84] = ($event) => unref(settings).filterKeywords = $event),
+												class: "mv-filter-textarea",
+												rows: "3",
+												placeholder: unref(t)("settings.keywordsPlaceholder"),
+												onInput: _cache[85] || (_cache[85] = (...args) => unref(refreshFilters) && unref(refreshFilters)(...args))
+											}, null, 40, _hoisted_208), [[vModelText, unref(settings).filterKeywords]]),
+											createBaseVNode("small", _hoisted_209, toDisplayString(unref(t)("settings.keywordsHelp")), 1)
+										]),
+										createBaseVNode("label", _hoisted_210, [
+											createBaseVNode("span", null, toDisplayString(unref(t)("settings.prefixesBlacklist")), 1),
+											withDirectives(createBaseVNode("textarea", {
+												id: "mv-filter-prefixes",
+												"onUpdate:modelValue": _cache[86] || (_cache[86] = ($event) => unref(settings).filterPrefixes = $event),
+												class: "mv-filter-textarea",
+												rows: "2",
+												placeholder: unref(t)("settings.prefixesPlaceholder"),
+												onInput: _cache[87] || (_cache[87] = (...args) => unref(refreshFilters) && unref(refreshFilters)(...args))
+											}, null, 40, _hoisted_211), [[vModelText, unref(settings).filterPrefixes]]),
+											createBaseVNode("small", _hoisted_212, toDisplayString(unref(t)("settings.prefixesHelp")), 1)
+										]),
+										createBaseVNode("label", _hoisted_213, [
+											createBaseVNode("span", null, toDisplayString(unref(t)("settings.whitelistRules")), 1),
+											withDirectives(createBaseVNode("textarea", {
+												id: "mv-filter-whitelist",
+												"onUpdate:modelValue": _cache[88] || (_cache[88] = ($event) => unref(settings).filterWhitelist = $event),
+												class: "mv-filter-textarea",
+												rows: "2",
+												placeholder: unref(t)("settings.whitelistPlaceholder"),
+												onInput: _cache[89] || (_cache[89] = (...args) => unref(refreshFilters) && unref(refreshFilters)(...args))
+											}, null, 40, _hoisted_214), [[vModelText, unref(settings).filterWhitelist]]),
+											createBaseVNode("small", _hoisted_215, toDisplayString(unref(t)("settings.whitelistHelp")), 1)
+										])
+									])])) : createCommentVNode("", true)])])], 8, _hoisted_194$1)), [[vShow, settingsTab.value === "filter"]]) : createCommentVNode("", true),
 									withDirectives(createBaseVNode("div", {
 										id: "mv-tab-data",
 										class: "mv-settings-tab-panel",
@@ -21492,28 +22295,28 @@
 										"aria-label": unref(t)("drawer.tabData")
 									}, [
 										unref(siteProfile).capabilities.autoLogin ? (openBlock(), createBlock(AutoLoginSettings_default, { key: 0 })) : createCommentVNode("", true),
-										createBaseVNode("details", _hoisted_207, [createBaseVNode("summary", null, [
+										createBaseVNode("details", _hoisted_217, [createBaseVNode("summary", null, [
 											createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("settings.historyCockpit")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("settings.historyCockpitDesc")), 1)]),
-											createBaseVNode("span", _hoisted_208, toDisplayString(unref(t)("settings.watchedRecordsCount", { count: watchedCount.value })), 1),
-											_cache[130] || (_cache[130] = createBaseVNode("span", {
+											createBaseVNode("span", _hoisted_218, toDisplayString(unref(t)("settings.watchedRecordsCount", { count: watchedCount.value })), 1),
+											_cache[146] || (_cache[146] = createBaseVNode("span", {
 												class: "mv-chevron",
 												"aria-hidden": "true"
 											}, null, -1))
-										]), createBaseVNode("div", _hoisted_209, [createBaseVNode("div", _hoisted_210, [createBaseVNode("div", _hoisted_211, [createBaseVNode("div", _hoisted_212, [createBaseVNode("div", _hoisted_213, [_cache[131] || (_cache[131] = createBaseVNode("svg", {
+										]), createBaseVNode("div", _hoisted_219, [createBaseVNode("div", _hoisted_220, [createBaseVNode("div", _hoisted_221, [createBaseVNode("div", _hoisted_222, [createBaseVNode("div", _hoisted_223, [_cache[147] || (_cache[147] = createBaseVNode("svg", {
 											viewBox: "0 0 24 24",
 											class: "mv-analytics-banner-icon",
 											"aria-hidden": "true"
-										}, [createBaseVNode("path", { d: "M3 3v18h18M7 16l4-4 4 4 5-6" })], -1)), createBaseVNode("strong", null, toDisplayString(unref(t)("settings.cockpitBannerTitle")), 1)]), createBaseVNode("p", _hoisted_214, toDisplayString(unref(t)("settings.cockpitBannerDesc")), 1)]), createBaseVNode("a", {
+										}, [createBaseVNode("path", { d: "M3 3v18h18M7 16l4-4 4 4 5-6" })], -1)), createBaseVNode("strong", null, toDisplayString(unref(t)("settings.cockpitBannerTitle")), 1)]), createBaseVNode("p", _hoisted_224, toDisplayString(unref(t)("settings.cockpitBannerDesc")), 1)]), createBaseVNode("a", {
 											href: analyticsUrl.value,
 											target: "_blank",
 											rel: "noopener noreferrer",
 											class: "mv-analytics-banner-btn",
 											title: unref(t)("settings.openCockpitTitle")
-										}, [createBaseVNode("span", null, toDisplayString(unref(t)("settings.openCockpit")), 1), _cache[132] || (_cache[132] = createBaseVNode("svg", {
+										}, [createBaseVNode("span", null, toDisplayString(unref(t)("settings.openCockpit")), 1), _cache[148] || (_cache[148] = createBaseVNode("svg", {
 											class: "mv-filter-ext-arrow",
 											viewBox: "0 0 10 10",
 											"aria-hidden": "true"
-										}, [createBaseVNode("path", { d: "M2.5 1.5h6v6M8.5 1.5 1.5 8.5" })], -1))], 8, _hoisted_215)]), createBaseVNode("div", _hoisted_216, [createBaseVNode("div", _hoisted_217, [createBaseVNode("span", null, toDisplayString(unref(t)("settings.localWatchedMovies")), 1), createBaseVNode("strong", null, toDisplayString(unref(t)("settings.localWatchedCount", { count: watchedCount.value })), 1)]), createVNode(unref(MvButton_default), {
+										}, [createBaseVNode("path", { d: "M2.5 1.5h6v6M8.5 1.5 1.5 8.5" })], -1))], 8, _hoisted_225)]), createBaseVNode("div", _hoisted_226, [createBaseVNode("div", _hoisted_227, [createBaseVNode("span", null, toDisplayString(unref(t)("settings.localWatchedMovies")), 1), createBaseVNode("strong", null, toDisplayString(unref(t)("settings.localWatchedCount", { count: watchedCount.value })), 1)]), createVNode(unref(MvButton_default), {
 											variant: "danger",
 											size: "sm",
 											disabled: watchedCount.value === 0,
@@ -21522,22 +22325,22 @@
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.clearWatchedBtn")), 1)]),
 											_: 1
 										}, 8, ["disabled"])])])])]),
-										createBaseVNode("details", _hoisted_218, [createBaseVNode("summary", null, [
+										createBaseVNode("details", _hoisted_228, [createBaseVNode("summary", null, [
 											createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("settings.storageBackup")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("settings.storageBackupDesc")), 1)]),
 											createBaseVNode("span", { class: normalizeClass(["mv-summary-badge", { "is-active": hasGmSupport.value }]) }, toDisplayString(hasGmSupport.value ? unref(t)("settings.gmRoaming") : unref(t)("settings.localMode")), 3),
-											_cache[133] || (_cache[133] = createBaseVNode("span", {
+											_cache[149] || (_cache[149] = createBaseVNode("span", {
 												class: "mv-chevron",
 												"aria-hidden": "true"
 											}, null, -1))
-										]), createBaseVNode("div", _hoisted_219, [
-											createBaseVNode("div", _hoisted_220, [createBaseVNode("div", _hoisted_221, [createVNode(unref(MvBadge_default), {
+										]), createBaseVNode("div", _hoisted_229, [
+											createBaseVNode("div", _hoisted_230, [createBaseVNode("div", _hoisted_231, [createVNode(unref(MvBadge_default), {
 												variant: hasGmSupport.value ? "accent" : "neutral",
 												class: normalizeClass(["mv-storage-badge", { "is-gm": hasGmSupport.value }])
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(hasGmSupport.value ? unref(t)("settings.gmRoamingReady") : unref(t)("settings.localStorageMode")), 1)]),
 												_: 1
 											}, 8, ["variant", "class"]), createBaseVNode("p", null, toDisplayString(unref(t)("settings.storageRoamingDesc")), 1)])]),
-											createBaseVNode("div", _hoisted_222, [createVNode(unref(MvButton_default), {
+											createBaseVNode("div", _hoisted_232, [createVNode(unref(MvButton_default), {
 												variant: "secondary",
 												onClick: handleExportBackup
 											}, {
@@ -21545,7 +22348,7 @@
 												_: 1
 											}), createVNode(unref(MvButton_default), {
 												variant: "secondary",
-												onClick: _cache[79] || (_cache[79] = ($event) => backupFileInput.value?.click())
+												onClick: _cache[90] || (_cache[90] = ($event) => backupFileInput.value?.click())
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.importBackup")), 1)]),
 												_: 1
@@ -21559,15 +22362,15 @@
 												onChange: handleImportBackup
 											}, null, 544)
 										])])
-									], 8, _hoisted_206), [[vShow, settingsTab.value === "data"]])
+									], 8, _hoisted_216), [[vShow, settingsTab.value === "data"]])
 								], 512), [[vShow, drawerMode.value === "settings"]])]),
-								createBaseVNode("footer", _hoisted_223, [createBaseVNode("p", {
+								createBaseVNode("footer", _hoisted_233, [createBaseVNode("p", {
 									class: normalizeClass({ "mv-error": hasErrors.value }),
 									role: "status"
 								}, toDisplayString(hasErrors.value ? unref(t)("drawer.footerErrors") : hasChanges.value ? unref(t)("drawer.footerUnsaved") : unref(t)("drawer.footerSaved")), 3), createBaseVNode("div", null, [createVNode(unref(MvButton_default), {
 									variant: "quiet",
 									size: "sm",
-									onClick: _cache[80] || (_cache[80] = ($event) => closeDrawer())
+									onClick: _cache[91] || (_cache[91] = ($event) => closeDrawer())
 								}, {
 									default: withCtx(() => [createTextVNode(toDisplayString(hasChanges.value ? unref(t)("drawer.cancel") : unref(t)("drawer.close")), 1)]),
 									_: 1
@@ -21600,14 +22403,14 @@
 						key: 0,
 						class: "mv-fab-badge",
 						"aria-label": unref(t)("follows.newCount", { count: unref(followsNewTotal) })
-					}, toDisplayString(unref(followsNewTotal) > 99 ? "99+" : unref(followsNewTotal)), 9, _hoisted_225)) : createCommentVNode("", true)], 8, _hoisted_224)) : createCommentVNode("", true), !unref(siteProfile).capabilities.embedded ? (openBlock(), createElementBlock("button", {
+					}, toDisplayString(unref(followsNewTotal) > 99 ? "99+" : unref(followsNewTotal)), 9, _hoisted_235)) : createCommentVNode("", true)], 8, _hoisted_234)) : createCommentVNode("", true), !unref(siteProfile).capabilities.embedded ? (openBlock(), createElementBlock("button", {
 						key: 1,
 						type: "button",
 						class: normalizeClass(["mv-fab-gear mv-ui", { "mv-fab-raised": unref(playbackState).video && videoOutOfView.value && !drawerOpen.value }]),
 						title: unref(t)("drawer.titleSettings"),
 						"aria-label": unref(t)("drawer.titleSettings"),
-						onClick: _cache[81] || (_cache[81] = ($event) => openDrawer("settings"))
-					}, [..._cache[135] || (_cache[135] = [createBaseVNode("svg", {
+						onClick: _cache[92] || (_cache[92] = ($event) => openDrawer("settings"))
+					}, [..._cache[151] || (_cache[151] = [createBaseVNode("svg", {
 						class: "mv-line-icon",
 						viewBox: "0 0 24 24",
 						"aria-hidden": "true"
@@ -21615,7 +22418,7 @@
 						cx: "11",
 						cy: "12",
 						r: "3"
-					})], -1)])], 10, _hoisted_226)) : createCommentVNode("", true)]))
+					})], -1)])], 10, _hoisted_236)) : createCommentVNode("", true)]))
 				], 64);
 			};
 		}
@@ -21630,11 +22433,10 @@
 			location.reload();
 		}, 150);
 	}
-	var _hoisted_1$3 = { class: "mv-locale" };
-	var _hoisted_2$3 = ["aria-label"];
-	var _hoisted_3$3 = { class: "mv-locale-title" };
-	var _hoisted_4$3 = ["aria-pressed", "onClick"];
-	var _hoisted_5$3 = {
+	var _hoisted_1$3 = ["aria-label"];
+	var _hoisted_2$3 = { class: "mv-locale-title" };
+	var _hoisted_3$3 = ["aria-pressed", "onClick"];
+	var _hoisted_4$3 = {
 		key: 0,
 		viewBox: "0 0 24 24",
 		"aria-hidden": "true"
@@ -21643,7 +22445,21 @@
 		__name: "LocaleButton",
 		setup(__props) {
 			const open = ref(false);
+			const root = ref(null);
+			const popoverStyle = ref({});
 			const label = computed(() => localeOptions.value.find((option) => option.value === settings.locale)?.label ?? "");
+			function toggle() {
+				open.value = !open.value;
+				if (!open.value || !root.value) return;
+				const rect = root.value.getBoundingClientRect();
+				const width = Math.min(200, window.innerWidth - 16);
+				const left = Math.max(8, Math.min(window.innerWidth - width - 8, rect.right - width));
+				popoverStyle.value = {
+					left: `${Math.round(left)}px`,
+					top: `${Math.round(rect.bottom + 8)}px`,
+					width: `${width}px`
+				};
+			}
 			function choose(value) {
 				setLocale(value);
 				open.value = false;
@@ -21654,24 +22470,35 @@
 			function closeOnEscape(event) {
 				if (event.key === "Escape") open.value = false;
 			}
+			function closeOnViewportChange() {
+				if (open.value) open.value = false;
+			}
 			onMounted(() => {
 				document.addEventListener("pointerdown", closeOnOutside, true);
 				document.addEventListener("keydown", closeOnEscape);
+				window.addEventListener("resize", closeOnViewportChange);
+				window.addEventListener("scroll", closeOnViewportChange, { passive: true });
 			});
 			onBeforeUnmount(() => {
 				document.removeEventListener("pointerdown", closeOnOutside, true);
 				document.removeEventListener("keydown", closeOnEscape);
+				window.removeEventListener("resize", closeOnViewportChange);
+				window.removeEventListener("scroll", closeOnViewportChange);
 			});
 			return (_ctx, _cache) => {
-				return openBlock(), createElementBlock("div", _hoisted_1$3, [createVNode(unref(MvButton_default), {
+				return openBlock(), createElementBlock("div", {
+					ref_key: "root",
+					ref: root,
+					class: "mv-locale"
+				}, [createVNode(unref(MvButton_default), {
 					variant: "quiet",
 					"icon-only": "",
 					title: unref(t)("analytics.langBtnTitle", { language: label.value }),
 					"aria-label": unref(t)("analytics.langBtnTitle", { language: label.value }),
 					"aria-expanded": open.value,
-					onClick: _cache[0] || (_cache[0] = ($event) => open.value = !open.value)
+					onClick: toggle
 				}, {
-					default: withCtx(() => [..._cache[1] || (_cache[1] = [createBaseVNode("svg", {
+					default: withCtx(() => [..._cache[0] || (_cache[0] = [createBaseVNode("svg", {
 						class: "mv-line-icon",
 						viewBox: "0 0 24 24",
 						"aria-hidden": "true"
@@ -21688,17 +22515,18 @@
 				]), open.value ? (openBlock(), createElementBlock("div", {
 					key: 0,
 					class: "mv-locale-popover",
+					style: normalizeStyle(popoverStyle.value),
 					role: "dialog",
 					"aria-label": unref(t)("settings.interfaceLanguage")
-				}, [createBaseVNode("p", _hoisted_3$3, toDisplayString(unref(t)("settings.interfaceLanguage")), 1), (openBlock(true), createElementBlock(Fragment, null, renderList(unref(localeOptions), (option) => {
+				}, [createBaseVNode("p", _hoisted_2$3, toDisplayString(unref(t)("settings.interfaceLanguage")), 1), (openBlock(true), createElementBlock(Fragment, null, renderList(unref(localeOptions), (option) => {
 					return openBlock(), createElementBlock("button", {
 						key: option.value,
 						type: "button",
 						class: normalizeClass(["mv-locale-option", { "is-active": unref(settings).locale === option.value }]),
 						"aria-pressed": unref(settings).locale === option.value,
 						onClick: ($event) => choose(option.value)
-					}, [createBaseVNode("span", null, toDisplayString(option.label), 1), unref(settings).locale === option.value ? (openBlock(), createElementBlock("svg", _hoisted_5$3, [..._cache[2] || (_cache[2] = [createBaseVNode("polyline", { points: "20 6 9 17 4 12" }, null, -1)])])) : createCommentVNode("", true)], 10, _hoisted_4$3);
-				}), 128))], 8, _hoisted_2$3)) : createCommentVNode("", true)]);
+					}, [createBaseVNode("span", null, toDisplayString(option.label), 1), unref(settings).locale === option.value ? (openBlock(), createElementBlock("svg", _hoisted_4$3, [..._cache[1] || (_cache[1] = [createBaseVNode("polyline", { points: "20 6 9 17 4 12" }, null, -1)])])) : createCommentVNode("", true)], 10, _hoisted_3$3);
+				}), 128))], 12, _hoisted_1$3)) : createCommentVNode("", true)], 512);
 			};
 		}
 	});
@@ -22075,7 +22903,7 @@
 			const effectiveAccent = computed(() => settings.themeAccent || presetTokens.value.link);
 			const currentThemeLabel = computed(() => {
 				const found = themePresetOptions.find((p) => p.id === settings.themePreset);
-				return found ? found.label : "Geist 暗色";
+				return t(`theme.${found ? found.id : "geist"}`);
 			});
 			function selectPreset(presetId) {
 				settings.themePreset = presetId;
@@ -22437,7 +23265,7 @@
 										background: preset.tokens.canvas,
 										borderColor: preset.tokens.hairline
 									})
-								}, [createBaseVNode("i", { style: normalizeStyle({ background: preset.tokens.ink }) }, null, 4), createBaseVNode("i", { style: normalizeStyle({ background: unref(settings).themeAccent || preset.tokens.link }) }, null, 4)], 4), createBaseVNode("span", null, toDisplayString(preset.label), 1)], 10, _hoisted_7$1);
+								}, [createBaseVNode("i", { style: normalizeStyle({ background: preset.tokens.ink }) }, null, 4), createBaseVNode("i", { style: normalizeStyle({ background: unref(settings).themeAccent || preset.tokens.link }) }, null, 4)], 4), createBaseVNode("span", null, toDisplayString(unref(t)(`theme.${preset.id}`)), 1)], 10, _hoisted_7$1);
 							}), 128))])]),
 							createBaseVNode("div", _hoisted_8$1, [createBaseVNode("div", _hoisted_9$1, [createBaseVNode("span", null, toDisplayString(unref(t)("analytics.accentColor")), 1), unref(settings).themeAccent ? (openBlock(), createElementBlock("button", {
 								key: 0,
@@ -22922,7 +23750,7 @@
 				}, 8, ["title"]);
 			};
 		}
-	}), [["__scopeId", "data-v-35bf345f"]]);
+	}), [["__scopeId", "data-v-cbbe3986"]]);
 	function createDefaultMovieFilterState() {
 		return {
 			query: "",
@@ -25469,10 +26297,9 @@
 			};
 		}
 	});
-	_css("@font-face {\n  font-family: \"Geist\";\n  font-style: normal;\n  font-weight: 100 900;\n  font-display: swap;\n  src: url(\"data:font/woff2;base64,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\") format(\"woff2\");\n}\n\n/* Tokens are scoped to the userscript, including its teleported surfaces. */\n.mv-ui, #mv-player-toolbar, #mv-toolbar-host, #mv-subtitle-host, .mv-cockpit {\n  --mv-font: \"Geist\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif;\n  --mv-text: var(--g-ink, #ededed);\n  --mv-body: var(--g-body, #b4b4b4);\n  --mv-soft: var(--g-mute, #a1a1a1);\n  --mv-faint: var(--g-faint, #707070);\n  --mv-border: var(--g-hairline, #262626);\n  --mv-border-hover: var(--g-hover-border, #666666);\n  --mv-border-control: var(--g-control-border, #3d3d3d);\n  --mv-canvas: var(--g-canvas, #0a0a0a);\n  --mv-panel: var(--g-panel, #111111);\n  --mv-scrollbar: var(--g-scrollbar, #444444);\n  --mv-pressed: var(--g-pressed, #2b2b2b);\n  --mv-hover: var(--g-hover, #1f1f1f);\n  --mv-primary: var(--g-ink, #ededed);\n  --mv-primary-ink: var(--g-canvas, #0a0a0a);\n  --mv-focus: var(--g-focus, #52a8ff);\n  --mv-accent: var(--g-link, #52a8ff);\n  --mv-accent-soft: var(--g-link-soft, rgba(82, 168, 255, 0.18));\n  --mv-accent-10: var(--g-link-10, color-mix(in srgb, var(--mv-accent, #52a8ff) 10%, transparent));\n  --mv-accent-20: var(--g-link-20, color-mix(in srgb, var(--mv-accent, #52a8ff) 22%, transparent));\n  --mv-accent-40: var(--g-link-40, color-mix(in srgb, var(--mv-accent, #52a8ff) 45%, transparent));\n  --mv-accent-70: var(--g-link-70, color-mix(in srgb, var(--mv-accent, #52a8ff) 72%, transparent));\n  --mv-danger: var(--g-error, #ff8080);\n  --mv-gold: var(--g-gold, #ffbe2e);\n  --mv-gold-soft: var(--g-gold-soft, rgba(245, 166, 35, 0.16));\n  --mv-emerald: var(--g-success, #10b981);\n  --mv-emerald-text: #34d399;\n  --mv-emerald-soft: var(--g-success-soft, rgba(16, 185, 129, 0.16));\n  --mv-control: 36px;\n  --mv-radius: 6px;\n  --mv-radius-card: var(--g-radius-card, 12px);\n  --mv-shadow: 0 2px 4px rgb(0 0 0 / 16%), 0 8px 24px -4px rgb(0 0 0 / 32%);\n}\n.mv-ui {\n  color-scheme: dark;\n  color: var(--mv-text);\n  font: 400 14px/1.45 var(--mv-font);\n  text-align: left;\n  letter-spacing: normal;\n  text-shadow: none;\n  -webkit-font-smoothing: antialiased;\n  accent-color: var(--mv-accent);\n  caret-color: var(--mv-accent);\n}\n.mv-ui, .mv-ui *, .mv-ui *::before, .mv-ui *::after { box-sizing: border-box; }\n.mv-ui ::selection { background: #164b7e; color: #ededed; }\n.mv-ui :is(button, input, select, summary, .mv-btn) { font: inherit; letter-spacing: normal; }\n.mv-ui :is(button, summary, .mv-btn) { touch-action: manipulation; }\n\n/* Unified Buttons (.mv-btn and button) */\n.mv-ui :is(button, .mv-btn),\n.mv-btn {\n  display: inline-flex; align-items: center; justify-content: center; gap: 6px;\n  min-height: var(--mv-control); padding: 0 12px; margin: 0;\n  border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius);\n  background: var(--mv-panel); color: var(--mv-text);\n  font-size: 14px; font-weight: 500; line-height: 20px;\n  box-shadow: none; text-decoration: none; cursor: pointer;\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out, opacity .15s ease-out;\n}\n.mv-ui :is(button, .mv-btn):hover,\n.mv-btn:hover { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-ui :is(button, .mv-btn):active,\n.mv-btn:active { background: var(--mv-pressed); }\n.mv-ui :is(button, .mv-btn):disabled,\n.mv-btn:disabled { background: var(--mv-hover); border-color: var(--mv-border); color: var(--mv-faint); cursor: not-allowed; }\n.mv-ui :is(button, .mv-btn).mv-primary,\n.mv-ui :is(button, .mv-btn).mv-btn-primary { background: var(--mv-primary); border-color: var(--mv-primary); color: var(--mv-primary-ink); }\n.mv-ui :is(button, .mv-btn).mv-primary:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-primary:hover { background: #ffffff; border-color: #ffffff; }\n.mv-ui :is(button, .mv-btn).mv-primary:disabled,\n.mv-ui :is(button, .mv-btn).mv-btn-primary:disabled { background: #262626; border-color: #262626; color: var(--mv-faint); }\n.mv-ui :is(button, .mv-btn).mv-secondary,\n.mv-ui :is(button, .mv-btn).mv-btn-secondary { background: var(--mv-panel); border-color: var(--mv-border-control); color: var(--mv-text); }\n.mv-ui :is(button, .mv-btn).mv-secondary:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-secondary:hover { background: var(--mv-hover); border-color: var(--mv-border-hover); color: #ffffff; }\n.mv-ui :is(button, .mv-btn).mv-quiet,\n.mv-ui :is(button, .mv-btn).mv-btn-quiet,\n.mv-ui :is(button, .mv-btn).mv-text-button,\n.mv-ui :is(button, .mv-btn).mv-btn-text { background: transparent; border-color: transparent; color: var(--mv-body); }\n.mv-ui :is(button, .mv-btn).mv-quiet:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-quiet:hover,\n.mv-ui :is(button, .mv-btn).mv-text-button:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-text:hover { background: var(--mv-hover); color: var(--mv-text); }\n.mv-ui :is(button, .mv-btn).mv-text-button,\n.mv-ui :is(button, .mv-btn).mv-btn-text { justify-content: flex-start; padding: 0 4px; font-size: 12px; }\n.mv-ui :is(button, .mv-btn).mv-text-button:disabled,\n.mv-ui :is(button, .mv-btn).mv-btn-text:disabled { color: var(--mv-faint); }\n.mv-ui :is(button, .mv-btn).mv-danger,\n.mv-ui :is(button, .mv-btn).mv-btn-danger,\n.mv-ui :is(button, .mv-btn).mv-danger-btn { background: rgba(255, 128, 128, 0.08); border-color: rgba(255, 128, 128, 0.25); color: var(--mv-danger); }\n.mv-ui :is(button, .mv-btn).mv-danger:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-danger:hover,\n.mv-ui :is(button, .mv-btn).mv-danger-btn:hover { background: rgba(255, 128, 128, 0.16); border-color: rgba(255, 128, 128, 0.45); color: color-mix(in srgb, var(--mv-danger) 80%, white); }\n.mv-ui :is(button, .mv-btn).mv-btn-sm { min-height: 28px; height: 28px; padding: 0 8px; font-size: 12px; }\n.mv-ui :is(button, .mv-btn).mv-btn-lg { min-height: 42px; height: 42px; padding: 0 16px; font-size: 15px; }\n.mv-ui :is(button, .mv-btn).mv-btn-icon,\n.mv-ui .mv-icon-button { flex: 0 0 var(--mv-control); width: var(--mv-control); height: var(--mv-control); padding: 0; }\n.mv-ui :is(button, .mv-btn).mv-btn-icon.mv-btn-sm { flex: 0 0 28px; width: 28px; height: 28px; min-height: 28px; }\n.mv-ui :is(button, .mv-btn).is-loading { opacity: 0.75; cursor: wait; }\n\n/* Unified Badges */\n.mv-badge {\n  display: inline-flex; align-items: center; justify-content: center; gap: 4px;\n  padding: 2px 8px; border-radius: var(--mv-radius);\n  font-size: 11px; font-weight: 550; line-height: 16px;\n  font-variant-numeric: tabular-nums; white-space: nowrap;\n  border: 1px solid var(--mv-border); background: var(--mv-hover); color: var(--mv-body);\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;\n}\n.mv-badge-pill { border-radius: 9999px; }\n.mv-badge-sm { padding: 1px 6px; font-size: 10px; line-height: 14px; }\n.mv-badge-md { padding: 3px 10px; font-size: 12px; line-height: 18px; }\n.mv-badge-neutral { background: var(--mv-hover); border-color: var(--mv-border); color: var(--mv-body); }\n.mv-badge-success { background: var(--mv-emerald-soft); border-color: color-mix(in srgb, var(--mv-emerald) 28%, transparent); color: var(--mv-emerald-text); }\n.mv-badge-accent { background: var(--mv-accent-soft); border-color: var(--mv-accent); color: #ffffff; }\n.mv-badge-warning { background: rgba(245, 166, 35, 0.12); border-color: rgba(245, 166, 35, 0.28); color: #f5a623; }\n.mv-badge-danger { background: rgba(255, 128, 128, 0.12); border-color: rgba(255, 128, 128, 0.28); color: var(--mv-danger); }\n.mv-badge-gold { background: var(--mv-gold-soft, rgba(245, 166, 35, 0.14)); border-color: rgba(245, 166, 35, 0.35); color: var(--mv-gold, #ffbe2e); }\n.mv-badge-mute { background: transparent; border-color: var(--mv-border); color: var(--mv-soft); }\n\n/* Unified Segmented Controls */\n.mv-segmented,\n.mv-range-segmented,\n.mv-hub-tabs {\n  display: inline-flex; align-items: center;\n  background: var(--mv-canvas); border: 1px solid var(--mv-border);\n  border-radius: 8px; padding: 3px; gap: 2px;\n}\n.mv-segmented-item,\n.mv-range-segmented button,\n.mv-hub-tab {\n  display: inline-flex; align-items: center; justify-content: center; gap: 6px;\n  background: transparent; border: 1px solid transparent; border-radius: 6px;\n  color: var(--mv-soft); font-size: 13px; font-weight: 500;\n  padding: 6px 14px; min-height: 30px; cursor: pointer;\n  transition: background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out, box-shadow .15s ease-out;\n  white-space: nowrap; user-select: none;\n}\n.mv-segmented-item:hover,\n.mv-range-segmented button:hover,\n.mv-hub-tab:hover {\n  color: var(--mv-text); background: var(--mv-hover);\n}\n.mv-segmented-item.is-active,\n.mv-segmented-item.active,\n.mv-segmented-item[aria-selected=\"true\"],\n.mv-range-segmented button.active,\n.mv-range-segmented button[aria-selected=\"true\"],\n.mv-hub-tab.active,\n.mv-hub-tab[aria-selected=\"true\"] {\n  background: var(--mv-panel) !important;\n  border-color: var(--mv-border-control) !important;\n  color: var(--mv-text) !important;\n  font-weight: 600;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);\n}\n.mv-segmented-item:focus-visible,\n.mv-range-segmented button:focus-visible,\n.mv-hub-tab:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: 2px;\n}\n.mv-segmented-count {\n  font-size: 11px;\n  color: var(--mv-soft);\n  font-variant-numeric: tabular-nums;\n}\n.mv-segmented-item.is-active .mv-segmented-count,\n.mv-segmented-item.active .mv-segmented-count {\n  color: var(--mv-body);\n}\n\n/* Unified Cards */\n.mv-card {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 12px;\n  box-shadow: var(--mv-shadow);\n  transition: border-color .15s ease-out, box-shadow .15s ease-out;\n  position: relative;\n}\n.mv-card.is-hoverable:hover {\n  border-color: var(--mv-border-control);\n}\n.mv-card-padding-none { padding: 0; }\n.mv-card-padding-sm { padding: 12px; }\n.mv-card-padding-md { padding: 20px; }\n.mv-card-padding-lg { padding: 24px; }\n.mv-card-header { margin-bottom: 16px; }\n.mv-card-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--mv-text); letter-spacing: -0.2px; }\n.mv-card-subtitle { margin: 4px 0 0; font-size: 12px; color: var(--mv-soft); }\n\n.mv-ui :is(a, button, input, select, summary, textarea, .mv-btn):focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-ui :is(input:not([type=\"range\"]):not([type=\"checkbox\"]), select:not(.mv-select)) {\n  display: block; width: 100%; min-width: 0; min-height: var(--mv-control); margin: 0;\n  padding: 7px 10px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius);\n  background: var(--mv-panel); color: var(--mv-text); box-shadow: none;\n  font-size: 14px; font-weight: 400; line-height: 20px;\n}\n.mv-ui input::placeholder { color: var(--mv-soft); opacity: 1; }\n.mv-ui input:disabled { background: var(--mv-hover); color: var(--mv-faint); }\n.mv-ui [aria-invalid=\"true\"] { border-color: var(--mv-danger) !important; }\n.mv-ui .mv-error { color: var(--mv-danger); font-size: 12px; }\n.mv-ui .mv-icon-button { flex: 0 0 var(--mv-control); width: var(--mv-control); padding: 0; }\n.mv-ui .mv-icon-button[aria-pressed=\"true\"] { color: var(--mv-accent); border-color: var(--mv-border-control); background: var(--mv-hover); }\n.mv-ui .mv-line-icon { display: block; width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }\n\n/* Player controls: navigation and tools have separate, stable alignment areas. */\n#mv-player-toolbar { position: relative; z-index: 2147483642; isolation: isolate; display: flex; container-type: inline-size; padding: 8px 0; margin: 0 -1rem; background: var(--mv-canvas); border-top: 1px solid var(--mv-border); pointer-events: auto; }\n#mv-toolbar-host { position: relative; display: flex; min-width: 0; width: 100%; pointer-events: auto; }\n.mv-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; min-width: 0; }\n.mv-controls > .mv-progress-area { grid-column: 2; grid-row: 1; }\n.mv-controls > .mv-inline-playback { grid-column: 1; grid-row: 1; }\n.mv-controls > .mv-toolbar-tools { grid-column: 3; grid-row: 1; justify-self: end; }\n.mv-progress-area { display: flex; justify-content: center; flex: 1; min-width: 0; }\n.mv-progress-cluster, .mv-toolbar-tools { display: flex; align-items: center; gap: 4px; }\n.mv-toolbar-tools { flex: 0 0 auto; gap: 8px; }\n.mv-external-link { display: inline-flex; vertical-align: middle; margin-left: 8px; }\n.mv-external-link img { width: 16px; height: 16px; }\n\n.mv-toolbar-tools .mv-icon-button,\n.mv-toolbar-tools .mv-subtitle-trigger { color: var(--mv-soft); border-color: var(--mv-border); }\n.mv-toolbar-tools .mv-icon-button:hover,\n.mv-toolbar-tools .mv-subtitle-trigger:hover,\n.mv-toolbar-tools .mv-subtitle-trigger[aria-expanded=\"true\"] { color: var(--mv-text); border-color: var(--mv-border-control); }\n.mv-progress-cluster button { min-width: 48px; padding: 0 8px; font-variant-numeric: tabular-nums; }\n.mv-controls .mv-play { display: inline-flex; min-width: var(--mv-control); padding: 0; background: var(--mv-primary); color: var(--mv-primary-ink); border-color: var(--mv-primary); }\n.mv-controls .mv-play:hover { background: #fff; border-color: #fff; }\n.mv-play svg { width: 18px; height: 18px; fill: currentColor; }\n.mv-subtitle-trigger[aria-expanded=\"true\"] { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-inline-playback {\n  display: flex; align-items: center; justify-self: start; flex: 0 0 auto; width: max-content;\n  gap: 6px;\n}\n.mv-playback-control { position: relative; flex: 0 0 auto; }\n.mv-rate-control { width: max-content; min-width: 84px; }\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger) {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: flex-start;\n  width: 100%;\n  min-height: var(--mv-control);\n  gap: 7px;\n  padding: 0 9px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  background: var(--mv-panel);\n  color: var(--mv-soft);\n  cursor: pointer;\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;\n  box-sizing: border-box;\n  text-align: left;\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger):hover,\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger)[aria-expanded=\"true\"],\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger).is-active {\n  background: var(--mv-hover);\n  border-color: var(--mv-border-hover);\n  color: var(--mv-text);\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger):focus-visible {\n  outline-offset: 2px;\n  border-color: var(--mv-focus);\n  color: var(--mv-text);\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger).is-active-filter {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.18)));\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  color: #ffffff !important;\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger).is-active-filter:hover {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.25)));\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  color: #ffffff !important;\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger):disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n:is(.mv-playback-trigger, .mv-dropdown-trigger) :is(.mv-line-icon, .mv-filter-svg) {\n  width: 16px;\n  height: 16px;\n  flex: 0 0 16px;\n  flex-shrink: 0;\n}\n:is(.mv-playback-value, .mv-dropdown-value) {\n  overflow: hidden;\n  color: var(--mv-text);\n  font-size: 13px;\n  font-weight: 550;\n  line-height: 20px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n  flex: 1 1 auto;\n}\n:is(.mv-playback-chevron, .mv-dropdown-chevron) {\n  display: block;\n  width: 8px;\n  height: 5px;\n  flex: 0 0 8px;\n  flex-shrink: 0;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.25;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  margin-left: auto;\n}\n:is(.mv-playback-menu, .mv-dropdown-menu) {\n  position: fixed;\n  z-index: 2147483646;\n  display: grid;\n  gap: 2px;\n  padding: 4px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  background: var(--mv-panel);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n}\n.mv-dropdown {\n  position: relative;\n  display: inline-block;\n}\n.mv-dropdown.is-auto-width {\n  width: max-content;\n}\n.mv-dropdown.is-auto-width .mv-dropdown-trigger {\n  width: max-content;\n}\n.mv-dropdown-sm :is(.mv-playback-trigger, .mv-dropdown-trigger) {\n  min-height: 30px;\n  height: 30px;\n  padding: 0 8px;\n  gap: 5px;\n  font-size: 12px;\n  border-radius: calc(var(--mv-radius) - 1px);\n}\n.mv-dropdown-sm :is(.mv-playback-value, .mv-dropdown-value) {\n  font-size: 12px;\n}\n.mv-dropdown-sm :is(.mv-playback-trigger, .mv-dropdown-trigger) :is(.mv-line-icon, .mv-filter-svg) {\n  width: 14px;\n  height: 14px;\n  flex-basis: 14px;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item) {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: flex-start;\n  gap: 8px;\n  width: 100%;\n  min-height: 30px;\n  padding: 0 26px 0 10px;\n  border: 0;\n  border-radius: calc(var(--mv-radius) - 2px);\n  background: transparent;\n  color: var(--mv-body);\n  font-size: 12px;\n  cursor: pointer;\n  white-space: nowrap;\n  transition: background-color .12s ease, color .12s ease;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item):hover,\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item):focus-visible {\n  background: var(--mv-hover);\n  color: var(--mv-text);\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item):focus-visible {\n  outline-offset: -2px;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item)[aria-selected=\"true\"] {\n  color: var(--mv-text);\n  font-weight: 600;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item)[aria-selected=\"true\"]::after {\n  content: \"\";\n  position: absolute;\n  right: 10px;\n  width: 5px;\n  height: 5px;\n  border-radius: 50%;\n  background: var(--mv-accent);\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item)[role=\"menuitem\"] { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }\n.mv-menu-divider { height: 1px; margin: 4px -4px; background: var(--mv-border); }\n\n/* Unified Form Select */\n.mv-select-wrap {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  width: 100%;\n  min-width: 0;\n}\n.mv-select-wrap.is-auto-width {\n  width: fit-content;\n  max-width: 100%;\n  display: inline-grid;\n  grid-template-columns: minmax(0, 1fr);\n  align-items: center;\n}\n.mv-select-sizer {\n  grid-area: 1 / 1;\n  visibility: hidden;\n  white-space: pre;\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  padding: 7px 28px 7px 10px;\n  font-family: inherit;\n  font-size: 14px;\n  font-weight: 400;\n  line-height: 20px;\n  box-sizing: border-box;\n  pointer-events: none;\n  min-width: 48px;\n}\n.mv-select-wrap.mv-select-sm .mv-select-sizer {\n  padding: 4px 24px 4px 8px;\n  font-size: 12px;\n  line-height: 18px;\n}\n.mv-select-wrap.is-auto-width .mv-select {\n  grid-area: 1 / 1;\n  width: 100%;\n}\n.mv-select-wrap .mv-select {\n  display: block;\n  width: 100%;\n  max-width: 100%;\n  min-width: 0;\n  min-height: var(--mv-control);\n  margin: 0;\n  padding: 7px 28px 7px 10px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  background: var(--mv-panel);\n  color: var(--mv-text);\n  box-shadow: none;\n  font-size: 14px;\n  font-weight: 400;\n  line-height: 20px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  cursor: pointer;\n  appearance: none;\n  -webkit-appearance: none;\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;\n}\n.mv-select-wrap .mv-select:hover:not(:disabled) {\n  background: var(--mv-hover);\n  border-color: var(--mv-border-hover);\n}\n.mv-select-wrap .mv-select:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: 2px;\n}\n.mv-select-wrap.mv-select-sm .mv-select {\n  min-height: 28px;\n  height: 28px;\n  padding: 4px 24px 4px 8px;\n  font-size: 12px;\n  line-height: 18px;\n}\n.mv-select-chevron {\n  position: absolute;\n  right: 10px;\n  width: 8px;\n  height: 5px;\n  fill: none;\n  stroke: var(--mv-soft);\n  stroke-width: 1.5;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  pointer-events: none;\n  transition: stroke .15s ease;\n}\n.mv-select-wrap.mv-select-sm .mv-select-chevron {\n  right: 8px;\n}\n.mv-select-wrap:hover .mv-select-chevron {\n  stroke: var(--mv-text);\n}\n.mv-ui .mv-subtitle-trigger { position: relative; width: var(--mv-control); padding: 0; white-space: nowrap; }\n.mv-status-dot { position: absolute; right: 5px; top: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--mv-accent); }\n.mv-ui .mv-fullscreen-drag-handle { display: none; width: 28px; min-width: 28px; padding: 0; border-color: transparent; color: var(--mv-soft); }\n.mv-fullscreen-drag-handle svg { width: 10px; height: 16px; fill: currentColor; }\n#mv-toolbar-host.mv-fullscreen-controls {\n  position: fixed; z-index: 2147483644; left: 50%; bottom: max(52px, calc(32px + env(safe-area-inset-bottom))); transform: translateX(-50%);\n  width: max-content; max-width: calc(100vw - 16px); padding: 8px;\n  border: 1px solid var(--mv-border); border-radius: 12px; background: var(--mv-panel); box-shadow: var(--mv-shadow);\n  transition: opacity .22s ease, transform .22s ease;\n}\n.plyr.plyr--hide-controls #mv-toolbar-host.mv-fullscreen-controls:not(.mv-dragging) {\n  opacity: 0;\n  pointer-events: none !important;\n  transform: translate(-50%, 16px);\n}\n#mv-toolbar-host.mv-fullscreen-hidden { display: none !important; }\n.mv-fs-cluster { display: none; }\n.mv-fullscreen-controls .mv-cinema-toggle { display: none; }\n\n/* Cinema mode is a browser-window stage, not a dimming filter. The player\n   block and toolbar are temporarily mounted here and restored on exit. */\nhtml.mv-cinema, html.mv-cinema body { overflow: hidden !important; overscroll-behavior: none; }\nhtml.mv-cinema .mv-fab-gear { display: none; }\n#mv-cinema-stage {\n  --mv-cinema-toolbar-height: 61px;\n  position: fixed; z-index: 2147483000; inset: 0; display: grid;\n  grid-template-rows: minmax(0, 1fr) auto; place-items: stretch center;\n  width: 100vw; height: 100dvh; overflow: hidden; background: #0a0a0a;\n  color-scheme: dark; isolation: isolate;\n}\n#mv-cinema-stage .mv-cinema-player {\n  display: grid !important; place-items: center; align-self: stretch;\n  width: 100% !important; min-width: 0; height: 100% !important; min-height: 0;\n  margin: 0 !important; padding: 0 !important; overflow: hidden; background: #000;\n}\n#mv-cinema-stage .mv-cinema-player > .aspect-w-16 {\n  position: relative !important; inset: auto !important; display: grid !important; place-items: stretch;\n  width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important;\n  aspect-ratio: auto !important; margin: 0 !important; padding: 0 !important; overflow: hidden;\n}\n#mv-cinema-stage .mv-cinema-player > .aspect-w-16::before { content: none !important; padding: 0 !important; }\n#mv-cinema-stage .mv-cinema-player > .plyr,\n#mv-cinema-stage .mv-cinema-player .plyr {\n  position: relative !important; inset: auto !important;\n  width: 100% !important; max-width: none !important; height: 100% !important;\n  max-height: none !important; aspect-ratio: auto !important; margin: 0 !important; background: #000;\n}\n#mv-cinema-stage .plyr__video-wrapper,\n#mv-cinema-stage video.player { width: 100% !important; height: 100% !important; max-height: none !important; background: #000; }\n#mv-cinema-stage video.player { object-fit: contain; }\n#mv-cinema-stage .plyr__poster { background-color: #000; background-size: contain; background-repeat: no-repeat; }\n#mv-cinema-stage #mv-player-toolbar {\n  position: relative; z-index: 2; align-self: end;\n  width: 100vw;\n  max-width: 100vw; min-height: var(--mv-cinema-toolbar-height); margin: 0 !important;\n  border: 1px solid var(--mv-border); border-bottom: 0; border-radius: 12px 12px 0 0;\n  background: var(--mv-canvas); box-shadow: 0 -10px 28px -20px rgba(0, 0, 0, .9);\n  padding-bottom: max(8px, env(safe-area-inset-bottom));\n  padding-left: max(12px, env(safe-area-inset-left));\n  padding-right: max(12px, env(safe-area-inset-right));\n}\n.mv-fullscreen-controls .mv-controls {\n  display: grid;\n  grid-template-columns: auto 1fr auto;\n  grid-template-rows: auto auto;\n  gap: 6px 8px;\n  align-items: center;\n  width: max-content;\n  max-width: 100%;\n}\n.mv-fullscreen-controls .mv-fullscreen-drag-handle {\n  grid-column: 1;\n  grid-row: 1 / span 2;\n  align-self: stretch;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 24px;\n  min-width: 24px;\n  padding: 0;\n  cursor: grab;\n  touch-action: none;\n  border-radius: var(--mv-radius);\n}\n.mv-fullscreen-controls .mv-progress-area {\n  grid-column: 2 / 4;\n  grid-row: 1;\n  display: flex;\n  justify-content: center;\n}\n.mv-fullscreen-controls .mv-inline-playback {\n  grid-column: 2;\n  grid-row: 2;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  justify-self: start;\n}\n.mv-fullscreen-controls .mv-toolbar-tools {\n  grid-column: 3;\n  grid-row: 2;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  justify-self: end;\n}\n.mv-fullscreen-controls .mv-play { display: inline-flex; }\n.mv-fullscreen-controls.mv-dragging, .mv-fullscreen-controls.mv-dragging .mv-fullscreen-drag-handle { cursor: grabbing; }\n\n/* The panel is non-modal: the video stays visible and operable. */\n.mv-drawer-layer {\n  position: fixed; z-index: 2147483645; inset: 0;\n  display: flex; align-items: flex-end; justify-content: flex-end;\n  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));\n  box-sizing: border-box; pointer-events: none;\n}\n#mv-panel-drawer {\n  position: relative; pointer-events: auto;\n  display: flex; flex-direction: column;\n  width: fit-content; min-width: min(320px, 100%); max-width: min(520px, 100%);\n  /* Size against the fixed inset-0 layer (100%) so dynamic mobile/tablet\n     browser bars and virtual keyboards never push the header off-screen. */\n  height: auto; max-height: min(720px, 100%); overflow: hidden;\n  background: var(--mv-panel); border: 1px solid var(--mv-border); border-radius: 12px; box-shadow: var(--mv-shadow);\n  text-align: left; color: var(--mv-text); font: 400 14px/1.45 var(--mv-font);\n}\n.mv-drawer-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px 16px; }\n.mv-drawer-header > div { min-width: 0; }\n.mv-drawer-header h2 { margin: 0; color: var(--mv-text); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.02em; }\n.mv-drawer-header p { margin: 4px 0 0; font-size: 12px; color: var(--mv-soft); font-weight: 400; }\n.mv-panel-content { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--mv-scrollbar) transparent; }\n.mv-panel-content::-webkit-scrollbar { width: 6px; }\n.mv-panel-content::-webkit-scrollbar-track { background: transparent; }\n.mv-panel-content::-webkit-scrollbar-thumb { background: var(--mv-scrollbar); border-radius: 6px; }\n.mv-panel-content::-webkit-scrollbar-thumb:hover { background: var(--mv-border-hover); }\n.mv-section { padding: 20px 24px; border-bottom: 1px solid var(--mv-border); }\n.mv-section:last-child { border-bottom: 0; }\n.mv-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }\n.mv-section-heading h3, .mv-results-header h3 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--mv-text); }\n.mv-status-badge { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mv-soft); font-size: 12px; font-weight: 400; }\n.mv-status-badge.success { color: var(--mv-accent); }\n.mv-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }\n.mv-field > span:first-child, .mv-shortcuts legend { color: var(--mv-body); font-size: 12px; font-weight: 500; }\n.mv-help, .mv-field small { color: var(--mv-soft); font-size: 12px; line-height: 18px; font-weight: 400; }\n.mv-field em { color: var(--mv-soft); font-style: normal; font-weight: 400; }\n.mv-video-id-row { display: flex; align-items: center; gap: 8px; }\n.mv-video-id-row input { flex: 1; }\n.mv-video-id-row button { flex: 0 0 auto; padding: 0 8px; font-size: 12px; }\n.mv-primary-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }\n.mv-ui .mv-web-search { margin-top: 8px; min-height: 28px; }\n.mv-web-search .mv-line-icon { width: 14px; height: 14px; flex-basis: 14px; }\n.mv-builtin-sites { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--mv-border); }\n.mv-builtin-sites-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; user-select: none; }\n.mv-builtin-sites-header::-webkit-details-marker { display: none; }\n.mv-builtin-sites-header > span { color: var(--mv-body); font-size: 12px; font-weight: 500; }\n.mv-builtin-sites-header:hover > span { color: var(--mv-text); }\n.mv-builtin-header-actions { display: flex; align-items: center; gap: 8px; }\n.mv-builtin-sites[open] .mv-site-list { margin-top: 10px; }\n.mv-ui button.mv-open-all-btn { font-size: 12px; padding: 0 4px; color: var(--mv-soft); min-height: 24px; }\n.mv-ui button.mv-open-all-btn:hover { color: var(--mv-text); }\n.mv-site-list { display: grid; grid-template-columns: 1fr; gap: 6px; }\n.mv-ui button.mv-site-card {\n  display: flex; flex-direction: column; align-items: stretch; justify-content: center;\n  min-height: auto; height: auto; padding: 8px 12px; gap: 2px;\n  background: var(--mv-canvas); border-color: var(--mv-border-control); border-radius: var(--mv-radius);\n  text-align: left; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out;\n}\n.mv-ui button.mv-site-card:hover:not(:disabled) { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-ui button.mv-site-card:disabled { opacity: 0.45; cursor: not-allowed; }\n.mv-site-card-title { display: flex; align-items: center; justify-content: space-between; width: 100%; font-size: 14px; font-weight: 500; color: var(--mv-text); }\n.mv-site-card-title .mv-line-icon { width: 13px; height: 13px; flex-basis: 13px; color: var(--mv-soft); }\n.mv-site-card-note { color: var(--mv-soft); font-size: 12px; line-height: 14px; }\n.mv-current-subtitle { display: flex; align-items: flex-start; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--mv-border); }\n.mv-current-subtitle > div { flex: 1; min-width: 0; }\n.mv-current-subtitle span { font-size: 12px; color: var(--mv-soft); }\n.mv-current-subtitle p { margin: 4px 0 0; font-size: 12px; overflow-wrap: anywhere; }\n.mv-unit-input { display: flex; align-items: stretch; }\n.mv-ui .mv-unit-input input { border-radius: 6px 0 0 6px; font-variant-numeric: tabular-nums; }\n.mv-unit-input > span { display: grid; place-items: center; min-width: 40px; border: 1px solid var(--mv-border-control); border-left: 0; border-radius: 0 6px 6px 0; background: var(--mv-canvas); color: var(--mv-soft); font-size: 12px; }\n.mv-offset-field { display: grid; grid-template-columns: 1fr 124px; align-items: center; gap: 8px 16px; }\n.mv-offset-field small { grid-column: 1 / -1; }\n.mv-range-list { display: grid; gap: 12px; margin-top: 20px; }\n.mv-range-list label { display: flex; flex-direction: column; gap: 4px; }\n.mv-range-list label > span { display: flex; justify-content: space-between; color: var(--mv-body); font-size: 12px; }\n.mv-range-list input { width: 100%; height: 24px; margin: 0; padding: 0; cursor: pointer; accent-color: var(--mv-accent); }\n\n/* Settings Tabs Navigation */\n.mv-settings-tabs {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  padding: 8px 16px;\n  background: var(--mv-canvas);\n  border-bottom: 1px solid var(--mv-border);\n  flex-wrap: wrap;\n  flex: 0 0 auto;\n}\n.mv-settings-tab {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  flex: 1 1 auto;\n  min-width: max-content;\n  min-height: 34px;\n  padding: 6px 10px;\n  border-radius: var(--mv-radius, 6px);\n  border: 1px solid transparent;\n  background: transparent;\n  color: var(--mv-soft);\n  font: 500 12.5px/1 var(--mv-font);\n  cursor: pointer;\n  white-space: nowrap;\n  user-select: none;\n  touch-action: manipulation;\n  transition: background-color .15s ease, border-color .15s ease, color .15s ease;\n}\n.mv-settings-tab:hover {\n  color: var(--mv-text);\n  background: var(--mv-hover);\n}\n.mv-ui .mv-settings-tab:focus-visible {\n  outline-offset: -2px;\n  color: var(--mv-text);\n}\n.mv-settings-tab.is-active {\n  background: var(--mv-hover);\n  border-color: var(--mv-border-control);\n  color: #ffffff;\n  font-weight: 600;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);\n}\n.mv-settings-tab .mv-line-icon {\n  width: 14px;\n  height: 14px;\n  flex: 0 0 14px;\n  stroke-width: 1.8;\n  opacity: 0.75;\n}\n.mv-settings-tab.is-active .mv-line-icon {\n  opacity: 1;\n  color: var(--mv-accent);\n}\n\n/* Settings Tab Panel & Card Groups */\n.mv-settings-tab-panel {\n  display: flex;\n  flex-direction: column;\n}\n\n.mv-summary-badge {\n  display: inline-flex;\n  align-items: center;\n  margin-left: auto;\n  margin-right: 6px;\n  padding: 2px 8px;\n  border-radius: 9999px;\n  font-size: 11px;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  background: rgba(255, 255, 255, 0.06);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n  white-space: nowrap;\n}\n.mv-summary-badge.is-active {\n  background: rgba(82, 168, 255, 0.12);\n  border-color: rgba(82, 168, 255, 0.3);\n  color: var(--mv-accent);\n}\n\n.mv-setting-card-group {\n  display: flex;\n  flex-direction: column;\n  background: rgba(255, 255, 255, 0.02);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius, 8px);\n  padding: 12px 14px;\n  gap: 12px;\n}\n.mv-group-header {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 11.5px;\n  font-weight: 600;\n  color: var(--mv-soft);\n  letter-spacing: 0.03em;\n  padding-bottom: 2px;\n}\n.mv-group-header .mv-line-icon {\n  width: 13px;\n  height: 13px;\n  stroke-width: 1.8;\n  color: var(--mv-soft);\n}\n\n.mv-gesture-sub-stack {\n  display: grid;\n  gap: 12px;\n  padding: 12px;\n  background: rgba(255, 255, 255, 0.02);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius, 8px);\n}\n\n.mv-disclosure { border-bottom: 1px solid var(--mv-border); }\n.mv-disclosure:last-child { border-bottom: 0; }\n.mv-disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px 24px; cursor: pointer; list-style: none; }\n.mv-disclosure > summary::-webkit-details-marker { display: none; }\n.mv-disclosure > summary:hover { background: var(--mv-canvas); }\n.mv-disclosure > summary > span:first-child {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 3px;\n  font-weight: 500;\n  min-width: 0;\n  flex: 1 1 auto;\n}\n.mv-disclosure > summary small {\n  display: block;\n  margin-top: 2px;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 400;\n  line-height: 1.4;\n}\n.mv-chevron { flex: 0 0 6px; width: 6px; height: 6px; border-right: 1.5px solid var(--mv-soft); border-bottom: 1.5px solid var(--mv-soft); transform: rotate(45deg); transition: transform .15s ease; }\n.mv-disclosure[open] .mv-chevron, .mv-builtin-sites[open] .mv-chevron, .mv-chevron.is-open { transform: rotate(225deg); }\n.mv-disclosure-body { display: flex; flex-direction: column; gap: 16px; padding: 0 24px 20px; }\n.mv-field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n.mv-shortcuts { min-width: 0; margin: 0; padding: 0; border: 0; }\n.mv-shortcuts legend { margin-bottom: 8px; padding: 0; }\n.mv-shortcuts > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }\n.mv-shortcuts label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--mv-soft); }\n.mv-shortcuts input { text-align: center; }\n.mv-setting-stack { display: grid; gap: 16px; }\n.mv-theme-presets { min-width: 0; margin: 0; padding: 0; border: 0; }\n.mv-theme-presets legend { margin-bottom: 8px; padding: 0; font-size: 12px; color: var(--mv-soft); }\n.mv-theme-preset-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }\n.mv-theme-preset { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel); color: var(--mv-body); font-size: 12px; cursor: pointer; transition: border-color .15s ease-out, background-color .15s ease-out; }\n.mv-theme-preset:hover { background: var(--mv-hover); }\n.mv-theme-preset.is-active { border-color: var(--mv-accent); color: var(--mv-text); box-shadow: 0 0 0 1px var(--mv-accent); }\n.mv-theme-swatch { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 28px; border: 1px solid; border-radius: 4px; }\n.mv-theme-swatch i { width: 8px; height: 8px; border-radius: 50%; }\n.mv-accent-field { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--mv-soft); }\n.mv-accent-row {\n  --mv-swatch-target: 24px;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n}\n.mv-ui button.mv-accent-dot,\n.mv-accent-picker {\n  display: inline-grid;\n  place-items: center;\n  flex: 0 0 auto;\n  width: var(--mv-swatch-target);\n  height: var(--mv-swatch-target);\n  min-height: var(--mv-swatch-target);\n  padding: 0;\n  background: transparent;\n  border: 0;\n  border-radius: 50%;\n  cursor: pointer;\n}\n.mv-ui button.mv-accent-dot:is(:hover, :active) { background: transparent; }\n.mv-accent-dot::before,\n.mv-accent-picker::before {\n  content: \"\";\n  width: 22px;\n  height: 22px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: 50%;\n  background: var(--mv-swatch);\n}\n.mv-accent-dot:hover::before,\n.mv-accent-picker:hover::before { border-color: var(--mv-text); }\n.mv-accent-dot[aria-pressed=\"true\"]::before {\n  box-shadow: 0 0 0 2px var(--mv-panel), 0 0 0 4px var(--mv-text);\n}\n.mv-accent-picker {\n  position: relative;\n  --mv-swatch: conic-gradient(from 180deg, red, yellow, lime, aqua, blue, magenta, red);\n}\n.mv-ui .mv-accent-picker input[type=\"color\"] {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  padding: 0;\n  opacity: 0;\n  cursor: pointer;\n}\n.mv-accent-picker:has(input:focus-visible) { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-accent-warning { color: var(--mv-danger); }\n.mv-switch {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  min-height: 36px;\n  cursor: pointer;\n  color: var(--mv-text);\n  font-size: 14px;\n  user-select: none;\n}\n.mv-switch-text,\n.mv-switch > span {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 3px;\n  flex: 1 1 auto;\n  min-width: 0;\n}\n.mv-switch-label {\n  display: block;\n  color: var(--mv-text);\n  font-size: 13.5px;\n  font-weight: 500;\n  line-height: 1.35;\n}\n.mv-switch-desc,\n.mv-switch small {\n  display: block;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 400;\n  line-height: 1.4;\n}\n.mv-switch input { appearance: none; flex: 0 0 32px; width: 32px; height: 20px; padding: 2px; margin: 0; border: 0; border-radius: 9999px; background: var(--mv-border-control); cursor: pointer; transition: background-color .15s ease-out; }\n.mv-switch input::before { content: \"\"; display: block; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transition: transform .15s ease-out; }\n.mv-switch input:checked { background: var(--mv-accent, var(--g-link, #52a8ff)); }\n.mv-switch input:checked::before { background: #ffffff; transform: translateX(12px); }\n.mv-switch input:hover,\n.mv-switch:hover input { background: var(--mv-border-control); }\n.mv-switch input:checked:hover,\n.mv-switch:hover input:checked { background: var(--mv-accent, var(--g-link, #52a8ff)); }\n.mv-drawer-footer { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--mv-border); background: var(--mv-canvas); }\n.mv-drawer-footer p { margin: 0; color: var(--mv-soft); font-size: 12px; }\n.mv-drawer-footer > div { display: flex; flex-shrink: 0; gap: 8px; }\n.mv-drawer-footer button { font-size: 12px; padding: 0 10px; }\n.mv-results { padding: 16px 24px 24px; }\n.mv-results-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }\n.mv-results-header h3 { display: inline-flex; align-items: center; gap: 6px; }\n.mv-results-header h3 span { margin-left: 4px; font-weight: 400; color: var(--mv-soft); }\n:is(.mv-spinner-small, .mv-spinner-sm) { width: 10px; height: 10px; border-width: 1.2px; color: var(--mv-soft); }\n.mv-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }\n.mv-filters :is(label, .mv-filter-field) { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--mv-body); }\n.mv-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }\n.mv-source-statuses { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; font-size: 12px; color: var(--mv-soft); }\n.mv-source-statuses li { display: flex; flex-wrap: wrap; gap: 4px 8px; overflow-wrap: anywhere; }\n.mv-source-statuses strong { color: var(--mv-text); font-weight: 500; }\n.mv-source-error { flex-basis: 100%; color: var(--g-error, #ff8080); }\n.mv-result-count { margin: 16px 0 0; color: var(--mv-soft); font-size: 12px; font-variant-numeric: tabular-nums; }\n.mv-searching-hint { color: var(--mv-soft); font-size: 11px; margin-left: 6px; }\n.mv-result-item { padding: 16px 0; border-bottom: 1px solid var(--mv-border); }\n.mv-result-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }\n.mv-result-main > div:first-child { display: flex; flex-direction: column; gap: 4px; min-width: 0; }\n.mv-result-main strong { font-weight: 500; overflow-wrap: anywhere; }\n.mv-result-main small { color: var(--mv-soft); font-size: 12px; overflow-wrap: anywhere; }\n.mv-result-actions { display: flex; gap: 8px; }\n.mv-result-actions button { min-width: 64px; font-size: 12px; }\n.mv-preview { margin-top: 12px; padding: 12px; border-radius: 6px; background: var(--mv-canvas); }\n.mv-preview p { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; margin: 8px 0; font-size: 12px; }\n.mv-preview time { color: var(--mv-soft); font-variant-numeric: tabular-nums; }\n.mv-preview span { white-space: pre-line; overflow-wrap: anywhere; }\n.mv-preview p.mv-preview-empty { display: block; color: var(--mv-soft); }\n.mv-empty { padding: 40px 0; text-align: center; }\n.mv-empty strong { font-weight: 500; }\n.mv-empty p { margin: 8px 0 20px; color: var(--mv-soft); font-size: 12px; }\n.mv-empty-builtin-sites { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; align-items: center; }\n.mv-empty-sites-label { color: var(--mv-soft); font-size: 12px; }\n.mv-empty-site-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }\n.mv-ui button.mv-site-chip {\n  display: inline-flex; align-items: center; gap: 4px; min-height: 28px; height: auto;\n  padding: 4px 10px; border-radius: var(--mv-radius); border-color: var(--mv-border-control);\n  background: var(--mv-canvas); color: var(--mv-text); font-size: 12px; cursor: pointer;\n  transition: background-color .15s ease-out, border-color .15s ease-out;\n}\n.mv-ui button.mv-site-chip:hover { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-site-chip .mv-line-icon { width: 11px; height: 11px; flex-basis: 11px; color: var(--mv-soft); }\n.mv-inline-notice { margin: 12px 0 0; color: var(--mv-danger); font-size: 12px; }\n.mv-toast { position: fixed; z-index: 2147483647; top: 20px; left: 50%; transform: translateX(-50%); max-width: min(480px, calc(100vw - 32px)); padding: 12px 16px; border: 1px solid var(--mv-border); border-radius: 6px; background: var(--mv-panel); box-shadow: var(--mv-shadow); font-size: 14px; overflow-wrap: anywhere; }\nbutton.mv-return-video, button.mv-fab-gear { position: fixed; z-index: 2147483643; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-panel); color: var(--mv-text); box-shadow: var(--mv-shadow); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }\na.mv-fab-library { position: fixed; z-index: 2147483643; right: calc(max(16px, env(safe-area-inset-right)) + 52px); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-panel); color: var(--mv-text); box-shadow: var(--mv-shadow); text-decoration: none; }\na.mv-fab-library:hover { background: var(--mv-hover); }\na.mv-fab-library:focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-fab-badge { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9999px; background: var(--mv-accent); color: #ffffff; border: 1.5px solid var(--mv-canvas); font-size: 10px; font-weight: 600; line-height: 15px; text-align: center; font-variant-numeric: tabular-nums; pointer-events: none; }\nhtml.mv-cinema .mv-fab-library { display: none; }\nbutton.mv-fab-gear.mv-fab-raised { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 52px); }\nbutton.mv-return-video:hover, button.mv-fab-gear:hover { background: var(--mv-hover); }\nbutton.mv-return-video:focus-visible, button.mv-fab-gear:focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-spinner { display: inline-block; width: 12px; height: 12px; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: mv-spin .7s linear infinite; }\n@keyframes mv-spin { to { transform: rotate(360deg); } }\n@keyframes mv-loading-pulse { 50% { opacity: 0.45; } }\n.mv-sr-status { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n#mv-subtitle-host { position: absolute; inset: 0; pointer-events: none; z-index: 25; }\n#mv-subtitle-overlay { position: absolute; left: 50%; transform: translateX(-50%); width: max-content; color: #fff; text-align: center; white-space: pre-line; overflow-wrap: anywhere; font: 600 26px/1.35 var(--mv-font); text-shadow: 0 2px 3px #000, 0 0 8px #000; pointer-events: none; }\n#mv-hud-host { position: absolute; inset: 0; pointer-events: none; z-index: 26; display: flex; justify-content: center; align-items: flex-start; padding-top: 24px; }\n.plyr .plyr__video-wrapper {\n  z-index: 1;\n}\n.plyr .plyr__controls,\n.plyr .plyr__control--overlaid {\n  z-index: 30 !important;\n}\n.plyr .plyr__menu__container {\n  z-index: 31 !important;\n}\n.plyr .plyr__tooltip {\n  z-index: 32 !important;\n}\n.plyr.plyr--hide-controls .plyr__controls {\n  pointer-events: none !important;\n}\n.plyr.plyr--playing .plyr__control--overlaid,\n.plyr.plyr--hide-controls .plyr__control--overlaid,\n.plyr:not(.plyr--paused) .plyr__control--overlaid,\nhtml[data-mv-accelerating=\"1\"] .plyr__control--overlaid {\n  pointer-events: none !important;\n  opacity: 0 !important;\n}\n/* Completely hide Plyr controls and menus while user is holding speed acceleration */\nhtml[data-mv-accelerating=\"1\"] .plyr__controls,\nhtml[data-mv-accelerating=\"1\"] .plyr__menu,\nhtml[data-mv-accelerating=\"1\"] .plyr__menu__container,\nhtml[data-mv-accelerating=\"1\"] #mv-player-toolbar,\nhtml[data-mv-accelerating=\"1\"] #mv-toolbar-host,\nhtml[data-mv-accelerating=\"1\"] .mv-playback-menu {\n  pointer-events: none !important;\n  opacity: 0 !important;\n  visibility: hidden !important;\n}\n.plyr,\n.plyr *,\n.plyr__video-wrapper,\n.plyr__video-wrapper video,\n.mv-gesture-surface,\n#mv-hud-host,\n#mv-speed-hud,\n#mv-gesture-hud {\n  -webkit-touch-callout: none;\n  -webkit-user-select: none;\n  user-select: none;\n  -webkit-tap-highlight-color: transparent;\n}\n.plyr__video-wrapper {\n  touch-action: manipulation;\n}\nhtml[data-mv-touching=\"1\"],\nhtml[data-mv-touching=\"1\"] *,\nhtml[data-mv-accelerating=\"1\"],\nhtml[data-mv-accelerating=\"1\"] * {\n  -webkit-touch-callout: none !important;\n  -webkit-user-select: none !important;\n  user-select: none !important;\n}\nhtml[data-mv-touching=\"1\"] .plyr,\nhtml[data-mv-touching=\"1\"] .plyr *,\nhtml[data-mv-accelerating=\"1\"] .plyr,\nhtml[data-mv-accelerating=\"1\"] .plyr *,\nhtml[data-mv-accelerating=\"1\"] .plyr__video-wrapper,\n.mv-gesture-surface {\n  touch-action: none !important;\n}\nhtml[data-mv-touching=\"1\"] video,\nhtml[data-mv-accelerating=\"1\"] video {\n  pointer-events: none !important;\n}\n.mv-gesture-surface {\n  position: absolute; inset: 0; z-index: 2;\n  background: rgba(0, 0, 0, 0.001); touch-action: none;\n  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;\n}\n.mv-gesture-surface[hidden] { display: none; }\n.mv-speed-hud {\n  pointer-events: none; user-select: none;\n  display: inline-flex; align-items: center; justify-content: center;\n  background: rgba(10, 10, 10, 0.85);\n  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 9999px;\n  padding: 8px 18px; color: #ededed; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);\n  animation: mv-hud-pulse 1.2s ease-in-out infinite alternate;\n  transition: border-color .15s ease-out, background-color .15s ease-out;\n}\n.mv-speed-hud-content { display: flex; align-items: center; gap: 8px; font: 500 14px/1 var(--mv-font); letter-spacing: -0.2px; }\n.mv-speed-hud-rate { font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 14px; font-weight: 600; color: var(--mv-accent, #52a8ff); }\n.mv-speed-hud-arrows { font-size: 12px; letter-spacing: -1px; opacity: 0.85; }\n.mv-hud-fade-enter-active, .mv-hud-fade-leave-active { transition: opacity .15s ease-out, transform .15s ease-out; }\n.mv-hud-fade-enter-from, .mv-hud-fade-leave-to { opacity: 0; transform: translateY(-8px) scale(0.96); }\n@keyframes mv-hud-pulse { from { transform: scale(1); } to { transform: scale(1.03); } }\n.mv-gesture-hud {\n  pointer-events: none;\n  user-select: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  background: rgba(10, 10, 10, 0.85);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  border-radius: 9999px;\n  height: 38px;\n  padding: 0 16px;\n  color: #ededed;\n  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);\n  z-index: 27;\n  position: absolute;\n  box-sizing: border-box;\n  white-space: nowrap;\n}\n.mv-gesture-hud.mv-pos-middle {\n  top: 50%;\n  left: 50%;\n  --mv-hud-x: -50%;\n  --mv-hud-y: -50%;\n  transform: translate(-50%, -50%);\n}\n.mv-gesture-hud.mv-pos-top {\n  top: 24px;\n  left: 50%;\n  --mv-hud-x: -50%;\n  --mv-hud-y: 0px;\n  transform: translateX(-50%);\n}\n.mv-gesture-hud.mv-pos-bottom {\n  bottom: 80px;\n  left: 50%;\n  --mv-hud-x: -50%;\n  --mv-hud-y: 0px;\n  transform: translateX(-50%);\n}\n.mv-gesture-hud.mv-hud-fade-enter-from,\n.mv-gesture-hud.mv-hud-fade-leave-to {\n  opacity: 0;\n  transform: translate(var(--mv-hud-x, -50%), calc(var(--mv-hud-y, -50%) - 8px)) scale(0.96);\n}\n.mv-gesture-hud-icon {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex: 0 0 auto;\n  color: var(--mv-accent, #52a8ff);\n}\n.mv-gesture-hud-icon .mv-line-icon {\n  width: 16px;\n  height: 16px;\n  flex: 0 0 16px;\n  stroke-width: 1.8;\n}\n.mv-hud-icon-text {\n  font-size: 15px;\n  line-height: 1;\n}\n.mv-gesture-hud-content {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font: 500 13px/1 var(--mv-font);\n  letter-spacing: -0.2px;\n}\n.mv-gesture-hud-title {\n  color: #ededed;\n  font-weight: 500;\n  font-size: 13px;\n  line-height: 1;\n}\n.mv-gesture-hud-mini-bar {\n  width: 44px;\n  height: 4px;\n  background: rgba(255, 255, 255, 0.18);\n  border-radius: 9999px;\n  overflow: hidden;\n  flex: 0 0 44px;\n  margin-left: 2px;\n}\n.mv-gesture-hud-mini-fill {\n  height: 100%;\n  background: var(--mv-accent, #52a8ff);\n  border-radius: 9999px;\n  transition: width 0.06s ease-out;\n}\n.mv-orientation-unlock-btn {\n  position: absolute;\n  top: 20px;\n  right: 20px;\n  z-index: 29;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 36px;\n  padding: 0 14px;\n  background: rgba(10, 10, 10, 0.85);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  border-radius: 9999px;\n  font: 500 13px/1 var(--mv-font);\n  letter-spacing: -0.2px;\n  color: #ededed;\n  cursor: pointer;\n  pointer-events: auto;\n  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);\n  transition: background-color .15s ease-out, border-color .15s ease-out, transform .15s ease-out, color .15s ease-out;\n}\n.mv-orientation-unlock-btn:hover {\n  background: rgba(255, 255, 255, 0.12);\n  border-color: rgba(255, 255, 255, 0.3);\n  color: #ffffff;\n}\n.mv-orientation-unlock-btn:active {\n  transform: scale(0.96);\n}\n.mv-orientation-unlock-btn .mv-line-icon {\n  width: 15px;\n  height: 15px;\n  flex: 0 0 15px;\n  color: var(--mv-accent, #52a8ff);\n}\n.mv-fade-enter-active, .mv-fade-leave-active, .mv-return-enter-active, .mv-return-leave-active { transition: opacity .15s ease-out; }\n.mv-fade-enter-from, .mv-fade-leave-to, .mv-return-enter-from, .mv-return-leave-to { opacity: 0; }\n.mv-panel-enter-active #mv-panel-drawer, .mv-panel-leave-active #mv-panel-drawer { transition: transform .18s cubic-bezier(.16,1,.3,1), opacity .18s ease-out; }\n.mv-panel-enter-from #mv-panel-drawer, .mv-panel-leave-to #mv-panel-drawer { transform: translateY(8px); opacity: 0; }\n.mv-show-full-titles .mv-full-title { display: block !important; max-height: none !important; overflow: visible !important; white-space: normal !important; text-overflow: clip !important; }\n.mv-full-title { overflow: hidden; text-overflow: ellipsis; }\n\n@media (min-width: 640px) { #mv-player-toolbar { margin: 0; border-radius: 0 0 12px 12px; } }\n@container (max-width: 960px) {\n  .mv-controls { gap: 8px; }\n  .mv-progress-cluster button { min-width: 44px; padding: 0 6px; }\n  .mv-inline-playback { gap: 4px; }\n  .mv-ui .mv-playback-trigger { gap: 6px; padding: 0 8px; }\n  .mv-rate-control { width: 84px; }\n}\n\n/* Seek steps leave by priority as the toolbar narrows instead of being crushed\n   into the side columns (with only the rate selector on the left): ±5m needs\n   ~635px of bar, ±1m ~515px, and ±10s ~390px. Play/pause stays centred until\n   ~320px, where the three-column grid flattens. */\n@container (max-width: 640px) {\n  .mv-progress-cluster [data-seek=\"300\"] { display: none; }\n}\n@container (max-width: 520px) {\n  .mv-progress-cluster [data-seek=\"60\"] { display: none; }\n}\n@container (max-width: 395px) {\n  .mv-progress-cluster [data-seek=\"10\"] { display: none; }\n}\n.mv-drawer-grab-handle {\n  display: none;\n  width: 36px;\n  height: 4px;\n  margin: 8px auto -4px;\n  background: rgba(255, 255, 255, 0.25);\n  border-radius: 9999px;\n}\n\n.mv-small-screen .mv-progress-area,\n.mv-small-screen .mv-progress-cluster,\n.mv-small-screen .mv-fs-cluster,\n.mv-small-screen .mv-fullscreen-drag-handle,\n.mv-small-screen .mv-cinema-toggle { display: none !important; }\n.mv-small-screen .mv-controls {\n  display: flex;\n  justify-content: space-between;\n  width: 100%;\n}\n\n@media (max-width: 720px) {\n  .mv-ui { --mv-control: 36px; }\n  /* The fullscreen host sits outside the toolbar's query container, so it\n     degrades on viewport width in the block below instead. */\n  .mv-fs-cluster,\n  .mv-fullscreen-drag-handle,\n  .mv-cinema-toggle { display: none !important; }\n  .mv-controls { gap: 6px; }\n  .mv-ui .mv-playback-trigger { grid-template-columns: 16px minmax(0, 1fr) 8px; gap: 6px; }\n  .mv-toolbar-tools { gap: 4px; }\n  .mv-progress-cluster { gap: 2px; }\n  .mv-progress-cluster button { min-width: 34px; padding: 0 4px; }\n  .mv-rate-control { width: 78px; }\n  .mv-drawer-layer { justify-content: center; padding: max(16px, env(safe-area-inset-top)) 0 0 0; }\n  #mv-panel-drawer { width: 100%; min-width: 0; max-width: 100%; height: auto; max-height: 85%; border-radius: 14px 14px 0 0; border-bottom: 0; }\n  .mv-drawer-grab-handle { display: block; }\n  .mv-settings-tabs { padding: 6px 14px; gap: 4px; }\n  .mv-settings-tab { padding: 5px 8px; font-size: 12px; min-height: 32px; }\n  .mv-summary-badge { font-size: 10.5px; padding: 1px 6px; }\n  .mv-setting-card-group { padding: 10px 12px; gap: 10px; }\n  .mv-section { padding: 16px 20px; }\n  .mv-disclosure > summary { padding: 16px 20px; }\n  .mv-disclosure-body { padding: 0 20px 20px; }\n  .mv-results { padding: 16px 20px; }\n  .mv-drawer-footer { padding: 12px 20px max(12px, env(safe-area-inset-bottom)); }\n  .mv-drawer-footer > p { max-width: 110px; }\n  .mv-ui .mv-web-search { min-height: 36px; margin-top: 4px; }\n  .mv-range-list input { height: 32px; }\n  .mv-switch { min-height: 36px; }\n  .mv-result-actions button { min-height: 36px; flex: 1; }\n  #mv-toolbar-host.mv-fullscreen-controls { padding: 8px; width: max-content; max-width: calc(100vw - 16px); }\n  .mv-fullscreen-controls .mv-progress-cluster { gap: 2px; }\n  button.mv-return-video, button.mv-fab-gear { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }\n  a.mv-fab-library { right: calc(max(12px, env(safe-area-inset-right)) + 52px); bottom: max(12px, env(safe-area-inset-bottom)); }\n  button.mv-fab-gear.mv-fab-raised { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 52px); }\n  #mv-cinema-stage { --mv-cinema-toolbar-height: 56px; }\n  #mv-cinema-stage #mv-player-toolbar { border-left: 0; border-right: 0; border-radius: 0; }\n}\n\n/* Tablets (both landscape and portrait) adapt panel size to content and\n   available viewport while giving touch inputs roomier bounds. */\n@media (any-pointer: coarse) and (min-width: 721px) {\n  #mv-panel-drawer {\n    min-width: min(340px, 100%);\n    max-width: min(560px, 100%);\n    max-height: 100%;\n  }\n  .mv-drawer-footer { padding-bottom: max(16px, env(safe-area-inset-bottom)); }\n}\n\n@container (max-width: 320px) {\n  /* Below this the three-column grid can no longer keep the seek cluster\n     centred, so the bar flattens; play/pause stays, the steps are already gone. */\n  .mv-fs-cluster,\n  .mv-fullscreen-drag-handle,\n  .mv-cinema-toggle { display: none !important; }\n  .mv-controls {\n    display: flex !important;\n    justify-content: space-between !important;\n    align-items: center !important;\n    width: 100% !important;\n    min-width: 0 !important;\n    gap: 6px !important;\n  }\n}\n@container (max-width: 280px) {\n  .mv-progress-area { display: none !important; }\n}\n/* The fullscreen host is moved outside the toolbar's query container, so its\n   seek steps degrade on viewport width instead of container width. */\n@media (max-width: 460px) {\n  .mv-fullscreen-controls .mv-progress-cluster [data-seek=\"300\"] { display: none; }\n}\n@media (max-width: 345px) {\n  .mv-fullscreen-controls .mv-progress-cluster [data-seek=\"60\"] { display: none; }\n}\n@media (max-width: 230px) {\n  .mv-fullscreen-controls .mv-progress-cluster [data-seek=\"10\"] { display: none; }\n}\n@media (max-width: 360px) {\n  .mv-progress-cluster button { min-width: 34px; padding: 0 3px; }\n  .mv-drawer-header, .mv-section, .mv-disclosure > summary, .mv-results { padding-left: 16px; padding-right: 16px; }\n  .mv-disclosure-body { padding-left: 16px; padding-right: 16px; }\n  .mv-drawer-footer { flex-wrap: wrap; padding-left: 16px; padding-right: 16px; }\n  .mv-drawer-footer > div { margin-left: auto; }\n  .mv-field-grid { grid-template-columns: 1fr; }\n  .mv-info-hub-body { padding: 12px; }\n  .mv-ui .mv-info-hub-header-toggle { padding: 10px 12px; }\n  .mv-review-card { padding: 10px 12px; }\n  .mv-list-movies-container { padding: 10px 12px; }\n}\n@media (pointer: coarse) {\n  .mv-ui { --mv-control: 44px; }\n  .mv-accent-row { --mv-swatch-target: 44px; gap: 4px; }\n  .mv-ui .mv-playback-option,\n  .mv-ui .mv-text-button,\n  .mv-switch,\n  .mv-result-actions button { min-height: 44px; }\n  .mv-ui .mv-hub-tab,\n  .mv-ui .mv-list-action-btn,\n  .mv-ui .mv-list-retry-btn,\n  .mv-ui .mv-list-fallback-action { min-height: 44px; }\n  .mv-ui .mv-lightbox-close { width: 44px; height: 44px; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .mv-ui *, .mv-ui *::before, .mv-ui *::after, #mv-panel-drawer { animation: none !important; transition: none !important; scroll-behavior: auto !important; }\n  .mv-ui :is(.mv-spinner, .mv-resume-spinner) { animation: mv-loading-pulse 1.8s ease-in-out infinite !important; }\n}\n\n/* Existing site cleanup and title behavior. */\n.ads,.ad,.advertisement,.banner,.popup,.popunder,.floating-ad,.video-ad,.sticky-ad,.right-bottom-ad,.bottom-ad,.top-ad,.ts-outstream-video,iframe[src*=\"exoclick\" i],iframe[src*=\"juicyads\" i],iframe[src*=\"trafficjunky\" i],iframe[src*=\"trafficfactory\" i],iframe[src*=\"tsyndicate\" i],iframe[src*=\"adsterra\" i],iframe[src*=\"popads\" i],iframe[src*=\"popcash\" i],iframe[src*=\"doubleclick\" i],iframe[src*=\"googlesyndication\" i],iframe[src*=\"myavlive\" i],iframe[src*=\"wy2026\" i],iframe[src*=\"mavrtracktor\" i],iframe[src*=\"snaptrckr\" i],iframe[src*=\"mayzaent\" i],iframe[src*=\"smartpop\" i],img[alt=\"MissAV takeover Fanza\"],[id^=\"ads-\"],[id*=\"_ads\"],[id*=\"ad_\"],[id^=\"ad-\"],[class~=\"ads\"],[class^=\"ads-\"],[class*=\" ads-\"],[class^=\"popup\"],[class*=\" popup\"],[class^=\"banner\"],[class*=\" banner\"],[class^=\"sponsor\"],[class*=\" sponsor\"],[id^=\"ts_t_\"],[id^=\"ts_ms_\"]{display:none!important}\nhtml.mv-show-full-titles .truncate{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}\nhtml.mv-show-full-titles .video-img-box .detail .title,\nhtml.mv-show-full-titles .video-img-box .detail .title a,\nhtml.mv-show-full-titles .card__title{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;max-height:none!important;height:auto!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important}\n\n/* Privacy blur lives in the Site Cleanup switches (src/polish.ts): covers and\n   titles blur independently, and press-and-hold still peeks. The InfoHub\n   lightbox stays clear on purpose — opening it is an explicit view action. */\n\n/* ==========================================================================\n   Community Info Hub & Lightbox & Badges\n   ========================================================================== */\n\n#mv-hub-host { margin: 12px -1rem; }\n@media (min-width: 640px) { #mv-hub-host { margin-left: 0; margin-right: 0; } }\n\n.mv-info-hub {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 0;\n  overflow: hidden;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);\n  transition: border-color .15s ease;\n}\n\n@media (min-width: 640px) { .mv-info-hub { border-radius: 0 0 12px 12px; } }\n\n.mv-info-hub:hover {\n  border-color: rgba(255, 255, 255, 0.2);\n}\n\n.mv-info-hub-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 0;\n  cursor: pointer;\n  user-select: none;\n  background: rgba(255, 255, 255, 0.02);\n  transition: background .15s ease;\n}\n\n.mv-info-hub-header:hover {\n  background: rgba(255, 255, 255, 0.05);\n}\n\n.mv-ui .mv-info-hub-header-toggle {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: center;\n  gap: 12px;\n  width: 100%;\n  min-height: 0;\n  margin: 0;\n  justify-content: space-between;\n  padding: 10px 16px;\n  border: 0;\n  border-radius: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.mv-ui .mv-info-hub-header-toggle:hover {\n  background: rgba(255, 255, 255, 0.05);\n}\n\n.mv-ui .mv-info-hub-header-toggle:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: -2px;\n}\n\n.mv-info-hub-title {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.01em;\n}\n\n.mv-info-hub-title .mv-line-icon {\n  width: 16px;\n  height: 16px;\n  stroke: var(--mv-soft);\n}\n\n.mv-info-hub-meta {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-hub-badge {\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: rgba(255, 255, 255, 0.06);\n  border: 1px solid var(--mv-border);\n  padding: 2px 8px;\n  border-radius: 9999px;\n  line-height: 1.3;\n}\n\n.mv-info-hub-body {\n  border-top: 1px solid var(--mv-border);\n  padding: 14px 16px;\n  background: var(--mv-canvas);\n}\n\n.mv-hub-tabs {\n  display: flex;\n  gap: 8px;\n  margin-bottom: 14px;\n}\n\n.mv-hub-tab {\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  padding: 6px 14px;\n  border-radius: 6px;\n  cursor: pointer;\n  transition: all .15s ease;\n}\n\n.mv-hub-tab:hover {\n  color: var(--mv-text);\n  border-color: rgba(255, 255, 255, 0.25);\n}\n\n.mv-hub-tab.active {\n  color: #fff;\n  background: rgba(255, 255, 255, 0.1);\n  border-color: rgba(255, 255, 255, 0.35);\n}\n\n.mv-stills-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));\n  gap: 10px;\n}\n\n.mv-still-item {\n  margin: 0;\n  position: relative;\n  aspect-ratio: 16 / 10;\n  border-radius: 12px;\n  overflow: hidden;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  cursor: zoom-in;\n  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;\n}\n\n.mv-still-item:hover {\n  transform: translateY(-2px);\n  border-color: rgba(255, 255, 255, 0.35);\n  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n}\n\n.mv-still-item img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  transition: transform .2s ease;\n}\n\n.mv-still-item:hover img {\n  transform: scale(1.04);\n}\n\n.mv-ui .mv-still-open {\n  display: block;\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  border-radius: inherit;\n  overflow: hidden;\n  background: transparent;\n  cursor: zoom-in;\n}\n\n.mv-ui .mv-still-open:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: -2px;\n}\n\n.mv-ui .mv-still-open:focus-visible img {\n  transform: scale(1.04);\n}\n\n.mv-reviews-list {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: 420px;\n  overflow-y: auto;\n  padding-right: 4px;\n}\n\n.mv-review-card {\n  padding: 10px 14px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 12px;\n}\n\n.mv-review-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 6px;\n  font-size: 12px;\n}\n\n.mv-review-header strong {\n  color: var(--mv-text);\n  font-weight: 600;\n}\n\n.mv-review-meta-group {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-review-score {\n  color: var(--mv-gold, #ffbe2e);\n  font-size: 11.5px;\n  font-weight: 600;\n}\n\n.mv-review-header time {\n  color: var(--mv-soft);\n}\n\n.mv-review-text {\n  font-size: 12px;\n  line-height: 1.5;\n  color: var(--mv-soft);\n  word-break: break-word;\n  white-space: pre-wrap;\n  margin: 0;\n}\n\n.mv-hub-empty {\n  text-align: center;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 28px 0;\n  margin: 0;\n}\n\n.mv-hub-loading-state {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 28px 0;\n}\n\n.mv-hub-load-more-wrap {\n  display: flex;\n  justify-content: center;\n  padding: 10px 0 6px;\n}\n\n.mv-hub-load-more-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  min-width: 140px;\n  padding: 7px 18px;\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--mv-text);\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 9999px;\n  cursor: pointer;\n  transition: all 0.18s ease;\n  user-select: none;\n}\n\n.mv-hub-load-more-btn:hover:not(:disabled) {\n  border-color: rgba(255, 255, 255, 0.3);\n  background: rgba(255, 255, 255, 0.08);\n  transform: translateY(-1px);\n}\n\n.mv-hub-load-more-btn:disabled {\n  opacity: 0.65;\n  cursor: not-allowed;\n  transform: none;\n}\n\n.mv-hub-load-more-btn .mv-spinner {\n  width: 12px;\n  height: 12px;\n}\n\n.mv-hub-no-more {\n  text-align: center;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 12px 0 6px;\n  opacity: 0.8;\n}\n\n/* Lists Tab */\n.mv-lists-section {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: 480px;\n  overflow-y: auto;\n  padding-right: 4px;\n}\n\n.mv-lists-list {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.mv-list-card {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 12px;\n  overflow: hidden;\n  transition: border-color .15s ease, background .15s ease;\n}\n\n.mv-list-card:hover {\n  border-color: rgba(255, 255, 255, 0.22);\n}\n\n.mv-list-card.is-expanded {\n  border-color: rgba(255, 255, 255, 0.3);\n  background: rgba(255, 255, 255, 0.03);\n}\n\n.mv-list-card-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 10px 14px;\n  cursor: pointer;\n  user-select: none;\n}\n\n.mv-list-title-wrap {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  flex: 1;\n}\n\n.mv-list-icon {\n  display: inline-flex;\n  align-items: center;\n  font-size: 14px;\n  flex-shrink: 0;\n}\n\n.mv-list-icon .mv-line-icon {\n  width: 14px;\n  height: 14px;\n  flex: 0 0 14px;\n}\n\n.mv-list-title {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.mv-list-meta-wrap {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-shrink: 0;\n}\n\n.mv-list-pill {\n  font-size: 12px;\n  color: var(--mv-soft);\n  background: rgba(255, 255, 255, 0.05);\n  border: 1px solid var(--mv-border);\n  padding: 2px 7px;\n  border-radius: 9999px;\n  white-space: nowrap;\n}\n\n.mv-list-pill-count {\n  color: var(--mv-text);\n  background: var(--mv-hover);\n  border-color: var(--mv-border-control);\n  font-weight: 600;\n}\n\n.mv-list-action-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  font-weight: 500;\n  padding: 3px 9px;\n  border-radius: 6px;\n  cursor: pointer;\n  text-decoration: none;\n  transition: all .15s ease;\n  line-height: 1.3;\n}\n\n.mv-list-expand-btn {\n  background: rgba(255, 255, 255, 0.08);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-text);\n}\n\n.mv-list-expand-btn:hover {\n  background: rgba(255, 255, 255, 0.15);\n  border-color: rgba(255, 255, 255, 0.3);\n}\n\n.mv-list-out-btn {\n  background: transparent;\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n}\n\n.mv-list-out-btn:hover {\n  color: var(--mv-text);\n  border-color: rgba(255, 255, 255, 0.25);\n  background: rgba(255, 255, 255, 0.05);\n}\n\n.mv-list-movies-container {\n  border-top: 1px solid var(--mv-border);\n  padding: 12px 14px;\n  background: rgba(0, 0, 0, 0.15);\n}\n\n.mv-list-movies-wrapper {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.mv-list-movies-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));\n  gap: 8px;\n}\n\n.mv-list-movie-card {\n  display: flex;\n  flex-direction: column;\n  border-radius: 6px;\n  overflow: hidden;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  text-decoration: none;\n  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;\n}\n\n.mv-list-movie-card:hover {\n  transform: translateY(-2px);\n  border-color: rgba(255, 255, 255, 0.35);\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);\n}\n\n.mv-list-movie-cover {\n  position: relative;\n  aspect-ratio: 16 / 10;\n  background: rgba(0, 0, 0, 0.25);\n  overflow: hidden;\n}\n\n.mv-list-movie-cover img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  transition: transform .2s ease;\n}\n\n.mv-list-movie-card:hover .mv-list-movie-cover img {\n  transform: scale(1.05);\n}\n\n.mv-list-movie-no-cover {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 100%;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 600;\n}\n\n.mv-list-movie-score {\n  position: absolute;\n  top: 4px;\n  right: 4px;\n  font-size: 12px;\n  font-weight: 700;\n  color: #f5a623;\n  background: rgba(0, 0, 0, 0.7);\n  padding: 1px 5px;\n  border-radius: 6px;\n}\n\n.mv-list-movie-info {\n  display: flex;\n  flex-direction: column;\n  padding: 6px 8px;\n  gap: 2px;\n}\n\n.mv-list-movie-code {\n  font-size: 12px;\n  font-weight: 700;\n  color: var(--mv-text);\n  line-height: 1.2;\n}\n\n.mv-list-movie-title {\n  font-size: 12px;\n  color: var(--mv-soft);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  line-height: 1.2;\n}\n\n.mv-list-movies-footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding-top: 4px;\n}\n\n.mv-list-footer-link {\n  color: var(--mv-accent);\n  text-decoration: none;\n  font-weight: 500;\n}\n\n.mv-list-footer-link:hover {\n  text-decoration: underline;\n}\n\n/* Fallback & error states */\n.mv-list-fallback-box {\n  padding: 12px;\n  background: rgba(255, 255, 255, 0.02);\n  border: 1px dashed var(--mv-border);\n  border-radius: 6px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.mv-list-fallback-header {\n  display: flex;\n  gap: 10px;\n  align-items: flex-start;\n}\n\n.mv-list-fallback-icon {\n  font-size: 20px;\n  line-height: 1;\n  flex-shrink: 0;\n}\n\n.mv-list-fallback-text strong {\n  display: block;\n  font-size: 12px;\n  color: var(--mv-text);\n  margin-bottom: 2px;\n}\n\n.mv-list-fallback-text p {\n  font-size: 12px;\n  line-height: 1.4;\n  color: var(--mv-soft);\n  margin: 0;\n}\n\n.mv-list-fallback-action {\n  align-self: flex-start;\n  display: inline-flex;\n  align-items: center;\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-accent);\n  background: rgba(82, 168, 255, 0.1);\n  border: 1px solid rgba(82, 168, 255, 0.25);\n  padding: 5px 12px;\n  border-radius: 6px;\n  text-decoration: none;\n  transition: all .15s ease;\n}\n\n.mv-list-fallback-action:hover {\n  background: rgba(82, 168, 255, 0.18);\n  border-color: rgba(82, 168, 255, 0.4);\n}\n\n.mv-list-fallback-actions {\n  display: flex;\n  gap: 8px;\n  align-items: center;\n}\n\n.mv-list-retry-btn {\n  font-size: 12px;\n  font-weight: 500;\n  padding: 4px 10px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 6px;\n  color: var(--mv-text);\n  cursor: pointer;\n}\n\n.mv-list-retry-btn:hover {\n  background: rgba(255, 255, 255, 0.1);\n}\n\n/* Touch devices have no hover: effects bound to :hover would stick after a\n   tap until the pointer lands elsewhere. Tap feedback comes from the base\n   styles and the site's own :active handling instead. */\n@media (hover: none) {\n  .mv-still-item:hover, .mv-list-movie-card:hover, .mv-lightbox-close:hover { transform: none; box-shadow: none; }\n  .mv-still-item:hover img, .mv-list-movie-card:hover .mv-list-movie-cover img { transform: none; }\n  .mv-lightbox-nav:hover { transform: translateY(-50%); }\n  .mv-ui .mv-info-hub-header-toggle:hover { background: transparent; }\n  .mv-info-hub-header:hover { background: rgba(255, 255, 255, 0.02); }\n  .mv-info-hub:hover, .mv-list-card:hover, .mv-list-expand-btn:hover { border-color: var(--mv-border); }\n  .mv-list-expand-btn:hover { background: rgba(255, 255, 255, 0.08); }\n}\n\n@media (max-width: 640px) {\n  .mv-info-hub-body { padding: 12px 14px; }\n  .mv-ui .mv-info-hub-header-toggle {\n    position: relative;\n    display: flex;\n    flex-direction: column;\n    align-items: flex-start;\n    gap: 8px;\n    padding: 12px 14px;\n    width: 100%;\n  }\n  .mv-info-hub-title {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    width: calc(100% - 28px);\n    font-size: 13.5px;\n    font-weight: 600;\n  }\n  .mv-info-hub-meta {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    flex-wrap: wrap;\n    width: 100%;\n    margin-left: 0;\n  }\n  .mv-info-hub-header-toggle .mv-chevron {\n    position: absolute;\n    right: 14px;\n    top: 14px;\n  }\n  .mv-hub-tabs { gap: 6px; margin-bottom: 12px; }\n  .mv-hub-tab {\n    flex: 1 1 0;\n    min-width: 0;\n    min-height: 38px;\n    padding: 0 4px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 12px;\n    text-align: center;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    border-radius: 8px;\n    touch-action: manipulation;\n    -webkit-tap-highlight-color: transparent;\n  }\n  .mv-stills-grid {\n    grid-template-columns: repeat(2, 1fr);\n    gap: 8px;\n  }\n  .mv-still-item {\n    border-radius: 8px;\n  }\n  .mv-reviews-list { max-height: min(420px, 52dvh); }\n  .mv-review-text { font-size: 13.5px; line-height: 1.5; }\n  .mv-lists-section { max-height: min(480px, 56dvh); }\n  .mv-list-card-header { flex-direction: column; align-items: flex-start; gap: 8px; }\n  .mv-list-meta-wrap { width: 100%; flex-wrap: wrap; row-gap: 6px; justify-content: flex-start; }\n  .mv-list-expand-btn { margin-left: auto; min-height: 34px; padding: 0 10px; }\n  .mv-list-movies-grid { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 8px; }\n}\n\n@media (min-width: 641px) and (max-width: 1024px) {\n  .mv-reviews-list { max-height: min(520px, 50dvh); }\n  .mv-lists-section { max-height: min(560px, 55dvh); }\n  .mv-stills-grid {\n    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));\n    gap: 10px;\n  }\n}\n\n/* Lightbox Modal */\n.mv-lightbox-layer {\n  position: fixed;\n  inset: 0;\n  z-index: 2147483647;\n  background: rgba(0, 0, 0, 0.94);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  user-select: none;\n  touch-action: none;\n  cursor: grab;\n}\n\n.mv-lightbox-layer.is-dragging {\n  cursor: grabbing;\n}\n\n.mv-lightbox-topbar {\n  position: absolute;\n  top: max(16px, env(safe-area-inset-top));\n  left: max(20px, env(safe-area-inset-left));\n  right: max(20px, env(safe-area-inset-right));\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  z-index: 10;\n  pointer-events: auto;\n}\n\n.mv-lightbox-meta {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n\n.mv-lightbox-counter {\n  font-size: 14px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: rgba(0, 0, 0, 0.6);\n  padding: 4px 12px;\n  border-radius: 9999px;\n  border: 1px solid rgba(255, 255, 255, 0.15);\n}\n\n.mv-lightbox-hint {\n  font-size: 12px;\n  color: rgba(255, 255, 255, 0.4);\n  letter-spacing: 0.2px;\n  user-select: none;\n}\n\n@media (max-width: 480px) {\n  .mv-lightbox-hint {\n    font-size: 11px;\n    opacity: 0.8;\n  }\n}\n\n/* Phones: keep the counter clear of the notch and let the arrows sit at the bottom corners\n   so they never obstruct the center of photos; swipe gestures carry the rest. */\n@media (max-width: 600px) {\n  .mv-lightbox-topbar {\n    top: max(14px, env(safe-area-inset-top));\n    left: max(14px, env(safe-area-inset-left));\n    right: max(14px, env(safe-area-inset-right));\n  }\n  .mv-lightbox-counter { font-size: 12px; padding: 4px 12px; }\n  .mv-lightbox-nav {\n    width: 40px !important;\n    height: 40px !important;\n    top: auto !important;\n    bottom: max(20px, env(safe-area-inset-bottom)) !important;\n    transform: none !important;\n    background: rgba(0, 0, 0, 0.65) !important;\n    border: 1px solid rgba(255, 255, 255, 0.25) !important;\n    opacity: 0.85;\n    touch-action: manipulation;\n    -webkit-tap-highlight-color: transparent;\n  }\n  .mv-lightbox-nav:hover {\n    transform: scale(1.05) !important;\n  }\n  .mv-lightbox-nav.prev { left: max(20px, env(safe-area-inset-left)) !important; }\n  .mv-lightbox-nav.next { right: max(20px, env(safe-area-inset-right)) !important; }\n}\n\n.mv-lightbox-close {\n  width: 42px;\n  height: 42px;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.12);\n  border: 1px solid rgba(255, 255, 255, 0.25);\n  color: #fff;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  touch-action: manipulation;\n  -webkit-tap-highlight-color: transparent;\n  transition: all .15s ease;\n}\n\n.mv-lightbox-close:hover {\n  background: rgba(255, 255, 255, 0.2);\n  transform: scale(1.06);\n}\n\n.mv-lightbox-nav {\n  position: absolute;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 44px;\n  height: 44px;\n  border-radius: 50%;\n  background: rgba(0, 0, 0, 0.6);\n  border: 1px solid rgba(255, 255, 255, 0.2);\n  color: #fff;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  z-index: 10;\n  transition: all .15s ease;\n}\n\n.mv-lightbox-nav:hover {\n  background: rgba(255, 255, 255, 0.18);\n  border-color: rgba(255, 255, 255, 0.35);\n  transform: translateY(-50%) scale(1.08);\n}\n\n.mv-lightbox-nav.prev {\n  left: max(20px, env(safe-area-inset-left));\n}\n\n.mv-lightbox-nav.next {\n  right: max(20px, env(safe-area-inset-right));\n}\n\n.mv-lightbox-stage {\n  margin: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  max-width: 92vw;\n  max-height: 86vh;\n  touch-action: none;\n}\n\n.mv-lightbox-img {\n  max-width: 92vw;\n  max-height: 86vh;\n  object-fit: contain;\n  border-radius: 12px;\n  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  user-select: none;\n  -webkit-user-drag: none;\n  will-change: transform, opacity;\n}\n\n/* Actress social media badges */\n.mv-social-badges {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  margin-left: 6px;\n  vertical-align: middle;\n}\n\n.mv-social-badge {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 20px;\n  height: 20px;\n  border-radius: 6px;\n  font-size: 12px;\n  text-decoration: none !important;\n  font-weight: 600;\n  line-height: 1;\n  background: rgba(255, 255, 255, 0.08);\n  border: 1px solid rgba(255, 255, 255, 0.15);\n  transition: all .15s ease;\n}\n\n.mv-social-badge svg { width: 13px; height: 13px; display: block; }\n\n.mv-social-x {\n  color: #ededed !important;\n}\n\n.mv-social-x:hover {\n  background: #000;\n  border-color: rgba(255, 255, 255, 0.4);\n  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);\n}\n\n.mv-social-ig {\n  color: #f43f5e !important;\n}\n\n.mv-social-ig:hover {\n  background: #e1306c;\n  border-color: #e1306c;\n  color: #fff !important;\n}\n\n/* Animation */\n.mv-hub-expand-enter-active, .mv-hub-expand-leave-active {\n  transition: opacity .2s ease, transform .2s ease;\n}\n\n.mv-hub-expand-enter-from, .mv-hub-expand-leave-to {\n  opacity: 0;\n  transform: translateY(-4px);\n}\n\n/* Storage status card & roaming badge */\n.mv-storage-status-card {\n  padding: 10px 12px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius);\n  margin-bottom: 12px;\n}\n\n.mv-storage-status-info p {\n  margin: 6px 0 0;\n  font-size: 12px;\n  line-height: 1.45;\n  color: var(--mv-soft);\n}\n\n.mv-storage-badge {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 8px;\n  font-size: 12px;\n  font-weight: 600;\n  border-radius: 9999px;\n  background: rgba(255, 255, 255, 0.08);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n}\n\n.mv-storage-badge.is-gm {\n  background: var(--mv-accent-soft, rgba(82, 168, 255, 0.12));\n  border-color: rgba(82, 168, 255, 0.35);\n  color: var(--mv-accent, #52a8ff);\n}\n\n/* ==========================================================================\n   In-Page Video Content Filter (Integrated into Native Header & Geist/Nord Dark)\n   ========================================================================== */\n\n.mv-filter-host {\n  display: inline-flex;\n  align-items: center;\n  max-width: 100%;\n}\n\n.mv-filter-native-slot {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n}\n\n.mv-filter-injected-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 10px 0;\n  border-bottom: 1px solid var(--g-hairline, rgba(255, 255, 255, 0.08));\n  margin-bottom: 16px;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.mv-filter-injected-title {\n  color: var(--g-body, #b4b4b4);\n  font-size: 13px;\n  font-weight: 600;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-filter-actress-badge {\n  display: inline-flex;\n  align-items: center;\n  padding: 2px 8px;\n  border-radius: 6px;\n  background: rgba(255, 255, 255, 0.06);\n  border: 1px solid var(--g-hairline, rgba(255, 255, 255, 0.08));\n  color: var(--g-ink, #ededed);\n  font-size: 12px;\n}\n\n.mv-filter-bar {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  width: auto;\n  max-width: 100%;\n  box-sizing: border-box;\n}\n\n.mv-filter-row {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  width: auto;\n}\n\n.mv-filter-label {\n  display: inline;\n}\n\n.mv-filter-text-short {\n  display: none;\n}\n\n.mv-filter-text-full {\n  display: inline;\n}\n\n.mv-filter-bar .mv-dropdown-trigger {\n  gap: 5px;\n}\n\n.mv-filter-bar .mv-dropdown-value {\n  flex: 0 1 auto;\n}\n\n.mv-filter-bar .mv-dropdown-chevron {\n  margin-left: 2px;\n}\n\n.mv-filter-mini-badge {\n  display: none;\n}\n\n.mv-ui :is(button, a, div, span).mv-filter-chip,\n.mv-ui button.mv-filter-chip,\n.mv-filter-chip {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 5px;\n  padding: 0 10px;\n  height: 30px;\n  min-height: 30px;\n  max-height: 30px;\n  border-radius: var(--g-radius-control, 6px);\n  font-size: 12px;\n  font-weight: 500;\n  line-height: 28px;\n  font-family: inherit;\n  color: var(--mv-text, #ededed);\n  background: var(--mv-panel, #111111);\n  border: 1px solid var(--mv-border-control, #3d3d3d);\n  cursor: pointer;\n  white-space: nowrap;\n  box-sizing: border-box;\n  flex-shrink: 0;\n  position: relative;\n  vertical-align: middle;\n  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;\n  user-select: none;\n  touch-action: manipulation;\n  text-decoration: none;\n}\n\n.mv-filter-chip:hover:not(:disabled) {\n  background: var(--mv-hover, #1f1f1f);\n  border-color: var(--mv-border-hover);\n  color: #ffffff;\n}\n\n.mv-filter-chip:active:not(:disabled) {\n  transform: scale(0.96);\n}\n\n.mv-filter-chip:disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n\n.mv-ui :is(button, a, div, span).mv-filter-chip.active,\n.mv-filter-chip.active {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.18)));\n  color: #ffffff !important;\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  font-weight: 550;\n}\n\n.mv-filter-chip.active:hover:not(:disabled) {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.18)));\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  color: #ffffff !important;\n}\n\n.mv-filter-chip.active .mv-filter-svg {\n  stroke: var(--mv-accent, var(--g-link, #52a8ff));\n}\n\n.mv-filter-chip.active.mv-filter-master {\n  background: var(--mv-accent-soft) !important;\n  border-color: var(--mv-accent) !important;\n}\n\n.mv-filter-chip.active.mv-filter-master .mv-filter-svg {\n  fill: var(--mv-accent) !important;\n  stroke: none;\n}\n\n.mv-ui :is(button, a, div, span).mv-filter-blacklist-chip.active,\n.mv-filter-chip.mv-filter-blacklist-chip.active {\n  background: rgba(255, 128, 128, 0.14) !important;\n  border-color: rgba(255, 128, 128, 0.5) !important;\n  color: #ffffff !important;\n}\n\n.mv-filter-chip.mv-filter-blacklist-chip.active .mv-filter-svg {\n  stroke: var(--mv-danger, #ff8080) !important;\n}\n\n.mv-filter-master.paused {\n  background: var(--mv-panel, #111111);\n  color: var(--mv-soft);\n  border-color: var(--mv-border, #262626);\n}\n\n.mv-filter-master.paused:hover {\n  background: var(--mv-hover, #1f1f1f);\n  border-color: var(--mv-border-hover);\n  color: #ffffff;\n}\n\n.mv-filter-svg {\n  width: 14px;\n  height: 14px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 2px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  flex-shrink: 0;\n}\n\n.mv-filter-master .mv-filter-svg {\n  fill: currentColor;\n  stroke: none;\n}\n\n.mv-ui div.mv-filter-select-wrap,\n.mv-filter-select-wrap {\n  position: relative;\n  padding-left: 10px;\n  padding-right: 22px;\n}\n\n.mv-ui select.mv-filter-select,\n.mv-ui select.mv-filter-badge-select,\n.mv-filter-select,\n.mv-filter-badge-select {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  max-height: 100%;\n  opacity: 0;\n  cursor: pointer;\n  appearance: none;\n  -webkit-appearance: none;\n  border: none;\n  margin: 0;\n  padding: 0;\n}\n\n.mv-select-arrow {\n  width: 8px;\n  height: 5px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.5px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  position: absolute;\n  right: 8px;\n  pointer-events: none;\n}\n\n.mv-ui span.mv-filter-stat-chip,\n.mv-filter-stat-chip {\n  background: var(--mv-accent-10) !important;\n  border: 1px solid rgba(82, 168, 255, 0.35) !important;\n  color: #ffffff;\n  cursor: default;\n  gap: 5px;\n  padding: 0 10px;\n  height: 30px;\n  min-height: 30px;\n  max-height: 30px;\n  line-height: 28px;\n}\n\n.mv-filter-stat-chip:hover {\n  background: var(--mv-accent-soft) !important;\n  border-color: rgba(82, 168, 255, 0.5) !important;\n}\n\n.mv-filter-stat-icon {\n  color: var(--mv-accent);\n}\n\n.mv-filter-stat-num {\n  font-weight: 700;\n  color: var(--mv-accent, #52a8ff) !important;\n  font-variant-numeric: tabular-nums;\n}\n\n.mv-filter-stat-label {\n  font-size: 11px;\n  color: #ffffff;\n  opacity: 0.9;\n}\n\n.mv-filter-ext-arrow {\n  width: 8px;\n  height: 8px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.5px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  opacity: 0.7;\n}\n\n/* Card Filter States */\n.thumbnail.mv-card-hidden,\n.mv-card-hidden {\n  display: none !important;\n}\n\n/* Watched Tag / Badge on Video Cards (deprecated / hidden) */\n.mv-watched-badge {\n  display: none !important;\n}\n\n/* Drawer Filter Styles */\n.mv-filter-textarea {\n  width: 100%;\n  box-sizing: border-box;\n  border: 1px solid var(--mv-border);\n  color: var(--mv-text);\n  background: var(--mv-panel);\n  border-radius: var(--mv-radius);\n  padding: 8px 10px;\n  font-family: inherit;\n  font-size: 12px;\n  line-height: 1.5;\n  resize: vertical;\n}\n\n.mv-filter-textarea:focus {\n  border-color: var(--mv-focus);\n}\n\n.mv-watched-stat-card {\n  border-top: 1px solid var(--mv-border);\n  padding-top: 12px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n\n.mv-watched-stat-info {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n\n.mv-watched-stat-info span {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n\n.mv-watched-stat-info strong {\n  font-size: 15px;\n  color: var(--mv-text);\n  font-variant-numeric: tabular-nums;\n}\n\n.mv-danger-btn {\n  color: var(--mv-danger, #ff8080) !important;\n  border-color: transparent !important;\n}\n\n.mv-danger-btn:hover:not(:disabled) {\n  background: rgba(255, 128, 128, 0.12) !important;\n}\n\n.mv-watched-stat-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-analytics-banner {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 12px 14px;\n  border-radius: var(--mv-radius, 8px);\n  background: var(--mv-panel);\n  border: 1px solid rgba(82, 168, 255, 0.25);\n}\n\n.mv-analytics-banner-content {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.mv-analytics-banner-title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--mv-text, #ededed);\n  font-size: 13px;\n  font-weight: 600;\n}\n\n.mv-analytics-banner-icon {\n  width: 16px;\n  height: 16px;\n  fill: none;\n  stroke: var(--mv-accent, var(--g-link, #52a8ff));\n  stroke-width: 2px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  flex-shrink: 0;\n}\n\n.mv-analytics-banner-desc {\n  margin: 0;\n  font-size: 11px;\n  line-height: 1.4;\n  color: var(--mv-soft);\n}\n\n.mv-analytics-banner-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  background: var(--mv-accent, var(--g-link, #52a8ff)) !important;\n  color: #0b0c10 !important;\n  border: 1px solid var(--mv-accent, var(--g-link, #52a8ff)) !important;\n  border-radius: 6px;\n  padding: 6px 12px;\n  font-size: 12px;\n  font-weight: 600;\n  white-space: nowrap;\n  text-decoration: none !important;\n  flex-shrink: 0;\n  transition: opacity 0.15s ease, transform 0.1s ease;\n}\n\n.mv-analytics-banner-btn:hover {\n  opacity: 0.9;\n  transform: translateY(-1px);\n}\n\n.mv-analytics-link-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  background: var(--mv-accent-soft, rgba(82, 168, 255, 0.12)) !important;\n  color: var(--mv-accent, #52a8ff) !important;\n  border: 1px solid rgba(82, 168, 255, 0.28) !important;\n  border-radius: 6px;\n  padding: 6px 12px;\n  font-size: 12px;\n  font-weight: 550;\n  text-decoration: none !important;\n  transition: all 0.15s ease;\n}\n\n.mv-analytics-link-btn:hover {\n  background: rgba(82, 168, 255, 0.22) !important;\n  border-color: var(--mv-accent, #52a8ff) !important;\n  color: #ffffff !important;\n}\n\n.mv-filter-ext-arrow {\n  width: 9px;\n  height: 9px;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  fill: none;\n  opacity: 0.7;\n}\n\n#mv-analytics-root {\n  width: 100%;\n  min-height: 100vh;\n  margin: 0;\n  padding: 0;\n  background-color: #090a0f;\n}\n\n/* Tablet & Mobile Section Header Wrapping (Allows filter bar to wrap gracefully on tablets & phones) */\n@media (max-width: 1280px) {\n  .mv-filter-section-header,\n  .flex:has(> .mv-filter-native-slot),\n  .flex:has(> #mv-filter-host),\n  .flex:has(> div > #mv-filter-host),\n  .mv-filter-injected-header {\n    flex-wrap: wrap !important;\n    gap: 8px !important;\n  }\n}\n\n@media (max-width: 720px) {\n\n  .mv-filter-native-slot {\n    width: 100% !important;\n    flex: 1 1 100% !important;\n    justify-content: flex-start !important;\n    margin-top: 6px !important;\n  }\n\n  .mv-filter-host {\n    width: 100% !important;\n    flex: 1 1 100% !important;\n    display: block !important;\n  }\n\n  .mv-filter-bar {\n    width: 100% !important;\n    max-width: 100% !important;\n    margin: 6px 0 10px !important;\n    padding: 0 !important;\n  }\n\n  /* Mobile Filter Grid: Row 1 has 3 toggle buttons (each 33.3% = span 2/6),\n     Row 2 has 2 dropdown buttons (each 50% = span 3/6),\n     Row 3 has filtered status chip (100% = span 6/6) */\n  .mv-filter-row {\n    display: grid !important;\n    grid-template-columns: repeat(6, 1fr) !important;\n    width: 100% !important;\n    gap: 6px !important;\n    align-items: stretch !important;\n  }\n\n  /* Row 1: The 3 quick toggles (Master, Watched, Blacklist) */\n  .mv-filter-bar .mv-filter-master {\n    order: 1 !important;\n    grid-column: span 2 !important;\n  }\n\n  .mv-filter-bar .mv-filter-watched-chip {\n    order: 2 !important;\n    grid-column: span 2 !important;\n  }\n\n  .mv-filter-bar .mv-filter-blacklist-chip {\n    order: 3 !important;\n    grid-column: span 2 !important;\n  }\n\n  /* Row 2: The 2 selection dropdowns (Badge/Tag & Duration) */\n  .mv-filter-bar .mv-filter-badge-dropdown {\n    order: 4 !important;\n    grid-column: span 3 !important;\n  }\n\n  .mv-filter-bar .mv-filter-duration-dropdown {\n    order: 5 !important;\n    grid-column: span 3 !important;\n  }\n\n  /* Row 3: Stat chip spans full width (when filtered > 0) */\n  .mv-filter-bar .mv-filter-stat-chip {\n    order: 6 !important;\n    grid-column: 1 / -1 !important;\n    width: 100% !important;\n    height: 28px !important;\n    min-height: 28px !important;\n    max-height: 28px !important;\n    line-height: 26px !important;\n    font-size: 11.5px !important;\n    border-radius: 6px !important;\n    justify-content: center !important;\n    margin-top: 2px !important;\n  }\n\n  /* All mobile filter buttons adopt 36px touch height, 8px radius, centered content */\n  .mv-filter-bar .mv-dropdown,\n  .mv-filter-bar .mv-dropdown.is-auto-width {\n    width: 100% !important;\n    display: flex !important;\n  }\n\n  .mv-ui :is(button, a, div, span).mv-filter-chip,\n  .mv-ui button.mv-filter-chip,\n  .mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    width: 100% !important;\n    max-width: 100% !important;\n    height: 36px !important;\n    min-height: 36px !important;\n    max-height: 36px !important;\n    line-height: 34px !important;\n    padding: 0 6px !important;\n    font-size: 12px !important;\n    border-radius: 8px !important;\n    justify-content: center !important;\n    gap: 4px !important;\n    touch-action: manipulation !important;\n    -webkit-tap-highlight-color: transparent !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-value {\n    font-size: 12px !important;\n    max-width: calc(100% - 24px) !important;\n    text-overflow: ellipsis !important;\n    overflow: hidden !important;\n    white-space: nowrap !important;\n  }\n\n  .mv-filter-svg {\n    width: 14px !important;\n    height: 14px !important;\n    flex-basis: 14px !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-chevron {\n    width: 7px !important;\n    height: 4px !important;\n    flex-basis: 7px !important;\n    margin-left: 2px !important;\n  }\n\n  /* Mobile Dropdown Menu: touch-friendly sizing */\n  :is(.mv-playback-menu, .mv-dropdown-menu) {\n    border-radius: 10px !important;\n    padding: 6px !important;\n  }\n\n  .mv-ui :is(.mv-playback-option, .mv-dropdown-item) {\n    min-height: 38px !important;\n    font-size: 13px !important;\n    padding: 0 28px 0 12px !important;\n    border-radius: 6px !important;\n  }\n}\n\n/* Mobile screens <= 480px: swap to concise short labels so buttons never cramp or truncate */\n@media (max-width: 480px) {\n  .mv-filter-row {\n    gap: 5px !important;\n  }\n\n  .mv-filter-text-full {\n    display: none !important;\n  }\n\n  .mv-filter-text-short {\n    display: inline !important;\n  }\n\n  .mv-ui :is(button, a, div, span).mv-filter-chip,\n  .mv-ui button.mv-filter-chip,\n  .mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    font-size: 11.5px !important;\n    padding: 0 4px !important;\n    gap: 3px !important;\n    height: 36px !important;\n    min-height: 36px !important;\n    max-height: 36px !important;\n    line-height: 34px !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-value {\n    font-size: 11.5px !important;\n  }\n\n  .mv-filter-svg {\n    width: 13.5px !important;\n    height: 13.5px !important;\n    flex-basis: 13.5px !important;\n  }\n}\n\n/* Ultra-compact screens <= 360px */\n@media (max-width: 360px) {\n  .mv-filter-row {\n    gap: 3px !important;\n  }\n\n  .mv-ui :is(button, a, div, span).mv-filter-chip,\n  .mv-ui button.mv-filter-chip,\n  .mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    font-size: 11px !important;\n    padding: 0 2px !important;\n    gap: 2px !important;\n    height: 34px !important;\n    min-height: 34px !important;\n    max-height: 34px !important;\n    line-height: 32px !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-value {\n    font-size: 10.5px !important;\n  }\n\n  .mv-filter-svg {\n    width: 12px !important;\n    height: 12px !important;\n    flex-basis: 12px !important;\n  }\n}\n\n/* Keep the injected toolbar independent of native dropdown widths. */\n.mv-filter-section-header > #mv-filter-host { min-width: 0; }\n@media (min-width: 721px) {\n  .mv-filter-section-header { flex-wrap: wrap; }\n  .mv-filter-section-header > #mv-filter-host {\n    flex: 0 0 100%;\n    margin-top: 8px;\n  }\n}\n@media (max-width: 720px) {\n  .mv-filter-section-header > #mv-filter-host {\n    flex: 1 1 100% !important;\n    width: 100% !important;\n    margin-left: 0 !important;\n  }\n  .mv-filter-row { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }\n}\n@media (pointer: coarse), (max-width: 720px) {\n  .mv-filter-bar button.mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    height: 44px !important;\n    min-height: 44px !important;\n    max-height: none !important;\n    line-height: 1.4 !important;\n  }\n  .mv-dropdown-menu .mv-dropdown-item { min-height: 44px !important; }\n}\n\n/* Embedded player frame: the video fills the iframe, so our toolbar floats over\n   its bottom edge instead of being appended below the fold. */\n/* Reserve a band under the video instead of painting over it: the player\n   shrinks by the toolbar's height, so neither the picture nor Plyr's own\n   controls are covered. */\nhtml.mv-embedded-player .plyr { height: calc(100% - 61px); }\nhtml.mv-embedded-player #mv-player-toolbar {\n  position: fixed;\n  margin: 0;\n  left: 8px;\n  right: 8px;\n  bottom: 8px;\n  z-index: 2147483000;\n}\n");
 	if (typeof document !== "undefined") {
-		document.documentElement.dataset.mvBuild = "2026-12-03T11:22:23.642Z";
-		console.info(`[Plus] build 2026-12-03T11:22:23.642Z`);
+		document.documentElement.dataset.mvBuild = "2026-12-03T12:08:31.172Z";
+		console.info(`[Plus] build 2026-12-03T12:08:31.172Z`);
 		if (siteProfile.capabilities.embedded) document.documentElement.classList.add("mv-embedded-player");
 	}
 	if (typeof location !== "undefined" && (new URLSearchParams(location.search).get("eruda") === "1" || location.hash === "#eruda")) {
