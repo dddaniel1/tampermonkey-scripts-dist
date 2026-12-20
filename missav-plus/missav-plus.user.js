@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MissAV Plus — 观影大数据看板/智能视频过滤/界面美化/去广告/长按倍速/画中画/多源字幕自动恢复
 // @namespace    http://tampermonkey.net/
-// @version      3.18.0
+// @version      3.18.1
 // @description  为 MissAV、jable.tv 与 123av.com 提供独立大屏观影行为大数据看板（365天热力图、女优/题材/厂牌排行）、智能视频过滤（时长/字幕/无码/已看/正则黑白名单/白名单例外/页内快搜）、InfoHub 剧照评分短评与 JavDB/JavBus 外链、本地收藏与片单（多条件筛选与随机播放）、追番关注（新片提醒与角标）、播放器增强（Geist 深色/影院模式/画中画/触屏手势/长按倍速/断点续播）、多源多格式字幕（SRT/VTT/ASS/SSA 与 ZIP 解压、按片记忆恢复与可选自动挂载）、多语言切换及跨域漫游备份；MissAV 额外提供 37 项站点净化与可选自动登录。
 // @license      MIT
 // @icon         https://missav.ai/img/favicon.png
@@ -5854,9 +5854,10 @@
 			const timer = setTimeout(expire, timeout + 5e3);
 			try {
 				request = GM_xmlhttpRequest({
-					method: "GET",
+					method: options.method ?? "GET",
 					url,
 					...options.headers !== void 0 ? { headers: options.headers } : {},
+					...options.data !== void 0 ? { data: options.data } : {},
 					...options.anonymous !== void 0 ? { anonymous: options.anonymous } : {},
 					timeout,
 					...options.responseType !== void 0 ? { responseType: options.responseType } : {},
@@ -16517,31 +16518,178 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		info.stills = [...stillState.current];
 	}
 	var JDFORREPAM_API = "https://jdforrepam.com";
-	var JDSIGN_SUFFIX = "71cf27bb3c0bcdf207b64abecddc970098c7421ee7203b9cdae54478478a199e7d5a6e1a57691123c1a931c057842fb73ba3b3c83bcd69c17ccf174081e3d8aa";
+	var JD_APP_KEY_ID = "zgderkluz0";
+	var JD_APP_KEY_SECRET = "e1184d85e8e82e466ecc6d6932462eeae0ef6856f15288222234d107b1f812b6";
+	var JD_APP_VERSION = "1.9.44";
+	var JD_APP_VERSION_NUMBER = "10944";
+	var JD_DEVICE_CACHE_KEY = "javdb_device_v2";
+	var JD_DEVICE_REGISTER_PATH = "/api/v2/devices";
 	var JDFORREPAM_HEADERS = {
 		"User-Agent": "Dart/3.5 (dart:io)",
 		"Accept": "application/json"
 	};
-	var jdSigCache = null;
-	function jdSignature() {
-		const ts = Math.floor(Date.now() / 1e3);
-		if (jdSigCache && ts - jdSigCache.ts <= 300) return jdSigCache.value;
-		const value = ts + ".lpw6vgqzsp." + md5Hex(ts + JDSIGN_SUFFIX);
-		jdSigCache = {
-			ts,
-			value
-		};
-		return value;
+	var textEncoder = new TextEncoder();
+	var jdDeviceMemory = null;
+	var jdDevicePromise = null;
+	function bytesToHex(bytes) {
+		let out = "";
+		for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, "0");
+		return out;
 	}
-	function jdApiFetch(url, timeout = 5e3) {
-		return fetchHtml(url, {
+	function randomHex(byteLength = 16) {
+		const buf = new Uint8Array(byteLength);
+		crypto.getRandomValues(buf);
+		return bytesToHex(buf);
+	}
+	async function sha256Hex(value) {
+		const digest = await crypto.subtle.digest("SHA-256", textEncoder.encode(value));
+		return bytesToHex(new Uint8Array(digest));
+	}
+	async function hmacSha256Hex(secret, message) {
+		const key = await crypto.subtle.importKey("raw", textEncoder.encode(secret), {
+			name: "HMAC",
+			hash: "SHA-256"
+		}, false, ["sign"]);
+		const sig = await crypto.subtle.sign("HMAC", key, textEncoder.encode(message));
+		return bytesToHex(new Uint8Array(sig));
+	}
+	async function signJdV2Request(params) {
+		const ts = String(params.ts ?? Math.floor(Date.now() / 1e3));
+		const nonce = params.nonce ?? randomHex(16);
+		const bodyHash = await sha256Hex(params.body ?? "");
+		const canonical = [
+			"JD2",
+			params.method,
+			params.path,
+			params.query ?? "",
+			bodyHash,
+			ts,
+			nonce,
+			params.id
+		].join("\n");
+		return {
+			ts,
+			nonce,
+			sign: await hmacSha256Hex(params.secret, canonical)
+		};
+	}
+	function readCachedJdDevice() {
+		if (jdDeviceMemory) return jdDeviceMemory;
+		if (!hasGmStorage() && typeof localStorage === "undefined") return null;
+		try {
+			const cached = storageGetJson(JD_DEVICE_CACHE_KEY, null);
+			if (cached && typeof cached.id === "string" && cached.id && typeof cached.secret === "string" && cached.secret) {
+				jdDeviceMemory = {
+					id: cached.id,
+					secret: cached.secret
+				};
+				return jdDeviceMemory;
+			}
+		} catch {}
+		return null;
+	}
+	function writeCachedJdDevice(device) {
+		jdDeviceMemory = device;
+		if (!hasGmStorage() && typeof localStorage === "undefined") return;
+		try {
+			storageSetJson(JD_DEVICE_CACHE_KEY, device);
+		} catch {}
+	}
+	function clearCachedJdDevice() {
+		jdDeviceMemory = null;
+		if (!hasGmStorage() && typeof localStorage === "undefined") return;
+		try {
+			storageDelete(JD_DEVICE_CACHE_KEY);
+		} catch {}
+	}
+	async function registerJdDevice(timeout) {
+		const body = JSON.stringify({
+			platform: "android",
+			app_version: JD_APP_VERSION,
+			app_version_number: JD_APP_VERSION_NUMBER
+		});
+		const sig = await signJdV2Request({
+			id: JD_APP_KEY_ID,
+			secret: JD_APP_KEY_SECRET,
+			method: "POST",
+			path: JD_DEVICE_REGISTER_PATH,
+			body
+		});
+		const response = await gmSend(JDFORREPAM_API + JD_DEVICE_REGISTER_PATH, {
+			method: "POST",
 			headers: {
 				...JDFORREPAM_HEADERS,
-				jdsignature: jdSignature()
+				"Content-Type": "application/json",
+				"X-JD-Key": JD_APP_KEY_ID,
+				"X-JD-Ts": sig.ts,
+				"X-JD-Nonce": sig.nonce,
+				"X-JD-Sign": sig.sign
+			},
+			data: body,
+			timeout
+		});
+		if (response.status < 200 || response.status >= 400) {
+			const err = new Error(`HTTP ${response.status}`);
+			err.status = response.status;
+			throw err;
+		}
+		const parsed = JSON.parse(response.responseText || "{}");
+		const deviceId = parsed?.data?.device_id;
+		const deviceSecret = parsed?.data?.device_secret;
+		if (!(parsed?.success === 1 || parsed?.success === true) || !deviceId || !deviceSecret) throw new Error(parsed?.message || parsed?.action || "JavDB device registration failed");
+		const device = {
+			id: String(deviceId),
+			secret: String(deviceSecret)
+		};
+		writeCachedJdDevice(device);
+		return device;
+	}
+	async function getJdDevice(timeout, forceRefresh = false) {
+		if (forceRefresh) {
+			clearCachedJdDevice();
+			jdDevicePromise = null;
+		} else {
+			const cached = readCachedJdDevice();
+			if (cached) return cached;
+		}
+		if (!jdDevicePromise) jdDevicePromise = registerJdDevice(timeout).finally(() => {
+			jdDevicePromise = null;
+		});
+		return jdDevicePromise;
+	}
+	async function jdApiFetch(url, timeout = 5e3, deviceRetried = false) {
+		const parsedUrl = new URL(url);
+		parsedUrl.searchParams.sort();
+		const path = parsedUrl.pathname;
+		const query = parsedUrl.searchParams.toString();
+		const sortedUrl = parsedUrl.origin + path + (query ? "?" + query : "");
+		const device = await getJdDevice(timeout);
+		const sig = await signJdV2Request({
+			id: device.id,
+			secret: device.secret,
+			method: "GET",
+			path,
+			query
+		});
+		const text = await fetchHtml(sortedUrl, {
+			headers: {
+				...JDFORREPAM_HEADERS,
+				"X-JD-Device": device.id,
+				"X-JD-Ts": sig.ts,
+				"X-JD-Nonce": sig.nonce,
+				"X-JD-Sign": sig.sign
 			},
 			timeout,
 			skipProxy: true
 		});
+		if (!deviceRetried && text) try {
+			const payload = JSON.parse(text);
+			if ((payload?.success === 0 || payload?.success === false) && (payload.action === "DeviceExpired" || payload.action === "InvalidDevice")) {
+				await getJdDevice(timeout, true);
+				return jdApiFetch(url, timeout, true);
+			}
+		} catch {}
+		return text;
 	}
 	function fetchHtml(url, options = {}) {
 		const timeout = options.timeout ?? 4500;
@@ -28729,8 +28877,8 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		}
 	});
 	if (typeof document !== "undefined") {
-		document.documentElement.dataset.mvBuild = "2026-12-17T03:24:09.387Z";
-		console.info(`[Plus] build 2026-12-17T03:24:09.387Z`);
+		document.documentElement.dataset.mvBuild = "2026-12-20T03:18:29.312Z";
+		console.info(`[Plus] build 2026-12-20T03:18:29.312Z`);
 		if (siteProfile.capabilities.embedded) document.documentElement.classList.add("mv-embedded-player");
 	}
 	if (typeof location !== "undefined" && (new URLSearchParams(location.search).get("eruda") === "1" || location.hash === "#eruda")) {
