@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MissAV Plus — 观影大数据看板/智能视频过滤/界面美化/去广告/长按倍速/画中画/多源字幕自动恢复
 // @namespace    http://tampermonkey.net/
-// @version      3.19.0
+// @version      3.19.1
 // @description  为 MissAV、jable.tv 与 123av.com 提供独立大屏观影行为大数据看板（365天热力图、女优/题材/厂牌排行）、智能视频过滤（时长/字幕/无码/已看/正则黑白名单/白名单例外/页内快搜）、InfoHub 剧照评分短评与 JavDB/JavBus 外链、本地收藏与片单（多条件筛选与随机播放）、追番关注（新片提醒与角标）、播放器增强（Geist 深色/影院模式/画中画/触屏手势/长按倍速/断点续播）、多源多格式字幕（SRT/VTT/ASS/SSA 与 ZIP 解压、按片记忆恢复与可选自动挂载）、多语言切换及跨域漫游备份；MissAV 额外提供 37 项站点净化与可选自动登录。
 // @license      MIT
 // @icon         https://missav.ai/img/favicon.png
@@ -12331,8 +12331,9 @@
 				host.style.display = "none";
 			}
 		} else {
-			if (fsPlaceholder?.parentNode) fsPlaceholder.after(host);
-			else {
+			if (fsPlaceholder?.parentNode) {
+				if (fsPlaceholder.nextSibling !== host) fsPlaceholder.after(host);
+			} else {
 				const toolbar = document.querySelector("#mv-player-toolbar");
 				if (toolbar && host.parentElement !== toolbar) toolbar.append(host);
 			}
@@ -31547,8 +31548,8 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		}
 	});
 	if (typeof document !== "undefined") {
-		document.documentElement.dataset.mvBuild = "2026-12-26T04:31:44.479Z";
-		console.info(`[Plus] build 2026-12-26T04:31:44.479Z`);
+		document.documentElement.dataset.mvBuild = "2026-12-26T04:43:36.558Z";
+		console.info(`[Plus] build 2026-12-26T04:43:36.558Z`);
 		if (siteProfile.capabilities.embedded) document.documentElement.classList.add("mv-embedded-player");
 	}
 	if (typeof location !== "undefined" && (new URLSearchParams(location.search).get("eruda") === "1" || location.hash === "#eruda")) {
