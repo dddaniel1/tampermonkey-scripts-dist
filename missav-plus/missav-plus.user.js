@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         MissAV Plus — 观影大数据看板/智能视频过滤/界面美化/去广告/长按倍速/画中画/多源字幕自动恢复
 // @namespace    http://tampermonkey.net/
-// @version      3.19.1
-// @description  为 MissAV、jable.tv 与 123av.com 提供独立大屏观影行为大数据看板（365天热力图、女优/题材/厂牌排行）、智能视频过滤（时长/字幕/无码/已看/正则黑白名单/白名单例外/页内快搜）、InfoHub 剧照评分短评与 JavDB/JavBus 外链、本地收藏与片单（多条件筛选与随机播放）、追番关注（新片提醒与角标）、播放器增强（Geist 深色/影院模式/画中画/触屏手势/长按倍速/断点续播）、多源多格式字幕（SRT/VTT/ASS/SSA 与 ZIP 解压、按片记忆恢复与可选自动挂载）、多语言切换及跨域漫游备份；MissAV 额外提供 37 项站点净化与可选自动登录。
+// @version      3.20.0
+// @description  为 MissAV、jable.tv 与 123av.com 提供独立大屏观影行为大数据看板（365天热力图、评分洞察、女优/题材/厂牌排行）、智能视频过滤（时长/字幕/无码/已看/正则黑白名单/规则订阅预设/白名单例外/页内快搜）、InfoHub 剧照评分短评与 JavDB/JavBus 外链、本地收藏与动态智能片单（多条件与星级标签筛选、随机播放）、个人评分标签笔记与 NFO/yt-dlp/外部播放器导出、女优本地观看进度统计、追番关注（新片提醒与角标）、播放器增强（Geist 主题/影院模式/画中画/触屏手势/长按倍速/断点续播）、多源多格式字幕（SRT/VTT/ASS/SSA 与 ZIP 解压、按片记忆恢复与可选自动挂载）、WebDAV 端到端加密同步及跨域漫游备份；MissAV 额外提供 37 项站点净化与可选自动登录，新增控件均提供默认开启的独立开关。
 // @license      MIT
 // @icon         https://missav.ai/img/favicon.png
 // @match        https://missav.ws/*
@@ -60,7 +60,7 @@
 			else (document.head || document.documentElement).appendChild(document.createElement("style")).append(c);
 		})(t);
 	};
-	_css(" .mv-resume-button[data-v-2b79a952] { width: var(--mv-control); min-width: var(--mv-control); padding: 0;\n}\n.mv-resume-button.mv-resume-warning[data-v-2b79a952] { color: var(--g-warning, #f5a623);\n}\n.mv-resume-spinner[data-v-2b79a952] { animation: mv-resume-spin-2b79a952 1s linear infinite;\n}\n@keyframes mv-resume-spin-2b79a952 {\nto { transform: rotate(360deg);\n}\n}\n\n.mv-cloud-sync-primary[data-v-0e8b38a1] {\n  width: 100%;\n  margin-top: 8px;\n}\n\n#mv-local-actions-host { display: inline-flex; vertical-align: middle;\n}\n#mv-local-actions-host[data-inline=\"false\"] { margin: 8px 0;\n}\n.mv-local-actions { display: inline-flex; align-items: center; gap: 2px;\n}\n#mv-local-actions-host[data-inline=\"true\"] .mv-local-actions { padding-right: 12px; border-right: 1px solid var(--mv-border);\n}\n.mv-local-actions .mv-btn, .mv-local-actions .mv-quick { flex-shrink: 0;\n}\n.mv-local-actions .mv-btn[aria-pressed=\"true\"] { color: var(--mv-accent);\n}\n.mv-local-actions .mv-btn[aria-pressed=\"true\"] .mv-line-icon { fill: currentColor;\n}\n.mv-local-actions .mv-quick { display: inline-flex;\n}\n.mv-quick-lists { position: fixed; z-index: 2147483646; width: min(300px, calc(100vw - 32px)); max-height: min(360px, calc(100vh - 24px)); max-height: min(360px, calc(100dvh - 24px)); overflow-y: auto; padding: 8px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); color: var(--mv-text); box-shadow: var(--mv-shadow);\n}\n.mv-quick-follows { width: fit-content; min-width: min(240px, calc(100vw - 16px)); max-width: min(360px, calc(100vw - 16px));\n}\n.mv-quick-lists header { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 8px; border-bottom: 1px solid var(--mv-border);\n}\n.mv-quick-lists header strong { color: var(--mv-soft); font-size: 12px; font-weight: 500;\n}\n.mv-quick-list-picker { position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--mv-border);\n}\n.mv-ui .mv-quick-select { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 0 8px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); color: var(--mv-text); text-align: left;\n}\n.mv-quick-select span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;\n}\n.mv-quick-select .mv-line-icon { flex-shrink: 0; width: 12px; height: 12px; color: var(--mv-soft);\n}\n.mv-quick-select-menu { position: absolute; left: 0; right: 0; top: calc(100% - 4px); z-index: 1; max-height: min(240px, 40vh); overflow-y: auto; padding: 4px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); box-shadow: var(--mv-shadow);\n}\n.mv-ui .mv-quick-select-menu button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 40px; border: 0; background: transparent; color: var(--mv-text); text-align: left;\n}\n.mv-ui .mv-quick-select-menu button[aria-selected=\"true\"] { color: var(--mv-accent);\n}\n.mv-quick-lists form { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--mv-border);\n}\n.mv-ui .mv-quick-lists input { width: 100%; min-width: 0; background: var(--mv-panel); color: var(--mv-text); border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); padding: 8px;\n}\n.mv-quick-lists input::placeholder { color: var(--mv-soft);\n}\n.mv-quick-follow-list { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none;\n}\n.mv-quick-follow-row { display: flex; align-items: center; gap: 8px; min-height: 34px;\n}\n.mv-quick-follow-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--mv-text);\n}\n\n.mv-locale { position: relative; display: inline-flex;\n}\n.mv-locale-popover { position: fixed; z-index: 600; width: 200px; padding: 8px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); box-shadow: var(--mv-shadow);\n}\n.mv-locale-title { margin: 0; padding: 2px 10px 8px; color: var(--mv-soft); font-size: 12px; font-weight: 500;\n}\n/* style.css's :is(button…) rule outranks two-class selectors, so match its weight. */\n.mv-ui .mv-locale-popover .mv-locale-option { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 36px; padding: 0 10px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--mv-text); font-size: 14px; font-weight: 400; text-align: left;\n}\n.mv-ui .mv-locale-popover .mv-locale-option:hover { background: var(--mv-hover);\n}\n.mv-ui .mv-locale-popover .mv-locale-option.is-active { border-color: var(--mv-border-control); color: var(--mv-accent); font-weight: 500;\n}\n.mv-ui .mv-locale-popover .mv-locale-option svg { width: 14px; height: 14px; flex: 0 0 14px; stroke: currentColor; stroke-width: 2.5; fill: none;\n}\n\n.mv-page { min-height: 100vh; min-height: 100dvh; width: 100%; box-sizing: border-box; background: var(--mv-canvas); color: var(--mv-text); padding: 0 0 env(safe-area-inset-bottom, 0);\n}\n.mv-page-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 56px; padding: 8px max(24px, calc((100vw - 1440px) / 2)); border-bottom: 1px solid var(--mv-border);\n}\n.mv-page-brand { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--mv-text); text-decoration: none; white-space: nowrap;\n}\n.mv-page-brand span { color: var(--mv-soft); font-weight: 400;\n}\n.mv-page-brand:focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 4px;\n}\n.mv-page-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; margin-inline-start: auto; gap: 4px;\n}\n.mv-page-content { width: 100%; max-width: 1488px; margin: 0 auto; padding: 24px 24px 48px;\n}\n.mv-page-title { display: flex; align-items: center; gap: 8px; margin: 0 0 20px; font-size: 20px; line-height: 28px; font-weight: 600;\n}\n.mv-page-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 0 0 16px; border-bottom: 1px solid var(--mv-border); margin-bottom: 24px;\n}\n/* style.css's :is(input…) rule outranks a bare [hidden], so match its weight. */\n.mv-page.mv-ui input[type=\"file\"][hidden] { display: none;\n}\n@media (max-width: 640px) {\n.mv-page-nav { padding: 8px 16px; gap: 8px;\n}\n.mv-page-actions { gap: 0;\n}\n.mv-page-content { padding: 20px 16px 32px;\n}\n.mv-page-title { margin-bottom: 16px;\n}\n.mv-page-toolbar { gap: 12px; margin-bottom: 20px;\n}\n}\n\n/* Card Basics */\n.mv-card[data-v-30d565be] {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius-card);\n  padding: 20px;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);\n}\n.mv-card-head[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 16px;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.mv-card-title-group[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.mv-card-title[data-v-30d565be] {\n  margin: 0;\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.2px;\n}\n.mv-card-subtitle[data-v-30d565be] {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-hovered-day-text[data-v-30d565be] {\n  color: var(--mv-text);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n/* KPI Bento Grid */\n.mv-kpi-grid[data-v-30d565be] {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 16px;\n  margin-bottom: 20px;\n}\n.mv-kpi-card[data-v-30d565be] {\n  padding: 16px 18px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n}\n.mv-kpi-header[data-v-30d565be] {\n  margin-bottom: 8px;\n}\n.mv-kpi-label[data-v-30d565be] {\n  font-size: 14px;\n  color: var(--mv-soft);\n  font-weight: 500;\n}\n.mv-kpi-num[data-v-30d565be] {\n  font-size: 24px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.5px;\n  font-variant-numeric: tabular-nums;\n  margin-bottom: 4px;\n  line-height: 1.2;\n}\n.mv-kpi-unit[data-v-30d565be] {\n  font-size: 12px;\n  font-weight: 400;\n  color: var(--mv-soft);\n  margin-left: 2px;\n}\n.mv-kpi-footer[data-v-30d565be] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  opacity: 0.85;\n}\n\n/* Full Width Section */\n.mv-section-row[data-v-30d565be] {\n  margin-bottom: 20px;\n}\n\n/* User Persona & Insights */\n.mv-persona-card[data-v-30d565be] {\n  padding: 20px 24px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius-card);\n}\n.mv-persona-head[data-v-30d565be] {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 16px;\n  margin-bottom: 16px;\n  border-bottom: 1px solid var(--mv-border);\n  padding-bottom: 14px;\n}\n.mv-persona-title-group[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.mv-persona-kicker[data-v-30d565be] {\n  font-size: 12px;\n  font-weight: 600;\n  text-transform: uppercase;\n  letter-spacing: 0.06em;\n  color: var(--mv-accent);\n}\n.mv-persona-archetype[data-v-30d565be] {\n  font-size: 20px;\n  font-weight: 700;\n  color: var(--mv-text);\n  letter-spacing: -0.02em;\n  margin: 0;\n  line-height: 1.25;\n}\n.mv-persona-scope-tag[data-v-30d565be] {\n  display: inline-flex;\n  align-items: center;\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  padding: 3px 8px;\n  border-radius: var(--mv-radius);\n  white-space: nowrap;\n}\n.mv-persona-body[data-v-30d565be] {\n  display: grid;\n  grid-template-columns: 1.2fr 1fr;\n  gap: 24px;\n  align-items: start;\n}\n.mv-persona-narrative-col[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n.mv-persona-narrative[data-v-30d565be] {\n  font-size: 14px;\n  line-height: 1.7;\n  color: var(--mv-body);\n  margin: 0;\n}\n.mv-persona-tags-wrap[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.mv-persona-tags-label[data-v-30d565be] {\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-soft);\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n}\n.mv-persona-tags[data-v-30d565be] {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.mv-persona-tag[data-v-30d565be] {\n  display: inline-flex;\n  align-items: center;\n  padding: 3px 10px;\n  border-radius: 9999px;\n  font-size: 12px;\n  font-weight: 500;\n  background: var(--mv-accent-10);\n  border: 1px solid var(--mv-accent-20);\n  color: var(--mv-accent);\n  letter-spacing: 0.02em;\n}\n.mv-persona-traits-grid[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-trait-card[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius);\n  padding: 10px 14px;\n}\n.mv-trait-label[data-v-30d565be] {\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-soft);\n}\n.mv-trait-val[data-v-30d565be] {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  line-height: 1.3;\n}\n.mv-trait-sub[data-v-30d565be] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  line-height: 1.35;\n}\n\n/* Middle Visual Row */\n.mv-visual-row[data-v-30d565be] {\n  display: grid;\n  grid-template-columns: 1.2fr 1fr;\n  gap: 16px;\n  margin-bottom: 20px;\n}\n\n/* Heatmap */\n.mv-heatmap-container[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n}\n.mv-heatmap-scroll[data-v-30d565be] {\n  overflow-x: auto;\n  -webkit-overflow-scrolling: touch;\n  scrollbar-width: thin;\n  scrollbar-color: var(--mv-border) transparent;\n  padding-bottom: 8px;\n}\n.mv-heatmap-scroll[data-v-30d565be]::-webkit-scrollbar {\n  height: 5px;\n}\n.mv-heatmap-scroll[data-v-30d565be]::-webkit-scrollbar-thumb {\n  background: var(--mv-border-control);\n  border-radius: 9999px;\n}\n.mv-heatmap-wrapper[data-v-30d565be] {\n  display: inline-flex;\n  flex-direction: column;\n}\n.mv-heatmap-months[data-v-30d565be] {\n  display: grid;\n  grid-template-columns: repeat(53, 13px);\n  gap: 4px;\n  margin-bottom: 6px;\n  margin-left: 40px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  user-select: none;\n}\n.mv-heatmap-month-label[data-v-30d565be] {\n  white-space: nowrap;\n}\n.mv-heatmap-body[data-v-30d565be] {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n.mv-heatmap-weekdays[data-v-30d565be] {\n  display: grid;\n  grid-template-rows: repeat(7, 13px);\n  gap: 4px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  line-height: 13px;\n  text-align: right;\n  width: 32px;\n  user-select: none;\n}\n.mv-heatmap-grid[data-v-30d565be] {\n  display: grid;\n  grid-template-rows: repeat(7, 13px);\n  grid-auto-flow: column;\n  grid-auto-columns: 13px;\n  gap: 4px;\n}\n.mv-heatmap-legend .mv-heatmap-box[data-v-30d565be],\n.mv-heatmap-grid button.mv-heatmap-box[data-v-30d565be] {\n  width: 13px;\n  height: 13px;\n  border-radius: 2px;\n  border: 1px solid var(--mv-heatmap-stroke, transparent);\n  background: var(--mv-heatmap-fill, var(--mv-hover));\n}\n.mv-heatmap-grid button.mv-heatmap-box[data-v-30d565be] {\n  min-height: 0;\n  padding: 0;\n}\n.mv-heatmap-grid button.mv-heatmap-box[data-v-30d565be]:hover {\n  outline: 1.5px solid var(--mv-text);\n  outline-offset: 1px;\n  z-index: 2;\n}\n.mv-heatmap-grid button.mv-heatmap-box[data-v-30d565be]:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: 1px;\n  z-index: 3;\n}\n.mv-heatmap-box.level-0[data-v-30d565be] {\n  --mv-heatmap-stroke: var(--mv-border);\n}\n.mv-heatmap-box.level-1[data-v-30d565be] {\n  --mv-heatmap-fill: var(--mv-accent-20);\n}\n.mv-heatmap-box.level-2[data-v-30d565be] {\n  --mv-heatmap-fill: var(--mv-accent-40);\n}\n.mv-heatmap-box.level-3[data-v-30d565be] {\n  --mv-heatmap-fill: var(--mv-accent-70);\n}\n.mv-heatmap-box.level-4[data-v-30d565be] {\n  --mv-heatmap-fill: var(--mv-accent);\n}\n.mv-heatmap-legend[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-heatmap-legend .mv-heatmap-box[data-v-30d565be] {\n  width: 11px;\n  height: 11px;\n  cursor: default;\n}\n\n/* Hourly Barchart */\n.mv-barchart-container[data-v-30d565be] {\n  height: 130px;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n}\n.mv-barchart-bars[data-v-30d565be] {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  height: 105px;\n  gap: 2px;\n  width: 100%;\n}\n.mv-barchart-bars button.mv-bar-col[data-v-30d565be] {\n  flex: 1;\n  min-width: 0;\n  min-height: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  height: 100%;\n  padding: 0;\n  gap: 0;\n  border: 0;\n  border-radius: var(--mv-radius);\n  background: transparent;\n  justify-content: flex-end;\n}\n.mv-barchart-bars button.mv-bar-col[data-v-30d565be]:focus-visible {\n  outline-offset: 0;\n  z-index: 1;\n}\n.mv-bar-track[data-v-30d565be] {\n  width: 100%;\n  max-width: 14px;\n  height: 85px;\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  border-radius: 2px;\n  display: flex;\n  align-items: flex-end;\n  overflow: hidden;\n}\n.mv-bar-fill[data-v-30d565be] {\n  width: 100%;\n  background: var(--mv-accent-40);\n  border-radius: 2px 2px 0 0;\n  transition: background .15s ease;\n}\n.mv-bar-fill.is-peak[data-v-30d565be] {\n  background: var(--mv-accent);\n  box-shadow: 0 0 6px var(--mv-accent-40);\n}\n.mv-bar-col:hover .mv-bar-fill[data-v-30d565be],\n.mv-bar-col:focus-visible .mv-bar-fill[data-v-30d565be] {\n  background: var(--mv-text);\n}\n.mv-bar-axis-wrap[data-v-30d565be] {\n  margin-top: 6px;\n  height: 14px;\n  display: flex;\n  justify-content: center;\n}\n.mv-bar-axis[data-v-30d565be] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  font-variant-numeric: tabular-nums;\n  line-height: 14px;\n}\n.mv-axis-mobile[data-v-30d565be] {\n  display: none;\n}\n\n/* Duration Breakdown List */\n.mv-habit-list[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  margin-top: 4px;\n}\n.mv-habit-row[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.mv-habit-meta[data-v-30d565be] {\n  display: flex;\n  justify-content: space-between;\n  font-size: 12px;\n}\n.mv-habit-label[data-v-30d565be] {\n  color: var(--mv-text);\n}\n.mv-habit-stat[data-v-30d565be] {\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-variant-numeric: tabular-nums;\n}\n.mv-pct[data-v-30d565be] {\n  color: var(--mv-soft);\n  margin-left: 2px;\n}\n.mv-progress-track[data-v-30d565be] {\n  height: 6px;\n  width: 100%;\n  background: var(--mv-hover);\n  border-radius: 9999px;\n  overflow: hidden;\n}\n.mv-progress-bar[data-v-30d565be] {\n  height: 100%;\n  border-radius: 9999px;\n  background: var(--mv-accent);\n  transition: width 0.3s ease;\n}\n\n/* Rank Grid (Bottom 3 Columns) */\n.mv-rank-grid[data-v-30d565be] {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n  margin-bottom: 20px;\n}\n.mv-rank-list[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n.mv-rank-row[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.mv-rank-num[data-v-30d565be] {\n  width: 20px;\n  height: 20px;\n  border-radius: var(--mv-radius);\n  background: transparent;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 600;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n.mv-rank-num.is-top[data-v-30d565be] {\n  background: var(--mv-accent);\n  color: #ffffff;\n  font-weight: 700;\n  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);\n}\n.mv-rank-num.is-podium[data-v-30d565be]:not(.is-top) {\n  background: var(--mv-hover);\n  color: var(--mv-text);\n}\n.mv-rank-info[data-v-30d565be] {\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n.mv-rank-meta[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.mv-actress-link[data-v-30d565be] {\n  color: var(--mv-text);\n  text-decoration: none;\n  font-size: 14px;\n  font-weight: 500;\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  flex: 1;\n  min-width: 0;\n}\n.mv-actress-link[data-v-30d565be]:hover {\n  color: var(--mv-accent);\n}\n.mv-actress-name[data-v-30d565be] {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.mv-link-arrow[data-v-30d565be] {\n  width: 10px;\n  height: 10px;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  fill: none;\n  opacity: 0.6;\n  flex-shrink: 0;\n}\n.mv-rank-metric[data-v-30d565be] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n\n/* Genre List */\n.mv-genre-list[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: 380px;\n  overflow-y: auto;\n  padding-right: 4px;\n}\n.mv-genre-row[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  font-size: 12px;\n}\n.mv-genre-name[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--mv-text);\n  flex: 0 0 auto;\n  min-width: 60px;\n  max-width: 110px;\n  overflow: hidden;\n}\n.mv-genre-idx[data-v-30d565be] {\n  color: var(--mv-soft);\n  font-size: 12px;\n  width: 16px;\n  font-variant-numeric: tabular-nums;\n  flex-shrink: 0;\n}\n.mv-genre-label[data-v-30d565be] {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.mv-genre-progress-wrap[data-v-30d565be] {\n  flex: 1;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n.mv-genre-count[data-v-30d565be] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  width: 44px;\n  text-align: right;\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n\n/* Maker List */\n.mv-maker-list[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-maker-row[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 6px 10px;\n  border-radius: var(--mv-radius);\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  font-size: 12px;\n  gap: 8px;\n}\n.mv-maker-info[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  overflow: hidden;\n  flex: 1;\n  min-width: 0;\n}\n.mv-maker-idx[data-v-30d565be] {\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-variant-numeric: tabular-nums;\n  flex-shrink: 0;\n}\n.mv-maker-name[data-v-30d565be] {\n  color: var(--mv-text);\n  font-weight: 500;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.mv-maker-badge[data-v-30d565be] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  background: var(--mv-hover);\n  padding: 1px 6px;\n  border-radius: var(--mv-radius);\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n.mv-rank-empty[data-v-30d565be] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 24px 0;\n  text-align: center;\n}\n\n/* Records Section (Detailed Table & Cards) */\n.mv-records-section[data-v-30d565be] {\n  margin-top: 20px;\n}\n.mv-records-card[data-v-30d565be] {\n  padding: 20px;\n}\n.mv-records-head[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 16px;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n.mv-records-title-group[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.mv-records-title[data-v-30d565be] {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.2px;\n}\n.mv-records-subtitle[data-v-30d565be] {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-records-controls[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  flex-wrap: wrap;\n}\n\n/* Clean, Precise Search Box */\n.mv-search-box[data-v-30d565be] {\n  --mv-search-clear-size: 24px;\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  height: calc(var(--mv-search-clear-size) + 8px);\n}\n.mv-search-box input.mv-search-input[data-v-30d565be] {\n  background: var(--mv-canvas);\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  color: var(--mv-text);\n  font-size: 12px;\n  height: 100%;\n  min-height: 0;\n  line-height: 20px;\n  box-sizing: border-box;\n  padding: 0 calc(var(--mv-search-clear-size) + 8px) 0 10px;\n  width: 250px;\n  transition: border-color 0.15s ease;\n}\n.mv-search-input[data-v-30d565be]:focus {\n  border-color: var(--mv-focus);\n}\n.mv-search-input[data-v-30d565be]::-webkit-search-cancel-button,\n.mv-search-input[data-v-30d565be]::-webkit-search-decoration {\n  -webkit-appearance: none;\n  appearance: none;\n}\n.mv-search-box button.mv-search-clear[data-v-30d565be] {\n  position: absolute;\n  right: 4px;\n  top: 50%;\n  transform: translateY(-50%);\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: var(--mv-search-clear-size);\n  height: var(--mv-search-clear-size);\n  min-height: var(--mv-search-clear-size);\n  padding: 0;\n  background: transparent;\n  border: 0;\n  border-radius: var(--mv-radius);\n  color: var(--mv-soft);\n  transition: background-color 0.15s ease, color 0.15s ease;\n}\n.mv-search-box button.mv-search-clear[data-v-30d565be]:hover {\n  background: var(--mv-hover);\n  color: var(--mv-text);\n}\n.mv-search-box button.mv-search-clear[data-v-30d565be]:focus-visible {\n  outline-offset: -2px;\n}\n.mv-clear-icon[data-v-30d565be] {\n  width: 12px;\n  height: 12px;\n  stroke: currentColor;\n  stroke-width: 2.2;\n  fill: none;\n}\n.mv-records-count[data-v-30d565be] {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-records-empty[data-v-30d565be] {\n  padding: 40px 16px;\n  text-align: center;\n  color: var(--mv-soft);\n  font-size: 14px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 12px;\n}\n.mv-records-table-wrap[data-v-30d565be] {\n  overflow-x: auto;\n}\n.mv-records-table[data-v-30d565be] {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 14px;\n}\n.mv-records-table th[data-v-30d565be] {\n  text-align: left;\n  padding: 8px 12px;\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-soft);\n  border-bottom: 1px solid var(--mv-border);\n}\n.mv-records-table td[data-v-30d565be] {\n  padding: 10px 12px;\n  border-bottom: 1px solid var(--mv-border);\n  vertical-align: middle;\n}\n.mv-record-row[data-v-30d565be]:hover {\n  background: var(--mv-hover);\n}\n.col-code[data-v-30d565be] {\n  width: 110px;\n}\n.col-info[data-v-30d565be] {\n  min-width: 240px;\n}\n.col-progress[data-v-30d565be] {\n  width: 200px;\n}\n.col-date[data-v-30d565be] {\n  width: 110px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  font-variant-numeric: tabular-nums;\n}\n.col-actions[data-v-30d565be] {\n  width: 76px;\n  text-align: right;\n}\n.mv-code-link[data-v-30d565be] {\n  font-family: monospace;\n  font-weight: 600;\n  font-size: 14px;\n  color: var(--mv-text);\n  text-decoration: none;\n}\n.mv-code-link[data-v-30d565be]:hover {\n  color: var(--mv-accent);\n  text-decoration: underline;\n}\n.mv-record-title[data-v-30d565be] {\n  font-size: 14px;\n  color: var(--mv-text);\n  margin-bottom: 4px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  max-width: 420px;\n}\n.mv-record-tags[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n}\n.mv-tag-maker[data-v-30d565be],\n.mv-tag-actress[data-v-30d565be],\n.mv-tag-genre[data-v-30d565be] {\n  font-size: 12px;\n  padding: 2px 7px;\n  border-radius: var(--mv-radius);\n  background: var(--mv-hover);\n  color: var(--mv-soft);\n  border: 1px solid var(--mv-border);\n  white-space: nowrap;\n}\n.mv-tag-maker[data-v-30d565be] {\n  color: var(--mv-text);\n  background: var(--mv-hover);\n}\n\n/* Progress Column Styling */\n.mv-record-prog-info[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  font-size: 12px;\n  margin-bottom: 5px;\n  font-variant-numeric: tabular-nums;\n  gap: 6px;\n}\n.mv-prog-pct-wrap[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n}\n.mv-prog-pct[data-v-30d565be] {\n  font-weight: 600;\n  color: var(--mv-text);\n}\n.mv-badge-completed[data-v-30d565be] {\n  font-size: 12px;\n  line-height: 14px;\n  padding: 1px 5px;\n  border-radius: 2px;\n  background: var(--mv-emerald-soft);\n  color: var(--mv-emerald-text);\n  border: 1px solid color-mix(in srgb, var(--mv-emerald) 35%, transparent);\n  font-weight: 600;\n}\n.mv-prog-time[data-v-30d565be] {\n  color: var(--mv-soft);\n  white-space: nowrap;\n  font-size: 12px;\n}\n.mv-progress-bar.is-completed[data-v-30d565be] {\n  background: var(--mv-emerald);\n}\n\n/* Action Buttons (Strict reset overriding .mv-ui :is(button, .mv-btn)) */\n.mv-row-actions[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 6px;\n}\n.mv-ui :is(button, a).mv-action-btn[data-v-30d565be],\n.mv-action-btn[data-v-30d565be] {\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  width: 28px !important;\n  height: 28px !important;\n  min-width: 28px !important;\n  max-width: 28px !important;\n  min-height: 28px !important;\n  max-height: 28px !important;\n  padding: 0 !important;\n  margin: 0 !important;\n  box-sizing: border-box !important;\n  border-radius: var(--mv-radius) !important;\n  background: var(--mv-hover) !important;\n  border: 1px solid var(--mv-border) !important;\n  color: var(--mv-soft) !important;\n  cursor: pointer;\n  text-decoration: none;\n  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;\n  line-height: 1 !important;\n  flex-shrink: 0 !important;\n}\n.mv-ui :is(button, a).mv-action-btn[data-v-30d565be]:hover,\n.mv-action-btn[data-v-30d565be]:hover {\n  background: var(--mv-pressed) !important;\n  border-color: var(--mv-border-control) !important;\n  color: var(--mv-text) !important;\n}\n.mv-ui :is(button, a).mv-action-btn.is-delete[data-v-30d565be]:hover,\n.mv-action-btn.is-delete[data-v-30d565be]:hover {\n  background: rgba(255, 128, 128, 0.12) !important;\n  border-color: rgba(255, 128, 128, 0.35) !important;\n  color: var(--mv-danger) !important;\n}\n.mv-action-icon[data-v-30d565be] {\n  width: 14px;\n  height: 14px;\n  stroke: currentColor;\n  stroke-width: 2;\n  fill: none;\n  flex-shrink: 0;\n}\n.mv-records-more[data-v-30d565be] {\n  display: flex;\n  justify-content: center;\n  padding-top: 16px;\n}\n\n/* Mobile Record Cards */\n.is-desktop-table[data-v-30d565be] {\n  display: block;\n}\n.is-mobile-cards[data-v-30d565be] {\n  display: none;\n}\n.mv-record-card[data-v-30d565be] {\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius-card);\n  padding: 12px 14px;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-record-card-top[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.mv-record-card-code-date[data-v-30d565be] {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.mv-record-card-title[data-v-30d565be] {\n  font-size: 14px;\n  color: var(--mv-text);\n  font-weight: 500;\n  line-height: 1.4;\n  word-break: break-word;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.mv-record-card-progress[data-v-30d565be] {\n  margin-top: 2px;\n}\n\n/* Empty State */\n.mv-empty-state[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 80px 20px;\n  text-align: center;\n}\n.mv-empty-icon[data-v-30d565be] {\n  width: 48px;\n  height: 48px;\n  border-radius: var(--mv-radius-card);\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  margin-bottom: 16px;\n}\n.mv-empty-icon svg[data-v-30d565be] {\n  width: 24px;\n  height: 24px;\n  stroke: currentColor;\n  stroke-width: 2;\n  fill: none;\n}\n.mv-empty-state h2[data-v-30d565be] {\n  font-size: 16px;\n  font-weight: 600;\n  color: var(--mv-text);\n  margin: 0 0 8px 0;\n}\n.mv-empty-state p[data-v-30d565be] {\n  font-size: 14px;\n  color: var(--mv-soft);\n  max-width: 440px;\n  margin: 0;\n  line-height: 1.5;\n}\n\n/* Floating Tooltip - Anchored directly over target element */\n.mv-floating-tooltip[data-v-30d565be] {\n  position: fixed;\n  z-index: 1000;\n  background: var(--mv-panel);\n  color: var(--mv-text);\n  padding: 6px 12px;\n  border-radius: var(--mv-radius);\n  font-size: 12px;\n  font-weight: 500;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);\n  border: 1px solid var(--mv-border-control);\n  pointer-events: none;\n  width: max-content;\n  max-width: min(220px, calc(100vw - 24px));\n  overflow-wrap: anywhere;\n  line-height: 1.4;\n  user-select: none;\n  font-variant-numeric: tabular-nums;\n}\n.mv-floating-tooltip.is-top[data-v-30d565be] {\n  transform: translate(-50%, -100%);\n}\n.mv-floating-tooltip.is-bottom[data-v-30d565be] {\n  transform: translate(-50%, 0);\n}\n.mv-tooltip-text[data-v-30d565be] {\n  position: relative;\n  z-index: 1;\n}\n.mv-tooltip-arrow[data-v-30d565be] {\n  position: absolute;\n  width: 8px;\n  height: 8px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border-control);\n  pointer-events: none;\n  z-index: 0;\n}\n.mv-floating-tooltip.is-top .mv-tooltip-arrow[data-v-30d565be] {\n  bottom: -5px;\n  border-top: none;\n  border-left: none;\n  transform: translateX(-50%) rotate(45deg);\n}\n.mv-floating-tooltip.is-bottom .mv-tooltip-arrow[data-v-30d565be] {\n  top: -5px;\n  border-bottom: none;\n  border-right: none;\n  transform: translateX(-50%) rotate(45deg);\n}\n\n/* Theme Popover in Header */\n.mv-theme-popover-wrap[data-v-30d565be] {\n  position: relative;\n}\n.mv-theme-btn[data-v-30d565be] {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n}\n.mv-theme-color-indicator[data-v-30d565be] {\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 1px var(--mv-border-control);\n  flex-shrink: 0;\n  display: inline-block;\n}\n.mv-theme-popover[data-v-30d565be] {\n  position: absolute;\n  top: calc(100% + 8px);\n  right: 0;\n  width: 290px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius-card);\n  padding: 14px;\n  box-shadow: var(--g-shadow-float, 0 8px 24px rgba(0, 0, 0, 0.55));\n  z-index: 500;\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  box-sizing: border-box;\n}\n.mv-popover-title[data-v-30d565be] {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.2px;\n}\n.mv-popover-section[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-popover-subtitle[data-v-30d565be] {\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n.mv-reset-accent-btn[data-v-30d565be] {\n  background: transparent;\n  border: none;\n  color: var(--mv-soft);\n  font-size: 12px;\n  cursor: pointer;\n  padding: 0;\n  text-decoration: underline;\n}\n.mv-reset-accent-btn[data-v-30d565be]:hover {\n  color: var(--mv-text);\n}\n.mv-theme-preset-row[data-v-30d565be] {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 6px;\n}\n.mv-theme-preset[data-v-30d565be] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 4px;\n  background: var(--mv-canvas);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius);\n  cursor: pointer;\n  color: var(--mv-soft);\n  font-size: 12px;\n  transition: all 0.15s ease;\n}\n.mv-theme-preset[data-v-30d565be]:hover {\n  border-color: var(--mv-border-control);\n  color: var(--mv-text);\n}\n.mv-theme-preset.is-active[data-v-30d565be] {\n  border-color: var(--mv-accent);\n  color: var(--mv-text);\n  background: var(--mv-hover);\n}\n.mv-theme-swatch[data-v-30d565be] {\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  border: 1px solid transparent;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 2px;\n  overflow: hidden;\n}\n.mv-theme-swatch i[data-v-30d565be] {\n  width: 5px;\n  height: 12px;\n  border-radius: 2px;\n  display: block;\n}\n\n/* Tablet & Mobile Media Queries */\n@media (max-width: 1024px) {\n.mv-kpi-grid[data-v-30d565be] {\n    grid-template-columns: repeat(2, 1fr);\n}\n.mv-visual-row[data-v-30d565be] {\n    grid-template-columns: 1fr;\n}\n.mv-persona-body[data-v-30d565be] {\n    grid-template-columns: 1fr;\n    gap: 16px;\n}\n.mv-persona-traits-grid[data-v-30d565be] {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 10px;\n}\n}\n@media (min-width: 720px) and (max-width: 1024px) {\n.mv-rank-grid[data-v-30d565be] {\n    grid-template-columns: repeat(2, 1fr);\n}\n.mv-rank-card[data-v-30d565be]:last-child {\n    grid-column: span 2;\n}\n.mv-maker-list[data-v-30d565be] {\n    display: grid;\n    grid-template-columns: repeat(2, 1fr);\n    gap: 8px;\n}\n}\n@media (max-width: 768px) {\n.is-desktop-table[data-v-30d565be] {\n    display: none;\n}\n.is-mobile-cards[data-v-30d565be] {\n    display: flex;\n    flex-direction: column;\n    gap: 10px;\n}\n}\n@media (max-width: 720px) {\n.mv-rank-grid[data-v-30d565be] {\n    grid-template-columns: 1fr;\n}\n.mv-persona-traits-grid[data-v-30d565be] {\n    grid-template-columns: 1fr;\n    gap: 8px;\n}\n}\n@media (max-width: 640px) {\n.mv-persona-card[data-v-30d565be] {\n    padding: 14px;\n}\n.mv-persona-archetype[data-v-30d565be] {\n    font-size: 20px;\n}\n.mv-persona-head[data-v-30d565be] {\n    flex-direction: column;\n    align-items: flex-start;\n    gap: 8px;\n}\n.mv-theme-popover[data-v-30d565be] {\n    position: fixed;\n    top: auto;\n    bottom: 24px;\n    left: 14px;\n    right: 14px;\n    width: auto;\n    z-index: 1000;\n}\n.mv-range-segmented[data-v-30d565be] {\n    width: 100%;\n}\n.mv-range-segmented[data-v-30d565be] .mv-segmented-item {\n    flex: 1;\n}\n\n  /* Cards & Grid on Mobile */\n.mv-card[data-v-30d565be] {\n    padding: 14px;\n}\n.mv-kpi-grid[data-v-30d565be] {\n    gap: 10px;\n    margin-bottom: 16px;\n}\n.mv-kpi-card[data-v-30d565be] {\n    padding: 12px 14px;\n}\n.mv-kpi-num[data-v-30d565be] {\n    font-size: 20px;\n}\n\n  /* Search Controls on Mobile */\n.mv-records-controls[data-v-30d565be] {\n    width: 100%;\n    display: flex;\n    flex-direction: column;\n    align-items: stretch;\n    gap: 8px;\n}\n.mv-search-box[data-v-30d565be] {\n    width: 100%;\n}\n.mv-search-box input.mv-search-input[data-v-30d565be] {\n    width: 100%;\n}\n.mv-records-count[data-v-30d565be] {\n    text-align: right;\n    font-size: 12px;\n}\n.mv-action-btn[data-v-30d565be] {\n    width: 32px !important;\n    height: 32px !important;\n    min-width: 32px !important;\n    min-height: 32px !important;\n}\n}\n@media (max-width: 520px) {\n.mv-axis-desktop[data-v-30d565be] {\n    display: none;\n}\n.mv-axis-mobile[data-v-30d565be] {\n    display: block;\n}\n.mv-barchart-bars[data-v-30d565be] {\n    gap: 1px;\n}\n.mv-bar-track[data-v-30d565be] {\n    max-width: 10px;\n}\n}\n@media (pointer: coarse) {\n.mv-search-box[data-v-30d565be] {\n    --mv-search-clear-size: 44px;\n}\n}\n@media (prefers-reduced-motion: reduce) {\n.mv-card[data-v-30d565be],\n  .mv-action-btn[data-v-30d565be],\n  .mv-search-input[data-v-30d565be] {\n    transition: none !important;\n}\n}\n\n.mv-local-library { min-width: 0;\n}\n.mv-library-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 0 0 16px; border-bottom: 1px solid var(--mv-border); margin-bottom: 24px;\n}\n.mv-library-tabs { display: flex; flex-wrap: wrap; gap: 4px;\n}\n.mv-ui .mv-library-tabs button { gap: 8px; padding: 0 14px; border-color: transparent; background: transparent; color: var(--mv-soft); min-height: var(--mv-control);\n}\n.mv-ui .mv-library-tabs button[aria-selected=\"true\"] { background: var(--mv-panel); color: var(--mv-text); border-color: var(--mv-border-control);\n}\n.mv-ui .mv-library-tabs button:not([aria-selected=\"true\"]):hover { background: var(--mv-hover); color: var(--mv-text);\n}\n.mv-library-tabs button span { font-size: 12px; font-variant-numeric: tabular-nums;\n}\n.mv-tab-new-badge { padding: 1px 6px; border-radius: 9999px; background: var(--mv-accent); color: #ffffff; font-size: 11px; font-weight: 600; line-height: 15px;\n}\n.mv-follow-editor { flex-wrap: wrap;\n}\n.mv-follow-name-field { flex: 0 1 200px !important;\n}\n.mv-follow-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;\n}\n.mv-ui button.mv-follow-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border: 1px solid var(--mv-border); border-radius: 9999px; background: var(--mv-panel); color: var(--mv-body); font-size: 12px;\n}\n.mv-ui button.mv-follow-chip[aria-pressed=\"true\"] { border-color: var(--mv-accent); color: var(--mv-text); background: var(--mv-hover);\n}\n.mv-follow-chip small { color: var(--mv-soft); font-variant-numeric: tabular-nums;\n}\n.mv-follow-chip-new { padding: 0 5px; border-radius: 9999px; background: var(--mv-accent); color: #ffffff; font-size: 10px; font-weight: 600; line-height: 16px;\n}\n.mv-follow-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; align-items: start; margin: 0; padding: 0; list-style: none;\n}\n.mv-follow-card { min-width: 0; padding: 14px 16px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel); display: flex; flex-direction: column; gap: 10px; transition: border-color .15s ease-out;\n}\n.mv-follow-card.is-studio { border-left: 3px solid rgba(245, 166, 35, 0.55);\n}\n.mv-follow-card.is-tag { border-style: dashed; border-left: 3px solid color-mix(in srgb, var(--mv-emerald, #10b981) 55%, var(--mv-border));\n}\n.mv-follow-card:hover { border-color: var(--mv-border-control);\n}\n.mv-follow-card.has-fresh { border-color: color-mix(in srgb, var(--mv-accent) 45%, var(--mv-border));\n}\n.mv-follow-card.is-picked { outline: 2px solid var(--mv-accent); outline-offset: 2px;\n}\n.mv-follow-card-head { display: flex; align-items: center; gap: 10px; min-width: 0;\n}\n.mv-ui button.mv-follow-pick-btn { display: flex; align-items: center; gap: 10px; width: 100%; height: auto; padding: 0; border: 0; background: transparent; text-align: left;\n}\n.mv-follow-pick-btn .mv-tile-pick { position: static; flex-shrink: 0;\n}\n.mv-follow-card.is-picked .mv-tile-pick { background: var(--mv-primary); border-color: var(--mv-primary); color: var(--mv-primary-ink);\n}\n.mv-follow-emblem { flex-shrink: 0; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; text-decoration: none; border: 1px solid var(--mv-border-control); background: var(--mv-canvas); color: var(--mv-soft);\n}\n.mv-follow-emblem.is-person { border-radius: 50%;\n}\n.mv-follow-emblem.is-person img { width: 100%; height: 100%; object-fit: cover;\n}\n.mv-follow-emblem.is-person .mv-line-icon { width: 18px; height: 18px;\n}\n.mv-follow-emblem.is-studio { border-radius: 8px; background: linear-gradient(180deg, var(--mv-hover), var(--mv-canvas)); border-color: rgba(245, 166, 35, 0.35); color: #f5a623; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.04em;\n}\n.mv-follow-emblem.is-tag { width: 34px; height: 34px; border-radius: 9999px; border-style: dashed; border-color: color-mix(in srgb, var(--mv-emerald, #10b981) 45%, var(--mv-border)); background: var(--mv-emerald-soft, rgba(16, 185, 129, 0.1)); color: var(--mv-emerald-text, #34d399); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 700;\n}\n.mv-follow-title-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;\n}\n.mv-follow-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px;\n}\n.mv-follow-name { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mv-text); font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none;\n}\na.mv-follow-name:hover { text-decoration: underline;\n}\n.mv-follow-actions { --mv-follow-action-size: 32px; display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0;\n}\n.mv-ui .mv-follow-actions .mv-btn-icon { width: var(--mv-follow-action-size); height: var(--mv-follow-action-size); min-height: var(--mv-follow-action-size); flex-basis: var(--mv-follow-action-size);\n}\n.mv-follow-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0; font-size: 12px; color: var(--mv-soft);\n}\n.mv-follow-fresh { display: flex; flex-wrap: wrap; gap: 6px; max-height: 168px; overflow-y: auto; padding-top: 8px; border-top: 1px solid var(--mv-border);\n}\n.mv-follow-video-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 8px; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-canvas); color: var(--mv-text); font-size: 12px; text-decoration: none;\n}\n.mv-follow-video-chip:hover { border-color: var(--mv-accent); background: var(--mv-hover);\n}\n.mv-follow-video-chip strong { flex-shrink: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n}\n.mv-follow-video-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mv-soft);\n}\n.mv-library-tools { display: flex; align-items: center; gap: 8px; min-width: 0;\n}\n.mv-library-filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; margin: 0 0 20px; padding: 10px 12px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-library-filter-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto;\n}\n.mv-library-filter-select { flex: 0 1 auto; max-width: min(220px, 100%);\n}\n.mv-ui .mv-library-filter-select.is-active .mv-select { border-color: var(--mv-accent) !important; color: var(--mv-text); background: var(--mv-hover);\n}\n.mv-library-filter-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-shrink: 0;\n}\n.mv-library-filter-count { font-size: 12px; color: var(--mv-soft); font-variant-numeric: tabular-nums; white-space: nowrap;\n}\n.mv-ui .mv-library-filter-reset,\n.mv-ui .mv-library-filter-shuffle { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; height: 28px; padding: 0 10px; font-size: 12px;\n}\n.mv-ui .mv-library-filter-reset .mv-line-icon,\n.mv-ui .mv-library-filter-shuffle .mv-line-icon { width: 14px; height: 14px; flex: 0 0 14px;\n}\n.mv-ui .mv-library-filter-shuffle.is-shuffling { border-color: var(--mv-accent); color: var(--mv-accent);\n}\n.mv-movie-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;\n}\n@media (prefers-reduced-motion: no-preference) {\n.mv-library-filter-shuffle.is-shuffling > .mv-line-icon { animation: mv-library-shuffle 380ms ease-in-out;\n}\n}\n@keyframes mv-library-shuffle {\n25% { transform: rotate(-24deg) scale(.9);\n}\n55% { transform: rotate(28deg) scale(1.16);\n}\n80% { transform: rotate(-10deg);\n}\n}\n/* The input is the control: its global rule already draws the frame, so the\n   label only insets the icon into it. */\n.mv-library-search { position: relative; display: block; width: 260px; min-width: 0;\n}\n.mv-library-search > .mv-line-icon { position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--mv-soft); pointer-events: none;\n}\n.mv-ui .mv-local-library .mv-library-search input[type=\"search\"] { padding-left: 36px; appearance: none; -webkit-appearance: none;\n}\n.mv-library-search input::-webkit-search-cancel-button { appearance: none;\n}\n.mv-library-list-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; min-width: 0;\n}\n.mv-library-list-heading h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600;\n}\n.mv-library-list-heading small { font-size: 12px; color: var(--mv-soft); font-weight: 400; margin-left: 12px;\n}\n.mv-library-editor { display: flex; align-items: end; gap: 8px; padding: 16px; margin: 0 0 24px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-library-editor .mv-field { flex: 1; min-width: 0;\n}\n.mv-library-editor > button { flex-shrink: 0;\n}\n.mv-collection-grid {\n  --mv-tile-face-size: 28px;\n  --mv-tile-icon-size: 15px;\n  --mv-tile-hit-size: var(--mv-tile-face-size);\n  --mv-tile-hit-inset: 8px;\n  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; margin: 0; padding: 0; list-style: none;\n}\n.mv-collection-tile { position: relative; min-width: 0;\n}\n.mv-collection-tile > a { display: block; text-decoration: none; color: var(--mv-text);\n}\n.mv-collection-art { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: var(--mv-panel); border: 1px solid var(--mv-border); color: var(--mv-soft);\n}\n.mv-collection-art > .mv-line-icon { width: 40px; height: 40px;\n}\n.mv-collection-art img { width: 100%; height: 100%; object-fit: cover;\n}\n.mv-movie-placeholder { font-size: 20px; font-weight: 500; padding: 12px; overflow-wrap: anywhere;\n}\n.mv-collection-caption { display: block; padding-top: 10px;\n}\n.mv-collection-caption strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-size: 14px; line-height: 21px; font-weight: 500;\n}\n.mv-collection-caption small { display: block; color: var(--mv-soft); font-size: 12px; padding-top: 4px;\n}\n.mv-ui button.mv-tile-open { display: block; width: 100%; height: auto; padding: 0; text-align: left; background: transparent; border: 0;\n}\n.mv-ui button.mv-tile-open:hover { background: transparent;\n}\n.mv-local-library .mv-tile-action,\n.mv-local-library .mv-tile-menu { position: absolute; top: var(--mv-tile-hit-inset); right: var(--mv-tile-hit-inset);\n}\n.mv-tile-menu { z-index: 1;\n}\n/* The button stays large enough to tap even when its visible face shrinks. */\n.mv-ui .mv-local-library button.mv-tile-action,\n.mv-ui .mv-local-library .mv-tile-menu .mv-dropdown-trigger {\n  display: inline-flex; align-items: center; justify-content: center;\n  width: var(--mv-tile-hit-size); height: var(--mv-tile-hit-size); min-height: var(--mv-tile-hit-size);\n  padding: 0; gap: 0; border: 0; background: transparent; color: var(--mv-text);\n}\n.mv-tile-action-face {\n  display: grid; place-items: center; width: var(--mv-tile-face-size); height: var(--mv-tile-face-size);\n  border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-local-library :is(.mv-tile-action, .mv-tile-menu .mv-dropdown-trigger):is(:hover, [aria-expanded=\"true\"]) > .mv-tile-action-face {\n  background: var(--mv-hover); border-color: var(--mv-border-hover);\n}\n.mv-ui .mv-local-library .mv-tile-action-face > .mv-line-icon { width: var(--mv-tile-icon-size); height: var(--mv-tile-icon-size); stroke: var(--mv-accent);\n}\n.mv-tile-action.is-saved .mv-line-icon { fill: var(--mv-accent);\n}\n.mv-tile-menu .mv-dropdown-value, .mv-tile-menu .mv-dropdown-chevron { display: none;\n}\n.mv-ui .mv-local-library .mv-dropdown-trigger .mv-line-icon { stroke-width: 2.5;\n}\n.mv-tile-open:hover .mv-collection-art { border-color: var(--mv-soft);\n}\n.mv-playlist-preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px; background: var(--mv-canvas);\n}\n.mv-playlist-preview[data-count=\"1\"] { grid-template-columns: 1fr; grid-template-rows: 1fr;\n}\n.mv-playlist-preview[data-count=\"2\"] { grid-template-rows: 1fr;\n}\n.mv-playlist-film { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; height: 100%; overflow: hidden; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--mv-border);\n}\n.mv-playlist-film .mv-line-icon { width: 24px; height: 24px;\n}\n.mv-actress-grid .mv-collection-art { aspect-ratio: 1; width: min(100%, 160px); margin-inline: auto; border-radius: 50%;\n}\n.mv-actress-grid .mv-collection-caption { text-align: center;\n}\n.mv-actress-grid .mv-tile-action { right: max(0px, calc((100% - 160px) / 2));\n}\n.mv-actress-grid .mv-tile-action-face { border-radius: 50%;\n}\n.mv-library-selection { display: flex; align-items: center; gap: 8px; margin: -8px 0 20px; padding: 8px 12px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-selection-count { flex: 1; min-width: 0; color: var(--mv-soft); font-size: 12px; font-variant-numeric: tabular-nums;\n}\n.mv-tile-pick { position: absolute; left: 8px; top: 8px; z-index: 2; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--mv-border-control); background: var(--mv-panel); color: transparent; pointer-events: none;\n}\n.mv-tile-pick .mv-line-icon { width: 14px; height: 14px;\n}\n.mv-collection-tile.is-picked .mv-tile-pick { background: var(--mv-primary); border-color: var(--mv-primary); color: var(--mv-primary-ink);\n}\n.mv-collection-tile.is-picked .mv-collection-art { outline: 2px solid var(--mv-accent); outline-offset: 2px;\n}\n.mv-library-empty { display: grid; justify-items: center; text-align: center; gap: 16px; padding: 64px 24px; color: var(--mv-soft);\n}\n.mv-local-library.has-floating-pagination { padding-bottom: 84px;\n}\n.mv-library-pagination {\n  position: fixed;\n  bottom: max(16px, env(safe-area-inset-bottom));\n  left: 50%;\n  transform: translateX(-50%);\n  z-index: 2147483645;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  width: max-content;\n  max-width: calc(100vw - 24px);\n  margin: 0;\n  padding: 8px 12px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: 10px;\n  background: color-mix(in srgb, var(--mv-panel) 92%, transparent);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  box-shadow: var(--mv-shadow);\n}\n.mv-ui .mv-library-pagination .mv-page-nav,\n.mv-ui .mv-library-pagination .mv-page-num { min-width: 32px; height: 32px; min-height: 32px; padding: 0 8px; font-size: 12px; font-variant-numeric: tabular-nums;\n}\n.mv-ui .mv-library-pagination .mv-page-nav { gap: 4px; padding: 0 10px; white-space: nowrap;\n}\n.mv-library-pagination .mv-page-prev .mv-line-icon { transform: rotate(180deg);\n}\n.mv-library-pagination .mv-page-nav .mv-line-icon { width: 14px; height: 14px; flex: 0 0 14px;\n}\n.mv-page-ellipsis { padding: 0 4px; color: var(--mv-soft); font-size: 12px; user-select: none;\n}\n.mv-page-status { margin-left: 6px; color: var(--mv-soft); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap;\n}\n.mv-page-size-wrap { display: inline-flex; align-items: center; margin-left: 4px; padding-left: 8px; border-left: 1px solid var(--mv-border);\n}\n.mv-page-size-select { flex: 0 0 auto;\n}\n.mv-library-empty > .mv-line-icon { width: 36px; height: 36px;\n}\n.mv-library-empty p { margin: 0; max-width: 40ch; line-height: 1.6;\n}\n.mv-library-import { margin-top: 40px; border-top: 1px solid var(--mv-border);\n}\n/* The house summary expects a text node first; here an icon leads, so pack the\n   row from the start and push the chevron to the far edge. */\n.mv-ui .mv-library-import > summary { justify-content: flex-start; gap: 10px;\n}\n.mv-ui .mv-library-import > summary .mv-chevron { margin-left: auto;\n}\n.mv-library-import .mv-disclosure-body { display: grid; gap: 16px;\n}\n.mv-collection-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\n}\n.mv-collection-check { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; color: var(--mv-body);\n}\n.mv-collection-check input { width: 16px; height: 16px;\n}\n.mv-library-status { position: fixed; z-index: 2147483646; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); max-width: min(560px, calc(100vw - 32px)); padding: 12px 16px; margin: 0; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-panel); box-shadow: var(--mv-shadow);\n}\n.mv-local-library.has-floating-pagination .mv-library-status { bottom: max(76px, calc(64px + env(safe-area-inset-bottom)));\n}\n@media (pointer: coarse) {\n.mv-collection-grid { --mv-tile-hit-size: 44px; --mv-tile-hit-inset: 0px;\n}\n.mv-follow-actions { --mv-follow-action-size: 44px;\n}\n.mv-ui .mv-library-pagination .mv-page-nav,\n  .mv-ui .mv-library-pagination .mv-page-num { min-width: 36px; height: 36px; min-height: 36px;\n}\n.mv-ui .mv-library-pagination .mv-page-nav { padding: 0 12px;\n}\n}\n@media (max-width: 1000px) {\n.mv-collection-grid { --mv-tile-face-size: 26px; --mv-tile-icon-size: 14px; grid-template-columns: repeat(3, minmax(0, 1fr));\n}\n}\n@media (max-width: 640px) {\n.mv-library-topbar { gap: 12px; margin-bottom: 20px; padding-bottom: 16px;\n}\n.mv-library-tools { width: 100%;\n}\n.mv-library-search { flex: 1; width: auto;\n}\n.mv-library-filter-bar { padding: 10px; gap: 10px; margin-bottom: 16px;\n}\n.mv-library-filter-summary { width: 100%; justify-content: space-between;\n}\n.mv-library-pagination { bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100vw - 20px); padding: 8px 10px;\n}\n.mv-local-library.has-floating-pagination { padding-bottom: 124px;\n}\n.mv-local-library.has-floating-pagination .mv-library-status { bottom: max(116px, calc(108px + env(safe-area-inset-bottom)));\n}\n.mv-page-nav-label { display: none;\n}\n.mv-ui .mv-library-pagination .mv-page-nav { padding: 0 8px;\n}\n.mv-page-status { margin-left: 4px;\n}\n.mv-ui .mv-library-tools .mv-btn-icon { width: 44px; height: 44px; min-height: 44px; flex-basis: 44px;\n}\n.mv-collection-grid { --mv-tile-face-size: 24px; --mv-tile-icon-size: 13px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px;\n}\n.mv-follow-list { grid-template-columns: 1fr; gap: 12px;\n}\n.mv-library-editor { padding: 12px;\n}\n.mv-ui .mv-library-tabs button { min-height: 44px;\n}\n  /* Keep the actress grid dense on phones: more, smaller round portraits\n     instead of a couple of oversized tiles per row. */\n.mv-actress-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 10px;\n}\n.mv-actress-grid .mv-collection-caption strong { font-size: 13px; line-height: 18px;\n}\n}\n@media (max-width: 640px) and (pointer: coarse) {\n  /* Extend into the row gap so the middle of a small portrait still opens it. */\n.mv-ui .mv-local-library .mv-actress-grid .mv-tile-action { top: -12px; padding-top: 12px;\n}\n}\n\nbody.mv-collections-mode { margin: 0; padding: 0; background: var(--g-canvas, #0a0a0a);\n}\n/*$vite$:1*/ ");
+	_css(" .mv-resume-button[data-v-2b79a952] { width: var(--mv-control); min-width: var(--mv-control); padding: 0;\n}\n.mv-resume-button.mv-resume-warning[data-v-2b79a952] { color: var(--g-warning, #f5a623);\n}\n.mv-resume-spinner[data-v-2b79a952] { animation: mv-resume-spin-2b79a952 1s linear infinite;\n}\n@keyframes mv-resume-spin-2b79a952 {\nto { transform: rotate(360deg);\n}\n}\n\n.mv-cloud-sync-primary[data-v-1e5fb34f] {\n  width: 100%;\n  margin-top: 8px;\n}\n\n#mv-local-actions-host { display: inline-flex; vertical-align: middle;\n}\n#mv-local-actions-host[data-inline=\"false\"] { margin: 8px 0;\n}\n.mv-local-actions { display: inline-flex; align-items: center; gap: 2px;\n}\n#mv-local-actions-host[data-inline=\"true\"] .mv-local-actions { padding-right: 12px; border-right: 1px solid var(--mv-border);\n}\n.mv-local-actions .mv-btn, .mv-local-actions .mv-quick { flex-shrink: 0;\n}\n.mv-local-actions .mv-btn[aria-pressed=\"true\"] { color: var(--mv-accent);\n}\n.mv-local-actions .mv-btn[aria-pressed=\"true\"] .mv-line-icon { fill: currentColor;\n}\n.mv-local-actions .mv-note-trigger.is-rated { color: #f5a623; width: auto; min-width: 32px; padding: 0 7px; gap: 3px;\n}\n.mv-local-actions .mv-note-trigger-score { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1;\n}\n.mv-local-actions .mv-quick { display: inline-flex;\n}\n.mv-quick-lists, .mv-quick-panel { position: fixed; z-index: 2147483646; width: min(300px, calc(100vw - 32px)); max-height: min(420px, calc(100vh - 24px)); max-height: min(420px, calc(100dvh - 24px)); overflow-y: auto; padding: 8px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); color: var(--mv-text); box-shadow: var(--mv-shadow);\n}\n.mv-quick-follows { width: fit-content; min-width: min(240px, calc(100vw - 16px)); max-width: min(360px, calc(100vw - 16px));\n}\n.mv-quick-notes { width: min(344px, calc(100vw - 24px)); max-height: min(500px, calc(100dvh - 24px)); display: grid; gap: 12px; padding: 12px 14px; animation: mv-quick-pop-in 0.14s ease-out;\n}\n@keyframes mv-quick-pop-in {\nfrom { opacity: 0; transform: translateY(4px) scale(0.98);\n}\nto { opacity: 1; transform: translateY(0) scale(1);\n}\n}\n.mv-quick-lists header, .mv-quick-panel header { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 8px; border-bottom: 1px solid var(--mv-border);\n}\n.mv-quick-lists header strong, .mv-quick-panel header strong { color: var(--mv-soft); font-size: 12px; font-weight: 500;\n}\n.mv-note-section { display: grid; gap: 8px;\n}\n.mv-note-row-head { display: flex; align-items: center; justify-content: space-between; gap: 8px;\n}\n.mv-note-label { font-size: 12px; color: var(--mv-soft); font-weight: 500;\n}\n.mv-rating-level { font-size: 12px; color: var(--mv-soft); font-variant-numeric: tabular-nums;\n}\n.mv-rating-level.is-active { color: #f5a623; font-weight: 600;\n}\n.mv-note-save-state { font-size: 11px; color: var(--mv-soft);\n}\n.mv-note-save-state.is-saved { color: var(--mv-accent);\n}\n.mv-star-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap;\n}\n.mv-ui .mv-star-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--mv-soft); cursor: pointer; transition: transform 0.12s ease, color 0.12s ease, background-color 0.12s ease, opacity 0.12s ease;\n}\n.mv-ui .mv-star-btn .mv-line-icon { width: 20px; height: 20px;\n}\n.mv-ui .mv-star-btn:hover, .mv-ui .mv-star-btn.is-preview { transform: scale(1.1); background: var(--mv-hover);\n}\n.mv-ui .mv-star-btn:active { transform: scale(0.94);\n}\n.mv-ui .mv-star-btn:focus-visible { outline: 2px solid var(--mv-accent); outline-offset: 1px;\n}\n.mv-ui .mv-star-btn.is-active { color: #f5a623;\n}\n.mv-ui .mv-star-btn.is-active .mv-line-icon { fill: currentColor;\n}\n.mv-ui .mv-star-btn.is-dimmed { opacity: 0.45;\n}\n.mv-star-clear-btn { margin-left: auto;\n}\n.mv-note-tags { display: flex; flex-wrap: wrap; gap: 6px;\n}\n.mv-ui .mv-note-tag { display: inline-flex; align-items: center; gap: 4px; min-height: 26px; padding: 2px 9px; border: 1px solid var(--mv-border-control); border-radius: 9999px; background: transparent; color: var(--mv-soft); font-size: 12px; cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;\n}\n.mv-ui .mv-note-tag:hover { background: var(--mv-hover); color: var(--mv-text);\n}\n.mv-ui .mv-note-tag.is-active { border-color: var(--mv-accent); color: var(--mv-text); background: var(--mv-hover);\n}\n.mv-ui .mv-note-tag .mv-line-icon { width: 11px; height: 11px;\n}\n.mv-note-tag-form { display: flex; gap: 6px; align-items: center;\n}\n.mv-ui .mv-quick-panel input, .mv-ui .mv-note-textarea { width: 100%; min-width: 0; background: var(--mv-canvas, var(--mv-panel)); color: var(--mv-text); border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); padding: 7px 9px; font-size: 12px; line-height: 1.45; pointer-events: auto; user-select: text; -webkit-user-select: text; transition: border-color 0.12s ease;\n}\n.mv-ui .mv-quick-panel input:focus, .mv-ui .mv-note-textarea:focus { outline: none; border-color: var(--mv-accent);\n}\n.mv-ui .mv-note-textarea { resize: vertical; min-height: 68px;\n}\n.mv-note-footer { display: flex; justify-content: flex-end; align-items: center; gap: 8px;\n}\n@media (prefers-reduced-motion: reduce) {\n.mv-quick-notes, .mv-ui .mv-star-btn, .mv-ui .mv-note-tag, .mv-ui .mv-quick-panel input, .mv-ui .mv-note-textarea { animation: none !important; transition: none !important;\n}\n}\n.mv-quick-export { width: min(260px, calc(100vw - 24px));\n}\n.mv-export-menu-list { display: grid; gap: 2px; padding-top: 6px;\n}\n.mv-ui .mv-export-menu-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; padding: 6px 8px; border: 0; border-radius: var(--mv-radius); background: transparent; color: var(--mv-text); font-size: 13px; text-align: left; cursor: pointer;\n}\n.mv-ui .mv-export-menu-item:hover { background: var(--mv-hover);\n}\n.mv-ui .mv-export-menu-item .mv-line-icon { width: 15px; height: 15px; color: var(--mv-soft); flex-shrink: 0;\n}\n.mv-quick-list-picker { position: relative; display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--mv-border);\n}\n.mv-ui .mv-quick-select { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; padding: 0 8px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); color: var(--mv-text); text-align: left;\n}\n.mv-quick-select span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;\n}\n.mv-quick-select .mv-line-icon { flex-shrink: 0; width: 12px; height: 12px; color: var(--mv-soft);\n}\n.mv-quick-select-menu { position: absolute; left: 0; right: 0; top: calc(100% - 4px); z-index: 1; max-height: min(240px, 40vh); overflow-y: auto; padding: 4px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); box-shadow: var(--mv-shadow);\n}\n.mv-ui .mv-quick-select-menu button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 40px; border: 0; background: transparent; color: var(--mv-text); text-align: left;\n}\n.mv-ui .mv-quick-select-menu button[aria-selected=\"true\"] { color: var(--mv-accent);\n}\n.mv-quick-lists form { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--mv-border);\n}\n.mv-ui .mv-quick-lists input { width: 100%; min-width: 0; background: var(--mv-panel); color: var(--mv-text); border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); padding: 8px;\n}\n.mv-quick-lists input::placeholder { color: var(--mv-soft);\n}\n.mv-quick-follow-list { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none;\n}\n.mv-quick-follow-row { display: flex; align-items: center; gap: 8px; min-height: 34px;\n}\n.mv-quick-follow-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--mv-text);\n}\n\n.mv-locale { position: relative; display: inline-flex;\n}\n.mv-locale-popover { position: fixed; z-index: 600; width: 200px; padding: 8px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); box-shadow: var(--mv-shadow);\n}\n.mv-locale-title { margin: 0; padding: 2px 10px 8px; color: var(--mv-soft); font-size: 12px; font-weight: 500;\n}\n/* style.css's :is(button…) rule outranks two-class selectors, so match its weight. */\n.mv-ui .mv-locale-popover .mv-locale-option { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 36px; padding: 0 10px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--mv-text); font-size: 14px; font-weight: 400; text-align: left;\n}\n.mv-ui .mv-locale-popover .mv-locale-option:hover { background: var(--mv-hover);\n}\n.mv-ui .mv-locale-popover .mv-locale-option.is-active { border-color: var(--mv-border-control); color: var(--mv-accent); font-weight: 500;\n}\n.mv-ui .mv-locale-popover .mv-locale-option svg { width: 14px; height: 14px; flex: 0 0 14px; stroke: currentColor; stroke-width: 2.5; fill: none;\n}\n\n.mv-page { min-height: 100vh; min-height: 100dvh; width: 100%; box-sizing: border-box; background: var(--mv-canvas); color: var(--mv-text); padding: 0 0 env(safe-area-inset-bottom, 0);\n}\n.mv-page-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 56px; padding: 8px max(24px, calc((100vw - 1440px) / 2)); border-bottom: 1px solid var(--mv-border);\n}\n.mv-page-brand { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--mv-text); text-decoration: none; white-space: nowrap;\n}\n.mv-page-brand span { color: var(--mv-soft); font-weight: 400;\n}\n.mv-page-brand:focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 4px;\n}\n.mv-page-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; margin-inline-start: auto; gap: 4px;\n}\n.mv-page-content { width: 100%; max-width: 1488px; margin: 0 auto; padding: 24px 24px 48px;\n}\n.mv-page-title { display: flex; align-items: center; gap: 8px; margin: 0 0 20px; font-size: 20px; line-height: 28px; font-weight: 600;\n}\n.mv-page-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 0 0 16px; border-bottom: 1px solid var(--mv-border); margin-bottom: 24px;\n}\n/* style.css's :is(input…) rule outranks a bare [hidden], so match its weight. */\n.mv-page.mv-ui input[type=\"file\"][hidden] { display: none;\n}\n@media (max-width: 640px) {\n.mv-page-nav { padding: 8px 16px; gap: 8px;\n}\n.mv-page-actions { gap: 0;\n}\n.mv-page-content { padding: 20px 16px 32px;\n}\n.mv-page-title { margin-bottom: 16px;\n}\n.mv-page-toolbar { gap: 12px; margin-bottom: 20px;\n}\n}\n\n/* Card Basics */\n.mv-card[data-v-7141d842] {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius-card);\n  padding: 20px;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);\n}\n.mv-card-head[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 16px;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.mv-card-title-group[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.mv-card-title[data-v-7141d842] {\n  margin: 0;\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.2px;\n}\n.mv-card-subtitle[data-v-7141d842] {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-hovered-day-text[data-v-7141d842] {\n  color: var(--mv-text);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n\n/* KPI Bento Grid */\n.mv-kpi-grid[data-v-7141d842] {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 16px;\n  margin-bottom: 20px;\n}\n.mv-kpi-card[data-v-7141d842] {\n  padding: 16px 18px;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n}\n.mv-kpi-header[data-v-7141d842] {\n  margin-bottom: 8px;\n}\n.mv-kpi-label[data-v-7141d842] {\n  font-size: 14px;\n  color: var(--mv-soft);\n  font-weight: 500;\n}\n.mv-kpi-num[data-v-7141d842] {\n  font-size: 24px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.5px;\n  font-variant-numeric: tabular-nums;\n  margin-bottom: 4px;\n  line-height: 1.2;\n}\n.mv-kpi-unit[data-v-7141d842] {\n  font-size: 12px;\n  font-weight: 400;\n  color: var(--mv-soft);\n  margin-left: 2px;\n}\n.mv-kpi-footer[data-v-7141d842] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  opacity: 0.85;\n}\n\n/* Full Width Section */\n.mv-section-row[data-v-7141d842] {\n  margin-bottom: 20px;\n}\n\n/* User Persona & Insights */\n.mv-persona-card[data-v-7141d842] {\n  padding: 20px 24px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius-card);\n}\n.mv-persona-head[data-v-7141d842] {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: 16px;\n  margin-bottom: 16px;\n  border-bottom: 1px solid var(--mv-border);\n  padding-bottom: 14px;\n}\n.mv-persona-title-group[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.mv-persona-kicker[data-v-7141d842] {\n  font-size: 12px;\n  font-weight: 600;\n  text-transform: uppercase;\n  letter-spacing: 0.06em;\n  color: var(--mv-accent);\n}\n.mv-persona-archetype[data-v-7141d842] {\n  font-size: 20px;\n  font-weight: 700;\n  color: var(--mv-text);\n  letter-spacing: -0.02em;\n  margin: 0;\n  line-height: 1.25;\n}\n.mv-persona-scope-tag[data-v-7141d842] {\n  display: inline-flex;\n  align-items: center;\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  padding: 3px 8px;\n  border-radius: var(--mv-radius);\n  white-space: nowrap;\n}\n.mv-persona-body[data-v-7141d842] {\n  display: grid;\n  grid-template-columns: 1.2fr 1fr;\n  gap: 24px;\n  align-items: start;\n}\n.mv-persona-narrative-col[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n}\n.mv-persona-narrative[data-v-7141d842] {\n  font-size: 14px;\n  line-height: 1.7;\n  color: var(--mv-body);\n  margin: 0;\n}\n.mv-persona-tags-wrap[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.mv-persona-tags-label[data-v-7141d842] {\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-soft);\n  text-transform: uppercase;\n  letter-spacing: 0.04em;\n}\n.mv-persona-tags[data-v-7141d842] {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.mv-persona-tag[data-v-7141d842] {\n  display: inline-flex;\n  align-items: center;\n  padding: 3px 10px;\n  border-radius: 9999px;\n  font-size: 12px;\n  font-weight: 500;\n  background: var(--mv-accent-10);\n  border: 1px solid var(--mv-accent-20);\n  color: var(--mv-accent);\n  letter-spacing: 0.02em;\n}\n.mv-persona-traits-grid[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-trait-card[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 3px;\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius);\n  padding: 10px 14px;\n}\n.mv-trait-label[data-v-7141d842] {\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-soft);\n}\n.mv-trait-val[data-v-7141d842] {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  line-height: 1.3;\n}\n.mv-trait-sub[data-v-7141d842] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  line-height: 1.35;\n}\n\n/* Middle Visual Row */\n.mv-visual-row[data-v-7141d842] {\n  display: grid;\n  grid-template-columns: 1.2fr 1fr;\n  gap: 16px;\n  margin-bottom: 20px;\n}\n\n/* Heatmap */\n.mv-heatmap-container[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n}\n.mv-heatmap-scroll[data-v-7141d842] {\n  overflow-x: auto;\n  -webkit-overflow-scrolling: touch;\n  scrollbar-width: thin;\n  scrollbar-color: var(--mv-border) transparent;\n  padding-bottom: 8px;\n}\n.mv-heatmap-scroll[data-v-7141d842]::-webkit-scrollbar {\n  height: 5px;\n}\n.mv-heatmap-scroll[data-v-7141d842]::-webkit-scrollbar-thumb {\n  background: var(--mv-border-control);\n  border-radius: 9999px;\n}\n.mv-heatmap-wrapper[data-v-7141d842] {\n  display: inline-flex;\n  flex-direction: column;\n}\n.mv-heatmap-months[data-v-7141d842] {\n  display: grid;\n  grid-template-columns: repeat(53, 13px);\n  gap: 4px;\n  margin-bottom: 6px;\n  margin-left: 40px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  user-select: none;\n}\n.mv-heatmap-month-label[data-v-7141d842] {\n  white-space: nowrap;\n}\n.mv-heatmap-body[data-v-7141d842] {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n.mv-heatmap-weekdays[data-v-7141d842] {\n  display: grid;\n  grid-template-rows: repeat(7, 13px);\n  gap: 4px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  line-height: 13px;\n  text-align: right;\n  width: 32px;\n  user-select: none;\n}\n.mv-heatmap-grid[data-v-7141d842] {\n  display: grid;\n  grid-template-rows: repeat(7, 13px);\n  grid-auto-flow: column;\n  grid-auto-columns: 13px;\n  gap: 4px;\n}\n.mv-heatmap-legend .mv-heatmap-box[data-v-7141d842],\n.mv-heatmap-grid button.mv-heatmap-box[data-v-7141d842] {\n  width: 13px;\n  height: 13px;\n  border-radius: 2px;\n  border: 1px solid var(--mv-heatmap-stroke, transparent);\n  background: var(--mv-heatmap-fill, var(--mv-hover));\n}\n.mv-heatmap-grid button.mv-heatmap-box[data-v-7141d842] {\n  min-height: 0;\n  padding: 0;\n}\n.mv-heatmap-grid button.mv-heatmap-box[data-v-7141d842]:hover {\n  outline: 1.5px solid var(--mv-text);\n  outline-offset: 1px;\n  z-index: 2;\n}\n.mv-heatmap-grid button.mv-heatmap-box[data-v-7141d842]:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: 1px;\n  z-index: 3;\n}\n.mv-heatmap-box.level-0[data-v-7141d842] {\n  --mv-heatmap-stroke: var(--mv-border);\n}\n.mv-heatmap-box.level-1[data-v-7141d842] {\n  --mv-heatmap-fill: var(--mv-accent-20);\n}\n.mv-heatmap-box.level-2[data-v-7141d842] {\n  --mv-heatmap-fill: var(--mv-accent-40);\n}\n.mv-heatmap-box.level-3[data-v-7141d842] {\n  --mv-heatmap-fill: var(--mv-accent-70);\n}\n.mv-heatmap-box.level-4[data-v-7141d842] {\n  --mv-heatmap-fill: var(--mv-accent);\n}\n.mv-heatmap-legend[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-heatmap-legend .mv-heatmap-box[data-v-7141d842] {\n  width: 11px;\n  height: 11px;\n  cursor: default;\n}\n\n/* Hourly Barchart */\n.mv-barchart-container[data-v-7141d842] {\n  height: 130px;\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n}\n.mv-barchart-bars[data-v-7141d842] {\n  display: flex;\n  align-items: flex-end;\n  justify-content: space-between;\n  height: 105px;\n  gap: 2px;\n  width: 100%;\n}\n.mv-barchart-bars button.mv-bar-col[data-v-7141d842] {\n  flex: 1;\n  min-width: 0;\n  min-height: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  height: 100%;\n  padding: 0;\n  gap: 0;\n  border: 0;\n  border-radius: var(--mv-radius);\n  background: transparent;\n  justify-content: flex-end;\n}\n.mv-barchart-bars button.mv-bar-col[data-v-7141d842]:focus-visible {\n  outline-offset: 0;\n  z-index: 1;\n}\n.mv-bar-track[data-v-7141d842] {\n  width: 100%;\n  max-width: 14px;\n  height: 85px;\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  border-radius: 2px;\n  display: flex;\n  align-items: flex-end;\n  overflow: hidden;\n}\n.mv-bar-fill[data-v-7141d842] {\n  width: 100%;\n  background: var(--mv-accent-40);\n  border-radius: 2px 2px 0 0;\n  transition: background .15s ease;\n}\n.mv-bar-fill.is-peak[data-v-7141d842] {\n  background: var(--mv-accent);\n  box-shadow: 0 0 6px var(--mv-accent-40);\n}\n.mv-bar-col:hover .mv-bar-fill[data-v-7141d842],\n.mv-bar-col:focus-visible .mv-bar-fill[data-v-7141d842] {\n  background: var(--mv-text);\n}\n.mv-bar-axis-wrap[data-v-7141d842] {\n  margin-top: 6px;\n  height: 14px;\n  display: flex;\n  justify-content: center;\n}\n.mv-bar-axis[data-v-7141d842] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  font-variant-numeric: tabular-nums;\n  line-height: 14px;\n}\n.mv-axis-mobile[data-v-7141d842] {\n  display: none;\n}\n\n/* Duration Breakdown List */\n.mv-habit-list[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 12px;\n  margin-top: 4px;\n}\n.mv-habit-row[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.mv-habit-meta[data-v-7141d842] {\n  display: flex;\n  justify-content: space-between;\n  font-size: 12px;\n}\n.mv-habit-label[data-v-7141d842] {\n  color: var(--mv-text);\n}\n.mv-habit-stat[data-v-7141d842] {\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-variant-numeric: tabular-nums;\n}\n.mv-pct[data-v-7141d842] {\n  color: var(--mv-soft);\n  margin-left: 2px;\n}\n.mv-progress-track[data-v-7141d842] {\n  height: 6px;\n  width: 100%;\n  background: var(--mv-hover);\n  border-radius: 9999px;\n  overflow: hidden;\n}\n.mv-progress-bar[data-v-7141d842] {\n  height: 100%;\n  border-radius: 9999px;\n  background: var(--mv-accent);\n  transition: width 0.3s ease;\n}\n\n/* Rank Grid (Bottom 3 Columns) */\n.mv-rank-grid[data-v-7141d842] {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n  margin-bottom: 20px;\n}\n.mv-rank-list[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n.mv-rank-row[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.mv-rank-num[data-v-7141d842] {\n  width: 20px;\n  height: 20px;\n  border-radius: var(--mv-radius);\n  background: transparent;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 600;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n.mv-rank-num.is-top[data-v-7141d842] {\n  background: var(--mv-accent);\n  color: #ffffff;\n  font-weight: 700;\n  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);\n}\n.mv-rank-num.is-podium[data-v-7141d842]:not(.is-top) {\n  background: var(--mv-hover);\n  color: var(--mv-text);\n}\n.mv-rank-info[data-v-7141d842] {\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n.mv-rank-meta[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.mv-actress-link[data-v-7141d842] {\n  color: var(--mv-text);\n  text-decoration: none;\n  font-size: 14px;\n  font-weight: 500;\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  flex: 1;\n  min-width: 0;\n}\n.mv-actress-link[data-v-7141d842]:hover {\n  color: var(--mv-accent);\n}\n.mv-actress-name[data-v-7141d842] {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.mv-link-arrow[data-v-7141d842] {\n  width: 10px;\n  height: 10px;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  fill: none;\n  opacity: 0.6;\n  flex-shrink: 0;\n}\n.mv-rank-metric[data-v-7141d842] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n\n/* Genre List */\n.mv-genre-list[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: 380px;\n  overflow-y: auto;\n  padding-right: 4px;\n}\n.mv-genre-row[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  font-size: 12px;\n}\n.mv-genre-name[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--mv-text);\n  flex: 0 0 auto;\n  min-width: 60px;\n  max-width: 110px;\n  overflow: hidden;\n}\n.mv-genre-idx[data-v-7141d842] {\n  color: var(--mv-soft);\n  font-size: 12px;\n  width: 16px;\n  font-variant-numeric: tabular-nums;\n  flex-shrink: 0;\n}\n.mv-genre-label[data-v-7141d842] {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.mv-genre-progress-wrap[data-v-7141d842] {\n  flex: 1;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n.mv-genre-count[data-v-7141d842] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  width: 44px;\n  text-align: right;\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n\n/* Maker List */\n.mv-maker-list[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-maker-row[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 6px 10px;\n  border-radius: var(--mv-radius);\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  font-size: 12px;\n  gap: 8px;\n}\n.mv-maker-info[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  overflow: hidden;\n  flex: 1;\n  min-width: 0;\n}\n.mv-maker-idx[data-v-7141d842] {\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-variant-numeric: tabular-nums;\n  flex-shrink: 0;\n}\n.mv-maker-name[data-v-7141d842] {\n  color: var(--mv-text);\n  font-weight: 500;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.mv-maker-badge[data-v-7141d842] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  background: var(--mv-hover);\n  padding: 1px 6px;\n  border-radius: var(--mv-radius);\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n.mv-rank-empty[data-v-7141d842] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 24px 0;\n  text-align: center;\n}\n\n/* Records Section (Detailed Table & Cards) */\n.mv-records-section[data-v-7141d842] {\n  margin-top: 20px;\n}\n.mv-records-card[data-v-7141d842] {\n  padding: 20px;\n}\n.mv-records-head[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-bottom: 16px;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n.mv-records-title-group[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.mv-records-title[data-v-7141d842] {\n  margin: 0;\n  font-size: 16px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.2px;\n}\n.mv-records-subtitle[data-v-7141d842] {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-records-controls[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  flex-wrap: wrap;\n}\n\n/* Clean, Precise Search Box */\n.mv-search-box[data-v-7141d842] {\n  --mv-search-clear-size: 24px;\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  height: calc(var(--mv-search-clear-size) + 8px);\n}\n.mv-search-box input.mv-search-input[data-v-7141d842] {\n  background: var(--mv-canvas);\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  color: var(--mv-text);\n  font-size: 12px;\n  height: 100%;\n  min-height: 0;\n  line-height: 20px;\n  box-sizing: border-box;\n  padding: 0 calc(var(--mv-search-clear-size) + 8px) 0 10px;\n  width: 250px;\n  transition: border-color 0.15s ease;\n}\n.mv-search-input[data-v-7141d842]:focus {\n  border-color: var(--mv-focus);\n}\n.mv-search-input[data-v-7141d842]::-webkit-search-cancel-button,\n.mv-search-input[data-v-7141d842]::-webkit-search-decoration {\n  -webkit-appearance: none;\n  appearance: none;\n}\n.mv-search-box button.mv-search-clear[data-v-7141d842] {\n  position: absolute;\n  right: 4px;\n  top: 50%;\n  transform: translateY(-50%);\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: var(--mv-search-clear-size);\n  height: var(--mv-search-clear-size);\n  min-height: var(--mv-search-clear-size);\n  padding: 0;\n  background: transparent;\n  border: 0;\n  border-radius: var(--mv-radius);\n  color: var(--mv-soft);\n  transition: background-color 0.15s ease, color 0.15s ease;\n}\n.mv-search-box button.mv-search-clear[data-v-7141d842]:hover {\n  background: var(--mv-hover);\n  color: var(--mv-text);\n}\n.mv-search-box button.mv-search-clear[data-v-7141d842]:focus-visible {\n  outline-offset: -2px;\n}\n.mv-clear-icon[data-v-7141d842] {\n  width: 12px;\n  height: 12px;\n  stroke: currentColor;\n  stroke-width: 2.2;\n  fill: none;\n}\n.mv-records-count[data-v-7141d842] {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-records-empty[data-v-7141d842] {\n  padding: 40px 16px;\n  text-align: center;\n  color: var(--mv-soft);\n  font-size: 14px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 12px;\n}\n.mv-records-table-wrap[data-v-7141d842] {\n  overflow-x: auto;\n}\n.mv-records-table[data-v-7141d842] {\n  width: 100%;\n  border-collapse: collapse;\n  font-size: 14px;\n}\n.mv-records-table th[data-v-7141d842] {\n  text-align: left;\n  padding: 8px 12px;\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-soft);\n  border-bottom: 1px solid var(--mv-border);\n}\n.mv-records-table td[data-v-7141d842] {\n  padding: 10px 12px;\n  border-bottom: 1px solid var(--mv-border);\n  vertical-align: middle;\n}\n.mv-record-row[data-v-7141d842]:hover {\n  background: var(--mv-hover);\n}\n.col-code[data-v-7141d842] {\n  width: 110px;\n}\n.col-info[data-v-7141d842] {\n  min-width: 240px;\n}\n.col-progress[data-v-7141d842] {\n  width: 200px;\n}\n.col-date[data-v-7141d842] {\n  width: 110px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  font-variant-numeric: tabular-nums;\n}\n.col-actions[data-v-7141d842] {\n  width: 76px;\n  text-align: right;\n}\n.mv-code-link[data-v-7141d842] {\n  font-family: monospace;\n  font-weight: 600;\n  font-size: 14px;\n  color: var(--mv-text);\n  text-decoration: none;\n}\n.mv-code-link[data-v-7141d842]:hover {\n  color: var(--mv-accent);\n  text-decoration: underline;\n}\n.mv-record-title[data-v-7141d842] {\n  font-size: 14px;\n  color: var(--mv-text);\n  margin-bottom: 4px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  max-width: 420px;\n}\n.mv-record-tags[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n}\n.mv-tag-maker[data-v-7141d842],\n.mv-tag-actress[data-v-7141d842],\n.mv-tag-genre[data-v-7141d842] {\n  font-size: 12px;\n  padding: 2px 7px;\n  border-radius: var(--mv-radius);\n  background: var(--mv-hover);\n  color: var(--mv-soft);\n  border: 1px solid var(--mv-border);\n  white-space: nowrap;\n}\n.mv-tag-maker[data-v-7141d842] {\n  color: var(--mv-text);\n  background: var(--mv-hover);\n}\n\n/* Progress Column Styling */\n.mv-record-prog-info[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  font-size: 12px;\n  margin-bottom: 5px;\n  font-variant-numeric: tabular-nums;\n  gap: 6px;\n}\n.mv-prog-pct-wrap[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  gap: 5px;\n}\n.mv-prog-pct[data-v-7141d842] {\n  font-weight: 600;\n  color: var(--mv-text);\n}\n.mv-badge-completed[data-v-7141d842] {\n  font-size: 12px;\n  line-height: 14px;\n  padding: 1px 5px;\n  border-radius: 2px;\n  background: var(--mv-emerald-soft);\n  color: var(--mv-emerald-text);\n  border: 1px solid color-mix(in srgb, var(--mv-emerald) 35%, transparent);\n  font-weight: 600;\n}\n.mv-prog-time[data-v-7141d842] {\n  color: var(--mv-soft);\n  white-space: nowrap;\n  font-size: 12px;\n}\n.mv-progress-bar.is-completed[data-v-7141d842] {\n  background: var(--mv-emerald);\n}\n\n/* Action Buttons (Strict reset overriding .mv-ui :is(button, .mv-btn)) */\n.mv-row-actions[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  justify-content: flex-end;\n  gap: 6px;\n}\n.mv-ui :is(button, a).mv-action-btn[data-v-7141d842],\n.mv-action-btn[data-v-7141d842] {\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  width: 28px !important;\n  height: 28px !important;\n  min-width: 28px !important;\n  max-width: 28px !important;\n  min-height: 28px !important;\n  max-height: 28px !important;\n  padding: 0 !important;\n  margin: 0 !important;\n  box-sizing: border-box !important;\n  border-radius: var(--mv-radius) !important;\n  background: var(--mv-hover) !important;\n  border: 1px solid var(--mv-border) !important;\n  color: var(--mv-soft) !important;\n  cursor: pointer;\n  text-decoration: none;\n  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;\n  line-height: 1 !important;\n  flex-shrink: 0 !important;\n}\n.mv-ui :is(button, a).mv-action-btn[data-v-7141d842]:hover,\n.mv-action-btn[data-v-7141d842]:hover {\n  background: var(--mv-pressed) !important;\n  border-color: var(--mv-border-control) !important;\n  color: var(--mv-text) !important;\n}\n.mv-ui :is(button, a).mv-action-btn.is-delete[data-v-7141d842]:hover,\n.mv-action-btn.is-delete[data-v-7141d842]:hover {\n  background: rgba(255, 128, 128, 0.12) !important;\n  border-color: rgba(255, 128, 128, 0.35) !important;\n  color: var(--mv-danger) !important;\n}\n.mv-action-icon[data-v-7141d842] {\n  width: 14px;\n  height: 14px;\n  stroke: currentColor;\n  stroke-width: 2;\n  fill: none;\n  flex-shrink: 0;\n}\n.mv-records-more[data-v-7141d842] {\n  display: flex;\n  justify-content: center;\n  padding-top: 16px;\n}\n\n/* Mobile Record Cards */\n.is-desktop-table[data-v-7141d842] {\n  display: block;\n}\n.is-mobile-cards[data-v-7141d842] {\n  display: none;\n}\n.mv-record-card[data-v-7141d842] {\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius-card);\n  padding: 12px 14px;\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-record-card-top[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n.mv-record-card-code-date[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n.mv-record-card-title[data-v-7141d842] {\n  font-size: 14px;\n  color: var(--mv-text);\n  font-weight: 500;\n  line-height: 1.4;\n  word-break: break-word;\n  display: -webkit-box;\n  -webkit-line-clamp: 2;\n  -webkit-box-orient: vertical;\n  overflow: hidden;\n}\n.mv-record-card-progress[data-v-7141d842] {\n  margin-top: 2px;\n}\n\n/* Empty State */\n.mv-empty-state[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 80px 20px;\n  text-align: center;\n}\n.mv-empty-icon[data-v-7141d842] {\n  width: 48px;\n  height: 48px;\n  border-radius: var(--mv-radius-card);\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  margin-bottom: 16px;\n}\n.mv-empty-icon svg[data-v-7141d842] {\n  width: 24px;\n  height: 24px;\n  stroke: currentColor;\n  stroke-width: 2;\n  fill: none;\n}\n.mv-empty-state h2[data-v-7141d842] {\n  font-size: 16px;\n  font-weight: 600;\n  color: var(--mv-text);\n  margin: 0 0 8px 0;\n}\n.mv-empty-state p[data-v-7141d842] {\n  font-size: 14px;\n  color: var(--mv-soft);\n  max-width: 440px;\n  margin: 0;\n  line-height: 1.5;\n}\n\n/* Floating Tooltip - Anchored directly over target element */\n.mv-floating-tooltip[data-v-7141d842] {\n  position: fixed;\n  z-index: 1000;\n  background: var(--mv-panel);\n  color: var(--mv-text);\n  padding: 6px 12px;\n  border-radius: var(--mv-radius);\n  font-size: 12px;\n  font-weight: 500;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);\n  border: 1px solid var(--mv-border-control);\n  pointer-events: none;\n  width: max-content;\n  max-width: min(220px, calc(100vw - 24px));\n  overflow-wrap: anywhere;\n  line-height: 1.4;\n  user-select: none;\n  font-variant-numeric: tabular-nums;\n}\n.mv-floating-tooltip.is-top[data-v-7141d842] {\n  transform: translate(-50%, -100%);\n}\n.mv-floating-tooltip.is-bottom[data-v-7141d842] {\n  transform: translate(-50%, 0);\n}\n.mv-tooltip-text[data-v-7141d842] {\n  position: relative;\n  z-index: 1;\n}\n.mv-tooltip-arrow[data-v-7141d842] {\n  position: absolute;\n  width: 8px;\n  height: 8px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border-control);\n  pointer-events: none;\n  z-index: 0;\n}\n.mv-floating-tooltip.is-top .mv-tooltip-arrow[data-v-7141d842] {\n  bottom: -5px;\n  border-top: none;\n  border-left: none;\n  transform: translateX(-50%) rotate(45deg);\n}\n.mv-floating-tooltip.is-bottom .mv-tooltip-arrow[data-v-7141d842] {\n  top: -5px;\n  border-bottom: none;\n  border-right: none;\n  transform: translateX(-50%) rotate(45deg);\n}\n\n/* Theme Popover in Header */\n.mv-theme-popover-wrap[data-v-7141d842] {\n  position: relative;\n}\n.mv-theme-btn[data-v-7141d842] {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n}\n.mv-theme-color-indicator[data-v-7141d842] {\n  width: 14px;\n  height: 14px;\n  border-radius: 50%;\n  box-shadow: 0 0 0 1px var(--mv-border-control);\n  flex-shrink: 0;\n  display: inline-block;\n}\n.mv-theme-popover[data-v-7141d842] {\n  position: absolute;\n  top: calc(100% + 8px);\n  right: 0;\n  width: 290px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius-card);\n  padding: 14px;\n  box-shadow: var(--g-shadow-float, 0 8px 24px rgba(0, 0, 0, 0.55));\n  z-index: 500;\n  display: flex;\n  flex-direction: column;\n  gap: 14px;\n  box-sizing: border-box;\n}\n.mv-popover-title[data-v-7141d842] {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.2px;\n}\n.mv-popover-section[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-popover-subtitle[data-v-7141d842] {\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n.mv-reset-accent-btn[data-v-7141d842] {\n  background: transparent;\n  border: none;\n  color: var(--mv-soft);\n  font-size: 12px;\n  cursor: pointer;\n  padding: 0;\n  text-decoration: underline;\n}\n.mv-reset-accent-btn[data-v-7141d842]:hover {\n  color: var(--mv-text);\n}\n.mv-theme-preset-row[data-v-7141d842] {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 6px;\n}\n.mv-theme-preset[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 6px;\n  padding: 8px 4px;\n  background: var(--mv-canvas);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius);\n  cursor: pointer;\n  color: var(--mv-soft);\n  font-size: 12px;\n  transition: all 0.15s ease;\n}\n.mv-theme-preset[data-v-7141d842]:hover {\n  border-color: var(--mv-border-control);\n  color: var(--mv-text);\n}\n.mv-theme-preset.is-active[data-v-7141d842] {\n  border-color: var(--mv-accent);\n  color: var(--mv-text);\n  background: var(--mv-hover);\n}\n.mv-theme-swatch[data-v-7141d842] {\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  border: 1px solid transparent;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 2px;\n  overflow: hidden;\n}\n.mv-theme-swatch i[data-v-7141d842] {\n  width: 5px;\n  height: 12px;\n  border-radius: 2px;\n  display: block;\n}\n\n/* Tablet & Mobile Media Queries */\n@media (max-width: 1024px) {\n.mv-kpi-grid[data-v-7141d842] {\n    grid-template-columns: repeat(2, 1fr);\n}\n.mv-visual-row[data-v-7141d842] {\n    grid-template-columns: 1fr;\n}\n.mv-persona-body[data-v-7141d842] {\n    grid-template-columns: 1fr;\n    gap: 16px;\n}\n.mv-persona-traits-grid[data-v-7141d842] {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 10px;\n}\n}\n@media (min-width: 720px) and (max-width: 1024px) {\n.mv-rank-grid[data-v-7141d842] {\n    grid-template-columns: repeat(2, 1fr);\n}\n.mv-rank-card[data-v-7141d842]:last-child {\n    grid-column: span 2;\n}\n.mv-maker-list[data-v-7141d842] {\n    display: grid;\n    grid-template-columns: repeat(2, 1fr);\n    gap: 8px;\n}\n}\n@media (max-width: 768px) {\n.is-desktop-table[data-v-7141d842] {\n    display: none;\n}\n.is-mobile-cards[data-v-7141d842] {\n    display: flex;\n    flex-direction: column;\n    gap: 10px;\n}\n}\n@media (max-width: 720px) {\n.mv-rank-grid[data-v-7141d842] {\n    grid-template-columns: 1fr;\n}\n.mv-persona-traits-grid[data-v-7141d842] {\n    grid-template-columns: 1fr;\n    gap: 8px;\n}\n}\n@media (max-width: 640px) {\n.mv-persona-card[data-v-7141d842] {\n    padding: 14px;\n}\n.mv-persona-archetype[data-v-7141d842] {\n    font-size: 20px;\n}\n.mv-persona-head[data-v-7141d842] {\n    flex-direction: column;\n    align-items: flex-start;\n    gap: 8px;\n}\n.mv-theme-popover[data-v-7141d842] {\n    position: fixed;\n    top: auto;\n    bottom: 24px;\n    left: 14px;\n    right: 14px;\n    width: auto;\n    z-index: 1000;\n}\n.mv-range-segmented[data-v-7141d842] {\n    width: 100%;\n}\n.mv-range-segmented[data-v-7141d842] .mv-segmented-item {\n    flex: 1;\n}\n\n  /* Cards & Grid on Mobile */\n.mv-card[data-v-7141d842] {\n    padding: 14px;\n}\n.mv-kpi-grid[data-v-7141d842] {\n    gap: 10px;\n    margin-bottom: 16px;\n}\n.mv-kpi-card[data-v-7141d842] {\n    padding: 12px 14px;\n}\n.mv-kpi-num[data-v-7141d842] {\n    font-size: 20px;\n}\n\n  /* Search Controls on Mobile */\n.mv-records-controls[data-v-7141d842] {\n    width: 100%;\n    display: flex;\n    flex-direction: column;\n    align-items: stretch;\n    gap: 8px;\n}\n.mv-search-box[data-v-7141d842] {\n    width: 100%;\n}\n.mv-search-box input.mv-search-input[data-v-7141d842] {\n    width: 100%;\n}\n.mv-records-count[data-v-7141d842] {\n    text-align: right;\n    font-size: 12px;\n}\n.mv-action-btn[data-v-7141d842] {\n    width: 32px !important;\n    height: 32px !important;\n    min-width: 32px !important;\n    min-height: 32px !important;\n}\n}\n@media (max-width: 520px) {\n.mv-axis-desktop[data-v-7141d842] {\n    display: none;\n}\n.mv-axis-mobile[data-v-7141d842] {\n    display: block;\n}\n.mv-barchart-bars[data-v-7141d842] {\n    gap: 1px;\n}\n.mv-bar-track[data-v-7141d842] {\n    max-width: 10px;\n}\n}\n@media (pointer: coarse) {\n.mv-search-box[data-v-7141d842] {\n    --mv-search-clear-size: 44px;\n}\n}\n\n/* Rating Insights */\n.mv-rating-section[data-v-7141d842] {\n  margin-top: 20px;\n}\n.mv-rating-content[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 18px;\n}\n.mv-rating-kpi-grid[data-v-7141d842] {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 12px;\n}\n.mv-rating-kpi-item[data-v-7141d842] {\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius);\n  padding: 12px 14px;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n}\n.mv-rating-kpi-label[data-v-7141d842] {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n.mv-rating-kpi-val[data-v-7141d842] {\n  font-size: 20px;\n  font-weight: 600;\n  color: var(--mv-text);\n  font-variant-numeric: tabular-nums;\n}\n.mv-rating-body[data-v-7141d842] {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);\n  gap: 20px;\n}\n.mv-rating-left[data-v-7141d842],\n.mv-rating-right[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  min-width: 0;\n}\n.mv-rating-subblock[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n.mv-rating-subhead[data-v-7141d842] {\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-soft);\n  text-transform: uppercase;\n  letter-spacing: 0.4px;\n}\n.mv-rating-dist-list[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-rating-dist-row[data-v-7141d842] {\n  display: grid;\n  grid-template-columns: 34px 1fr 32px;\n  align-items: center;\n  gap: 10px;\n  font-size: 12px;\n}\n.mv-rating-star-label[data-v-7141d842] {\n  color: var(--mv-text);\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n}\n.mv-rating-dist-count[data-v-7141d842] {\n  color: var(--mv-soft);\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n}\n.mv-rating-tag-cloud[data-v-7141d842] {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n.mv-rating-tag-chip[data-v-7141d842] {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  padding: 4px 10px;\n  border-radius: 999px;\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  font-size: 12px;\n  color: var(--mv-text);\n}\n.mv-rating-tag-meta[data-v-7141d842],\n.mv-rating-tag-score[data-v-7141d842] {\n  color: var(--mv-soft);\n  font-variant-numeric: tabular-nums;\n}\n.mv-rating-tag-score[data-v-7141d842] {\n  color: var(--mv-accent);\n  font-weight: 500;\n}\n.mv-rating-rank-head[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n.mv-rating-rank-list[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-rating-rank-row[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 6px 10px;\n  border-radius: var(--mv-radius);\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n}\n.mv-rating-rank-main[data-v-7141d842] {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  align-items: center;\n}\n.mv-rating-rank-label[data-v-7141d842] {\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--mv-text);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.mv-rating-rank-score[data-v-7141d842] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n.mv-rating-highlights-list[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n}\n.mv-rating-highlight-item[data-v-7141d842] {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  padding: 10px 12px;\n  border-radius: var(--mv-radius);\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n}\n.mv-rating-highlight-top[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-width: 0;\n}\n.mv-rating-highlight-title[data-v-7141d842] {\n  flex: 1;\n  min-width: 0;\n  font-size: 13px;\n  color: var(--mv-text);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.mv-rating-highlight-meta[data-v-7141d842] {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n.mv-rating-highlight-note[data-v-7141d842] {\n  font-size: 12px;\n  color: var(--mv-soft);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  max-width: 100%;\n}\n.mv-rating-star-badge[data-v-7141d842] {\n  display: inline-flex;\n  align-items: center;\n  padding: 1px 7px;\n  border-radius: var(--mv-radius);\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border-control);\n  color: var(--mv-accent);\n  font-size: 11px;\n  font-weight: 600;\n  flex-shrink: 0;\n  font-variant-numeric: tabular-nums;\n}\n@media (max-width: 960px) {\n.mv-rating-body[data-v-7141d842] {\n    grid-template-columns: 1fr;\n}\n}\n@media (max-width: 640px) {\n.mv-rating-kpi-grid[data-v-7141d842] {\n    grid-template-columns: repeat(2, 1fr);\n}\n}\n@media (prefers-reduced-motion: reduce) {\n.mv-card[data-v-7141d842],\n  .mv-action-btn[data-v-7141d842],\n  .mv-search-input[data-v-7141d842] {\n    transition: none !important;\n}\n}\n\n.mv-local-library { min-width: 0;\n}\n.mv-library-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 0 0 16px; border-bottom: 1px solid var(--mv-border); margin-bottom: 24px;\n}\n.mv-library-tabs { display: flex; flex-wrap: wrap; gap: 4px;\n}\n.mv-ui .mv-library-tabs button { gap: 8px; padding: 0 14px; border-color: transparent; background: transparent; color: var(--mv-soft); min-height: var(--mv-control);\n}\n.mv-ui .mv-library-tabs button[aria-selected=\"true\"] { background: var(--mv-panel); color: var(--mv-text); border-color: var(--mv-border-control);\n}\n.mv-ui .mv-library-tabs button:not([aria-selected=\"true\"]):hover { background: var(--mv-hover); color: var(--mv-text);\n}\n.mv-library-tabs button span { font-size: 12px; font-variant-numeric: tabular-nums;\n}\n.mv-tab-new-badge { padding: 1px 6px; border-radius: 9999px; background: var(--mv-accent); color: #ffffff; font-size: 11px; font-weight: 600; line-height: 15px;\n}\n.mv-follow-editor { flex-wrap: wrap;\n}\n.mv-follow-name-field { flex: 0 1 200px !important;\n}\n.mv-follow-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;\n}\n.mv-ui button.mv-follow-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border: 1px solid var(--mv-border); border-radius: 9999px; background: var(--mv-panel); color: var(--mv-body); font-size: 12px;\n}\n.mv-ui button.mv-follow-chip[aria-pressed=\"true\"] { border-color: var(--mv-accent); color: var(--mv-text); background: var(--mv-hover);\n}\n.mv-follow-chip small { color: var(--mv-soft); font-variant-numeric: tabular-nums;\n}\n.mv-follow-chip-new { padding: 0 5px; border-radius: 9999px; background: var(--mv-accent); color: #ffffff; font-size: 10px; font-weight: 600; line-height: 16px;\n}\n.mv-follow-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; align-items: start; margin: 0; padding: 0; list-style: none;\n}\n.mv-follow-card { min-width: 0; padding: 14px 16px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel); display: flex; flex-direction: column; gap: 10px; transition: border-color .15s ease-out;\n}\n.mv-follow-card.is-studio { border-left: 3px solid rgba(245, 166, 35, 0.55);\n}\n.mv-follow-card.is-tag { border-style: dashed; border-left: 3px solid color-mix(in srgb, var(--mv-emerald, #10b981) 55%, var(--mv-border));\n}\n.mv-follow-card:hover { border-color: var(--mv-border-control);\n}\n.mv-follow-card.has-fresh { border-color: color-mix(in srgb, var(--mv-accent) 45%, var(--mv-border));\n}\n.mv-follow-card.is-picked { outline: 2px solid var(--mv-accent); outline-offset: 2px;\n}\n.mv-follow-card-head { display: flex; align-items: center; gap: 10px; min-width: 0;\n}\n.mv-ui button.mv-follow-pick-btn { display: flex; align-items: center; gap: 10px; width: 100%; height: auto; padding: 0; border: 0; background: transparent; text-align: left;\n}\n.mv-follow-pick-btn .mv-tile-pick { position: static; flex-shrink: 0;\n}\n.mv-follow-card.is-picked .mv-tile-pick { background: var(--mv-primary); border-color: var(--mv-primary); color: var(--mv-primary-ink);\n}\n.mv-follow-emblem { flex-shrink: 0; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; text-decoration: none; border: 1px solid var(--mv-border-control); background: var(--mv-canvas); color: var(--mv-soft);\n}\n.mv-follow-emblem.is-person { border-radius: 50%;\n}\n.mv-follow-emblem.is-person img { width: 100%; height: 100%; object-fit: cover;\n}\n.mv-follow-emblem.is-person .mv-line-icon { width: 18px; height: 18px;\n}\n.mv-follow-emblem.is-studio { border-radius: 8px; background: linear-gradient(180deg, var(--mv-hover), var(--mv-canvas)); border-color: rgba(245, 166, 35, 0.35); color: #f5a623; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.04em;\n}\n.mv-follow-emblem.is-tag { width: 34px; height: 34px; border-radius: 9999px; border-style: dashed; border-color: color-mix(in srgb, var(--mv-emerald, #10b981) 45%, var(--mv-border)); background: var(--mv-emerald-soft, rgba(16, 185, 129, 0.1)); color: var(--mv-emerald-text, #34d399); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 700;\n}\n.mv-follow-title-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px;\n}\n.mv-follow-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px;\n}\n.mv-follow-name { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mv-text); font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none;\n}\na.mv-follow-name:hover { text-decoration: underline;\n}\n.mv-follow-actions { --mv-follow-action-size: 32px; display: inline-flex; align-items: center; gap: 2px; flex-shrink: 0;\n}\n.mv-ui .mv-follow-actions .mv-btn-icon { width: var(--mv-follow-action-size); height: var(--mv-follow-action-size); min-height: var(--mv-follow-action-size); flex-basis: var(--mv-follow-action-size);\n}\n.mv-follow-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0; font-size: 12px; color: var(--mv-soft);\n}\n.mv-follow-fresh { display: flex; flex-wrap: wrap; gap: 6px; max-height: 168px; overflow-y: auto; padding-top: 8px; border-top: 1px solid var(--mv-border);\n}\n.mv-follow-video-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 8px; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-canvas); color: var(--mv-text); font-size: 12px; text-decoration: none;\n}\n.mv-follow-video-chip:hover { border-color: var(--mv-accent); background: var(--mv-hover);\n}\n.mv-follow-video-chip strong { flex-shrink: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;\n}\n.mv-follow-video-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mv-soft);\n}\n.mv-library-tools { display: flex; align-items: center; gap: 8px; min-width: 0;\n}\n.mv-library-filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; margin: 0 0 20px; padding: 10px 12px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-library-filter-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto;\n}\n.mv-library-filter-select { flex: 0 1 auto; max-width: min(220px, 100%);\n}\n.mv-ui .mv-library-filter-select.is-active .mv-select { border-color: var(--mv-accent) !important; color: var(--mv-text); background: var(--mv-hover);\n}\n.mv-library-filter-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-shrink: 0;\n}\n.mv-library-filter-count { font-size: 12px; color: var(--mv-soft); font-variant-numeric: tabular-nums; white-space: nowrap;\n}\n.mv-ui .mv-library-filter-reset,\n.mv-ui .mv-library-filter-shuffle { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; height: 28px; padding: 0 10px; font-size: 12px;\n}\n.mv-ui .mv-library-filter-reset .mv-line-icon,\n.mv-ui .mv-library-filter-shuffle .mv-line-icon { width: 14px; height: 14px; flex: 0 0 14px;\n}\n.mv-ui .mv-library-filter-shuffle.is-shuffling { border-color: var(--mv-accent); color: var(--mv-accent);\n}\n.mv-movie-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap;\n}\n.mv-smart-heading-icon { width: 16px; height: 16px; vertical-align: -2px; color: var(--mv-accent); margin-right: 4px;\n}\n.mv-smart-inline-icon { width: 13px; height: 13px; vertical-align: -2px; color: var(--mv-accent); margin-right: 2px;\n}\n.mv-ui button.mv-actress-gap-btn { display: block; margin: 6px auto 0; padding: 2px 8px; min-height: 22px; border: 1px solid var(--mv-border-control); border-radius: 9999px; background: transparent; color: var(--mv-soft); font-size: 11px; cursor: pointer;\n}\n.mv-ui button.mv-actress-gap-btn:hover { border-color: var(--mv-accent); color: var(--mv-text);\n}\n.mv-actress-works-panel { margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel); display: grid; gap: 10px;\n}\n.mv-actress-works-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;\n}\n.mv-actress-works-head strong { font-size: 13px; color: var(--mv-text);\n}\n.mv-actress-works-controls { display: inline-flex; align-items: center; gap: 6px;\n}\n.mv-actress-progress-track { height: 6px; border-radius: 9999px; background: var(--mv-canvas); overflow: hidden;\n}\n.mv-actress-progress-fill { height: 100%; background: var(--mv-accent); border-radius: 9999px; transition: width .2s ease;\n}\n.mv-actress-works-list { display: flex; flex-wrap: wrap; gap: 6px; max-height: 240px; overflow-y: auto;\n}\n.mv-work-score { color: #f5a623; font-size: 11px; font-weight: 600; flex-shrink: 0;\n}\n@media (prefers-reduced-motion: no-preference) {\n.mv-library-filter-shuffle.is-shuffling > .mv-line-icon { animation: mv-library-shuffle 380ms ease-in-out;\n}\n}\n@keyframes mv-library-shuffle {\n25% { transform: rotate(-24deg) scale(.9);\n}\n55% { transform: rotate(28deg) scale(1.16);\n}\n80% { transform: rotate(-10deg);\n}\n}\n/* The input is the control: its global rule already draws the frame, so the\n   label only insets the icon into it. */\n.mv-library-search { position: relative; display: block; width: 260px; min-width: 0;\n}\n.mv-library-search > .mv-line-icon { position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--mv-soft); pointer-events: none;\n}\n.mv-ui .mv-local-library .mv-library-search input[type=\"search\"] { padding-left: 36px; appearance: none; -webkit-appearance: none;\n}\n.mv-library-search input::-webkit-search-cancel-button { appearance: none;\n}\n.mv-library-list-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; min-width: 0;\n}\n.mv-library-list-heading h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600;\n}\n.mv-library-list-heading small { font-size: 12px; color: var(--mv-soft); font-weight: 400; margin-left: 12px;\n}\n.mv-library-editor { display: flex; align-items: end; gap: 8px; padding: 16px; margin: 0 0 24px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-library-editor .mv-field { flex: 1; min-width: 0;\n}\n.mv-library-editor > button { flex-shrink: 0;\n}\n.mv-collection-grid {\n  --mv-tile-face-size: 28px;\n  --mv-tile-icon-size: 15px;\n  --mv-tile-hit-size: var(--mv-tile-face-size);\n  --mv-tile-hit-inset: 8px;\n  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; margin: 0; padding: 0; list-style: none;\n}\n.mv-collection-tile { position: relative; min-width: 0;\n}\n.mv-collection-tile > a { display: block; text-decoration: none; color: var(--mv-text);\n}\n.mv-collection-art { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: var(--mv-panel); border: 1px solid var(--mv-border); color: var(--mv-soft);\n}\n.mv-collection-art > .mv-line-icon { width: 40px; height: 40px;\n}\n.mv-collection-art img { width: 100%; height: 100%; object-fit: cover;\n}\n.mv-movie-placeholder { font-size: 20px; font-weight: 500; padding: 12px; overflow-wrap: anywhere;\n}\n.mv-collection-caption { display: block; padding-top: 10px;\n}\n.mv-collection-caption strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-size: 14px; line-height: 21px; font-weight: 500;\n}\n.mv-collection-caption small { display: block; color: var(--mv-soft); font-size: 12px; padding-top: 4px;\n}\n.mv-ui button.mv-tile-open { display: block; width: 100%; height: auto; padding: 0; text-align: left; background: transparent; border: 0;\n}\n.mv-ui button.mv-tile-open:hover { background: transparent;\n}\n.mv-local-library .mv-tile-action,\n.mv-local-library .mv-tile-menu { position: absolute; top: var(--mv-tile-hit-inset); right: var(--mv-tile-hit-inset);\n}\n.mv-tile-menu { z-index: 1;\n}\n/* The button stays large enough to tap even when its visible face shrinks. */\n.mv-ui .mv-local-library button.mv-tile-action,\n.mv-ui .mv-local-library .mv-tile-menu .mv-dropdown-trigger {\n  display: inline-flex; align-items: center; justify-content: center;\n  width: var(--mv-tile-hit-size); height: var(--mv-tile-hit-size); min-height: var(--mv-tile-hit-size);\n  padding: 0; gap: 0; border: 0; background: transparent; color: var(--mv-text);\n}\n.mv-tile-action-face {\n  display: grid; place-items: center; width: var(--mv-tile-face-size); height: var(--mv-tile-face-size);\n  border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-local-library :is(.mv-tile-action, .mv-tile-menu .mv-dropdown-trigger):is(:hover, [aria-expanded=\"true\"]) > .mv-tile-action-face {\n  background: var(--mv-hover); border-color: var(--mv-border-hover);\n}\n.mv-ui .mv-local-library .mv-tile-action-face > .mv-line-icon { width: var(--mv-tile-icon-size); height: var(--mv-tile-icon-size); stroke: var(--mv-accent);\n}\n.mv-tile-action.is-saved .mv-line-icon { fill: var(--mv-accent);\n}\n.mv-tile-menu .mv-dropdown-value, .mv-tile-menu .mv-dropdown-chevron { display: none;\n}\n.mv-ui .mv-local-library .mv-dropdown-trigger .mv-line-icon { stroke-width: 2.5;\n}\n.mv-tile-open:hover .mv-collection-art { border-color: var(--mv-soft);\n}\n.mv-playlist-preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px; background: var(--mv-canvas);\n}\n.mv-playlist-preview[data-count=\"1\"] { grid-template-columns: 1fr; grid-template-rows: 1fr;\n}\n.mv-playlist-preview[data-count=\"2\"] { grid-template-rows: 1fr;\n}\n.mv-playlist-film { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; height: 100%; overflow: hidden; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--mv-border);\n}\n.mv-playlist-film .mv-line-icon { width: 24px; height: 24px;\n}\n.mv-actress-grid .mv-collection-art { aspect-ratio: 1; width: min(100%, 160px); margin-inline: auto; border-radius: 50%;\n}\n.mv-actress-grid .mv-collection-caption { text-align: center;\n}\n.mv-actress-grid .mv-tile-action { right: max(0px, calc((100% - 160px) / 2));\n}\n.mv-actress-grid .mv-tile-action-face { border-radius: 50%;\n}\n.mv-library-selection { display: flex; align-items: center; gap: 8px; margin: -8px 0 20px; padding: 8px 12px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius); background: var(--mv-panel);\n}\n.mv-selection-count { flex: 1; min-width: 0; color: var(--mv-soft); font-size: 12px; font-variant-numeric: tabular-nums;\n}\n.mv-tile-pick { position: absolute; left: 8px; top: 8px; z-index: 2; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--mv-border-control); background: var(--mv-panel); color: transparent; pointer-events: none;\n}\n.mv-tile-pick .mv-line-icon { width: 14px; height: 14px;\n}\n.mv-collection-tile.is-picked .mv-tile-pick { background: var(--mv-primary); border-color: var(--mv-primary); color: var(--mv-primary-ink);\n}\n.mv-collection-tile.is-picked .mv-collection-art { outline: 2px solid var(--mv-accent); outline-offset: 2px;\n}\n.mv-library-empty { display: grid; justify-items: center; text-align: center; gap: 16px; padding: 64px 24px; color: var(--mv-soft);\n}\n.mv-local-library.has-floating-pagination { padding-bottom: 84px;\n}\n.mv-library-pagination {\n  position: fixed;\n  bottom: max(16px, env(safe-area-inset-bottom));\n  left: 50%;\n  transform: translateX(-50%);\n  z-index: 2147483645;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  width: max-content;\n  max-width: calc(100vw - 24px);\n  margin: 0;\n  padding: 8px 12px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: 10px;\n  background: color-mix(in srgb, var(--mv-panel) 92%, transparent);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  box-shadow: var(--mv-shadow);\n}\n.mv-ui .mv-library-pagination .mv-page-nav,\n.mv-ui .mv-library-pagination .mv-page-num { min-width: 32px; height: 32px; min-height: 32px; padding: 0 8px; font-size: 12px; font-variant-numeric: tabular-nums;\n}\n.mv-ui .mv-library-pagination .mv-page-nav { gap: 4px; padding: 0 10px; white-space: nowrap;\n}\n.mv-library-pagination .mv-page-prev .mv-line-icon { transform: rotate(180deg);\n}\n.mv-library-pagination .mv-page-nav .mv-line-icon { width: 14px; height: 14px; flex: 0 0 14px;\n}\n.mv-page-ellipsis { padding: 0 4px; color: var(--mv-soft); font-size: 12px; user-select: none;\n}\n.mv-page-status { margin-left: 6px; color: var(--mv-soft); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap;\n}\n.mv-page-size-wrap { display: inline-flex; align-items: center; margin-left: 4px; padding-left: 8px; border-left: 1px solid var(--mv-border);\n}\n.mv-page-size-select { flex: 0 0 auto;\n}\n.mv-library-empty > .mv-line-icon { width: 36px; height: 36px;\n}\n.mv-library-empty p { margin: 0; max-width: 40ch; line-height: 1.6;\n}\n.mv-library-import { margin-top: 40px; border-top: 1px solid var(--mv-border);\n}\n/* The house summary expects a text node first; here an icon leads, so pack the\n   row from the start and push the chevron to the far edge. */\n.mv-ui .mv-library-import > summary { justify-content: flex-start; gap: 10px;\n}\n.mv-ui .mv-library-import > summary .mv-chevron { margin-left: auto;\n}\n.mv-library-import .mv-disclosure-body { display: grid; gap: 16px;\n}\n.mv-collection-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px;\n}\n.mv-collection-check { display: inline-flex; gap: 8px; align-items: center; min-height: 36px; color: var(--mv-body);\n}\n.mv-collection-check input { width: 16px; height: 16px;\n}\n.mv-library-status { position: fixed; z-index: 2147483646; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); max-width: min(560px, calc(100vw - 32px)); padding: 12px 16px; margin: 0; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-panel); box-shadow: var(--mv-shadow);\n}\n.mv-local-library.has-floating-pagination .mv-library-status { bottom: max(76px, calc(64px + env(safe-area-inset-bottom)));\n}\n@media (pointer: coarse) {\n.mv-collection-grid { --mv-tile-hit-size: 44px; --mv-tile-hit-inset: 0px;\n}\n.mv-follow-actions { --mv-follow-action-size: 44px;\n}\n.mv-ui .mv-library-pagination .mv-page-nav,\n  .mv-ui .mv-library-pagination .mv-page-num { min-width: 36px; height: 36px; min-height: 36px;\n}\n.mv-ui .mv-library-pagination .mv-page-nav { padding: 0 12px;\n}\n}\n@media (max-width: 1000px) {\n.mv-collection-grid { --mv-tile-face-size: 26px; --mv-tile-icon-size: 14px; grid-template-columns: repeat(3, minmax(0, 1fr));\n}\n}\n@media (max-width: 640px) {\n.mv-library-topbar { gap: 12px; margin-bottom: 20px; padding-bottom: 16px;\n}\n.mv-library-tools { width: 100%;\n}\n.mv-library-search { flex: 1; width: auto;\n}\n.mv-library-filter-bar { padding: 10px; gap: 10px; margin-bottom: 16px;\n}\n.mv-library-filter-summary { width: 100%; justify-content: space-between;\n}\n.mv-library-pagination { bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100vw - 20px); padding: 8px 10px;\n}\n.mv-local-library.has-floating-pagination { padding-bottom: 124px;\n}\n.mv-local-library.has-floating-pagination .mv-library-status { bottom: max(116px, calc(108px + env(safe-area-inset-bottom)));\n}\n.mv-page-nav-label { display: none;\n}\n.mv-ui .mv-library-pagination .mv-page-nav { padding: 0 8px;\n}\n.mv-page-status { margin-left: 4px;\n}\n.mv-ui .mv-library-tools .mv-btn-icon { width: 44px; height: 44px; min-height: 44px; flex-basis: 44px;\n}\n.mv-collection-grid { --mv-tile-face-size: 24px; --mv-tile-icon-size: 13px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px;\n}\n.mv-follow-list { grid-template-columns: 1fr; gap: 12px;\n}\n.mv-library-editor { padding: 12px;\n}\n.mv-ui .mv-library-tabs button { min-height: 44px;\n}\n  /* Keep the actress grid dense on phones: more, smaller round portraits\n     instead of a couple of oversized tiles per row. */\n.mv-actress-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 10px;\n}\n.mv-actress-grid .mv-collection-caption strong { font-size: 13px; line-height: 18px;\n}\n}\n@media (max-width: 640px) and (pointer: coarse) {\n  /* Extend into the row gap so the middle of a small portrait still opens it. */\n.mv-ui .mv-local-library .mv-actress-grid .mv-tile-action { top: -12px; padding-top: 12px;\n}\n}\n\nbody.mv-collections-mode { margin: 0; padding: 0; background: var(--g-canvas, #0a0a0a);\n}\n/*$vite$:1*/ ");
 	function makeMap(str) {
 		const map = Object.create(null);
 		for (const key of str.split(",")) map[key] = 1;
@@ -5203,7 +5203,7 @@
 		if (isString(container)) return document.querySelector(container);
 		return container;
 	}
-	_css("@font-face {\n  font-family: \"Geist\";\n  font-style: normal;\n  font-weight: 100 900;\n  font-display: swap;\n  src: url(\"data:font/woff2;base64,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\") format(\"woff2\");\n}\n\n/* Tokens are scoped to the userscript, including its teleported surfaces. */\n.mv-ui, #mv-player-toolbar, #mv-toolbar-host, #mv-subtitle-host, .mv-cockpit {\n  --mv-font: \"Geist\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif;\n  --mv-text: var(--g-ink, #ededed);\n  --mv-body: var(--g-body, #b4b4b4);\n  --mv-soft: var(--g-mute, #a1a1a1);\n  --mv-faint: var(--g-faint, #707070);\n  --mv-border: var(--g-hairline, #262626);\n  --mv-border-hover: var(--g-hover-border, #666666);\n  --mv-border-control: var(--g-control-border, #3d3d3d);\n  --mv-canvas: var(--g-canvas, #0a0a0a);\n  --mv-panel: var(--g-panel, #111111);\n  --mv-scrollbar: var(--g-scrollbar, #444444);\n  --mv-pressed: var(--g-pressed, #2b2b2b);\n  --mv-hover: var(--g-hover, #1f1f1f);\n  --mv-primary: var(--g-ink, #ededed);\n  --mv-primary-ink: var(--g-canvas, #0a0a0a);\n  --mv-focus: var(--g-focus, #52a8ff);\n  --mv-accent: var(--g-link, #52a8ff);\n  --mv-accent-soft: var(--g-link-soft, rgba(82, 168, 255, 0.18));\n  --mv-accent-10: var(--g-link-10, color-mix(in srgb, var(--mv-accent, #52a8ff) 10%, transparent));\n  --mv-accent-20: var(--g-link-20, color-mix(in srgb, var(--mv-accent, #52a8ff) 22%, transparent));\n  --mv-accent-40: var(--g-link-40, color-mix(in srgb, var(--mv-accent, #52a8ff) 45%, transparent));\n  --mv-accent-70: var(--g-link-70, color-mix(in srgb, var(--mv-accent, #52a8ff) 72%, transparent));\n  --mv-danger: var(--g-error, #ff8080);\n  --mv-gold: var(--g-gold, #ffbe2e);\n  --mv-gold-soft: var(--g-gold-soft, rgba(245, 166, 35, 0.16));\n  --mv-emerald: var(--g-success, #10b981);\n  --mv-emerald-text: #34d399;\n  --mv-emerald-soft: var(--g-success-soft, rgba(16, 185, 129, 0.16));\n  --mv-control: 36px;\n  --mv-radius: 6px;\n  --mv-radius-card: var(--g-radius-card, 12px);\n  --mv-shadow: 0 2px 4px rgb(0 0 0 / 16%), 0 8px 24px -4px rgb(0 0 0 / 32%);\n}\n.mv-ui {\n  color-scheme: dark;\n  color: var(--mv-text);\n  font: 400 14px/1.45 var(--mv-font);\n  text-align: left;\n  letter-spacing: normal;\n  text-shadow: none;\n  -webkit-font-smoothing: antialiased;\n  accent-color: var(--mv-accent);\n  caret-color: var(--mv-accent);\n}\n:root[data-g-theme=\"light\"] :is(.mv-ui, #mv-player-toolbar, #mv-toolbar-host, #mv-subtitle-host, .mv-cockpit) {\n  color-scheme: light;\n  --mv-emerald-text: #047857;\n  --mv-shadow: 0 2px 4px rgb(0 0 0 / 8%), 0 8px 24px -4px rgb(0 0 0 / 16%);\n}\n.mv-ui, .mv-ui *, .mv-ui *::before, .mv-ui *::after { box-sizing: border-box; }\n.mv-ui ::selection { background: var(--g-selection, #164b7e); color: var(--mv-text); }\n.mv-ui :is(button, input, select, summary, .mv-btn) { font: inherit; letter-spacing: normal; }\n.mv-ui :is(button, summary, .mv-btn) { touch-action: manipulation; }\n\n/* Unified Buttons (.mv-btn and button) */\n.mv-ui :where(button, .mv-btn),\n.mv-btn {\n  display: inline-flex; align-items: center; justify-content: center; gap: 6px;\n  min-height: var(--mv-control); padding: 0 12px; margin: 0;\n  border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius);\n  background: var(--mv-panel); color: var(--mv-text);\n  font-size: 14px; font-weight: 500; line-height: 20px;\n  box-shadow: none; text-decoration: none; cursor: pointer;\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out, opacity .15s ease-out;\n}\n.mv-ui :where(button, .mv-btn):hover,\n.mv-btn:hover { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-ui :where(button, .mv-btn):active,\n.mv-btn:active { background: var(--mv-pressed); }\n.mv-ui :where(button, .mv-btn):disabled,\n.mv-btn:disabled { background: var(--mv-hover); border-color: var(--mv-border); color: var(--mv-faint); cursor: not-allowed; }\n.mv-ui :is(button, .mv-btn).mv-primary,\n.mv-ui :is(button, .mv-btn).mv-btn-primary { background: var(--mv-primary); border-color: var(--mv-primary); color: var(--mv-primary-ink); }\n.mv-ui :is(button, .mv-btn).mv-primary:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-primary:hover { background: var(--g-primary-hover, #ffffff); border-color: var(--g-primary-hover, #ffffff); }\n.mv-ui :is(button, .mv-btn).mv-primary:disabled,\n.mv-ui :is(button, .mv-btn).mv-btn-primary:disabled { background: #262626; border-color: #262626; color: var(--mv-faint); }\n.mv-ui :is(button, .mv-btn).mv-secondary,\n.mv-ui :is(button, .mv-btn).mv-btn-secondary { background: var(--mv-panel); border-color: var(--mv-border-control); color: var(--mv-text); }\n.mv-ui :is(button, .mv-btn).mv-secondary:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-secondary:hover { background: var(--mv-hover); border-color: var(--mv-border-hover); color: var(--mv-text); }\n.mv-ui :is(button, .mv-btn).mv-quiet,\n.mv-ui :is(button, .mv-btn).mv-btn-quiet,\n.mv-ui :is(button, .mv-btn).mv-text-button,\n.mv-ui :is(button, .mv-btn).mv-btn-text { background: transparent; border-color: transparent; color: var(--mv-body); }\n.mv-ui :is(button, .mv-btn).mv-quiet:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-quiet:hover,\n.mv-ui :is(button, .mv-btn).mv-text-button:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-text:hover { background: var(--mv-hover); color: var(--mv-text); }\n.mv-ui :is(button, .mv-btn).mv-text-button,\n.mv-ui :is(button, .mv-btn).mv-btn-text { justify-content: flex-start; padding: 0 4px; font-size: 12px; }\n.mv-ui :is(button, .mv-btn).mv-text-button:disabled,\n.mv-ui :is(button, .mv-btn).mv-btn-text:disabled { color: var(--mv-faint); }\n.mv-ui :is(button, .mv-btn).mv-danger,\n.mv-ui :is(button, .mv-btn).mv-btn-danger,\n.mv-ui :is(button, .mv-btn).mv-danger-btn { background: rgba(255, 128, 128, 0.08); border-color: rgba(255, 128, 128, 0.25); color: var(--mv-danger); }\n.mv-ui :is(button, .mv-btn).mv-danger:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-danger:hover,\n.mv-ui :is(button, .mv-btn).mv-danger-btn:hover { background: rgba(255, 128, 128, 0.16); border-color: rgba(255, 128, 128, 0.45); color: color-mix(in srgb, var(--mv-danger) 80%, white); }\n.mv-ui :is(button, .mv-btn).mv-btn-sm { min-height: 28px; height: 28px; padding: 0 8px; font-size: 12px; }\n.mv-ui :is(button, .mv-btn).mv-btn-lg { min-height: 42px; height: 42px; padding: 0 16px; font-size: 15px; }\n.mv-ui :is(button, .mv-btn).mv-btn-icon,\n.mv-ui .mv-icon-button { flex: 0 0 var(--mv-control); width: var(--mv-control); height: var(--mv-control); padding: 0; }\n.mv-ui :is(button, .mv-btn).mv-btn-icon.mv-btn-sm { flex: 0 0 28px; width: 28px; height: 28px; min-height: 28px; }\n.mv-ui :is(button, .mv-btn).is-loading { opacity: 0.75; cursor: wait; }\n\n/* Unified Badges */\n.mv-badge {\n  display: inline-flex; align-items: center; justify-content: center; gap: 4px;\n  padding: 2px 8px; border-radius: var(--mv-radius);\n  font-size: 11px; font-weight: 550; line-height: 16px;\n  font-variant-numeric: tabular-nums; white-space: nowrap;\n  border: 1px solid var(--mv-border); background: var(--mv-hover); color: var(--mv-body);\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;\n}\n.mv-badge-pill { border-radius: 9999px; }\n.mv-badge-sm { padding: 1px 6px; font-size: 10px; line-height: 14px; }\n.mv-badge-md { padding: 3px 10px; font-size: 12px; line-height: 18px; }\n.mv-badge-neutral { background: var(--mv-hover); border-color: var(--mv-border); color: var(--mv-body); }\n.mv-badge-success { background: var(--mv-emerald-soft); border-color: color-mix(in srgb, var(--mv-emerald) 28%, transparent); color: var(--mv-emerald-text); }\n.mv-badge-accent { background: var(--mv-accent-soft); border-color: var(--mv-accent); color: var(--mv-text); }\n.mv-badge-warning { background: rgba(245, 166, 35, 0.12); border-color: rgba(245, 166, 35, 0.28); color: #f5a623; }\n.mv-badge-danger { background: rgba(255, 128, 128, 0.12); border-color: rgba(255, 128, 128, 0.28); color: var(--mv-danger); }\n.mv-badge-gold { background: var(--mv-gold-soft, rgba(245, 166, 35, 0.14)); border-color: rgba(245, 166, 35, 0.35); color: var(--mv-gold, #ffbe2e); }\n.mv-badge-mute { background: transparent; border-color: var(--mv-border); color: var(--mv-soft); }\n\n/* Unified Segmented Controls */\n.mv-segmented,\n.mv-range-segmented,\n.mv-hub-tabs {\n  display: inline-flex; align-items: center; flex-wrap: wrap; max-width: 100%;\n  background: var(--mv-canvas); border: 1px solid var(--mv-border);\n  border-radius: 8px; padding: 3px; gap: 2px;\n}\n.mv-segmented-item,\n.mv-range-segmented button,\n.mv-hub-tab {\n  display: inline-flex; align-items: center; justify-content: center; gap: 6px;\n  background: transparent; border: 1px solid transparent; border-radius: 6px;\n  color: var(--mv-soft); font-size: 13px; font-weight: 500;\n  padding: 6px 14px; min-height: 30px; cursor: pointer;\n  transition: background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out, box-shadow .15s ease-out;\n  white-space: nowrap; user-select: none;\n}\n.mv-segmented-item:hover,\n.mv-range-segmented button:hover,\n.mv-hub-tab:hover {\n  color: var(--mv-text); background: var(--mv-hover);\n}\n.mv-segmented-item.is-active,\n.mv-segmented-item.active,\n.mv-segmented-item[aria-selected=\"true\"],\n.mv-range-segmented button.active,\n.mv-range-segmented button[aria-selected=\"true\"],\n.mv-hub-tab.active,\n.mv-hub-tab[aria-selected=\"true\"] {\n  background: var(--mv-panel) !important;\n  border-color: var(--mv-border-control) !important;\n  color: var(--mv-text) !important;\n  font-weight: 600;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);\n}\n.mv-ui .mv-segmented-item:focus-visible,\n.mv-ui .mv-range-segmented button:focus-visible,\n.mv-ui .mv-hub-tab:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: 2px;\n}\n.mv-segmented-count {\n  font-size: 11px;\n  color: var(--mv-soft);\n  font-variant-numeric: tabular-nums;\n}\n.mv-segmented-item.is-active .mv-segmented-count,\n.mv-segmented-item.active .mv-segmented-count {\n  color: var(--mv-body);\n}\n\n/* Unified Cards */\n.mv-card {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 12px;\n  box-shadow: var(--mv-shadow);\n  transition: border-color .15s ease-out, box-shadow .15s ease-out;\n  position: relative;\n}\n.mv-card.is-hoverable:hover {\n  border-color: var(--mv-border-control);\n}\n.mv-card-padding-none { padding: 0; }\n.mv-card-padding-sm { padding: 12px; }\n.mv-card-padding-md { padding: 20px; }\n.mv-card-padding-lg { padding: 24px; }\n.mv-card-header { margin-bottom: 16px; }\n.mv-card-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--mv-text); letter-spacing: -0.2px; }\n.mv-card-subtitle { margin: 4px 0 0; font-size: 12px; color: var(--mv-soft); }\n\n.mv-ui :where(a, button, input, select, summary, textarea, .mv-btn):focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-ui :where(input:not([type=\"range\"]):not([type=\"checkbox\"]), select:not(.mv-select)) {\n  display: block; width: 100%; min-width: 0; min-height: var(--mv-control); margin: 0;\n  padding: 7px 10px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius);\n  background: var(--mv-panel); color: var(--mv-text); box-shadow: none;\n  font-size: 14px; font-weight: 400; line-height: 20px;\n}\n.mv-ui input::placeholder { color: var(--mv-soft); opacity: 1; }\n.mv-ui input:disabled { background: var(--mv-hover); color: var(--mv-faint); }\n.mv-ui [aria-invalid=\"true\"] { border-color: var(--mv-danger) !important; }\n.mv-ui .mv-error, .mv-ui.mv-error { color: var(--mv-danger) !important; font-size: 12px; }\n.mv-ui .mv-icon-button { flex: 0 0 var(--mv-control); width: var(--mv-control); padding: 0; }\n.mv-ui .mv-icon-button[aria-pressed=\"true\"] { color: var(--mv-accent); border-color: var(--mv-border-control); background: var(--mv-hover); }\n.mv-ui .mv-line-icon { display: block; width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }\n\n/* Player controls: navigation and tools have separate, stable alignment areas. */\n#mv-player-toolbar { position: relative; z-index: 2147483642; isolation: isolate; display: flex; container-type: inline-size; padding: 8px 0; margin: 0 -1rem; background: var(--mv-canvas); border-top: 1px solid var(--mv-border); pointer-events: auto; }\n#mv-player-toolbar:not(:has(.mv-controls, #mv-local-actions-host)) { display: none; }\n#mv-toolbar-host { position: relative; display: flex; min-width: 0; width: 100%; pointer-events: auto; }\n.mv-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; min-width: 0; }\n.mv-controls > .mv-progress-area { grid-column: 2; grid-row: 1; }\n.mv-controls > .mv-inline-playback { grid-column: 1; grid-row: 1; }\n.mv-controls > .mv-toolbar-tools { grid-column: 3; grid-row: 1; justify-self: end; }\n/* Collapse empty sides so hiding rate/volume or tools frees real width for seek buttons. */\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls:not(:has(> .mv-inline-playback)):has(> .mv-toolbar-tools) {\n  grid-template-columns: minmax(0, 1fr) auto;\n}\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls:not(:has(> .mv-inline-playback)):has(> .mv-toolbar-tools) > .mv-progress-area {\n  grid-column: 1;\n  justify-content: flex-start;\n}\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls:not(:has(> .mv-inline-playback)):has(> .mv-toolbar-tools) > .mv-toolbar-tools {\n  grid-column: 2;\n}\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls:has(> .mv-inline-playback):not(:has(> .mv-toolbar-tools)) {\n  grid-template-columns: auto minmax(0, 1fr);\n}\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls:has(> .mv-inline-playback):not(:has(> .mv-toolbar-tools)) > .mv-progress-area {\n  grid-column: 2;\n  justify-content: flex-end;\n}\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls:not(:has(> .mv-inline-playback)):not(:has(> .mv-toolbar-tools)) {\n  grid-template-columns: minmax(0, 1fr);\n}\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls:not(:has(> .mv-inline-playback)):not(:has(> .mv-toolbar-tools)) > .mv-progress-area {\n  grid-column: 1;\n  justify-content: center;\n}\n.mv-progress-area { display: flex; justify-content: center; flex: 1; min-width: 0; }\n.mv-progress-cluster, .mv-toolbar-tools { display: flex; align-items: center; gap: 4px; }\n.mv-toolbar-tools { flex: 0 0 auto; gap: 8px; }\n.mv-external-link { display: inline-flex; vertical-align: middle; margin-left: 8px; }\n.mv-external-link img { width: 16px; height: 16px; }\n\n.mv-toolbar-tools .mv-icon-button,\n.mv-toolbar-tools .mv-subtitle-trigger { color: var(--mv-soft); border-color: var(--mv-border); }\n.mv-toolbar-tools .mv-icon-button:hover,\n.mv-toolbar-tools .mv-subtitle-trigger:hover,\n.mv-toolbar-tools .mv-subtitle-trigger[aria-expanded=\"true\"] { color: var(--mv-text); border-color: var(--mv-border-control); }\n.mv-progress-cluster button { min-width: 48px; padding: 0 8px; font-variant-numeric: tabular-nums; }\n.mv-controls .mv-play { display: inline-flex; min-width: var(--mv-control); padding: 0; background: var(--mv-primary); color: var(--mv-primary-ink); border-color: var(--mv-primary); }\n.mv-controls .mv-play:hover { background: var(--g-primary-hover, #fff); border-color: var(--g-primary-hover, #fff); }\n.mv-play svg { width: 18px; height: 18px; fill: currentColor; }\n.mv-subtitle-trigger[aria-expanded=\"true\"] { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-inline-playback {\n  display: flex; align-items: center; justify-self: start; flex: 0 0 auto; width: max-content;\n  gap: 6px;\n}\n.mv-playback-control { position: relative; flex: 0 0 auto; }\n.mv-rate-control { width: max-content; min-width: 84px; }\n.mv-volume-control { width: max-content; min-width: 92px; }\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger) {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: flex-start;\n  width: 100%;\n  min-height: var(--mv-control);\n  gap: 7px;\n  padding: 0 9px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  background: var(--mv-panel);\n  color: var(--mv-soft);\n  cursor: pointer;\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;\n  box-sizing: border-box;\n  text-align: left;\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger):hover,\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger)[aria-expanded=\"true\"],\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger).is-active {\n  background: var(--mv-hover);\n  border-color: var(--mv-border-hover);\n  color: var(--mv-text);\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger):focus-visible {\n  outline-offset: 2px;\n  border-color: var(--mv-focus);\n  color: var(--mv-text);\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger).is-active-filter {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.18)));\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  color: var(--mv-text) !important;\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger).is-active-filter:hover {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.25)));\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  color: var(--mv-text) !important;\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger):disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n:is(.mv-playback-trigger, .mv-dropdown-trigger) :is(.mv-line-icon, .mv-filter-svg) {\n  width: 16px;\n  height: 16px;\n  flex: 0 0 16px;\n  flex-shrink: 0;\n}\n:is(.mv-playback-value, .mv-dropdown-value) {\n  overflow: hidden;\n  color: var(--mv-text);\n  font-size: 13px;\n  font-weight: 550;\n  line-height: 20px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n  flex: 1 1 auto;\n}\n:is(.mv-playback-chevron, .mv-dropdown-chevron) {\n  display: block;\n  width: 8px;\n  height: 5px;\n  flex: 0 0 8px;\n  flex-shrink: 0;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.25;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  margin-left: auto;\n}\n:is(.mv-playback-menu, .mv-dropdown-menu) {\n  position: fixed;\n  z-index: 2147483646;\n  display: grid;\n  gap: 2px;\n  max-height: min(260px, calc(100dvh - 16px));\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 4px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  background: var(--mv-panel);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n}\n.mv-dropdown {\n  position: relative;\n  display: inline-block;\n}\n.mv-dropdown.is-auto-width {\n  width: max-content;\n}\n.mv-dropdown.is-auto-width .mv-dropdown-trigger {\n  width: max-content;\n}\n.mv-dropdown-sm :is(.mv-playback-trigger, .mv-dropdown-trigger) {\n  min-height: 30px;\n  height: 30px;\n  padding: 0 8px;\n  gap: 5px;\n  font-size: 12px;\n  border-radius: calc(var(--mv-radius) - 1px);\n}\n.mv-dropdown-sm :is(.mv-playback-value, .mv-dropdown-value) {\n  font-size: 12px;\n}\n.mv-dropdown-sm :is(.mv-playback-trigger, .mv-dropdown-trigger) :is(.mv-line-icon, .mv-filter-svg) {\n  width: 14px;\n  height: 14px;\n  flex-basis: 14px;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item) {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: flex-start;\n  gap: 8px;\n  width: 100%;\n  min-height: 30px;\n  padding: 0 26px 0 10px;\n  border: 0;\n  border-radius: calc(var(--mv-radius) - 2px);\n  background: transparent;\n  color: var(--mv-body);\n  font-size: 12px;\n  cursor: pointer;\n  white-space: nowrap;\n  transition: background-color .12s ease, color .12s ease;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item):hover,\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item):focus-visible {\n  background: var(--mv-hover);\n  color: var(--mv-text);\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item):focus-visible {\n  outline-offset: -2px;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item)[aria-selected=\"true\"] {\n  color: var(--mv-text);\n  font-weight: 600;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item)[aria-selected=\"true\"]::after {\n  content: \"\";\n  position: absolute;\n  right: 10px;\n  width: 5px;\n  height: 5px;\n  border-radius: 50%;\n  background: var(--mv-accent);\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item)[role=\"menuitem\"] { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }\n.mv-menu-divider { height: 1px; margin: 4px -4px; background: var(--mv-border); }\n\n/* Unified Form Select */\n.mv-select-wrap {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  width: 100%;\n  min-width: 0;\n}\n.mv-select-wrap.is-auto-width {\n  width: fit-content;\n  max-width: 100%;\n  display: inline-grid;\n  grid-template-columns: minmax(0, 1fr);\n  align-items: center;\n}\n.mv-select-sizer {\n  grid-area: 1 / 1;\n  visibility: hidden;\n  white-space: pre;\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  padding: 7px 28px 7px 10px;\n  font-family: inherit;\n  font-size: 14px;\n  font-weight: 400;\n  line-height: 20px;\n  box-sizing: border-box;\n  pointer-events: none;\n  min-width: 48px;\n}\n.mv-select-wrap.mv-select-sm .mv-select-sizer {\n  padding: 4px 24px 4px 8px;\n  font-size: 12px;\n  line-height: 18px;\n}\n.mv-select-wrap.is-auto-width .mv-select {\n  grid-area: 1 / 1;\n  width: 100%;\n}\n.mv-select-wrap .mv-select {\n  display: block;\n  width: 100%;\n  max-width: 100%;\n  min-width: 0;\n  min-height: var(--mv-control);\n  margin: 0;\n  padding: 7px 28px 7px 10px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  background: var(--mv-panel);\n  color: var(--mv-text);\n  box-shadow: none;\n  font-size: 14px;\n  font-weight: 400;\n  line-height: 20px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  cursor: pointer;\n  appearance: none;\n  -webkit-appearance: none;\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;\n}\n.mv-select-wrap .mv-select:hover:not(:disabled) {\n  background: var(--mv-hover);\n  border-color: var(--mv-border-hover);\n}\n.mv-select-wrap .mv-select:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: 2px;\n}\n.mv-select-wrap.mv-select-sm .mv-select {\n  min-height: 28px;\n  height: 28px;\n  padding: 4px 24px 4px 8px;\n  font-size: 12px;\n  line-height: 18px;\n}\n.mv-select-chevron {\n  position: absolute;\n  right: 10px;\n  width: 8px;\n  height: 5px;\n  fill: none;\n  stroke: var(--mv-soft);\n  stroke-width: 1.5;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  pointer-events: none;\n  transition: stroke .15s ease;\n}\n.mv-select-wrap.mv-select-sm .mv-select-chevron {\n  right: 8px;\n}\n.mv-select-wrap:hover .mv-select-chevron {\n  stroke: var(--mv-text);\n}\n.mv-ui .mv-subtitle-trigger { position: relative; width: var(--mv-control); padding: 0; white-space: nowrap; }\n.mv-status-dot { position: absolute; right: 5px; top: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--mv-accent); }\n.mv-ui .mv-fullscreen-drag-handle { display: none; width: 28px; min-width: 28px; padding: 0; border-color: transparent; color: var(--mv-soft); }\n.mv-fullscreen-drag-handle svg { width: 10px; height: 16px; fill: currentColor; }\n#mv-toolbar-host.mv-fullscreen-controls {\n  position: fixed; z-index: 2147483644; left: 50%; bottom: max(64px, calc(52px + env(safe-area-inset-bottom))); transform: translateX(-50%);\n  width: max-content; max-width: calc(100vw - 16px); padding: 4px;\n  border: 1px solid transparent; border-radius: 12px;\n  background: transparent;\n  box-shadow: none;\n  opacity: .72;\n  transition: opacity .22s ease, transform .22s ease, background-color .18s ease, border-color .18s ease;\n}\n#mv-toolbar-host.mv-fullscreen-controls:hover,\n#mv-toolbar-host.mv-fullscreen-controls:focus-within,\n#mv-toolbar-host.mv-fullscreen-controls.mv-dragging {\n  opacity: 1;\n  background: rgba(0, 0, 0, .38);\n  border-color: rgba(255, 255, 255, .14);\n  backdrop-filter: blur(8px);\n  -webkit-backdrop-filter: blur(8px);\n}\n.mv-fullscreen-controls .mv-controls button {\n  background: rgba(0, 0, 0, .28);\n  border-color: rgba(255, 255, 255, .18);\n  color: rgba(255, 255, 255, .92);\n  text-shadow: 0 1px 2px rgba(0, 0, 0, .65);\n}\n.mv-fullscreen-controls .mv-controls button:hover {\n  background: rgba(255, 255, 255, .18);\n  border-color: rgba(255, 255, 255, .36);\n}\n.plyr.plyr--hide-controls #mv-toolbar-host.mv-fullscreen-controls:not(.mv-dragging):not(:hover):not(:focus-within):not(.mv-menu-open) {\n  opacity: 0;\n  pointer-events: none !important;\n  transform: translate(-50%, 16px);\n}\n#mv-toolbar-host.mv-fullscreen-hidden { display: none !important; }\n.mv-fs-cluster { display: none; }\n.mv-fullscreen-controls .mv-cinema-toggle,\n.mv-fullscreen-controls .mv-inline-playback,\n.mv-fullscreen-controls .mv-rate-control,\n.mv-fullscreen-controls .mv-volume-control,\n.mv-fullscreen-controls .mv-progress-cluster .mv-play,\n.mv-fullscreen-controls .mv-progress-cluster [data-seek=\"300\"],\n.mv-fullscreen-controls .mv-progress-cluster [data-seek=\"10\"] { display: none; }\n\n/* Cinema mode is a browser-window stage, not a dimming filter. The player\n   block and toolbar are temporarily mounted here and restored on exit. */\nhtml.mv-cinema, html.mv-cinema body { overflow: hidden !important; overscroll-behavior: none; }\nhtml.mv-cinema .mv-fab-gear { display: none; }\n#mv-cinema-stage {\n  --mv-cinema-toolbar-height: 61px;\n  position: fixed; z-index: 2147483000; inset: 0; display: grid;\n  grid-template-rows: minmax(0, 1fr) auto; place-items: stretch center;\n  width: 100vw; height: 100dvh; overflow: hidden; background: #0a0a0a;\n  color-scheme: dark; isolation: isolate;\n}\n#mv-cinema-stage .mv-cinema-player {\n  display: grid !important; place-items: center; align-self: stretch;\n  width: 100% !important; min-width: 0; height: 100% !important; min-height: 0;\n  margin: 0 !important; padding: 0 !important; overflow: hidden; background: #000;\n}\n#mv-cinema-stage .mv-cinema-player > .aspect-w-16 {\n  position: relative !important; inset: auto !important; display: grid !important; place-items: stretch;\n  width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important;\n  aspect-ratio: auto !important; margin: 0 !important; padding: 0 !important; overflow: hidden;\n}\n#mv-cinema-stage .mv-cinema-player > .aspect-w-16::before { content: none !important; padding: 0 !important; }\n#mv-cinema-stage .mv-cinema-player > div:has(> .plyr) {\n  width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important;\n  margin: 0 !important; padding: 0 !important; overflow: hidden;\n}\n#mv-cinema-stage .mv-cinema-player > .plyr,\n#mv-cinema-stage .mv-cinema-player .plyr {\n  position: relative !important; inset: auto !important;\n  width: 100% !important; max-width: none !important; height: 100% !important;\n  max-height: none !important; aspect-ratio: auto !important; margin: 0 !important; background: #000;\n}\n#mv-cinema-stage .plyr__video-wrapper,\n#mv-cinema-stage video.player { width: 100% !important; height: 100% !important; max-height: none !important; background: #000; }\n#mv-cinema-stage video.player { object-fit: contain; }\n#mv-cinema-stage .plyr__poster { background-color: #000; background-size: contain; background-repeat: no-repeat; }\n#mv-cinema-stage #mv-player-toolbar {\n  position: relative; z-index: 2; align-self: end;\n  width: 100vw;\n  max-width: 100vw; min-height: var(--mv-cinema-toolbar-height); margin: 0 !important;\n  border: 1px solid var(--mv-border); border-bottom: 0; border-radius: 12px 12px 0 0;\n  background: var(--mv-canvas); box-shadow: 0 -10px 28px -20px rgba(0, 0, 0, .9);\n  padding-bottom: max(8px, env(safe-area-inset-bottom));\n  padding-left: max(12px, env(safe-area-inset-left));\n  padding-right: max(12px, env(safe-area-inset-right));\n}\n.mv-fullscreen-controls .mv-controls {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: max-content;\n  max-width: 100%;\n}\n.mv-fullscreen-controls .mv-fullscreen-drag-handle {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  align-self: stretch;\n  width: 28px;\n  min-width: 28px;\n  padding: 0;\n  cursor: grab;\n  touch-action: none;\n  border-radius: var(--mv-radius);\n}\n.mv-fullscreen-controls .mv-progress-area {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.mv-fullscreen-controls .mv-progress-cluster {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n}\n.mv-fullscreen-controls .mv-toolbar-tools {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n.mv-fullscreen-controls.mv-dragging, .mv-fullscreen-controls.mv-dragging .mv-fullscreen-drag-handle { cursor: grabbing; }\n\n/* The panel is non-modal: the video stays visible and operable. */\n.mv-drawer-layer {\n  position: fixed; z-index: 2147483645; inset: 0;\n  display: flex; align-items: flex-end; justify-content: flex-end;\n  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));\n  box-sizing: border-box; pointer-events: none;\n}\n#mv-panel-drawer {\n  position: relative; pointer-events: auto;\n  display: flex; flex-direction: column;\n  width: fit-content; min-width: min(320px, 100%); max-width: min(520px, 100%);\n  /* Size against the fixed inset-0 layer (100%) so dynamic mobile/tablet\n     browser bars and virtual keyboards never push the header off-screen. */\n  height: auto; max-height: min(720px, 100%); overflow: hidden;\n  background: var(--mv-panel); border: 1px solid var(--mv-border); border-radius: 12px; box-shadow: var(--mv-shadow);\n  text-align: left; color: var(--mv-text); font: 400 14px/1.45 var(--mv-font);\n}\n.mv-drawer-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px 16px; }\n.mv-drawer-header > div { min-width: 0; }\n.mv-drawer-header h2 { margin: 0; color: var(--mv-text); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.02em; }\n.mv-drawer-header p { margin: 4px 0 0; font-size: 12px; color: var(--mv-soft); font-weight: 400; }\n.mv-panel-content { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--mv-scrollbar) transparent; }\n.mv-panel-content::-webkit-scrollbar { width: 6px; }\n.mv-panel-content::-webkit-scrollbar-track { background: transparent; }\n.mv-panel-content::-webkit-scrollbar-thumb { background: var(--mv-scrollbar); border-radius: 6px; }\n.mv-panel-content::-webkit-scrollbar-thumb:hover { background: var(--mv-border-hover); }\n.mv-section { padding: 20px 24px; border-bottom: 1px solid var(--mv-border); }\n.mv-section:last-child { border-bottom: 0; }\n.mv-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }\n.mv-section-heading h3, .mv-results-header h3 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--mv-text); }\n.mv-status-badge { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mv-soft); font-size: 12px; font-weight: 400; }\n.mv-status-badge.success { color: var(--mv-accent); }\n.mv-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }\n.mv-field > span:first-child, .mv-shortcuts legend { color: var(--mv-body); font-size: 12px; font-weight: 500; }\n.mv-help, .mv-field small { color: var(--mv-soft); font-size: 12px; line-height: 18px; font-weight: 400; }\n.mv-field em { color: var(--mv-soft); font-style: normal; font-weight: 400; }\n.mv-video-id-row { display: flex; align-items: center; gap: 8px; }\n.mv-video-id-row input { flex: 1; }\n.mv-video-id-row button { flex: 0 0 auto; padding: 0 8px; font-size: 12px; }\n.mv-primary-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }\n.mv-ui .mv-web-search { margin-top: 8px; min-height: 28px; }\n.mv-web-search .mv-line-icon { width: 14px; height: 14px; flex-basis: 14px; }\n.mv-builtin-sites { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--mv-border); }\n.mv-builtin-sites-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; user-select: none; }\n.mv-builtin-sites-header::-webkit-details-marker { display: none; }\n.mv-builtin-sites-header > span { color: var(--mv-body); font-size: 12px; font-weight: 500; }\n.mv-builtin-sites-header:hover > span { color: var(--mv-text); }\n.mv-builtin-header-actions { display: flex; align-items: center; gap: 8px; }\n.mv-builtin-sites[open] .mv-site-list { margin-top: 10px; }\n.mv-ui button.mv-open-all-btn { font-size: 12px; padding: 0 4px; color: var(--mv-soft); min-height: 24px; }\n.mv-ui button.mv-open-all-btn:hover { color: var(--mv-text); }\n.mv-site-list { display: grid; grid-template-columns: 1fr; gap: 6px; }\n.mv-ui button.mv-site-card {\n  display: flex; flex-direction: column; align-items: stretch; justify-content: center;\n  min-height: auto; height: auto; padding: 8px 12px; gap: 2px;\n  background: var(--mv-canvas); border-color: var(--mv-border-control); border-radius: var(--mv-radius);\n  text-align: left; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out;\n}\n.mv-ui button.mv-site-card:hover:not(:disabled) { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-ui button.mv-site-card:disabled { opacity: 0.45; cursor: not-allowed; }\n.mv-site-card-title { display: flex; align-items: center; justify-content: space-between; width: 100%; font-size: 14px; font-weight: 500; color: var(--mv-text); }\n.mv-site-card-title .mv-line-icon { width: 13px; height: 13px; flex-basis: 13px; color: var(--mv-soft); }\n.mv-site-card-note { color: var(--mv-soft); font-size: 12px; line-height: 14px; }\n.mv-current-subtitle { display: flex; align-items: flex-start; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--mv-border); }\n.mv-current-subtitle > div { flex: 1; min-width: 0; }\n.mv-current-subtitle span { font-size: 12px; color: var(--mv-soft); }\n.mv-current-subtitle p { margin: 4px 0 0; font-size: 12px; overflow-wrap: anywhere; }\n.mv-offset-nudge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; }\n.mv-offset-nudge-badge { font-size: 11px; color: var(--mv-soft); font-variant-numeric: tabular-nums; margin-right: 4px; }\n.mv-subtitle-style-preview { margin-top: 14px; padding: 14px 12px; border: 1px solid var(--mv-border); border-radius: 6px; background: linear-gradient(135deg, #1b2230 0%, #3a4659 55%, #18181b 100%); display: flex; justify-content: center; align-items: center; min-height: 52px; text-align: center; }\n.mv-subtitle-style-preview span { color: #fff; font-weight: 600; line-height: 1.35; text-shadow: 0 2px 3px #000, 0 0 8px #000; }\n.mv-unit-input { display: flex; align-items: stretch; }\n.mv-ui .mv-unit-input input { border-radius: 6px 0 0 6px; font-variant-numeric: tabular-nums; }\n.mv-unit-input > span { display: grid; place-items: center; min-width: 40px; border: 1px solid var(--mv-border-control); border-left: 0; border-radius: 0 6px 6px 0; background: var(--mv-canvas); color: var(--mv-soft); font-size: 12px; }\n.mv-offset-field { display: grid; grid-template-columns: 1fr 124px; align-items: center; gap: 8px 16px; }\n.mv-offset-field small { grid-column: 1 / -1; }\n.mv-range-list { display: grid; gap: 12px; margin-top: 20px; }\n.mv-range-list label { display: flex; flex-direction: column; gap: 4px; }\n.mv-range-list label > span { display: flex; justify-content: space-between; color: var(--mv-body); font-size: 12px; }\n.mv-range-list input { width: 100%; height: 24px; margin: 0; padding: 0; cursor: pointer; accent-color: var(--mv-accent); }\n\n/* Settings Tabs Navigation */\n.mv-settings-tabs {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  padding: 8px 16px;\n  background: var(--mv-canvas);\n  border-bottom: 1px solid var(--mv-border);\n  flex-wrap: wrap;\n  flex: 0 0 auto;\n}\n.mv-settings-tab {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  flex: 1 1 auto;\n  min-width: max-content;\n  min-height: 34px;\n  padding: 6px 10px;\n  border-radius: var(--mv-radius, 6px);\n  border: 1px solid transparent;\n  background: transparent;\n  color: var(--mv-soft);\n  font: 500 12.5px/1 var(--mv-font);\n  cursor: pointer;\n  white-space: nowrap;\n  user-select: none;\n  touch-action: manipulation;\n  transition: background-color .15s ease, border-color .15s ease, color .15s ease;\n}\n.mv-settings-tab:hover {\n  color: var(--mv-text);\n  background: var(--mv-hover);\n}\n.mv-ui .mv-settings-tab:focus-visible {\n  outline-offset: -2px;\n  color: var(--mv-text);\n}\n.mv-settings-tab.is-active {\n  background: var(--mv-hover);\n  border-color: var(--mv-border-control);\n  color: var(--mv-text);\n  font-weight: 600;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);\n}\n.mv-settings-tab .mv-line-icon {\n  width: 14px;\n  height: 14px;\n  flex: 0 0 14px;\n  stroke-width: 1.8;\n  opacity: 0.75;\n}\n.mv-settings-tab.is-active .mv-line-icon {\n  opacity: 1;\n  color: var(--mv-accent);\n}\n\n/* Settings Tab Panel & Card Groups */\n.mv-settings-tab-panel {\n  display: flex;\n  flex-direction: column;\n}\n\n.mv-summary-badge {\n  display: inline-flex;\n  align-items: center;\n  margin-left: auto;\n  margin-right: 6px;\n  padding: 2px 8px;\n  border-radius: 9999px;\n  font-size: 11px;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n  white-space: nowrap;\n}\n.mv-summary-badge.is-active {\n  background: var(--mv-accent-10);\n  border-color: var(--mv-accent-40);\n  color: var(--mv-accent);\n}\n\n.mv-setting-card-group {\n  display: flex;\n  flex-direction: column;\n  background: var(--mv-canvas);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius, 8px);\n  padding: 12px 14px;\n  gap: 12px;\n}\n.mv-group-header {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 11.5px;\n  font-weight: 600;\n  color: var(--mv-soft);\n  letter-spacing: 0.03em;\n  padding-bottom: 2px;\n}\n.mv-group-header .mv-line-icon {\n  width: 13px;\n  height: 13px;\n  stroke-width: 1.8;\n  color: var(--mv-soft);\n}\n\n.mv-gesture-sub-stack {\n  display: grid;\n  gap: 12px;\n  padding: 12px;\n  background: var(--mv-canvas);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius, 8px);\n}\n\n.mv-disclosure { border-bottom: 1px solid var(--mv-border); }\n.mv-disclosure:last-child { border-bottom: 0; }\n.mv-disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px 24px; cursor: pointer; list-style: none; }\n.mv-disclosure > summary::-webkit-details-marker { display: none; }\n.mv-disclosure > summary:hover { background: var(--mv-canvas); }\n.mv-disclosure > summary > span:first-child {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 3px;\n  font-weight: 500;\n  min-width: 0;\n  flex: 1 1 auto;\n}\n.mv-disclosure > summary small {\n  display: block;\n  margin-top: 2px;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 400;\n  line-height: 1.4;\n}\n.mv-chevron { flex: 0 0 6px; width: 6px; height: 6px; border-right: 1.5px solid var(--mv-soft); border-bottom: 1.5px solid var(--mv-soft); transform: rotate(45deg); transition: transform .15s ease; }\n.mv-disclosure[open] .mv-chevron, .mv-builtin-sites[open] .mv-chevron, .mv-chevron.is-open { transform: rotate(225deg); }\n.mv-disclosure-body { display: flex; flex-direction: column; gap: 16px; padding: 0 24px 20px; }\n.mv-field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n.mv-shortcuts { min-width: 0; margin: 0; padding: 0; border: 0; }\n.mv-shortcuts legend { margin-bottom: 8px; padding: 0; }\n.mv-shortcuts > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }\n.mv-shortcuts label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--mv-soft); }\n.mv-shortcuts input { text-align: center; }\n.mv-setting-stack { display: grid; gap: 16px; }\n.mv-theme-presets { min-width: 0; margin: 0; padding: 0; border: 0; }\n.mv-theme-presets legend { margin-bottom: 8px; padding: 0; font-size: 12px; color: var(--mv-soft); }\n.mv-theme-preset-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }\n.mv-theme-preset { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel); color: var(--mv-body); font-size: 12px; cursor: pointer; transition: border-color .15s ease-out, background-color .15s ease-out; }\n.mv-theme-preset:hover { background: var(--mv-hover); }\n.mv-theme-preset.is-active { border-color: var(--mv-accent); color: var(--mv-text); box-shadow: 0 0 0 1px var(--mv-accent); }\n.mv-theme-swatch { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 28px; border: 1px solid; border-radius: 4px; }\n.mv-theme-swatch i { width: 8px; height: 8px; border-radius: 50%; }\n.mv-accent-field { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--mv-soft); }\n.mv-accent-row {\n  --mv-swatch-target: 24px;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n}\n.mv-ui button.mv-accent-dot,\n.mv-accent-picker {\n  display: inline-grid;\n  place-items: center;\n  flex: 0 0 auto;\n  width: var(--mv-swatch-target);\n  height: var(--mv-swatch-target);\n  min-height: var(--mv-swatch-target);\n  padding: 0;\n  background: transparent;\n  border: 0;\n  border-radius: 50%;\n  cursor: pointer;\n}\n.mv-ui button.mv-accent-dot:is(:hover, :active) { background: transparent; }\n.mv-accent-dot::before,\n.mv-accent-picker::before {\n  content: \"\";\n  width: 22px;\n  height: 22px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: 50%;\n  background: var(--mv-swatch);\n}\n.mv-accent-dot:hover::before,\n.mv-accent-picker:hover::before { border-color: var(--mv-text); }\n.mv-accent-dot[aria-pressed=\"true\"]::before {\n  box-shadow: 0 0 0 2px var(--mv-panel), 0 0 0 4px var(--mv-text);\n}\n.mv-accent-picker {\n  position: relative;\n  --mv-swatch: conic-gradient(from 180deg, red, yellow, lime, aqua, blue, magenta, red);\n}\n.mv-ui .mv-accent-picker input[type=\"color\"] {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  padding: 0;\n  opacity: 0;\n  cursor: pointer;\n}\n.mv-accent-picker:has(input:focus-visible) { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-accent-warning { color: var(--mv-danger); }\n.mv-switch {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  min-height: 36px;\n  cursor: pointer;\n  color: var(--mv-text);\n  font-size: 14px;\n  user-select: none;\n}\n.mv-switch-text,\n.mv-switch > span {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 3px;\n  flex: 1 1 auto;\n  min-width: 0;\n}\n.mv-switch-label {\n  display: block;\n  color: var(--mv-text);\n  font-size: 13.5px;\n  font-weight: 500;\n  line-height: 1.35;\n}\n.mv-switch-desc,\n.mv-switch small {\n  display: block;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 400;\n  line-height: 1.4;\n}\n.mv-switch input { appearance: none; flex: 0 0 32px; width: 32px; height: 20px; padding: 2px; margin: 0; border: 0; border-radius: 9999px; background: var(--mv-border-control); cursor: pointer; transition: background-color .15s ease-out; }\n.mv-switch input::before { content: \"\"; display: block; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transition: transform .15s ease-out; }\n.mv-switch input:checked { background: var(--mv-accent, var(--g-link, #52a8ff)); }\n.mv-switch input:checked::before { background: #ffffff; transform: translateX(12px); }\n.mv-switch input:hover,\n.mv-switch:hover input { background: var(--mv-border-control); }\n.mv-switch input:checked:hover,\n.mv-switch:hover input:checked { background: var(--mv-accent, var(--g-link, #52a8ff)); }\n.mv-drawer-footer { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--mv-border); background: var(--mv-canvas); }\n.mv-drawer-footer p { margin: 0; color: var(--mv-soft); font-size: 12px; }\n.mv-drawer-footer > div { display: flex; flex-shrink: 0; gap: 8px; }\n.mv-drawer-footer button { font-size: 12px; padding: 0 10px; }\n.mv-results { padding: 16px 24px 24px; }\n.mv-results-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }\n.mv-results-header h3 { display: inline-flex; align-items: center; gap: 6px; }\n.mv-results-header h3 span { margin-left: 4px; font-weight: 400; color: var(--mv-soft); }\n:is(.mv-spinner-small, .mv-spinner-sm) { width: 10px; height: 10px; border-width: 1.2px; color: var(--mv-soft); }\n.mv-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }\n.mv-filters :is(label, .mv-filter-field) { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--mv-body); }\n.mv-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }\n.mv-source-statuses { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; font-size: 12px; color: var(--mv-soft); }\n.mv-source-statuses li { display: flex; flex-wrap: wrap; gap: 4px 8px; overflow-wrap: anywhere; }\n.mv-source-statuses strong { color: var(--mv-text); font-weight: 500; }\n.mv-source-error { flex-basis: 100%; color: var(--g-error, #ff8080); }\n.mv-result-count { margin: 16px 0 0; color: var(--mv-soft); font-size: 12px; font-variant-numeric: tabular-nums; }\n.mv-searching-hint { color: var(--mv-soft); font-size: 11px; margin-left: 6px; }\n.mv-result-item { padding: 16px 0; border-bottom: 1px solid var(--mv-border); }\n.mv-result-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }\n.mv-result-main > div:first-child { display: flex; flex-direction: column; gap: 4px; min-width: 0; }\n.mv-result-main strong { font-weight: 500; overflow-wrap: anywhere; }\n.mv-result-main small { color: var(--mv-soft); font-size: 12px; overflow-wrap: anywhere; }\n.mv-result-actions { display: flex; gap: 8px; }\n.mv-result-actions button { min-width: 64px; font-size: 12px; }\n.mv-preview { margin-top: 12px; padding: 12px; border-radius: 6px; background: var(--mv-canvas); }\n.mv-preview p { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; margin: 8px 0; font-size: 12px; }\n.mv-preview time { color: var(--mv-soft); font-variant-numeric: tabular-nums; }\n.mv-preview span { white-space: pre-line; overflow-wrap: anywhere; }\n.mv-preview p.mv-preview-empty { display: block; color: var(--mv-soft); }\n.mv-empty { padding: 40px 0; text-align: center; }\n.mv-empty strong { font-weight: 500; }\n.mv-empty p { margin: 8px 0 20px; color: var(--mv-soft); font-size: 12px; }\n.mv-empty-builtin-sites { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; align-items: center; }\n.mv-empty-sites-label { color: var(--mv-soft); font-size: 12px; }\n.mv-empty-site-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }\n.mv-ui button.mv-site-chip {\n  display: inline-flex; align-items: center; gap: 4px; min-height: 28px; height: auto;\n  padding: 4px 10px; border-radius: var(--mv-radius); border-color: var(--mv-border-control);\n  background: var(--mv-canvas); color: var(--mv-text); font-size: 12px; cursor: pointer;\n  transition: background-color .15s ease-out, border-color .15s ease-out;\n}\n.mv-ui button.mv-site-chip:hover { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-site-chip .mv-line-icon { width: 11px; height: 11px; flex-basis: 11px; color: var(--mv-soft); }\n.mv-inline-notice { margin: 12px 0 0; color: var(--mv-danger); font-size: 12px; }\n.mv-toast { position: fixed; z-index: 2147483647; top: 20px; left: 50%; transform: translateX(-50%); max-width: min(480px, calc(100vw - 32px)); padding: 12px 16px; border: 1px solid var(--mv-border); border-radius: 6px; background: var(--mv-panel); box-shadow: var(--mv-shadow); font-size: 14px; overflow-wrap: anywhere; }\nbutton.mv-return-video, button.mv-fab-gear, button.mv-fab-subtitles { position: fixed; z-index: 2147483643; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-panel); color: var(--mv-text); box-shadow: var(--mv-shadow); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }\nbutton.mv-fab-subtitles { right: calc(max(16px, env(safe-area-inset-right)) + 104px); color: var(--mv-soft); }\nbutton.mv-fab-subtitles.mv-fab-shifted-right { right: calc(max(16px, env(safe-area-inset-right)) + 52px); }\nbutton.mv-fab-subtitles.loaded { color: var(--mv-text); }\na.mv-fab-library { position: fixed; z-index: 2147483643; right: calc(max(16px, env(safe-area-inset-right)) + 52px); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-panel); color: var(--mv-text); box-shadow: var(--mv-shadow); text-decoration: none; }\na.mv-fab-library:hover { background: var(--mv-hover); }\na.mv-fab-library:focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-fab-badge { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9999px; background: var(--mv-accent); color: #ffffff; border: 1.5px solid var(--mv-canvas); font-size: 10px; font-weight: 600; line-height: 15px; text-align: center; font-variant-numeric: tabular-nums; pointer-events: none; }\nhtml.mv-cinema .mv-fab-library, html.mv-cinema .mv-fab-subtitles { display: none; }\nbutton.mv-fab-gear.mv-fab-raised { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 52px); }\nbutton.mv-return-video:hover, button.mv-fab-gear:hover, button.mv-fab-subtitles:hover { background: var(--mv-hover); color: var(--mv-text); }\nbutton.mv-return-video:focus-visible, button.mv-fab-gear:focus-visible, button.mv-fab-subtitles:focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-spinner { display: inline-block; width: 12px; height: 12px; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: mv-spin .7s linear infinite; }\n@keyframes mv-spin { to { transform: rotate(360deg); } }\n@keyframes mv-loading-pulse { 50% { opacity: 0.45; } }\n.mv-sr-status { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n#mv-subtitle-host { position: absolute; inset: 0; pointer-events: none; z-index: 25; }\n#mv-subtitle-overlay { position: absolute; left: 50%; transform: translateX(-50%); width: max-content; color: #fff; text-align: center; white-space: pre-line; overflow-wrap: anywhere; font: 600 var(--mv-subtitle-render-size, var(--mv-subtitle-size, 26px))/1.35 var(--mv-font); text-shadow: 0 2px 3px #000, 0 0 8px #000; pointer-events: none; }\n#mv-hud-host { position: absolute; inset: 0; pointer-events: none; z-index: 26; display: flex; justify-content: center; align-items: flex-start; padding-top: 24px; }\n.plyr .plyr__video-wrapper {\n  z-index: 1;\n}\n.plyr .plyr__controls,\n.plyr .plyr__control--overlaid {\n  z-index: 30 !important;\n}\n.plyr .plyr__menu__container {\n  z-index: 31 !important;\n}\n.plyr .plyr__tooltip {\n  z-index: 32 !important;\n}\n.plyr.plyr--hide-controls .plyr__controls {\n  pointer-events: none !important;\n}\n.plyr.plyr--playing .plyr__control--overlaid,\n.plyr.plyr--hide-controls .plyr__control--overlaid,\n.plyr:not(.plyr--paused) .plyr__control--overlaid,\nhtml[data-mv-accelerating=\"1\"] .plyr__control--overlaid {\n  pointer-events: none !important;\n  opacity: 0 !important;\n}\n/* Completely hide Plyr controls and menus while user is holding speed acceleration */\nhtml[data-mv-accelerating=\"1\"] .plyr__controls,\nhtml[data-mv-accelerating=\"1\"] .plyr__menu,\nhtml[data-mv-accelerating=\"1\"] .plyr__menu__container,\nhtml[data-mv-accelerating=\"1\"] #mv-player-toolbar,\nhtml[data-mv-accelerating=\"1\"] #mv-toolbar-host,\nhtml[data-mv-accelerating=\"1\"] .mv-playback-menu {\n  pointer-events: none !important;\n  opacity: 0 !important;\n  visibility: hidden !important;\n}\n.plyr,\n.plyr *,\n.plyr__video-wrapper,\n.plyr__video-wrapper video,\n.mv-gesture-surface,\n#mv-hud-host,\n#mv-speed-hud,\n#mv-gesture-hud {\n  -webkit-touch-callout: none;\n  -webkit-user-select: none;\n  user-select: none;\n  -webkit-tap-highlight-color: transparent;\n}\n.plyr__video-wrapper {\n  touch-action: manipulation;\n}\nhtml[data-mv-touching=\"1\"],\nhtml[data-mv-touching=\"1\"] *,\nhtml[data-mv-accelerating=\"1\"],\nhtml[data-mv-accelerating=\"1\"] * {\n  -webkit-touch-callout: none !important;\n  -webkit-user-select: none !important;\n  user-select: none !important;\n}\nhtml[data-mv-touching=\"1\"] .plyr,\nhtml[data-mv-touching=\"1\"] .plyr *,\nhtml[data-mv-accelerating=\"1\"] .plyr,\nhtml[data-mv-accelerating=\"1\"] .plyr *,\nhtml[data-mv-accelerating=\"1\"] .plyr__video-wrapper,\n.mv-gesture-surface {\n  touch-action: none !important;\n}\nhtml[data-mv-touching=\"1\"] video,\nhtml[data-mv-accelerating=\"1\"] video {\n  pointer-events: none !important;\n}\n.mv-gesture-surface {\n  position: absolute; inset: 0; z-index: 2;\n  background: rgba(0, 0, 0, 0.001); touch-action: none;\n  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;\n}\n.mv-gesture-surface[hidden] { display: none; }\n.mv-speed-hud {\n  pointer-events: none; user-select: none;\n  display: inline-flex; align-items: center; justify-content: center;\n  background: rgba(10, 10, 10, 0.85);\n  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 9999px;\n  padding: 8px 18px; color: #ededed; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);\n  animation: mv-hud-pulse 1.2s ease-in-out infinite alternate;\n  transition: border-color .15s ease-out, background-color .15s ease-out;\n}\n.mv-speed-hud-content { display: flex; align-items: center; gap: 8px; font: 500 14px/1 var(--mv-font); letter-spacing: -0.2px; }\n.mv-speed-hud-rate { font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 14px; font-weight: 600; color: var(--mv-accent, #52a8ff); }\n.mv-speed-hud-arrows { font-size: 12px; letter-spacing: -1px; opacity: 0.85; }\n.mv-hud-fade-enter-active, .mv-hud-fade-leave-active { transition: opacity .15s ease-out, transform .15s ease-out; }\n.mv-hud-fade-enter-from, .mv-hud-fade-leave-to { opacity: 0; transform: translateY(-8px) scale(0.96); }\n@keyframes mv-hud-pulse { from { transform: scale(1); } to { transform: scale(1.03); } }\n.mv-gesture-hud {\n  pointer-events: none;\n  user-select: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  background: rgba(10, 10, 10, 0.85);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  border-radius: 9999px;\n  height: 38px;\n  padding: 0 16px;\n  color: #ededed;\n  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);\n  z-index: 27;\n  position: absolute;\n  box-sizing: border-box;\n  white-space: nowrap;\n}\n.mv-gesture-hud.mv-pos-middle {\n  top: 50%;\n  left: 50%;\n  --mv-hud-x: -50%;\n  --mv-hud-y: -50%;\n  transform: translate(-50%, -50%);\n}\n.mv-gesture-hud.mv-pos-top {\n  top: 24px;\n  left: 50%;\n  --mv-hud-x: -50%;\n  --mv-hud-y: 0px;\n  transform: translateX(-50%);\n}\n.mv-gesture-hud.mv-pos-bottom {\n  bottom: 80px;\n  left: 50%;\n  --mv-hud-x: -50%;\n  --mv-hud-y: 0px;\n  transform: translateX(-50%);\n}\n.mv-gesture-hud.mv-hud-fade-enter-from,\n.mv-gesture-hud.mv-hud-fade-leave-to {\n  opacity: 0;\n  transform: translate(var(--mv-hud-x, -50%), calc(var(--mv-hud-y, -50%) - 8px)) scale(0.96);\n}\n.mv-gesture-hud-icon {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex: 0 0 auto;\n  color: var(--mv-accent, #52a8ff);\n}\n.mv-gesture-hud-icon .mv-line-icon {\n  width: 16px;\n  height: 16px;\n  flex: 0 0 16px;\n  stroke-width: 1.8;\n}\n.mv-hud-icon-text {\n  font-size: 15px;\n  line-height: 1;\n}\n.mv-gesture-hud-content {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font: 500 13px/1 var(--mv-font);\n  letter-spacing: -0.2px;\n}\n.mv-gesture-hud-title {\n  color: #ededed;\n  font-weight: 500;\n  font-size: 13px;\n  line-height: 1;\n}\n.mv-gesture-hud-mini-bar {\n  width: 44px;\n  height: 4px;\n  background: rgba(255, 255, 255, 0.18);\n  border-radius: 9999px;\n  overflow: hidden;\n  flex: 0 0 44px;\n  margin-left: 2px;\n}\n.mv-gesture-hud-mini-fill {\n  height: 100%;\n  background: var(--mv-accent, #52a8ff);\n  border-radius: 9999px;\n  transition: width 0.06s ease-out;\n}\n.mv-orientation-unlock-btn {\n  position: absolute;\n  top: 20px;\n  right: 20px;\n  z-index: 29;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 36px;\n  padding: 0 14px;\n  background: rgba(10, 10, 10, 0.85);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  border-radius: 9999px;\n  font: 500 13px/1 var(--mv-font);\n  letter-spacing: -0.2px;\n  color: #ededed;\n  cursor: pointer;\n  pointer-events: auto;\n  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);\n  transition: background-color .15s ease-out, border-color .15s ease-out, transform .15s ease-out, color .15s ease-out;\n}\n.mv-orientation-unlock-btn:hover {\n  background: rgba(255, 255, 255, 0.12);\n  border-color: rgba(255, 255, 255, 0.3);\n  color: #ffffff;\n}\n.mv-orientation-unlock-btn:active {\n  transform: scale(0.96);\n}\n.mv-orientation-unlock-btn .mv-line-icon {\n  width: 15px;\n  height: 15px;\n  flex: 0 0 15px;\n  color: var(--mv-accent, #52a8ff);\n}\n.mv-fade-enter-active, .mv-fade-leave-active, .mv-return-enter-active, .mv-return-leave-active { transition: opacity .15s ease-out; }\n.mv-fade-enter-from, .mv-fade-leave-to, .mv-return-enter-from, .mv-return-leave-to { opacity: 0; }\n.mv-panel-enter-active #mv-panel-drawer, .mv-panel-leave-active #mv-panel-drawer { transition: transform .18s cubic-bezier(.16,1,.3,1), opacity .18s ease-out; }\n.mv-panel-enter-from #mv-panel-drawer, .mv-panel-leave-to #mv-panel-drawer { transform: translateY(8px); opacity: 0; }\n.mv-show-full-titles .mv-full-title { display: block !important; max-height: none !important; overflow: visible !important; white-space: normal !important; text-overflow: clip !important; }\n.mv-full-title { overflow: hidden; text-overflow: ellipsis; }\n\n@media (min-width: 640px) { #mv-player-toolbar { margin: 0; border-radius: 0 0 12px 12px; } }\n@container (max-width: 960px) {\n  .mv-controls { gap: 8px; }\n  .mv-progress-cluster button { min-width: 42px; padding: 0 6px; }\n  .mv-inline-playback { gap: 4px; }\n  .mv-ui .mv-playback-trigger { gap: 6px; padding: 0 8px; }\n  .mv-rate-control { width: 84px; }\n  .mv-volume-control { width: 92px; }\n}\n\n/* Seek steps are tiered dynamically from actual available width\n   (data-seek-tier=\"none|play|10|60|300\" computed by updateToolbarSeekTier) so\n   hiding side controls immediately returns that space to seek controls. */\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls[data-seek-tier=\"none\"] .mv-progress-area { display: none; }\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls[data-seek-tier=\"play\"] .mv-progress-cluster [data-seek],\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls[data-seek-tier=\"10\"] .mv-progress-cluster [data-seek=\"60\"],\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls[data-seek-tier=\"10\"] .mv-progress-cluster [data-seek=\"300\"],\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls[data-seek-tier=\"60\"] .mv-progress-cluster [data-seek=\"300\"] { display: none; }\n.mv-drawer-grab-handle {\n  display: none;\n  width: 36px;\n  height: 4px;\n  margin: 8px auto -4px;\n  background: rgba(255, 255, 255, 0.25);\n  border-radius: 9999px;\n}\n\n.mv-small-screen #mv-toolbar-host:not(.mv-fullscreen-controls) .mv-progress-area,\n.mv-small-screen #mv-toolbar-host:not(.mv-fullscreen-controls) .mv-progress-cluster,\n.mv-small-screen .mv-fs-cluster,\n.mv-small-screen .mv-fullscreen-drag-handle,\n.mv-small-screen .mv-cinema-toggle { display: none !important; }\n.mv-small-screen #mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls {\n  display: flex;\n  justify-content: space-between;\n  width: 100%;\n}\n\n@media (max-width: 720px) {\n  .mv-ui { --mv-control: 36px; }\n  /* The fullscreen host sits outside the toolbar's query container, so it\n     degrades on viewport width in the block below instead. */\n  .mv-fs-cluster,\n  .mv-fullscreen-drag-handle,\n  .mv-cinema-toggle { display: none !important; }\n  .mv-controls { gap: 6px; }\n  .mv-ui .mv-playback-trigger { grid-template-columns: 16px minmax(0, 1fr) 8px; gap: 6px; }\n  .mv-toolbar-tools { gap: 4px; }\n  .mv-progress-cluster { gap: 2px; }\n  .mv-progress-cluster button { min-width: 34px; padding: 0 4px; }\n  .mv-rate-control { width: 78px; }\n  .mv-volume-control { width: 84px; }\n  .mv-drawer-layer { justify-content: center; padding: max(16px, env(safe-area-inset-top)) 0 0 0; }\n  #mv-panel-drawer { width: 100%; min-width: 0; max-width: 100%; height: auto; max-height: 85%; border-radius: 14px 14px 0 0; border-bottom: 0; }\n  .mv-drawer-grab-handle { display: block; }\n  .mv-settings-tabs { padding: 6px 14px; gap: 4px; }\n  .mv-settings-tab { padding: 5px 8px; font-size: 12px; min-height: 32px; }\n  .mv-summary-badge { font-size: 10.5px; padding: 1px 6px; }\n  .mv-setting-card-group { padding: 10px 12px; gap: 10px; }\n  .mv-section { padding: 16px 20px; }\n  .mv-disclosure > summary { padding: 16px 20px; }\n  .mv-disclosure-body { padding: 0 20px 20px; }\n  .mv-results { padding: 16px 20px; }\n  .mv-results-header {\n    position: sticky;\n    top: 0;\n    z-index: 2;\n    flex-wrap: wrap;\n    background: var(--mv-panel);\n    margin: -16px -20px 14px;\n    padding: 12px 20px;\n    border-bottom: 1px solid var(--mv-border);\n  }\n  .mv-offset-nudge-badge { flex-basis: 100%; margin-right: 0; margin-bottom: 2px; }\n  .mv-offset-nudge-row button, .mv-video-id-row button, .mv-current-subtitle > button { min-height: 36px; height: auto; padding: 4px 10px; }\n  .mv-drawer-footer { padding: 12px 20px max(12px, env(safe-area-inset-bottom)); }\n  .mv-drawer-footer > p { max-width: 110px; }\n  .mv-ui .mv-web-search { min-height: 36px; margin-top: 4px; }\n  .mv-range-list input { height: 32px; }\n  .mv-switch { min-height: 36px; }\n  .mv-result-actions button { min-height: 36px; flex: 1; }\n  #mv-toolbar-host.mv-fullscreen-controls { padding: 4px; width: max-content; max-width: calc(100vw - 16px); }\n  .mv-fullscreen-controls .mv-progress-cluster { gap: 4px; }\n  button.mv-return-video, button.mv-fab-gear { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }\n  a.mv-fab-library { right: calc(max(12px, env(safe-area-inset-right)) + 52px); bottom: max(12px, env(safe-area-inset-bottom)); }\n  button.mv-fab-subtitles { right: calc(max(12px, env(safe-area-inset-right)) + 104px); bottom: max(12px, env(safe-area-inset-bottom)); }\n  button.mv-fab-subtitles.mv-fab-shifted-right { right: calc(max(12px, env(safe-area-inset-right)) + 52px); }\n  button.mv-fab-gear.mv-fab-raised { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 52px); }\n  #mv-cinema-stage { --mv-cinema-toolbar-height: 56px; }\n  #mv-cinema-stage #mv-player-toolbar { border-left: 0; border-right: 0; border-radius: 0; }\n}\n\n@media (max-height: 520px) {\n  #mv-toolbar-host.mv-fullscreen-controls { bottom: max(54px, calc(42px + env(safe-area-inset-bottom))); }\n  .mv-drawer-layer { padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }\n  #mv-panel-drawer { max-height: 100%; border-radius: 12px; }\n  .mv-drawer-grab-handle { display: none; }\n  .mv-drawer-header { padding: 10px 14px 8px; gap: 8px; }\n  .mv-drawer-header h2 { font-size: 15px; line-height: 20px; }\n  .mv-drawer-header p { display: none; }\n  .mv-drawer-footer { padding: 8px 14px max(8px, env(safe-area-inset-bottom)); }\n  .mv-section, .mv-results { padding: 12px 14px; }\n  .mv-results-header { margin: -12px -14px 12px; padding: 8px 14px; }\n  .mv-disclosure > summary { min-height: 44px; padding: 10px 14px; }\n  .mv-disclosure-body { padding: 0 14px 14px; gap: 12px; }\n}\n\n/* Tablets (both landscape and portrait) adapt panel size to content and\n   available viewport while giving touch inputs roomier bounds. */\n@media (any-pointer: coarse) and (min-width: 721px) {\n  #mv-panel-drawer {\n    min-width: min(340px, 100%);\n    max-width: min(560px, 100%);\n    max-height: 100%;\n  }\n  .mv-drawer-footer { padding-bottom: max(16px, env(safe-area-inset-bottom)); }\n}\n\n@container (max-width: 320px) {\n  .mv-fs-cluster,\n  .mv-fullscreen-drag-handle,\n  .mv-cinema-toggle { display: none !important; }\n  .mv-controls {\n    display: flex !important;\n    justify-content: space-between !important;\n    align-items: center !important;\n    width: 100% !important;\n    min-width: 0 !important;\n    gap: 6px !important;\n  }\n}\n/* Fullscreen keeps only the compact ±1m seek pair on every viewport width. */\n@media (max-width: 360px) {\n  .mv-progress-cluster button { min-width: 34px; padding: 0 3px; }\n  .mv-drawer-header, .mv-section, .mv-disclosure > summary, .mv-results { padding-left: 16px; padding-right: 16px; }\n  .mv-results-header { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }\n  .mv-disclosure-body { padding-left: 16px; padding-right: 16px; }\n  .mv-drawer-footer { flex-wrap: wrap; padding-left: 16px; padding-right: 16px; }\n  .mv-drawer-footer > div { margin-left: auto; }\n  .mv-field-grid { grid-template-columns: 1fr; }\n  .mv-info-hub-body { padding: 12px; }\n  .mv-ui .mv-info-hub-header-toggle { padding: 10px 12px; }\n  .mv-review-card { padding: 10px 12px; }\n  .mv-list-movies-container { padding: 10px 12px; }\n}\n@media (pointer: coarse), (max-width: 720px) {\n  /* Prevent iOS Safari auto-zoom on <16px inputs when typing video IDs or filtering subtitles. */\n  .mv-ui :where(input:not([type=\"range\"]):not([type=\"checkbox\"]), textarea, select:not(.mv-select)) {\n    font-size: 16px;\n  }\n}\n@media (pointer: coarse) {\n  .mv-ui { --mv-control: 44px; }\n  .mv-accent-row { --mv-swatch-target: 44px; gap: 4px; }\n  .mv-ui .mv-playback-option,\n  .mv-ui .mv-text-button,\n  .mv-switch,\n  .mv-result-actions button { min-height: 44px; }\n  .mv-ui .mv-hub-tab,\n  .mv-ui .mv-list-action-btn,\n  .mv-ui .mv-list-retry-btn,\n  .mv-ui .mv-list-fallback-action { min-height: 44px; }\n  .mv-ui .mv-lightbox-close { width: 44px; height: 44px; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .mv-ui, .mv-ui *, .mv-ui *::before, .mv-ui *::after, #mv-panel-drawer { animation: none !important; transition: none !important; scroll-behavior: auto !important; }\n  .mv-ui :is(.mv-spinner, .mv-resume-spinner) { animation: mv-loading-pulse 1.8s ease-in-out infinite !important; }\n}\n\n/* Existing site cleanup and title behavior. */\n.ads,.ad,.advertisement,.banner,.popup,.popunder,.floating-ad,.video-ad,.sticky-ad,.right-bottom-ad,.bottom-ad,.top-ad,.ts-outstream-video,iframe[src*=\"exoclick\" i],iframe[src*=\"juicyads\" i],iframe[src*=\"trafficjunky\" i],iframe[src*=\"trafficfactory\" i],iframe[src*=\"tsyndicate\" i],iframe[src*=\"adsterra\" i],iframe[src*=\"popads\" i],iframe[src*=\"popcash\" i],iframe[src*=\"doubleclick\" i],iframe[src*=\"googlesyndication\" i],iframe[src*=\"myavlive\" i],iframe[src*=\"wy2026\" i],iframe[src*=\"mavrtracktor\" i],iframe[src*=\"snaptrckr\" i],iframe[src*=\"mayzaent\" i],iframe[src*=\"smartpop\" i],img[alt=\"MissAV takeover Fanza\"],[id^=\"ads-\"],[id*=\"_ads\"],[id*=\"ad_\"],[id^=\"ad-\"],[class~=\"ads\"],[class^=\"ads-\"],[class*=\" ads-\"],[class^=\"popup\"],[class*=\" popup\"],[class^=\"banner\"],[class*=\" banner\"],[class^=\"sponsor\"],[class*=\" sponsor\"],[id^=\"ts_t_\"],[id^=\"ts_ms_\"]{display:none!important}\nhtml.mv-show-full-titles .truncate{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}\nhtml.mv-show-full-titles .video-img-box .detail .title,\nhtml.mv-show-full-titles .video-img-box .detail .title a,\nhtml.mv-show-full-titles .card__title{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;max-height:none!important;height:auto!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important}\n\n/* Privacy blur lives in the Site Cleanup switches (src/polish.ts): covers and\n   titles blur independently, and press-and-hold still peeks. The InfoHub\n   lightbox stays clear on purpose — opening it is an explicit view action. */\n\n/* ==========================================================================\n   Community Info Hub & Lightbox & Badges\n   ========================================================================== */\n\n#mv-hub-host { margin: 12px -1rem; }\n#mv-hub-host:empty { display: none; }\n@media (min-width: 640px) { #mv-hub-host { margin-left: 0; margin-right: 0; } }\n\n.mv-info-hub {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 0;\n  overflow: hidden;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);\n  transition: border-color .15s ease;\n}\n\n@media (min-width: 640px) { .mv-info-hub { border-radius: 0 0 12px 12px; } }\n\n.mv-info-hub:hover {\n  border-color: rgba(255, 255, 255, 0.2);\n}\n\n.mv-info-hub-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 0;\n  cursor: pointer;\n  user-select: none;\n  background: rgba(255, 255, 255, 0.02);\n  transition: background .15s ease;\n}\n\n.mv-info-hub-header:hover {\n  background: rgba(255, 255, 255, 0.05);\n}\n\n.mv-ui .mv-info-hub-header-toggle {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: center;\n  gap: 12px;\n  width: 100%;\n  min-height: 0;\n  margin: 0;\n  justify-content: space-between;\n  padding: 10px 16px;\n  border: 0;\n  border-radius: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.mv-ui .mv-info-hub-header-toggle:hover {\n  background: rgba(255, 255, 255, 0.05);\n}\n\n.mv-ui .mv-info-hub-header-toggle:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: -2px;\n}\n\n.mv-info-hub-title {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.01em;\n}\n\n.mv-info-hub-title .mv-line-icon {\n  width: 16px;\n  height: 16px;\n  stroke: var(--mv-soft);\n}\n\n.mv-info-hub-meta {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-hub-badge {\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: rgba(255, 255, 255, 0.06);\n  border: 1px solid var(--mv-border);\n  padding: 2px 8px;\n  border-radius: 9999px;\n  line-height: 1.3;\n}\n\n.mv-info-hub-body {\n  border-top: 1px solid var(--mv-border);\n  padding: 14px 16px;\n  background: var(--mv-canvas);\n}\n\n.mv-hub-tabs {\n  display: flex;\n  gap: 8px;\n  margin-bottom: 14px;\n}\n\n.mv-hub-tab {\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  padding: 6px 14px;\n  border-radius: 6px;\n  cursor: pointer;\n  transition: all .15s ease;\n}\n\n.mv-hub-tab:hover {\n  color: var(--mv-text);\n  border-color: var(--mv-border-hover);\n}\n\n.mv-hub-tab.active {\n  color: var(--mv-text);\n  background: var(--mv-hover);\n  border-color: var(--mv-border-control);\n}\n\n.mv-stills-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));\n  gap: 10px;\n}\n\n.mv-still-item {\n  margin: 0;\n  position: relative;\n  aspect-ratio: 16 / 10;\n  border-radius: 12px;\n  overflow: hidden;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  cursor: zoom-in;\n  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;\n}\n\n.mv-still-item:hover {\n  transform: translateY(-2px);\n  border-color: rgba(255, 255, 255, 0.35);\n  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n}\n\n.mv-still-item img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  transition: transform .2s ease;\n}\n\n.mv-still-item:hover img {\n  transform: scale(1.04);\n}\n\n.mv-ui .mv-still-open {\n  display: block;\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  border-radius: inherit;\n  overflow: hidden;\n  background: transparent;\n  cursor: zoom-in;\n}\n\n.mv-ui .mv-still-open:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: -2px;\n}\n\n.mv-ui .mv-still-open:focus-visible img {\n  transform: scale(1.04);\n}\n\n.mv-reviews-list {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: 420px;\n  overflow-y: auto;\n  padding-right: 4px;\n}\n\n.mv-review-card {\n  padding: 10px 14px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 12px;\n}\n\n.mv-review-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 6px;\n  font-size: 12px;\n}\n\n.mv-review-header strong {\n  color: var(--mv-text);\n  font-weight: 600;\n}\n\n.mv-review-meta-group {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-review-score {\n  color: var(--mv-gold, #ffbe2e);\n  font-size: 11.5px;\n  font-weight: 600;\n}\n\n.mv-review-header time {\n  color: var(--mv-soft);\n}\n\n.mv-review-text {\n  font-size: 12px;\n  line-height: 1.5;\n  color: var(--mv-soft);\n  word-break: break-word;\n  white-space: pre-wrap;\n  margin: 0;\n}\n\n.mv-hub-empty {\n  text-align: center;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 28px 0;\n  margin: 0;\n}\n\n.mv-hub-loading-state {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 28px 0;\n}\n\n.mv-hub-load-more-wrap {\n  display: flex;\n  justify-content: center;\n  padding: 10px 0 6px;\n}\n\n.mv-hub-load-more-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  min-width: 140px;\n  padding: 7px 18px;\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--mv-text);\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 9999px;\n  cursor: pointer;\n  transition: all 0.18s ease;\n  user-select: none;\n}\n\n.mv-hub-load-more-btn:hover:not(:disabled) {\n  border-color: rgba(255, 255, 255, 0.3);\n  background: rgba(255, 255, 255, 0.08);\n  transform: translateY(-1px);\n}\n\n.mv-hub-load-more-btn:disabled {\n  opacity: 0.65;\n  cursor: not-allowed;\n  transform: none;\n}\n\n.mv-hub-load-more-btn .mv-spinner {\n  width: 12px;\n  height: 12px;\n}\n\n.mv-hub-no-more {\n  text-align: center;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 12px 0 6px;\n  opacity: 0.8;\n}\n\n/* Lists Tab */\n.mv-lists-section {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: 480px;\n  overflow-y: auto;\n  padding-right: 4px;\n}\n\n.mv-lists-list {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.mv-list-card {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 12px;\n  overflow: hidden;\n  transition: border-color .15s ease, background .15s ease;\n}\n\n.mv-list-card:hover {\n  border-color: rgba(255, 255, 255, 0.22);\n}\n\n.mv-list-card.is-expanded {\n  border-color: rgba(255, 255, 255, 0.3);\n  background: rgba(255, 255, 255, 0.03);\n}\n\n.mv-list-card-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 10px 14px;\n  cursor: pointer;\n  user-select: none;\n}\n\n.mv-list-title-wrap {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  flex: 1;\n}\n\n.mv-list-icon {\n  display: inline-flex;\n  align-items: center;\n  font-size: 14px;\n  flex-shrink: 0;\n}\n\n.mv-list-icon .mv-line-icon {\n  width: 14px;\n  height: 14px;\n  flex: 0 0 14px;\n}\n\n.mv-list-title {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.mv-list-meta-wrap {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-shrink: 0;\n}\n\n.mv-list-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  background: rgba(255, 255, 255, 0.05);\n  border: 1px solid var(--mv-border);\n  padding: 2px 7px;\n  border-radius: 9999px;\n  white-space: nowrap;\n}\n\n.mv-list-pill .mv-line-icon {\n  width: 12px;\n  height: 12px;\n  flex: 0 0 12px;\n}\n\n.mv-list-pill-count {\n  color: var(--mv-text);\n  background: var(--mv-hover);\n  border-color: var(--mv-border-control);\n  font-weight: 600;\n}\n\n.mv-list-action-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  font-weight: 500;\n  padding: 3px 9px;\n  border-radius: 6px;\n  cursor: pointer;\n  text-decoration: none;\n  transition: all .15s ease;\n  line-height: 1.3;\n}\n\n.mv-list-expand-btn {\n  background: rgba(255, 255, 255, 0.08);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-text);\n}\n\n.mv-list-expand-btn:hover {\n  background: rgba(255, 255, 255, 0.15);\n  border-color: rgba(255, 255, 255, 0.3);\n}\n\n.mv-list-out-btn {\n  background: transparent;\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n}\n\n.mv-list-out-btn:hover {\n  color: var(--mv-text);\n  border-color: rgba(255, 255, 255, 0.25);\n  background: rgba(255, 255, 255, 0.05);\n}\n\n.mv-list-movies-container {\n  border-top: 1px solid var(--mv-border);\n  padding: 12px 14px;\n  background: rgba(0, 0, 0, 0.15);\n}\n\n.mv-list-movies-wrapper {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.mv-list-movies-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));\n  gap: 8px;\n}\n\n.mv-list-movie-card {\n  display: flex;\n  flex-direction: column;\n  border-radius: 6px;\n  overflow: hidden;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  text-decoration: none;\n  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;\n}\n\n.mv-list-movie-card:hover {\n  transform: translateY(-2px);\n  border-color: rgba(255, 255, 255, 0.35);\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);\n}\n\n.mv-list-movie-cover {\n  position: relative;\n  aspect-ratio: 16 / 10;\n  background: rgba(0, 0, 0, 0.25);\n  overflow: hidden;\n}\n\n.mv-list-movie-cover img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  transition: transform .2s ease;\n}\n\n.mv-list-movie-card:hover .mv-list-movie-cover img {\n  transform: scale(1.05);\n}\n\n.mv-list-movie-no-cover {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 100%;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 600;\n}\n\n.mv-list-movie-score {\n  position: absolute;\n  top: 4px;\n  right: 4px;\n  font-size: 12px;\n  font-weight: 700;\n  color: #f5a623;\n  background: rgba(0, 0, 0, 0.7);\n  padding: 1px 5px;\n  border-radius: 6px;\n}\n\n.mv-list-movie-info {\n  display: flex;\n  flex-direction: column;\n  padding: 6px 8px;\n  gap: 2px;\n}\n\n.mv-list-movie-code {\n  font-size: 12px;\n  font-weight: 700;\n  color: var(--mv-text);\n  line-height: 1.2;\n}\n\n.mv-list-movie-title {\n  font-size: 12px;\n  color: var(--mv-soft);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  line-height: 1.2;\n}\n\n.mv-list-movies-footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding-top: 4px;\n}\n\n.mv-list-footer-link {\n  color: var(--mv-accent);\n  text-decoration: none;\n  font-weight: 500;\n}\n\n.mv-list-footer-link:hover {\n  text-decoration: underline;\n}\n\n/* Fallback & error states */\n.mv-list-fallback-box {\n  padding: 12px;\n  background: rgba(255, 255, 255, 0.02);\n  border: 1px dashed var(--mv-border);\n  border-radius: 6px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.mv-list-fallback-header {\n  display: flex;\n  gap: 10px;\n  align-items: flex-start;\n}\n\n.mv-list-fallback-icon {\n  font-size: 20px;\n  line-height: 1;\n  flex-shrink: 0;\n}\n\n.mv-list-fallback-text strong {\n  display: block;\n  font-size: 12px;\n  color: var(--mv-text);\n  margin-bottom: 2px;\n}\n\n.mv-list-fallback-text p {\n  font-size: 12px;\n  line-height: 1.4;\n  color: var(--mv-soft);\n  margin: 0;\n}\n\n.mv-list-fallback-action {\n  align-self: flex-start;\n  display: inline-flex;\n  align-items: center;\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-accent);\n  background: rgba(82, 168, 255, 0.1);\n  border: 1px solid rgba(82, 168, 255, 0.25);\n  padding: 5px 12px;\n  border-radius: 6px;\n  text-decoration: none;\n  transition: all .15s ease;\n}\n\n.mv-list-fallback-action:hover {\n  background: rgba(82, 168, 255, 0.18);\n  border-color: rgba(82, 168, 255, 0.4);\n}\n\n.mv-list-fallback-actions {\n  display: flex;\n  gap: 8px;\n  align-items: center;\n}\n\n.mv-list-retry-btn {\n  font-size: 12px;\n  font-weight: 500;\n  padding: 4px 10px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 6px;\n  color: var(--mv-text);\n  cursor: pointer;\n}\n\n.mv-list-retry-btn:hover {\n  background: rgba(255, 255, 255, 0.1);\n}\n\n/* Touch devices have no hover: effects bound to :hover would stick after a\n   tap until the pointer lands elsewhere. Tap feedback comes from the base\n   styles and the site's own :active handling instead. */\n@media (hover: none) {\n  .mv-still-item:hover, .mv-list-movie-card:hover, .mv-lightbox-close:hover { transform: none; box-shadow: none; }\n  .mv-still-item:hover img, .mv-list-movie-card:hover .mv-list-movie-cover img { transform: none; }\n  .mv-lightbox-nav:hover { transform: translateY(-50%); }\n  .mv-ui .mv-info-hub-header-toggle:hover { background: transparent; }\n  .mv-info-hub-header:hover { background: rgba(255, 255, 255, 0.02); }\n  .mv-info-hub:hover, .mv-list-card:hover, .mv-list-expand-btn:hover { border-color: var(--mv-border); }\n  .mv-list-expand-btn:hover { background: rgba(255, 255, 255, 0.08); }\n}\n\n@media (max-width: 640px) {\n  .mv-info-hub-body { padding: 12px 14px; }\n  .mv-ui .mv-info-hub-header-toggle {\n    position: relative;\n    display: flex;\n    flex-direction: column;\n    align-items: flex-start;\n    gap: 8px;\n    padding: 12px 14px;\n    width: 100%;\n  }\n  .mv-info-hub-title {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    width: calc(100% - 28px);\n    font-size: 13.5px;\n    font-weight: 600;\n  }\n  .mv-info-hub-meta {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    flex-wrap: wrap;\n    width: 100%;\n    margin-left: 0;\n  }\n  .mv-info-hub-header-toggle .mv-chevron {\n    position: absolute;\n    right: 14px;\n    top: 14px;\n  }\n  .mv-hub-tabs { gap: 6px; margin-bottom: 12px; }\n  .mv-hub-tab {\n    flex: 1 1 0;\n    min-width: 0;\n    min-height: 38px;\n    padding: 0 4px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 12px;\n    text-align: center;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    border-radius: 8px;\n    touch-action: manipulation;\n    -webkit-tap-highlight-color: transparent;\n  }\n  .mv-stills-grid {\n    grid-template-columns: repeat(2, 1fr);\n    gap: 8px;\n  }\n  .mv-still-item {\n    border-radius: 8px;\n  }\n  .mv-reviews-list { max-height: min(420px, 52dvh); }\n  .mv-review-text { font-size: 13.5px; line-height: 1.5; }\n  .mv-lists-section { max-height: min(480px, 56dvh); }\n  .mv-list-card-header { flex-direction: column; align-items: flex-start; gap: 8px; }\n  .mv-list-meta-wrap { width: 100%; flex-wrap: wrap; row-gap: 6px; justify-content: flex-start; }\n  .mv-list-expand-btn { margin-left: auto; min-height: 34px; padding: 0 10px; }\n  .mv-list-movies-grid { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 8px; }\n}\n\n@media (min-width: 641px) and (max-width: 1024px) {\n  .mv-reviews-list { max-height: min(520px, 50dvh); }\n  .mv-lists-section { max-height: min(560px, 55dvh); }\n  .mv-stills-grid {\n    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));\n    gap: 10px;\n  }\n}\n\n/* Lightbox Modal */\n.mv-lightbox-layer {\n  position: fixed;\n  inset: 0;\n  z-index: 2147483647;\n  background: rgba(0, 0, 0, 0.94);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  user-select: none;\n  touch-action: none;\n  cursor: grab;\n}\n\n.mv-lightbox-layer.is-dragging {\n  cursor: grabbing;\n}\n\n.mv-lightbox-topbar {\n  position: absolute;\n  top: max(16px, env(safe-area-inset-top));\n  left: max(20px, env(safe-area-inset-left));\n  right: max(20px, env(safe-area-inset-right));\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  z-index: 10;\n  pointer-events: auto;\n}\n\n.mv-lightbox-meta {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n\n.mv-lightbox-counter {\n  font-size: 14px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: rgba(0, 0, 0, 0.6);\n  padding: 4px 12px;\n  border-radius: 9999px;\n  border: 1px solid rgba(255, 255, 255, 0.15);\n}\n\n.mv-lightbox-hint {\n  font-size: 12px;\n  color: rgba(255, 255, 255, 0.4);\n  letter-spacing: 0.2px;\n  user-select: none;\n}\n\n@media (max-width: 480px) {\n  .mv-lightbox-hint {\n    font-size: 11px;\n    opacity: 0.8;\n  }\n}\n\n/* Phones: keep the counter clear of the notch and let the arrows sit at the bottom corners\n   so they never obstruct the center of photos; swipe gestures carry the rest. */\n@media (max-width: 600px) {\n  .mv-lightbox-topbar {\n    top: max(14px, env(safe-area-inset-top));\n    left: max(14px, env(safe-area-inset-left));\n    right: max(14px, env(safe-area-inset-right));\n  }\n  .mv-lightbox-counter { font-size: 12px; padding: 4px 12px; }\n  .mv-lightbox-nav {\n    width: 40px !important;\n    height: 40px !important;\n    min-height: 0 !important;\n    padding: 0 !important;\n    border-radius: 50% !important;\n    top: auto !important;\n    bottom: max(20px, env(safe-area-inset-bottom)) !important;\n    transform: none !important;\n    background: rgba(0, 0, 0, 0.65) !important;\n    border: 1px solid rgba(255, 255, 255, 0.25) !important;\n    opacity: 0.85;\n    touch-action: manipulation;\n    -webkit-tap-highlight-color: transparent;\n  }\n  .mv-lightbox-nav:hover {\n    transform: scale(1.05) !important;\n  }\n  .mv-lightbox-nav.prev { left: max(20px, env(safe-area-inset-left)) !important; }\n  .mv-lightbox-nav.next { right: max(20px, env(safe-area-inset-right)) !important; }\n}\n\n.mv-lightbox-close {\n  width: 42px;\n  height: 42px;\n  min-height: 0;\n  padding: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.12);\n  border: 1px solid rgba(255, 255, 255, 0.25);\n  color: #fff;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  touch-action: manipulation;\n  -webkit-tap-highlight-color: transparent;\n  transition: all .15s ease;\n}\n\n.mv-lightbox-close:hover {\n  background: rgba(255, 255, 255, 0.2);\n  transform: scale(1.06);\n}\n\n.mv-lightbox-nav {\n  position: absolute;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 44px;\n  height: 44px;\n  min-height: 0;\n  padding: 0;\n  border-radius: 50%;\n  background: rgba(0, 0, 0, 0.6);\n  border: 1px solid rgba(255, 255, 255, 0.2);\n  color: #fff;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  z-index: 10;\n  transition: all .15s ease;\n}\n\n.mv-lightbox-nav:hover {\n  background: rgba(255, 255, 255, 0.18);\n  border-color: rgba(255, 255, 255, 0.35);\n  transform: translateY(-50%) scale(1.08);\n}\n\n.mv-lightbox-nav.prev {\n  left: max(20px, env(safe-area-inset-left));\n}\n\n.mv-lightbox-nav.next {\n  right: max(20px, env(safe-area-inset-right));\n}\n\n.mv-lightbox-stage {\n  margin: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  max-width: 92vw;\n  max-height: 86vh;\n  touch-action: none;\n}\n\n.mv-lightbox-img {\n  max-width: 92vw;\n  max-height: 86vh;\n  object-fit: contain;\n  border-radius: 12px;\n  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  user-select: none;\n  -webkit-user-drag: none;\n  will-change: transform, opacity;\n}\n\n/* Actress social media badges */\n.mv-social-badges {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  margin-left: 6px;\n  vertical-align: middle;\n}\n\n.mv-social-badge {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 20px;\n  height: 20px;\n  border-radius: 6px;\n  font-size: 12px;\n  text-decoration: none !important;\n  font-weight: 600;\n  line-height: 1;\n  background: rgba(255, 255, 255, 0.08);\n  border: 1px solid rgba(255, 255, 255, 0.15);\n  transition: all .15s ease;\n}\n\n.mv-social-badge svg { width: 13px; height: 13px; display: block; }\n\n.mv-social-x {\n  color: var(--mv-text) !important;\n}\n\n.mv-social-x:hover {\n  background: #000;\n  color: #fff !important;\n  border-color: rgba(255, 255, 255, 0.4);\n  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);\n}\n\n.mv-social-ig {\n  color: #f43f5e !important;\n}\n\n.mv-social-ig:hover {\n  background: #e1306c;\n  border-color: #e1306c;\n  color: #fff !important;\n}\n\n/* Animation */\n.mv-hub-expand-enter-active, .mv-hub-expand-leave-active {\n  transition: opacity .2s ease, transform .2s ease;\n}\n\n.mv-hub-expand-enter-from, .mv-hub-expand-leave-to {\n  opacity: 0;\n  transform: translateY(-4px);\n}\n\n/* Storage status card & roaming badge */\n.mv-storage-status-card {\n  padding: 10px 12px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius);\n  margin-bottom: 12px;\n}\n\n.mv-storage-status-info p {\n  margin: 6px 0 0;\n  font-size: 12px;\n  line-height: 1.45;\n  color: var(--mv-soft);\n}\n\n.mv-storage-badge {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 8px;\n  font-size: 12px;\n  font-weight: 600;\n  border-radius: 9999px;\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n}\n\n.mv-storage-badge.is-gm {\n  background: var(--mv-accent-10);\n  border-color: var(--mv-accent-40);\n  color: var(--mv-accent);\n}\n\n/* ==========================================================================\n   In-Page Video Content Filter (Integrated into Native Header & Geist/Nord Dark)\n   ========================================================================== */\n\n.mv-filter-host {\n  display: inline-flex;\n  align-items: center;\n  max-width: 100%;\n}\n\n.mv-filter-native-slot {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n}\n\n.mv-filter-injected-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 10px 0;\n  border-bottom: 1px solid var(--g-hairline, rgba(255, 255, 255, 0.08));\n  margin-bottom: 16px;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.mv-filter-injected-title {\n  color: var(--g-body, #b4b4b4);\n  font-size: 13px;\n  font-weight: 600;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-filter-actress-badge {\n  display: inline-flex;\n  align-items: center;\n  padding: 2px 8px;\n  border-radius: 6px;\n  background: rgba(255, 255, 255, 0.06);\n  border: 1px solid var(--g-hairline, rgba(255, 255, 255, 0.08));\n  color: var(--g-ink, #ededed);\n  font-size: 12px;\n}\n\n.mv-filter-bar {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  width: auto;\n  max-width: 100%;\n  box-sizing: border-box;\n}\n\n.mv-filter-row {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  width: auto;\n}\n\n.mv-filter-label {\n  display: inline;\n}\n\n.mv-filter-text-short {\n  display: none;\n}\n\n.mv-filter-text-full {\n  display: inline;\n}\n\n.mv-filter-bar .mv-dropdown-trigger {\n  gap: 5px;\n}\n\n.mv-filter-bar .mv-dropdown-value {\n  flex: 0 1 auto;\n}\n\n.mv-filter-bar .mv-dropdown-chevron {\n  margin-left: 2px;\n}\n\n.mv-filter-mini-badge {\n  display: none;\n}\n\n.mv-ui :is(button, a, div, span).mv-filter-chip,\n.mv-ui button.mv-filter-chip,\n.mv-filter-chip {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 5px;\n  padding: 0 10px;\n  height: 30px;\n  min-height: 30px;\n  max-height: 30px;\n  border-radius: var(--g-radius-control, 6px);\n  font-size: 12px;\n  font-weight: 500;\n  line-height: 28px;\n  font-family: inherit;\n  color: var(--mv-text, #ededed);\n  background: var(--mv-panel, #111111);\n  border: 1px solid var(--mv-border-control, #3d3d3d);\n  cursor: pointer;\n  white-space: nowrap;\n  box-sizing: border-box;\n  flex-shrink: 0;\n  position: relative;\n  vertical-align: middle;\n  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;\n  user-select: none;\n  touch-action: manipulation;\n  text-decoration: none;\n}\n\n.mv-filter-chip:hover:not(:disabled) {\n  background: var(--mv-hover, #1f1f1f);\n  border-color: var(--mv-border-hover);\n  color: var(--mv-text);\n}\n\n.mv-filter-chip:active:not(:disabled) {\n  transform: scale(0.96);\n}\n\n.mv-filter-chip:disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n\n.mv-ui :is(button, a, div, span).mv-filter-chip.active,\n.mv-filter-chip.active {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.18)));\n  color: var(--mv-text) !important;\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  font-weight: 550;\n}\n\n.mv-filter-chip.active:hover:not(:disabled) {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.18)));\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  color: var(--mv-text) !important;\n}\n\n.mv-filter-chip.active .mv-filter-svg {\n  stroke: var(--mv-accent, var(--g-link, #52a8ff));\n}\n\n.mv-filter-chip.active.mv-filter-master {\n  background: var(--mv-accent-soft) !important;\n  border-color: var(--mv-accent) !important;\n}\n\n.mv-filter-chip.active.mv-filter-master .mv-filter-svg {\n  fill: var(--mv-accent) !important;\n  stroke: none;\n}\n\n.mv-ui :is(button, a, div, span).mv-filter-blacklist-chip.active,\n.mv-filter-chip.mv-filter-blacklist-chip.active {\n  background: color-mix(in srgb, var(--mv-danger) 14%, transparent) !important;\n  border-color: color-mix(in srgb, var(--mv-danger) 50%, transparent) !important;\n  color: var(--mv-text) !important;\n}\n\n.mv-filter-chip.mv-filter-blacklist-chip.active .mv-filter-svg {\n  stroke: var(--mv-danger, #ff8080) !important;\n}\n\n.mv-filter-master.paused {\n  background: var(--mv-panel, #111111);\n  color: var(--mv-soft);\n  border-color: var(--mv-border, #262626);\n}\n\n.mv-filter-master.paused:hover {\n  background: var(--mv-hover, #1f1f1f);\n  border-color: var(--mv-border-hover);\n  color: var(--mv-text);\n}\n\n.mv-filter-svg {\n  width: 14px;\n  height: 14px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 2px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  flex-shrink: 0;\n}\n\n.mv-filter-master .mv-filter-svg {\n  fill: currentColor;\n  stroke: none;\n}\n\n.mv-ui div.mv-filter-select-wrap,\n.mv-filter-select-wrap {\n  position: relative;\n  padding-left: 10px;\n  padding-right: 22px;\n}\n\n.mv-ui select.mv-filter-select,\n.mv-ui select.mv-filter-badge-select,\n.mv-filter-select,\n.mv-filter-badge-select {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  max-height: 100%;\n  opacity: 0;\n  cursor: pointer;\n  appearance: none;\n  -webkit-appearance: none;\n  border: none;\n  margin: 0;\n  padding: 0;\n}\n\n.mv-select-arrow {\n  width: 8px;\n  height: 5px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.5px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  position: absolute;\n  right: 8px;\n  pointer-events: none;\n}\n\n.mv-ui :is(button, span).mv-filter-stat-chip,\n.mv-filter-stat-chip {\n  background: var(--mv-accent-10) !important;\n  border: 1px solid var(--mv-accent-40) !important;\n  color: var(--mv-text);\n  cursor: pointer;\n  gap: 5px;\n  padding: 0 10px;\n  height: 30px;\n  min-height: 30px;\n  max-height: 30px;\n  line-height: 28px;\n}\n\n.mv-ui button.mv-filter-stat-chip.is-bypassed,\n.mv-filter-stat-chip.is-bypassed {\n  background: rgba(245, 166, 35, 0.16) !important;\n  border-color: rgba(245, 166, 35, 0.55) !important;\n}\n\n.mv-filter-stat-chip.is-bypassed .mv-filter-stat-num,\n.mv-filter-stat-chip.is-bypassed .mv-filter-stat-icon {\n  color: #f5a623 !important;\n  stroke: #f5a623 !important;\n}\n\n.mv-filter-stat-chip:hover {\n  background: var(--mv-accent-soft) !important;\n  border-color: rgba(82, 168, 255, 0.5) !important;\n}\n\n.mv-filter-search-wrap {\n  display: inline-flex;\n  align-items: center;\n  position: relative;\n  height: 30px;\n  min-width: 132px;\n  max-width: 200px;\n  border-radius: var(--g-radius-control, 6px);\n  border: 1px solid var(--mv-border-control, #3d3d3d);\n  background: var(--mv-panel, #111111);\n  padding: 0 8px;\n  gap: 6px;\n  box-sizing: border-box;\n  transition: border-color 0.15s ease;\n}\n\n.mv-filter-search-wrap:focus-within {\n  border-color: var(--mv-focus, #52a8ff);\n}\n\n.mv-filter-search-icon {\n  color: var(--mv-soft, #a1a1a1);\n  pointer-events: none;\n}\n\n.mv-ui .mv-filter-search-input {\n  width: 100%;\n  min-width: 0;\n  height: 100%;\n  padding: 0;\n  margin: 0;\n  border: none !important;\n  background: transparent !important;\n  color: var(--mv-text, #ededed);\n  font-size: 12px;\n  outline: none !important;\n  box-shadow: none !important;\n}\n\n.mv-filter-search-input::placeholder {\n  color: var(--mv-soft, #a1a1a1);\n}\n\n.mv-ui button.mv-filter-search-clear {\n  width: 16px;\n  height: 16px;\n  min-height: 16px;\n  padding: 0;\n  border: none;\n  border-radius: 9999px;\n  background: var(--mv-hover);\n  color: var(--mv-text, #ededed);\n  font-size: 12px;\n  line-height: 16px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  flex-shrink: 0;\n}\n\n.mv-filter-autofill-chip.is-error {\n  color: var(--mv-danger);\n  border-color: var(--mv-danger);\n}\n\n.mv-filter-empty-banner {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 10px;\n  width: 100%;\n  margin-top: 8px;\n  padding: 10px 12px;\n  border-radius: var(--g-radius-control, 6px);\n  border: 1px solid var(--mv-border, #262626);\n  background: var(--mv-panel, #111111);\n  color: var(--mv-body, #b4b4b4);\n  font-size: 12px;\n  box-sizing: border-box;\n}\n\n.mv-filter-empty-actions {\n  display: inline-flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n\n.mv-filter-stat-icon {\n  color: var(--mv-accent);\n}\n\n.mv-filter-stat-num {\n  font-weight: 700;\n  color: var(--mv-accent, #52a8ff) !important;\n  font-variant-numeric: tabular-nums;\n}\n\n.mv-filter-stat-label {\n  font-size: 11px;\n  color: var(--mv-text);\n  opacity: 0.9;\n}\n\n.mv-filter-ext-arrow {\n  width: 8px;\n  height: 8px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.5px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  opacity: 0.7;\n}\n\n/* Card Filter States */\n.thumbnail.mv-card-hidden,\n.mv-card-hidden,\n.grid > div:has(> .thumbnail.mv-card-hidden:only-child) {\n  display: none !important;\n}\n\n/* Watched Tag / Badge on Video Cards (deprecated / hidden) */\n.mv-watched-badge {\n  display: none !important;\n}\n\n/* Drawer Filter Styles */\n.mv-filter-textarea {\n  width: 100%;\n  box-sizing: border-box;\n  border: 1px solid var(--mv-border);\n  color: var(--mv-text);\n  background: var(--mv-panel);\n  border-radius: var(--mv-radius);\n  padding: 8px 10px;\n  font-family: inherit;\n  font-size: 12px;\n  line-height: 1.5;\n  resize: vertical;\n}\n\n.mv-filter-textarea:focus {\n  border-color: var(--mv-focus);\n}\n\n.mv-watched-stat-card {\n  border-top: 1px solid var(--mv-border);\n  padding-top: 12px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n\n.mv-watched-stat-info {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n\n.mv-watched-stat-info span {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n\n.mv-watched-stat-info strong {\n  font-size: 15px;\n  color: var(--mv-text);\n  font-variant-numeric: tabular-nums;\n}\n\n.mv-danger-btn {\n  color: var(--mv-danger, #ff8080) !important;\n  border-color: transparent !important;\n}\n\n.mv-danger-btn:hover:not(:disabled) {\n  background: rgba(255, 128, 128, 0.12) !important;\n}\n\n.mv-watched-stat-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-analytics-banner {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 12px 14px;\n  border-radius: var(--mv-radius, 8px);\n  background: var(--mv-panel);\n  border: 1px solid rgba(82, 168, 255, 0.25);\n}\n\n.mv-analytics-banner-content {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.mv-analytics-banner-title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--mv-text, #ededed);\n  font-size: 13px;\n  font-weight: 600;\n}\n\n.mv-analytics-banner-icon {\n  width: 16px;\n  height: 16px;\n  fill: none;\n  stroke: var(--mv-accent, var(--g-link, #52a8ff));\n  stroke-width: 2px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  flex-shrink: 0;\n}\n\n.mv-analytics-banner-desc {\n  margin: 0;\n  font-size: 11px;\n  line-height: 1.4;\n  color: var(--mv-soft);\n}\n\n.mv-analytics-banner-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  background: var(--mv-accent, var(--g-link, #52a8ff)) !important;\n  color: #0b0c10 !important;\n  border: 1px solid var(--mv-accent, var(--g-link, #52a8ff)) !important;\n  border-radius: 6px;\n  padding: 6px 12px;\n  font-size: 12px;\n  font-weight: 600;\n  white-space: nowrap;\n  text-decoration: none !important;\n  flex-shrink: 0;\n  transition: opacity 0.15s ease, transform 0.1s ease;\n}\n\n.mv-analytics-banner-btn:hover {\n  opacity: 0.9;\n  transform: translateY(-1px);\n}\n\n.mv-analytics-link-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  background: var(--mv-accent-soft, rgba(82, 168, 255, 0.12)) !important;\n  color: var(--mv-accent, #52a8ff) !important;\n  border: 1px solid rgba(82, 168, 255, 0.28) !important;\n  border-radius: 6px;\n  padding: 6px 12px;\n  font-size: 12px;\n  font-weight: 550;\n  text-decoration: none !important;\n  transition: all 0.15s ease;\n}\n\n.mv-analytics-link-btn:hover {\n  background: var(--mv-accent-20) !important;\n  border-color: var(--mv-accent, #52a8ff) !important;\n  color: var(--mv-text) !important;\n}\n\n.mv-filter-ext-arrow {\n  width: 9px;\n  height: 9px;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  fill: none;\n  opacity: 0.7;\n}\n\n#mv-analytics-root {\n  width: 100%;\n  min-height: 100vh;\n  margin: 0;\n  padding: 0;\n  background-color: #090a0f;\n}\n\n/* Tablet & Mobile Section Header Wrapping (Allows filter bar to wrap gracefully on tablets & phones) */\n@media (max-width: 1280px) {\n  .mv-filter-section-header,\n  .flex:has(> .mv-filter-native-slot),\n  .flex:has(> #mv-filter-host),\n  .flex:has(> div > #mv-filter-host),\n  .mv-filter-injected-header {\n    flex-wrap: wrap !important;\n    gap: 8px !important;\n  }\n}\n\n@media (max-width: 720px) {\n\n  .mv-filter-native-slot {\n    width: 100% !important;\n    flex: 1 1 100% !important;\n    justify-content: flex-start !important;\n    margin-top: 6px !important;\n  }\n\n  .mv-filter-host {\n    width: 100% !important;\n    flex: 1 1 100% !important;\n    display: block !important;\n  }\n\n  .mv-filter-bar {\n    width: 100% !important;\n    max-width: 100% !important;\n    margin: 6px 0 10px !important;\n    padding: 0 !important;\n  }\n\n  /* Mobile Filter Grid: Row 1 has 3 toggle buttons (each 33.3% = span 2/6),\n     Row 2 has 2 dropdown buttons (each 50% = span 3/6),\n     Row 3 has filtered status chip (100% = span 6/6) */\n  .mv-filter-row {\n    display: grid !important;\n    grid-template-columns: repeat(6, 1fr) !important;\n    width: 100% !important;\n    gap: 6px !important;\n    align-items: stretch !important;\n  }\n\n  /* Row 1: The 3 quick toggles (Master, Watched, Blacklist) */\n  .mv-filter-bar .mv-filter-master {\n    order: 1 !important;\n    grid-column: span 2 !important;\n  }\n\n  .mv-filter-bar .mv-filter-watched-chip {\n    order: 2 !important;\n    grid-column: span 2 !important;\n  }\n\n  .mv-filter-bar .mv-filter-blacklist-chip {\n    order: 3 !important;\n    grid-column: span 2 !important;\n  }\n\n  /* Row 2: The 2 selection dropdowns (Badge/Tag & Duration) */\n  .mv-filter-bar .mv-filter-badge-dropdown {\n    order: 4 !important;\n    grid-column: span 3 !important;\n  }\n\n  .mv-filter-bar .mv-filter-duration-dropdown {\n    order: 5 !important;\n    grid-column: span 3 !important;\n  }\n\n  /* Row 3: Quick search & Stat chip span full width */\n  .mv-filter-bar .mv-filter-search-wrap {\n    order: 6 !important;\n    grid-column: 1 / -1 !important;\n    width: 100% !important;\n    max-width: none !important;\n    height: 44px !important;\n    border-radius: 8px !important;\n  }\n\n  .mv-ui.mv-filter-bar .mv-filter-stat-chip {\n    order: 7 !important;\n    grid-column: 1 / -1 !important;\n    width: 100% !important;\n    height: 36px !important;\n    min-height: 36px !important;\n    max-height: 36px !important;\n    line-height: 34px !important;\n    font-size: 11.5px !important;\n    border-radius: 8px !important;\n    justify-content: center !important;\n    margin-top: 0 !important;\n  }\n\n  .mv-ui.mv-filter-bar .mv-filter-autofill-chip {\n    order: 8 !important;\n    grid-column: 1 / -1 !important;\n    width: 100% !important;\n  }\n\n  .mv-filter-row:has(.mv-filter-stat-chip):has(.mv-filter-autofill-chip) .mv-filter-stat-chip,\n  .mv-filter-row:has(.mv-filter-stat-chip):has(.mv-filter-autofill-chip) .mv-filter-autofill-chip {\n    grid-column: span 3 !important;\n  }\n\n  .mv-filter-empty-actions {\n    width: 100% !important;\n  }\n\n  .mv-filter-empty-actions .mv-filter-chip {\n    flex: 1 1 auto !important;\n    width: auto !important;\n  }\n\n  /* All mobile filter buttons adopt 36px touch height, 8px radius, centered content */\n  .mv-filter-bar .mv-dropdown,\n  .mv-filter-bar .mv-dropdown.is-auto-width {\n    width: 100% !important;\n    display: flex !important;\n  }\n\n  .mv-ui :is(button, a, div, span).mv-filter-chip,\n  .mv-ui button.mv-filter-chip,\n  .mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    width: 100% !important;\n    max-width: 100% !important;\n    height: 36px !important;\n    min-height: 36px !important;\n    max-height: 36px !important;\n    line-height: 34px !important;\n    padding: 0 6px !important;\n    font-size: 12px !important;\n    border-radius: 8px !important;\n    justify-content: center !important;\n    gap: 4px !important;\n    touch-action: manipulation !important;\n    -webkit-tap-highlight-color: transparent !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-value {\n    font-size: 12px !important;\n    max-width: calc(100% - 24px) !important;\n    text-overflow: ellipsis !important;\n    overflow: hidden !important;\n    white-space: nowrap !important;\n  }\n\n  .mv-filter-svg {\n    width: 14px !important;\n    height: 14px !important;\n    flex-basis: 14px !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-chevron {\n    width: 7px !important;\n    height: 4px !important;\n    flex-basis: 7px !important;\n    margin-left: 2px !important;\n  }\n\n  /* Mobile Dropdown Menu: touch-friendly sizing */\n  :is(.mv-playback-menu, .mv-dropdown-menu) {\n    border-radius: 10px !important;\n    padding: 6px !important;\n  }\n\n  .mv-ui :is(.mv-playback-option, .mv-dropdown-item) {\n    min-height: 38px !important;\n    font-size: 13px !important;\n    padding: 0 28px 0 12px !important;\n    border-radius: 6px !important;\n  }\n}\n\n/* Mobile screens <= 480px: swap to concise short labels so buttons never cramp or truncate */\n@media (max-width: 480px) {\n  .mv-filter-row {\n    gap: 5px !important;\n  }\n\n  .mv-filter-text-full {\n    display: none !important;\n  }\n\n  .mv-filter-text-short {\n    display: inline !important;\n  }\n\n  .mv-ui :is(button, a, div, span).mv-filter-chip,\n  .mv-ui button.mv-filter-chip,\n  .mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    font-size: 11.5px !important;\n    padding: 0 4px !important;\n    gap: 3px !important;\n    height: 36px !important;\n    min-height: 36px !important;\n    max-height: 36px !important;\n    line-height: 34px !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-value {\n    font-size: 11.5px !important;\n  }\n\n  .mv-filter-svg {\n    width: 13.5px !important;\n    height: 13.5px !important;\n    flex-basis: 13.5px !important;\n  }\n}\n\n/* Ultra-compact screens <= 360px */\n@media (max-width: 360px) {\n  .mv-filter-row {\n    gap: 3px !important;\n  }\n\n  .mv-ui :is(button, a, div, span).mv-filter-chip,\n  .mv-ui button.mv-filter-chip,\n  .mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    font-size: 11px !important;\n    padding: 0 2px !important;\n    gap: 2px !important;\n    height: 34px !important;\n    min-height: 34px !important;\n    max-height: 34px !important;\n    line-height: 32px !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-value {\n    font-size: 10.5px !important;\n  }\n\n  .mv-filter-svg {\n    width: 12px !important;\n    height: 12px !important;\n    flex-basis: 12px !important;\n  }\n}\n\n/* Keep the injected toolbar independent of native dropdown widths. */\n.mv-filter-section-header > #mv-filter-host { min-width: 0; }\n@media (min-width: 721px) {\n  .mv-filter-section-header { flex-wrap: wrap; }\n  .mv-filter-section-header > #mv-filter-host {\n    flex: 0 0 100%;\n    margin-top: 8px;\n  }\n}\n@media (max-width: 720px) {\n  .mv-filter-section-header > #mv-filter-host {\n    flex: 1 1 100% !important;\n    width: 100% !important;\n    margin-left: 0 !important;\n  }\n  .mv-filter-row { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }\n}\n@media (pointer: coarse), (max-width: 720px) {\n  .mv-filter-bar button.mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    height: 44px !important;\n    min-height: 44px !important;\n    max-height: none !important;\n    line-height: 1.4 !important;\n  }\n  .mv-dropdown-menu .mv-dropdown-item { min-height: 44px !important; }\n}\n\n/* Embedded player frame: the video fills the iframe, so our toolbar floats over\n   its bottom edge instead of being appended below the fold. */\n/* Reserve a band under the video instead of painting over it: the player\n   shrinks by the toolbar's height, so neither the picture nor Plyr's own\n   controls are covered. */\nhtml.mv-embedded-player .plyr:not(.plyr--fullscreen-active):not(:fullscreen) { height: calc(100% - 61px); }\nhtml.mv-embedded-player.mv-player-fullscreen .plyr { height: 100%; }\nhtml.mv-embedded-player.mv-player-fullscreen #mv-player-toolbar { display: none; }\nhtml.mv-embedded-player #mv-player-toolbar {\n  position: fixed;\n  margin: 0;\n  left: 8px;\n  right: 8px;\n  bottom: 8px;\n  z-index: 2147483000;\n}\n@media (max-width: 720px), (pointer: coarse) {\n  html.mv-embedded-player .plyr:not(.plyr--fullscreen-active):not(:fullscreen) { height: calc(100% - 51px); }\n  html.mv-embedded-player #mv-player-toolbar {\n    --mv-control: 38px;\n    left: 0;\n    right: 0;\n    bottom: 0;\n    padding: 6px 8px;\n    border-radius: 0;\n  }\n}\n@media (max-width: 720px) {\n  html.mv-embedded-player:not(.mv-player-fullscreen) #mv-subtitle-overlay {\n    --mv-subtitle-render-size: clamp(12px, calc(var(--mv-subtitle-size, 26px) * 0.58), 22px);\n  }\n}\n\n/* Grid Density Switcher inside FilterBar */\n.mv-density-group {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  padding: 2px;\n  height: 30px;\n  border-radius: 6px;\n  border: 1px solid var(--mv-border);\n  background: var(--mv-canvas);\n  flex-shrink: 0;\n}\n.mv-ui .mv-density-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  height: 24px;\n  min-height: 24px;\n  padding: 0 8px;\n  border-radius: 4px;\n  border: 1px solid transparent;\n  background: transparent;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 500;\n  cursor: pointer;\n  white-space: nowrap;\n}\n.mv-ui .mv-density-btn:hover {\n  color: var(--mv-text);\n  background: var(--mv-hover);\n  border-color: transparent;\n}\n.mv-ui .mv-density-btn.active {\n  background: var(--mv-panel);\n  color: var(--mv-text);\n  border-color: var(--mv-border-control);\n}\n@media (max-width: 720px) {\n  .mv-density-group {\n    order: 9 !important;\n    grid-column: 1 / -1;\n    justify-self: start;\n    height: auto;\n  }\n  .mv-ui .mv-density-btn {\n    min-height: 32px;\n    height: 32px;\n    padding: 0 10px;\n  }\n}\n\n/* Navbar Command Palette / Quick Search Trigger */\n.mv-cmd-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 30px;\n  padding: 0 10px;\n  border-radius: 6px;\n  border: 1px solid var(--g-control-border, #3d3d3d);\n  background: var(--g-panel, #111111);\n  color: var(--g-mute, #a1a1a1);\n  font-family: var(--g-sans, sans-serif);\n  font-size: 12px;\n  font-weight: 500;\n  cursor: pointer;\n  white-space: nowrap;\n  flex-shrink: 0;\n  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;\n}\n.mv-cmd-trigger:hover {\n  background: var(--g-hover, #1f1f1f);\n  border-color: var(--g-hover-border, #666666);\n  color: var(--g-ink, #ededed);\n}\n.mv-cmd-trigger-icon {\n  width: 14px;\n  height: 14px;\n  flex: 0 0 14px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.mv-cmd-trigger kbd {\n  display: inline-flex;\n  align-items: center;\n  padding: 1px 5px;\n  border-radius: 4px;\n  border: 1px solid var(--g-hairline, #262626);\n  background: var(--g-canvas, #0a0a0a);\n  color: var(--g-ink, #ededed);\n  font-family: var(--g-mono, monospace);\n  font-size: 11px;\n  line-height: 1.2;\n}\n@media (max-width: 640px) {\n  .mv-cmd-trigger .mv-cmd-trigger-label,\n  .mv-cmd-trigger kbd { display: none; }\n  .mv-cmd-trigger { padding: 0 8px; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .mv-cmd-trigger { transition: none !important; }\n}\n\n/* Command Palette Modal (Cmd/Ctrl + K) */\n.mv-cmd-backdrop {\n  position: fixed;\n  inset: 0;\n  z-index: 2147483646;\n  display: flex;\n  align-items: flex-start;\n  justify-content: center;\n  padding: min(14vh, 110px) 16px 24px;\n  background: rgba(0, 0, 0, 0.72);\n  backdrop-filter: blur(4px);\n  -webkit-backdrop-filter: blur(4px);\n}\n.mv-cmd-dialog {\n  width: min(620px, 100%);\n  max-height: min(74vh, 520px);\n  display: flex;\n  flex-direction: column;\n  border-radius: 12px;\n  border: 1px solid var(--mv-border-control);\n  background: var(--mv-panel);\n  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);\n  overflow: hidden;\n}\n.mv-cmd-input-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 10px 14px;\n  border-bottom: 1px solid var(--mv-border);\n}\n.mv-cmd-search-icon {\n  width: 16px;\n  height: 16px;\n  flex-shrink: 0;\n  stroke: var(--mv-soft);\n  fill: none;\n  stroke-width: 2;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.mv-ui .mv-cmd-input {\n  flex: 1;\n  min-width: 0;\n  border: 0 !important;\n  background: transparent !important;\n  color: var(--mv-text) !important;\n  font-size: 14px;\n  line-height: 1.5;\n  outline: none !important;\n  box-shadow: none !important;\n}\n.mv-ui .mv-cmd-input::placeholder {\n  color: var(--mv-faint);\n}\n.mv-cmd-esc {\n  font-family: var(--g-mono, monospace);\n  font-size: 11px !important;\n}\n.mv-cmd-list {\n  flex: 1;\n  overflow-y: auto;\n  padding: 6px;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.mv-ui .mv-cmd-item {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  min-height: 38px;\n  padding: 8px 10px;\n  border-radius: 8px;\n  border: 1px solid transparent;\n  background: transparent;\n  color: var(--mv-body);\n  text-align: left;\n  cursor: pointer;\n}\n.mv-ui .mv-cmd-item.is-active,\n.mv-ui .mv-cmd-item:hover {\n  background: var(--mv-hover);\n  border-color: var(--mv-border);\n  color: var(--mv-text);\n}\n.mv-cmd-item-main {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-width: 0;\n}\n.mv-cmd-item-group {\n  flex-shrink: 0;\n  padding: 2px 6px;\n  border-radius: 4px;\n  border: 1px solid var(--mv-border);\n  background: var(--mv-canvas);\n  color: var(--mv-soft);\n  font-size: 11px;\n  line-height: 1.3;\n}\n.mv-cmd-item-label {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 13px;\n  font-weight: 500;\n}\n.mv-cmd-item-hint {\n  flex-shrink: 0;\n  color: var(--mv-faint);\n  font-family: var(--g-mono, monospace);\n  font-size: 11px;\n}\n.mv-cmd-empty {\n  padding: 20px 12px;\n  text-align: center;\n  color: var(--mv-soft);\n  font-size: 13px;\n}\n.mv-cmd-footer {\n  padding: 8px 14px;\n  border-top: 1px solid var(--mv-border);\n  background: var(--mv-canvas);\n  color: var(--mv-faint);\n  font-size: 11px;\n}\n");
+	_css("@font-face {\n  font-family: \"Geist\";\n  font-style: normal;\n  font-weight: 100 900;\n  font-display: swap;\n  src: url(\"data:font/woff2;base64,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\") format(\"woff2\");\n}\n\n/* Tokens are scoped to the userscript, including its teleported surfaces. */\n.mv-ui, #mv-player-toolbar, #mv-toolbar-host, #mv-subtitle-host, .mv-cockpit {\n  --mv-font: \"Geist\", \"PingFang SC\", \"Microsoft YaHei\", Arial, sans-serif;\n  --mv-text: var(--g-ink, #ededed);\n  --mv-body: var(--g-body, #b4b4b4);\n  --mv-soft: var(--g-mute, #a1a1a1);\n  --mv-faint: var(--g-faint, #707070);\n  --mv-border: var(--g-hairline, #262626);\n  --mv-border-hover: var(--g-hover-border, #666666);\n  --mv-border-control: var(--g-control-border, #3d3d3d);\n  --mv-canvas: var(--g-canvas, #0a0a0a);\n  --mv-panel: var(--g-panel, #111111);\n  --mv-scrollbar: var(--g-scrollbar, #444444);\n  --mv-pressed: var(--g-pressed, #2b2b2b);\n  --mv-hover: var(--g-hover, #1f1f1f);\n  --mv-primary: var(--g-ink, #ededed);\n  --mv-primary-ink: var(--g-canvas, #0a0a0a);\n  --mv-focus: var(--g-focus, #52a8ff);\n  --mv-accent: var(--g-link, #52a8ff);\n  --mv-accent-soft: var(--g-link-soft, rgba(82, 168, 255, 0.18));\n  --mv-accent-10: var(--g-link-10, color-mix(in srgb, var(--mv-accent, #52a8ff) 10%, transparent));\n  --mv-accent-20: var(--g-link-20, color-mix(in srgb, var(--mv-accent, #52a8ff) 22%, transparent));\n  --mv-accent-40: var(--g-link-40, color-mix(in srgb, var(--mv-accent, #52a8ff) 45%, transparent));\n  --mv-accent-70: var(--g-link-70, color-mix(in srgb, var(--mv-accent, #52a8ff) 72%, transparent));\n  --mv-danger: var(--g-error, #ff8080);\n  --mv-gold: var(--g-gold, #ffbe2e);\n  --mv-gold-soft: var(--g-gold-soft, rgba(245, 166, 35, 0.16));\n  --mv-emerald: var(--g-success, #10b981);\n  --mv-emerald-text: #34d399;\n  --mv-emerald-soft: var(--g-success-soft, rgba(16, 185, 129, 0.16));\n  --mv-control: 36px;\n  --mv-radius: 6px;\n  --mv-radius-card: var(--g-radius-card, 12px);\n  --mv-shadow: 0 2px 4px rgb(0 0 0 / 16%), 0 8px 24px -4px rgb(0 0 0 / 32%);\n}\n.mv-ui {\n  color-scheme: dark;\n  color: var(--mv-text);\n  font: 400 14px/1.45 var(--mv-font);\n  text-align: left;\n  letter-spacing: normal;\n  text-shadow: none;\n  -webkit-font-smoothing: antialiased;\n  accent-color: var(--mv-accent);\n  caret-color: var(--mv-accent);\n}\n:root[data-g-theme=\"light\"] :is(.mv-ui, #mv-player-toolbar, #mv-toolbar-host, #mv-subtitle-host, .mv-cockpit) {\n  color-scheme: light;\n  --mv-emerald-text: #047857;\n  --mv-shadow: 0 2px 4px rgb(0 0 0 / 8%), 0 8px 24px -4px rgb(0 0 0 / 16%);\n}\n.mv-ui, .mv-ui *, .mv-ui *::before, .mv-ui *::after { box-sizing: border-box; }\n.mv-ui ::selection { background: var(--g-selection, #164b7e); color: var(--mv-text); }\n.mv-ui :is(button, input, select, summary, .mv-btn) { font: inherit; letter-spacing: normal; }\n.mv-ui :is(button, summary, .mv-btn) { touch-action: manipulation; }\n\n/* Unified Buttons (.mv-btn and button) */\n.mv-ui :where(button, .mv-btn),\n.mv-btn {\n  display: inline-flex; align-items: center; justify-content: center; gap: 6px;\n  min-height: var(--mv-control); padding: 0 12px; margin: 0;\n  border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius);\n  background: var(--mv-panel); color: var(--mv-text);\n  font-size: 14px; font-weight: 500; line-height: 20px;\n  box-shadow: none; text-decoration: none; cursor: pointer;\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out, opacity .15s ease-out;\n}\n.mv-ui :where(button, .mv-btn):hover,\n.mv-btn:hover { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-ui :where(button, .mv-btn):active,\n.mv-btn:active { background: var(--mv-pressed); }\n.mv-ui :where(button, .mv-btn):disabled,\n.mv-btn:disabled { background: var(--mv-hover); border-color: var(--mv-border); color: var(--mv-faint); cursor: not-allowed; }\n.mv-ui :is(button, .mv-btn).mv-primary,\n.mv-ui :is(button, .mv-btn).mv-btn-primary { background: var(--mv-primary); border-color: var(--mv-primary); color: var(--mv-primary-ink); }\n.mv-ui :is(button, .mv-btn).mv-primary:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-primary:hover { background: var(--g-primary-hover, #ffffff); border-color: var(--g-primary-hover, #ffffff); }\n.mv-ui :is(button, .mv-btn).mv-primary:disabled,\n.mv-ui :is(button, .mv-btn).mv-btn-primary:disabled { background: #262626; border-color: #262626; color: var(--mv-faint); }\n.mv-ui :is(button, .mv-btn).mv-secondary,\n.mv-ui :is(button, .mv-btn).mv-btn-secondary { background: var(--mv-panel); border-color: var(--mv-border-control); color: var(--mv-text); }\n.mv-ui :is(button, .mv-btn).mv-secondary:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-secondary:hover { background: var(--mv-hover); border-color: var(--mv-border-hover); color: var(--mv-text); }\n.mv-ui :is(button, .mv-btn).mv-quiet,\n.mv-ui :is(button, .mv-btn).mv-btn-quiet,\n.mv-ui :is(button, .mv-btn).mv-text-button,\n.mv-ui :is(button, .mv-btn).mv-btn-text { background: transparent; border-color: transparent; color: var(--mv-body); }\n.mv-ui :is(button, .mv-btn).mv-quiet:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-quiet:hover,\n.mv-ui :is(button, .mv-btn).mv-text-button:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-text:hover { background: var(--mv-hover); color: var(--mv-text); }\n.mv-ui :is(button, .mv-btn).mv-text-button,\n.mv-ui :is(button, .mv-btn).mv-btn-text { justify-content: flex-start; padding: 0 4px; font-size: 12px; }\n.mv-ui :is(button, .mv-btn).mv-text-button:disabled,\n.mv-ui :is(button, .mv-btn).mv-btn-text:disabled { color: var(--mv-faint); }\n.mv-ui :is(button, .mv-btn).mv-danger,\n.mv-ui :is(button, .mv-btn).mv-btn-danger,\n.mv-ui :is(button, .mv-btn).mv-danger-btn { background: rgba(255, 128, 128, 0.08); border-color: rgba(255, 128, 128, 0.25); color: var(--mv-danger); }\n.mv-ui :is(button, .mv-btn).mv-danger:hover,\n.mv-ui :is(button, .mv-btn).mv-btn-danger:hover,\n.mv-ui :is(button, .mv-btn).mv-danger-btn:hover { background: rgba(255, 128, 128, 0.16); border-color: rgba(255, 128, 128, 0.45); color: color-mix(in srgb, var(--mv-danger) 80%, white); }\n.mv-ui :is(button, .mv-btn).mv-btn-sm { min-height: 28px; height: 28px; padding: 0 8px; font-size: 12px; }\n.mv-ui :is(button, .mv-btn).mv-btn-lg { min-height: 42px; height: 42px; padding: 0 16px; font-size: 15px; }\n.mv-ui :is(button, .mv-btn).mv-btn-icon,\n.mv-ui .mv-icon-button { flex: 0 0 var(--mv-control); width: var(--mv-control); height: var(--mv-control); padding: 0; }\n.mv-ui :is(button, .mv-btn).mv-btn-icon.mv-btn-sm { flex: 0 0 28px; width: 28px; height: 28px; min-height: 28px; }\n.mv-ui :is(button, .mv-btn).is-loading { opacity: 0.75; cursor: wait; }\n\n/* Unified Badges */\n.mv-badge {\n  display: inline-flex; align-items: center; justify-content: center; gap: 4px;\n  padding: 2px 8px; border-radius: var(--mv-radius);\n  font-size: 11px; font-weight: 550; line-height: 16px;\n  font-variant-numeric: tabular-nums; white-space: nowrap;\n  border: 1px solid var(--mv-border); background: var(--mv-hover); color: var(--mv-body);\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;\n}\n.mv-badge-pill { border-radius: 9999px; }\n.mv-badge-sm { padding: 1px 6px; font-size: 10px; line-height: 14px; }\n.mv-badge-md { padding: 3px 10px; font-size: 12px; line-height: 18px; }\n.mv-badge-neutral { background: var(--mv-hover); border-color: var(--mv-border); color: var(--mv-body); }\n.mv-badge-success { background: var(--mv-emerald-soft); border-color: color-mix(in srgb, var(--mv-emerald) 28%, transparent); color: var(--mv-emerald-text); }\n.mv-badge-accent { background: var(--mv-accent-soft); border-color: var(--mv-accent); color: var(--mv-text); }\n.mv-badge-warning { background: rgba(245, 166, 35, 0.12); border-color: rgba(245, 166, 35, 0.28); color: #f5a623; }\n.mv-badge-danger { background: rgba(255, 128, 128, 0.12); border-color: rgba(255, 128, 128, 0.28); color: var(--mv-danger); }\n.mv-badge-gold { background: var(--mv-gold-soft, rgba(245, 166, 35, 0.14)); border-color: rgba(245, 166, 35, 0.35); color: var(--mv-gold, #ffbe2e); }\n.mv-badge-mute { background: transparent; border-color: var(--mv-border); color: var(--mv-soft); }\n\n/* Unified Segmented Controls */\n.mv-segmented,\n.mv-range-segmented,\n.mv-hub-tabs {\n  display: inline-flex; align-items: center; flex-wrap: wrap; max-width: 100%;\n  background: var(--mv-canvas); border: 1px solid var(--mv-border);\n  border-radius: 8px; padding: 3px; gap: 2px;\n}\n.mv-segmented-item,\n.mv-range-segmented button,\n.mv-hub-tab {\n  display: inline-flex; align-items: center; justify-content: center; gap: 6px;\n  background: transparent; border: 1px solid transparent; border-radius: 6px;\n  color: var(--mv-soft); font-size: 13px; font-weight: 500;\n  padding: 6px 14px; min-height: 30px; cursor: pointer;\n  transition: background-color .15s ease-out, color .15s ease-out, border-color .15s ease-out, box-shadow .15s ease-out;\n  white-space: nowrap; user-select: none;\n}\n.mv-segmented-item:hover,\n.mv-range-segmented button:hover,\n.mv-hub-tab:hover {\n  color: var(--mv-text); background: var(--mv-hover);\n}\n.mv-segmented-item.is-active,\n.mv-segmented-item.active,\n.mv-segmented-item[aria-selected=\"true\"],\n.mv-range-segmented button.active,\n.mv-range-segmented button[aria-selected=\"true\"],\n.mv-hub-tab.active,\n.mv-hub-tab[aria-selected=\"true\"] {\n  background: var(--mv-panel) !important;\n  border-color: var(--mv-border-control) !important;\n  color: var(--mv-text) !important;\n  font-weight: 600;\n  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);\n}\n.mv-ui .mv-segmented-item:focus-visible,\n.mv-ui .mv-range-segmented button:focus-visible,\n.mv-ui .mv-hub-tab:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: 2px;\n}\n.mv-segmented-count {\n  font-size: 11px;\n  color: var(--mv-soft);\n  font-variant-numeric: tabular-nums;\n}\n.mv-segmented-item.is-active .mv-segmented-count,\n.mv-segmented-item.active .mv-segmented-count {\n  color: var(--mv-body);\n}\n\n/* Unified Cards */\n.mv-card {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 12px;\n  box-shadow: var(--mv-shadow);\n  transition: border-color .15s ease-out, box-shadow .15s ease-out;\n  position: relative;\n}\n.mv-card.is-hoverable:hover {\n  border-color: var(--mv-border-control);\n}\n.mv-card-padding-none { padding: 0; }\n.mv-card-padding-sm { padding: 12px; }\n.mv-card-padding-md { padding: 20px; }\n.mv-card-padding-lg { padding: 24px; }\n.mv-card-header { margin-bottom: 16px; }\n.mv-card-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--mv-text); letter-spacing: -0.2px; }\n.mv-card-subtitle { margin: 4px 0 0; font-size: 12px; color: var(--mv-soft); }\n\n.mv-ui :where(a, button, input, select, summary, textarea, .mv-btn):focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-ui :where(input:not([type=\"range\"]):not([type=\"checkbox\"]), select:not(.mv-select)) {\n  display: block; width: 100%; min-width: 0; min-height: var(--mv-control); margin: 0;\n  padding: 7px 10px; border: 1px solid var(--mv-border-control); border-radius: var(--mv-radius);\n  background: var(--mv-panel); color: var(--mv-text); box-shadow: none;\n  font-size: 14px; font-weight: 400; line-height: 20px;\n}\n.mv-ui input::placeholder { color: var(--mv-soft); opacity: 1; }\n.mv-ui input:disabled { background: var(--mv-hover); color: var(--mv-faint); }\n.mv-ui [aria-invalid=\"true\"] { border-color: var(--mv-danger) !important; }\n.mv-ui .mv-error, .mv-ui.mv-error { color: var(--mv-danger) !important; font-size: 12px; }\n.mv-ui .mv-icon-button { flex: 0 0 var(--mv-control); width: var(--mv-control); padding: 0; }\n.mv-ui .mv-icon-button[aria-pressed=\"true\"] { color: var(--mv-accent); border-color: var(--mv-border-control); background: var(--mv-hover); }\n.mv-ui .mv-line-icon { display: block; width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }\n\n/* Player controls: navigation and tools have separate, stable alignment areas. */\n#mv-player-toolbar { position: relative; z-index: 2147483642; isolation: isolate; display: flex; container-type: inline-size; padding: 8px 0; margin: 0 -1rem; background: var(--mv-canvas); border-top: 1px solid var(--mv-border); pointer-events: auto; }\n#mv-player-toolbar:not(:has(.mv-controls, #mv-local-actions-host)) { display: none; }\n#mv-toolbar-host { position: relative; display: flex; min-width: 0; width: 100%; pointer-events: auto; }\n.mv-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; min-width: 0; }\n.mv-controls > .mv-progress-area { grid-column: 2; grid-row: 1; }\n.mv-controls > .mv-inline-playback { grid-column: 1; grid-row: 1; }\n.mv-controls > .mv-toolbar-tools { grid-column: 3; grid-row: 1; justify-self: end; }\n/* Collapse empty sides so hiding rate/volume or tools frees real width for seek buttons. */\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls:not(:has(> .mv-inline-playback)):has(> .mv-toolbar-tools) {\n  grid-template-columns: minmax(0, 1fr) auto;\n}\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls:not(:has(> .mv-inline-playback)):has(> .mv-toolbar-tools) > .mv-progress-area {\n  grid-column: 1;\n  justify-content: flex-start;\n}\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls:not(:has(> .mv-inline-playback)):has(> .mv-toolbar-tools) > .mv-toolbar-tools {\n  grid-column: 2;\n}\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls:has(> .mv-inline-playback):not(:has(> .mv-toolbar-tools)) {\n  grid-template-columns: auto minmax(0, 1fr);\n}\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls:has(> .mv-inline-playback):not(:has(> .mv-toolbar-tools)) > .mv-progress-area {\n  grid-column: 2;\n  justify-content: flex-end;\n}\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls:not(:has(> .mv-inline-playback)):not(:has(> .mv-toolbar-tools)) {\n  grid-template-columns: minmax(0, 1fr);\n}\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls:not(:has(> .mv-inline-playback)):not(:has(> .mv-toolbar-tools)) > .mv-progress-area {\n  grid-column: 1;\n  justify-content: center;\n}\n.mv-progress-area { display: flex; justify-content: center; flex: 1; min-width: 0; }\n.mv-progress-cluster, .mv-toolbar-tools { display: flex; align-items: center; gap: 4px; }\n.mv-toolbar-tools { flex: 0 0 auto; gap: 8px; }\n.mv-external-link { display: inline-flex; vertical-align: middle; margin-left: 8px; }\n.mv-external-link img { width: 16px; height: 16px; }\n\n.mv-toolbar-tools .mv-icon-button,\n.mv-toolbar-tools .mv-subtitle-trigger { color: var(--mv-soft); border-color: var(--mv-border); }\n.mv-toolbar-tools .mv-icon-button:hover,\n.mv-toolbar-tools .mv-subtitle-trigger:hover,\n.mv-toolbar-tools .mv-subtitle-trigger[aria-expanded=\"true\"] { color: var(--mv-text); border-color: var(--mv-border-control); }\n.mv-progress-cluster button { min-width: 48px; padding: 0 8px; font-variant-numeric: tabular-nums; }\n.mv-controls .mv-play { display: inline-flex; min-width: var(--mv-control); padding: 0; background: var(--mv-primary); color: var(--mv-primary-ink); border-color: var(--mv-primary); }\n.mv-controls .mv-play:hover { background: var(--g-primary-hover, #fff); border-color: var(--g-primary-hover, #fff); }\n.mv-play svg { width: 18px; height: 18px; fill: currentColor; }\n.mv-subtitle-trigger[aria-expanded=\"true\"] { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-inline-playback {\n  display: flex; align-items: center; justify-self: start; flex: 0 0 auto; width: max-content;\n  gap: 6px;\n}\n.mv-playback-control { position: relative; flex: 0 0 auto; }\n.mv-rate-control { width: max-content; min-width: 84px; }\n.mv-volume-control { width: max-content; min-width: 92px; }\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger) {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: flex-start;\n  width: 100%;\n  min-height: var(--mv-control);\n  gap: 7px;\n  padding: 0 9px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  background: var(--mv-panel);\n  color: var(--mv-soft);\n  cursor: pointer;\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;\n  box-sizing: border-box;\n  text-align: left;\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger):hover,\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger)[aria-expanded=\"true\"],\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger).is-active {\n  background: var(--mv-hover);\n  border-color: var(--mv-border-hover);\n  color: var(--mv-text);\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger):focus-visible {\n  outline-offset: 2px;\n  border-color: var(--mv-focus);\n  color: var(--mv-text);\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger).is-active-filter {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.18)));\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  color: var(--mv-text) !important;\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger).is-active-filter:hover {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.25)));\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  color: var(--mv-text) !important;\n}\n.mv-ui :is(.mv-playback-trigger, .mv-dropdown-trigger):disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n:is(.mv-playback-trigger, .mv-dropdown-trigger) :is(.mv-line-icon, .mv-filter-svg) {\n  width: 16px;\n  height: 16px;\n  flex: 0 0 16px;\n  flex-shrink: 0;\n}\n:is(.mv-playback-value, .mv-dropdown-value) {\n  overflow: hidden;\n  color: var(--mv-text);\n  font-size: 13px;\n  font-weight: 550;\n  line-height: 20px;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n  flex: 1 1 auto;\n}\n:is(.mv-playback-chevron, .mv-dropdown-chevron) {\n  display: block;\n  width: 8px;\n  height: 5px;\n  flex: 0 0 8px;\n  flex-shrink: 0;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.25;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  margin-left: auto;\n}\n:is(.mv-playback-menu, .mv-dropdown-menu) {\n  position: fixed;\n  z-index: 2147483646;\n  display: grid;\n  gap: 2px;\n  max-height: min(260px, calc(100dvh - 16px));\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  padding: 4px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  background: var(--mv-panel);\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n}\n.mv-dropdown {\n  position: relative;\n  display: inline-block;\n}\n.mv-dropdown.is-auto-width {\n  width: max-content;\n}\n.mv-dropdown.is-auto-width .mv-dropdown-trigger {\n  width: max-content;\n}\n.mv-dropdown-sm :is(.mv-playback-trigger, .mv-dropdown-trigger) {\n  min-height: 30px;\n  height: 30px;\n  padding: 0 8px;\n  gap: 5px;\n  font-size: 12px;\n  border-radius: calc(var(--mv-radius) - 1px);\n}\n.mv-dropdown-sm :is(.mv-playback-value, .mv-dropdown-value) {\n  font-size: 12px;\n}\n.mv-dropdown-sm :is(.mv-playback-trigger, .mv-dropdown-trigger) :is(.mv-line-icon, .mv-filter-svg) {\n  width: 14px;\n  height: 14px;\n  flex-basis: 14px;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item) {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: flex-start;\n  gap: 8px;\n  width: 100%;\n  min-height: 30px;\n  padding: 0 26px 0 10px;\n  border: 0;\n  border-radius: calc(var(--mv-radius) - 2px);\n  background: transparent;\n  color: var(--mv-body);\n  font-size: 12px;\n  cursor: pointer;\n  white-space: nowrap;\n  transition: background-color .12s ease, color .12s ease;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item):hover,\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item):focus-visible {\n  background: var(--mv-hover);\n  color: var(--mv-text);\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item):focus-visible {\n  outline-offset: -2px;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item)[aria-selected=\"true\"] {\n  color: var(--mv-text);\n  font-weight: 600;\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item)[aria-selected=\"true\"]::after {\n  content: \"\";\n  position: absolute;\n  right: 10px;\n  width: 5px;\n  height: 5px;\n  border-radius: 50%;\n  background: var(--mv-accent);\n}\n.mv-ui :is(.mv-playback-option, .mv-dropdown-item)[role=\"menuitem\"] { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }\n.mv-menu-divider { height: 1px; margin: 4px -4px; background: var(--mv-border); }\n\n/* Unified Form Select */\n.mv-select-wrap {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  width: 100%;\n  min-width: 0;\n}\n.mv-select-wrap.is-auto-width {\n  width: fit-content;\n  max-width: 100%;\n  display: inline-grid;\n  grid-template-columns: minmax(0, 1fr);\n  align-items: center;\n}\n.mv-select-sizer {\n  grid-area: 1 / 1;\n  visibility: hidden;\n  white-space: pre;\n  max-width: 100%;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  padding: 7px 28px 7px 10px;\n  font-family: inherit;\n  font-size: 14px;\n  font-weight: 400;\n  line-height: 20px;\n  box-sizing: border-box;\n  pointer-events: none;\n  min-width: 48px;\n}\n.mv-select-wrap.mv-select-sm .mv-select-sizer {\n  padding: 4px 24px 4px 8px;\n  font-size: 12px;\n  line-height: 18px;\n}\n.mv-select-wrap.is-auto-width .mv-select {\n  grid-area: 1 / 1;\n  width: 100%;\n}\n.mv-select-wrap .mv-select {\n  display: block;\n  width: 100%;\n  max-width: 100%;\n  min-width: 0;\n  min-height: var(--mv-control);\n  margin: 0;\n  padding: 7px 28px 7px 10px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: var(--mv-radius);\n  background: var(--mv-panel);\n  color: var(--mv-text);\n  box-shadow: none;\n  font-size: 14px;\n  font-weight: 400;\n  line-height: 20px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  cursor: pointer;\n  appearance: none;\n  -webkit-appearance: none;\n  transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out;\n}\n.mv-select-wrap .mv-select:hover:not(:disabled) {\n  background: var(--mv-hover);\n  border-color: var(--mv-border-hover);\n}\n.mv-select-wrap .mv-select:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: 2px;\n}\n.mv-select-wrap.mv-select-sm .mv-select {\n  min-height: 28px;\n  height: 28px;\n  padding: 4px 24px 4px 8px;\n  font-size: 12px;\n  line-height: 18px;\n}\n.mv-select-chevron {\n  position: absolute;\n  right: 10px;\n  width: 8px;\n  height: 5px;\n  fill: none;\n  stroke: var(--mv-soft);\n  stroke-width: 1.5;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  pointer-events: none;\n  transition: stroke .15s ease;\n}\n.mv-select-wrap.mv-select-sm .mv-select-chevron {\n  right: 8px;\n}\n.mv-select-wrap:hover .mv-select-chevron {\n  stroke: var(--mv-text);\n}\n.mv-ui .mv-subtitle-trigger { position: relative; width: var(--mv-control); padding: 0; white-space: nowrap; }\n.mv-status-dot { position: absolute; right: 5px; top: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--mv-accent); }\n.mv-ui .mv-fullscreen-drag-handle { display: none; width: 28px; min-width: 28px; padding: 0; border-color: transparent; color: var(--mv-soft); }\n.mv-fullscreen-drag-handle svg { width: 10px; height: 16px; fill: currentColor; }\n#mv-toolbar-host.mv-fullscreen-controls {\n  position: fixed; z-index: 2147483644; left: 50%; bottom: max(64px, calc(52px + env(safe-area-inset-bottom))); transform: translateX(-50%);\n  width: max-content; max-width: calc(100vw - 16px); padding: 4px;\n  border: 1px solid transparent; border-radius: 12px;\n  background: transparent;\n  box-shadow: none;\n  opacity: .72;\n  transition: opacity .22s ease, transform .22s ease, background-color .18s ease, border-color .18s ease;\n}\n#mv-toolbar-host.mv-fullscreen-controls:hover,\n#mv-toolbar-host.mv-fullscreen-controls:focus-within,\n#mv-toolbar-host.mv-fullscreen-controls.mv-dragging {\n  opacity: 1;\n  background: rgba(0, 0, 0, .38);\n  border-color: rgba(255, 255, 255, .14);\n  backdrop-filter: blur(8px);\n  -webkit-backdrop-filter: blur(8px);\n}\n.mv-fullscreen-controls .mv-controls button {\n  background: rgba(0, 0, 0, .28);\n  border-color: rgba(255, 255, 255, .18);\n  color: rgba(255, 255, 255, .92);\n  text-shadow: 0 1px 2px rgba(0, 0, 0, .65);\n}\n.mv-fullscreen-controls .mv-controls button:hover {\n  background: rgba(255, 255, 255, .18);\n  border-color: rgba(255, 255, 255, .36);\n}\n.plyr.plyr--hide-controls #mv-toolbar-host.mv-fullscreen-controls:not(.mv-dragging):not(:hover):not(:focus-within):not(.mv-menu-open) {\n  opacity: 0;\n  pointer-events: none !important;\n  transform: translate(-50%, 16px);\n}\n#mv-toolbar-host.mv-fullscreen-hidden { display: none !important; }\n.mv-fs-cluster { display: none; }\n.mv-fullscreen-controls .mv-cinema-toggle,\n.mv-fullscreen-controls .mv-inline-playback,\n.mv-fullscreen-controls .mv-rate-control,\n.mv-fullscreen-controls .mv-volume-control,\n.mv-fullscreen-controls .mv-progress-cluster .mv-play,\n.mv-fullscreen-controls .mv-progress-cluster [data-seek=\"300\"],\n.mv-fullscreen-controls .mv-progress-cluster [data-seek=\"10\"] { display: none; }\n\n/* Cinema mode is a browser-window stage, not a dimming filter. The player\n   block and toolbar are temporarily mounted here and restored on exit. */\nhtml.mv-cinema, html.mv-cinema body { overflow: hidden !important; overscroll-behavior: none; }\nhtml.mv-cinema .mv-fab-gear { display: none; }\n#mv-cinema-stage {\n  --mv-cinema-toolbar-height: 61px;\n  position: fixed; z-index: 2147483000; inset: 0; display: grid;\n  grid-template-rows: minmax(0, 1fr) auto; place-items: stretch center;\n  width: 100vw; height: 100dvh; overflow: hidden; background: #0a0a0a;\n  color-scheme: dark; isolation: isolate;\n}\n#mv-cinema-stage .mv-cinema-player {\n  display: grid !important; place-items: center; align-self: stretch;\n  width: 100% !important; min-width: 0; height: 100% !important; min-height: 0;\n  margin: 0 !important; padding: 0 !important; overflow: hidden; background: #000;\n}\n#mv-cinema-stage .mv-cinema-player > .aspect-w-16 {\n  position: relative !important; inset: auto !important; display: grid !important; place-items: stretch;\n  width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important;\n  aspect-ratio: auto !important; margin: 0 !important; padding: 0 !important; overflow: hidden;\n}\n#mv-cinema-stage .mv-cinema-player > .aspect-w-16::before { content: none !important; padding: 0 !important; }\n#mv-cinema-stage .mv-cinema-player > div:has(> .plyr) {\n  width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important;\n  margin: 0 !important; padding: 0 !important; overflow: hidden;\n}\n#mv-cinema-stage .mv-cinema-player > .plyr,\n#mv-cinema-stage .mv-cinema-player .plyr {\n  position: relative !important; inset: auto !important;\n  width: 100% !important; max-width: none !important; height: 100% !important;\n  max-height: none !important; aspect-ratio: auto !important; margin: 0 !important; background: #000;\n}\n#mv-cinema-stage .plyr__video-wrapper,\n#mv-cinema-stage video.player { width: 100% !important; height: 100% !important; max-height: none !important; background: #000; }\n#mv-cinema-stage video.player { object-fit: contain; }\n#mv-cinema-stage .plyr__poster { background-color: #000; background-size: contain; background-repeat: no-repeat; }\n#mv-cinema-stage #mv-player-toolbar {\n  position: relative; z-index: 2; align-self: end;\n  width: 100vw;\n  max-width: 100vw; min-height: var(--mv-cinema-toolbar-height); margin: 0 !important;\n  border: 1px solid var(--mv-border); border-bottom: 0; border-radius: 12px 12px 0 0;\n  background: var(--mv-canvas); box-shadow: 0 -10px 28px -20px rgba(0, 0, 0, .9);\n  padding-bottom: max(8px, env(safe-area-inset-bottom));\n  padding-left: max(12px, env(safe-area-inset-left));\n  padding-right: max(12px, env(safe-area-inset-right));\n}\n.mv-fullscreen-controls .mv-controls {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  width: max-content;\n  max-width: 100%;\n}\n.mv-fullscreen-controls .mv-fullscreen-drag-handle {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  align-self: stretch;\n  width: 28px;\n  min-width: 28px;\n  padding: 0;\n  cursor: grab;\n  touch-action: none;\n  border-radius: var(--mv-radius);\n}\n.mv-fullscreen-controls .mv-progress-area {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.mv-fullscreen-controls .mv-progress-cluster {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n}\n.mv-fullscreen-controls .mv-toolbar-tools {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n.mv-fullscreen-controls.mv-dragging, .mv-fullscreen-controls.mv-dragging .mv-fullscreen-drag-handle { cursor: grabbing; }\n\n/* The panel is non-modal: the video stays visible and operable. */\n.mv-drawer-layer {\n  position: fixed; z-index: 2147483645; inset: 0;\n  display: flex; align-items: flex-end; justify-content: flex-end;\n  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));\n  box-sizing: border-box; pointer-events: none;\n}\n#mv-panel-drawer {\n  position: relative; pointer-events: auto;\n  display: flex; flex-direction: column;\n  width: fit-content; min-width: min(320px, 100%); max-width: min(520px, 100%);\n  /* Size against the fixed inset-0 layer (100%) so dynamic mobile/tablet\n     browser bars and virtual keyboards never push the header off-screen. */\n  height: auto; max-height: min(720px, 100%); overflow: hidden;\n  background: var(--mv-panel); border: 1px solid var(--mv-border); border-radius: 12px; box-shadow: var(--mv-shadow);\n  text-align: left; color: var(--mv-text); font: 400 14px/1.45 var(--mv-font);\n}\n.mv-drawer-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px 16px; }\n.mv-drawer-header > div { min-width: 0; }\n.mv-drawer-header h2 { margin: 0; color: var(--mv-text); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.02em; }\n.mv-drawer-header p { margin: 4px 0 0; font-size: 12px; color: var(--mv-soft); font-weight: 400; }\n.mv-panel-content { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--mv-scrollbar) transparent; }\n.mv-panel-content::-webkit-scrollbar { width: 6px; }\n.mv-panel-content::-webkit-scrollbar-track { background: transparent; }\n.mv-panel-content::-webkit-scrollbar-thumb { background: var(--mv-scrollbar); border-radius: 6px; }\n.mv-panel-content::-webkit-scrollbar-thumb:hover { background: var(--mv-border-hover); }\n.mv-section { padding: 20px 24px; border-bottom: 1px solid var(--mv-border); }\n.mv-section:last-child { border-bottom: 0; }\n.mv-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }\n.mv-section-heading h3, .mv-results-header h3 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--mv-text); }\n.mv-status-badge { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mv-soft); font-size: 12px; font-weight: 400; }\n.mv-status-badge.success { color: var(--mv-accent); }\n.mv-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }\n.mv-field > span:first-child, .mv-shortcuts legend { color: var(--mv-body); font-size: 12px; font-weight: 500; }\n.mv-help, .mv-field small { color: var(--mv-soft); font-size: 12px; line-height: 18px; font-weight: 400; }\n.mv-field em { color: var(--mv-soft); font-style: normal; font-weight: 400; }\n.mv-video-id-row { display: flex; align-items: center; gap: 8px; }\n.mv-video-id-row input { flex: 1; }\n.mv-video-id-row button { flex: 0 0 auto; padding: 0 8px; font-size: 12px; }\n.mv-primary-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }\n.mv-ui .mv-web-search { margin-top: 8px; min-height: 28px; }\n.mv-web-search .mv-line-icon { width: 14px; height: 14px; flex-basis: 14px; }\n.mv-builtin-sites { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--mv-border); }\n.mv-builtin-sites-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; user-select: none; }\n.mv-builtin-sites-header::-webkit-details-marker { display: none; }\n.mv-builtin-sites-header > span { color: var(--mv-body); font-size: 12px; font-weight: 500; }\n.mv-builtin-sites-header:hover > span { color: var(--mv-text); }\n.mv-builtin-header-actions { display: flex; align-items: center; gap: 8px; }\n.mv-builtin-sites[open] .mv-site-list { margin-top: 10px; }\n.mv-ui button.mv-open-all-btn { font-size: 12px; padding: 0 4px; color: var(--mv-soft); min-height: 24px; }\n.mv-ui button.mv-open-all-btn:hover { color: var(--mv-text); }\n.mv-site-list { display: grid; grid-template-columns: 1fr; gap: 6px; }\n.mv-ui button.mv-site-card {\n  display: flex; flex-direction: column; align-items: stretch; justify-content: center;\n  min-height: auto; height: auto; padding: 8px 12px; gap: 2px;\n  background: var(--mv-canvas); border-color: var(--mv-border-control); border-radius: var(--mv-radius);\n  text-align: left; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out;\n}\n.mv-ui button.mv-site-card:hover:not(:disabled) { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-ui button.mv-site-card:disabled { opacity: 0.45; cursor: not-allowed; }\n.mv-site-card-title { display: flex; align-items: center; justify-content: space-between; width: 100%; font-size: 14px; font-weight: 500; color: var(--mv-text); }\n.mv-site-card-title .mv-line-icon { width: 13px; height: 13px; flex-basis: 13px; color: var(--mv-soft); }\n.mv-site-card-note { color: var(--mv-soft); font-size: 12px; line-height: 14px; }\n.mv-current-subtitle { display: flex; align-items: flex-start; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--mv-border); }\n.mv-current-subtitle > div { flex: 1; min-width: 0; }\n.mv-current-subtitle span { font-size: 12px; color: var(--mv-soft); }\n.mv-current-subtitle p { margin: 4px 0 0; font-size: 12px; overflow-wrap: anywhere; }\n.mv-offset-nudge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; }\n.mv-offset-nudge-badge { font-size: 11px; color: var(--mv-soft); font-variant-numeric: tabular-nums; margin-right: 4px; }\n.mv-subtitle-style-preview { margin-top: 14px; padding: 14px 12px; border: 1px solid var(--mv-border); border-radius: 6px; background: linear-gradient(135deg, #1b2230 0%, #3a4659 55%, #18181b 100%); display: flex; justify-content: center; align-items: center; min-height: 52px; text-align: center; }\n.mv-subtitle-style-preview span { color: #fff; font-weight: 600; line-height: 1.35; text-shadow: 0 2px 3px #000, 0 0 8px #000; }\n.mv-unit-input { display: flex; align-items: stretch; }\n.mv-ui .mv-unit-input input { border-radius: 6px 0 0 6px; font-variant-numeric: tabular-nums; }\n.mv-unit-input > span { display: grid; place-items: center; min-width: 40px; border: 1px solid var(--mv-border-control); border-left: 0; border-radius: 0 6px 6px 0; background: var(--mv-canvas); color: var(--mv-soft); font-size: 12px; }\n.mv-offset-field { display: grid; grid-template-columns: 1fr 124px; align-items: center; gap: 8px 16px; }\n.mv-offset-field small { grid-column: 1 / -1; }\n.mv-range-list { display: grid; gap: 12px; margin-top: 20px; }\n.mv-range-list label { display: flex; flex-direction: column; gap: 4px; }\n.mv-range-list label > span { display: flex; justify-content: space-between; color: var(--mv-body); font-size: 12px; }\n.mv-range-list input { width: 100%; height: 24px; margin: 0; padding: 0; cursor: pointer; accent-color: var(--mv-accent); }\n\n/* Settings Tabs Navigation */\n.mv-settings-tabs {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  padding: 8px 16px;\n  background: var(--mv-canvas);\n  border-bottom: 1px solid var(--mv-border);\n  flex-wrap: wrap;\n  flex: 0 0 auto;\n}\n.mv-settings-tab {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  flex: 1 1 auto;\n  min-width: max-content;\n  min-height: 34px;\n  padding: 6px 10px;\n  border-radius: var(--mv-radius, 6px);\n  border: 1px solid transparent;\n  background: transparent;\n  color: var(--mv-soft);\n  font: 500 12.5px/1 var(--mv-font);\n  cursor: pointer;\n  white-space: nowrap;\n  user-select: none;\n  touch-action: manipulation;\n  transition: background-color .15s ease, border-color .15s ease, color .15s ease;\n}\n.mv-settings-tab:hover {\n  color: var(--mv-text);\n  background: var(--mv-hover);\n}\n.mv-ui .mv-settings-tab:focus-visible {\n  outline-offset: -2px;\n  color: var(--mv-text);\n}\n.mv-settings-tab.is-active {\n  background: var(--mv-hover);\n  border-color: var(--mv-border-control);\n  color: var(--mv-text);\n  font-weight: 600;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);\n}\n.mv-settings-tab .mv-line-icon {\n  width: 14px;\n  height: 14px;\n  flex: 0 0 14px;\n  stroke-width: 1.8;\n  opacity: 0.75;\n}\n.mv-settings-tab.is-active .mv-line-icon {\n  opacity: 1;\n  color: var(--mv-accent);\n}\n\n/* Settings Tab Panel & Card Groups */\n.mv-settings-tab-panel {\n  display: flex;\n  flex-direction: column;\n}\n\n.mv-summary-badge {\n  display: inline-flex;\n  align-items: center;\n  margin-left: auto;\n  margin-right: 6px;\n  padding: 2px 8px;\n  border-radius: 9999px;\n  font-size: 11px;\n  font-weight: 500;\n  font-variant-numeric: tabular-nums;\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n  white-space: nowrap;\n}\n.mv-summary-badge.is-active {\n  background: var(--mv-accent-10);\n  border-color: var(--mv-accent-40);\n  color: var(--mv-accent);\n}\n\n.mv-setting-card-group {\n  display: flex;\n  flex-direction: column;\n  background: var(--mv-canvas);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius, 8px);\n  padding: 12px 14px;\n  gap: 12px;\n}\n.mv-group-header {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  font-size: 11.5px;\n  font-weight: 600;\n  color: var(--mv-soft);\n  letter-spacing: 0.03em;\n  padding-bottom: 2px;\n}\n.mv-group-header .mv-line-icon {\n  width: 13px;\n  height: 13px;\n  stroke-width: 1.8;\n  color: var(--mv-soft);\n}\n\n.mv-gesture-sub-stack {\n  display: grid;\n  gap: 12px;\n  padding: 12px;\n  background: var(--mv-canvas);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius, 8px);\n}\n\n.mv-disclosure { border-bottom: 1px solid var(--mv-border); }\n.mv-disclosure:last-child { border-bottom: 0; }\n.mv-disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px 24px; cursor: pointer; list-style: none; }\n.mv-disclosure > summary::-webkit-details-marker { display: none; }\n.mv-disclosure > summary:hover { background: var(--mv-canvas); }\n.mv-disclosure > summary > span:first-child {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 3px;\n  font-weight: 500;\n  min-width: 0;\n  flex: 1 1 auto;\n}\n.mv-disclosure > summary small {\n  display: block;\n  margin-top: 2px;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 400;\n  line-height: 1.4;\n}\n.mv-chevron { flex: 0 0 6px; width: 6px; height: 6px; border-right: 1.5px solid var(--mv-soft); border-bottom: 1.5px solid var(--mv-soft); transform: rotate(45deg); transition: transform .15s ease; }\n.mv-disclosure[open] .mv-chevron, .mv-builtin-sites[open] .mv-chevron, .mv-chevron.is-open { transform: rotate(225deg); }\n.mv-disclosure-body { display: flex; flex-direction: column; gap: 16px; padding: 0 24px 20px; }\n.mv-field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n.mv-shortcuts { min-width: 0; margin: 0; padding: 0; border: 0; }\n.mv-shortcuts legend { margin-bottom: 8px; padding: 0; }\n.mv-shortcuts > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }\n.mv-shortcuts label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--mv-soft); }\n.mv-shortcuts input { text-align: center; }\n.mv-setting-stack { display: grid; gap: 16px; }\n.mv-theme-presets { min-width: 0; margin: 0; padding: 0; border: 0; }\n.mv-theme-presets legend { margin-bottom: 8px; padding: 0; font-size: 12px; color: var(--mv-soft); }\n.mv-theme-preset-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }\n.mv-theme-preset { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 4px; border: 1px solid var(--mv-border); border-radius: var(--mv-radius); background: var(--mv-panel); color: var(--mv-body); font-size: 12px; cursor: pointer; transition: border-color .15s ease-out, background-color .15s ease-out; }\n.mv-theme-preset:hover { background: var(--mv-hover); }\n.mv-theme-preset.is-active { border-color: var(--mv-accent); color: var(--mv-text); box-shadow: 0 0 0 1px var(--mv-accent); }\n.mv-theme-swatch { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 28px; border: 1px solid; border-radius: 4px; }\n.mv-theme-swatch i { width: 8px; height: 8px; border-radius: 50%; }\n.mv-accent-field { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--mv-soft); }\n.mv-accent-row {\n  --mv-swatch-target: 24px;\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 8px;\n}\n.mv-ui button.mv-accent-dot,\n.mv-accent-picker {\n  display: inline-grid;\n  place-items: center;\n  flex: 0 0 auto;\n  width: var(--mv-swatch-target);\n  height: var(--mv-swatch-target);\n  min-height: var(--mv-swatch-target);\n  padding: 0;\n  background: transparent;\n  border: 0;\n  border-radius: 50%;\n  cursor: pointer;\n}\n.mv-ui button.mv-accent-dot:is(:hover, :active) { background: transparent; }\n.mv-accent-dot::before,\n.mv-accent-picker::before {\n  content: \"\";\n  width: 22px;\n  height: 22px;\n  border: 1px solid var(--mv-border-control);\n  border-radius: 50%;\n  background: var(--mv-swatch);\n}\n.mv-accent-dot:hover::before,\n.mv-accent-picker:hover::before { border-color: var(--mv-text); }\n.mv-accent-dot[aria-pressed=\"true\"]::before {\n  box-shadow: 0 0 0 2px var(--mv-panel), 0 0 0 4px var(--mv-text);\n}\n.mv-accent-picker {\n  position: relative;\n  --mv-swatch: conic-gradient(from 180deg, red, yellow, lime, aqua, blue, magenta, red);\n}\n.mv-ui .mv-accent-picker input[type=\"color\"] {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  padding: 0;\n  opacity: 0;\n  cursor: pointer;\n}\n.mv-accent-picker:has(input:focus-visible) { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-accent-warning { color: var(--mv-danger); }\n.mv-switch {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  min-height: 36px;\n  cursor: pointer;\n  color: var(--mv-text);\n  font-size: 14px;\n  user-select: none;\n}\n.mv-switch-text,\n.mv-switch > span {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 3px;\n  flex: 1 1 auto;\n  min-width: 0;\n}\n.mv-switch-label {\n  display: block;\n  color: var(--mv-text);\n  font-size: 13.5px;\n  font-weight: 500;\n  line-height: 1.35;\n}\n.mv-switch-desc,\n.mv-switch small {\n  display: block;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 400;\n  line-height: 1.4;\n}\n.mv-switch input { appearance: none; flex: 0 0 32px; width: 32px; height: 20px; padding: 2px; margin: 0; border: 0; border-radius: 9999px; background: var(--mv-border-control); cursor: pointer; transition: background-color .15s ease-out; }\n.mv-switch input::before { content: \"\"; display: block; width: 16px; height: 16px; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transition: transform .15s ease-out; }\n.mv-switch input:checked { background: var(--mv-accent, var(--g-link, #52a8ff)); }\n.mv-switch input:checked::before { background: #ffffff; transform: translateX(12px); }\n.mv-switch input:hover,\n.mv-switch:hover input { background: var(--mv-border-control); }\n.mv-switch input:checked:hover,\n.mv-switch:hover input:checked { background: var(--mv-accent, var(--g-link, #52a8ff)); }\n.mv-drawer-footer { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--mv-border); background: var(--mv-canvas); }\n.mv-drawer-footer p { margin: 0; color: var(--mv-soft); font-size: 12px; }\n.mv-drawer-footer > div { display: flex; flex-shrink: 0; gap: 8px; }\n.mv-drawer-footer button { font-size: 12px; padding: 0 10px; }\n.mv-results { padding: 16px 24px 24px; }\n.mv-results-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }\n.mv-results-header h3 { display: inline-flex; align-items: center; gap: 6px; }\n.mv-results-header h3 span { margin-left: 4px; font-weight: 400; color: var(--mv-soft); }\n:is(.mv-spinner-small, .mv-spinner-sm) { width: 10px; height: 10px; border-width: 1.2px; color: var(--mv-soft); }\n.mv-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }\n.mv-filters :is(label, .mv-filter-field) { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--mv-body); }\n.mv-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }\n.mv-source-statuses { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; font-size: 12px; color: var(--mv-soft); }\n.mv-source-statuses li { display: flex; flex-wrap: wrap; gap: 4px 8px; overflow-wrap: anywhere; }\n.mv-source-statuses strong { color: var(--mv-text); font-weight: 500; }\n.mv-source-error { flex-basis: 100%; color: var(--g-error, #ff8080); }\n.mv-result-count { margin: 16px 0 0; color: var(--mv-soft); font-size: 12px; font-variant-numeric: tabular-nums; }\n.mv-searching-hint { color: var(--mv-soft); font-size: 11px; margin-left: 6px; }\n.mv-result-item { padding: 16px 0; border-bottom: 1px solid var(--mv-border); }\n.mv-result-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }\n.mv-result-main > div:first-child { display: flex; flex-direction: column; gap: 4px; min-width: 0; }\n.mv-result-main strong { font-weight: 500; overflow-wrap: anywhere; }\n.mv-result-main small { color: var(--mv-soft); font-size: 12px; overflow-wrap: anywhere; }\n.mv-result-actions { display: flex; gap: 8px; }\n.mv-result-actions button { min-width: 64px; font-size: 12px; }\n.mv-preview { margin-top: 12px; padding: 12px; border-radius: 6px; background: var(--mv-canvas); }\n.mv-preview p { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px; margin: 8px 0; font-size: 12px; }\n.mv-preview time { color: var(--mv-soft); font-variant-numeric: tabular-nums; }\n.mv-preview span { white-space: pre-line; overflow-wrap: anywhere; }\n.mv-preview p.mv-preview-empty { display: block; color: var(--mv-soft); }\n.mv-empty { padding: 40px 0; text-align: center; }\n.mv-empty strong { font-weight: 500; }\n.mv-empty p { margin: 8px 0 20px; color: var(--mv-soft); font-size: 12px; }\n.mv-empty-builtin-sites { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; align-items: center; }\n.mv-empty-sites-label { color: var(--mv-soft); font-size: 12px; }\n.mv-empty-site-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }\n.mv-ui button.mv-site-chip {\n  display: inline-flex; align-items: center; gap: 4px; min-height: 28px; height: auto;\n  padding: 4px 10px; border-radius: var(--mv-radius); border-color: var(--mv-border-control);\n  background: var(--mv-canvas); color: var(--mv-text); font-size: 12px; cursor: pointer;\n  transition: background-color .15s ease-out, border-color .15s ease-out;\n}\n.mv-ui button.mv-site-chip:hover { background: var(--mv-hover); border-color: var(--mv-border-hover); }\n.mv-site-chip .mv-line-icon { width: 11px; height: 11px; flex-basis: 11px; color: var(--mv-soft); }\n.mv-inline-notice { margin: 12px 0 0; color: var(--mv-danger); font-size: 12px; }\n.mv-toast { position: fixed; z-index: 2147483647; top: 20px; left: 50%; transform: translateX(-50%); max-width: min(480px, calc(100vw - 32px)); padding: 12px 16px; border: 1px solid var(--mv-border); border-radius: 6px; background: var(--mv-panel); box-shadow: var(--mv-shadow); font-size: 14px; overflow-wrap: anywhere; }\nbutton.mv-return-video, button.mv-fab-gear, button.mv-fab-subtitles { position: fixed; z-index: 2147483643; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-panel); color: var(--mv-text); box-shadow: var(--mv-shadow); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }\nbutton.mv-fab-subtitles { right: calc(max(16px, env(safe-area-inset-right)) + 104px); color: var(--mv-soft); }\nbutton.mv-fab-subtitles.mv-fab-shifted-right { right: calc(max(16px, env(safe-area-inset-right)) + 52px); }\nbutton.mv-fab-subtitles.loaded { color: var(--mv-text); }\na.mv-fab-library { position: fixed; z-index: 2147483643; right: calc(max(16px, env(safe-area-inset-right)) + 52px); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--mv-border-control); border-radius: 6px; background: var(--mv-panel); color: var(--mv-text); box-shadow: var(--mv-shadow); text-decoration: none; }\na.mv-fab-library:hover { background: var(--mv-hover); }\na.mv-fab-library:focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-fab-badge { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9999px; background: var(--mv-accent); color: #ffffff; border: 1.5px solid var(--mv-canvas); font-size: 10px; font-weight: 600; line-height: 15px; text-align: center; font-variant-numeric: tabular-nums; pointer-events: none; }\nhtml.mv-cinema .mv-fab-library, html.mv-cinema .mv-fab-subtitles { display: none; }\nbutton.mv-fab-gear.mv-fab-raised { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 52px); }\nbutton.mv-return-video:hover, button.mv-fab-gear:hover, button.mv-fab-subtitles:hover { background: var(--mv-hover); color: var(--mv-text); }\nbutton.mv-return-video:focus-visible, button.mv-fab-gear:focus-visible, button.mv-fab-subtitles:focus-visible { outline: 2px solid var(--mv-focus); outline-offset: 3px; }\n.mv-spinner { display: inline-block; width: 12px; height: 12px; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: mv-spin .7s linear infinite; }\n@keyframes mv-spin { to { transform: rotate(360deg); } }\n@keyframes mv-loading-pulse { 50% { opacity: 0.45; } }\n.mv-sr-status { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n#mv-subtitle-host { position: absolute; inset: 0; pointer-events: none; z-index: 25; }\n#mv-subtitle-overlay { position: absolute; left: 50%; transform: translateX(-50%); width: max-content; color: #fff; text-align: center; white-space: pre-line; overflow-wrap: anywhere; font: 600 var(--mv-subtitle-render-size, var(--mv-subtitle-size, 26px))/1.35 var(--mv-font); text-shadow: 0 2px 3px #000, 0 0 8px #000; pointer-events: none; }\n#mv-hud-host { position: absolute; inset: 0; pointer-events: none; z-index: 26; display: flex; justify-content: center; align-items: flex-start; padding-top: 24px; }\n.plyr .plyr__video-wrapper {\n  z-index: 1;\n}\n.plyr .plyr__controls,\n.plyr .plyr__control--overlaid {\n  z-index: 30 !important;\n}\n.plyr .plyr__menu__container {\n  z-index: 31 !important;\n}\n.plyr .plyr__tooltip {\n  z-index: 32 !important;\n}\n.plyr.plyr--hide-controls .plyr__controls {\n  pointer-events: none !important;\n}\n.plyr.plyr--playing .plyr__control--overlaid,\n.plyr.plyr--hide-controls .plyr__control--overlaid,\n.plyr:not(.plyr--paused) .plyr__control--overlaid,\nhtml[data-mv-accelerating=\"1\"] .plyr__control--overlaid {\n  pointer-events: none !important;\n  opacity: 0 !important;\n}\n/* Completely hide Plyr controls and menus while user is holding speed acceleration */\nhtml[data-mv-accelerating=\"1\"] .plyr__controls,\nhtml[data-mv-accelerating=\"1\"] .plyr__menu,\nhtml[data-mv-accelerating=\"1\"] .plyr__menu__container,\nhtml[data-mv-accelerating=\"1\"] #mv-player-toolbar,\nhtml[data-mv-accelerating=\"1\"] #mv-toolbar-host,\nhtml[data-mv-accelerating=\"1\"] .mv-playback-menu {\n  pointer-events: none !important;\n  opacity: 0 !important;\n  visibility: hidden !important;\n}\n.plyr,\n.plyr *,\n.plyr__video-wrapper,\n.plyr__video-wrapper video,\n.mv-gesture-surface,\n#mv-hud-host,\n#mv-speed-hud,\n#mv-gesture-hud {\n  -webkit-touch-callout: none;\n  -webkit-user-select: none;\n  user-select: none;\n  -webkit-tap-highlight-color: transparent;\n}\n.plyr__video-wrapper {\n  touch-action: manipulation;\n}\nhtml[data-mv-touching=\"1\"],\nhtml[data-mv-touching=\"1\"] *,\nhtml[data-mv-accelerating=\"1\"],\nhtml[data-mv-accelerating=\"1\"] * {\n  -webkit-touch-callout: none !important;\n  -webkit-user-select: none !important;\n  user-select: none !important;\n}\nhtml[data-mv-touching=\"1\"] .plyr,\nhtml[data-mv-touching=\"1\"] .plyr *,\nhtml[data-mv-accelerating=\"1\"] .plyr,\nhtml[data-mv-accelerating=\"1\"] .plyr *,\nhtml[data-mv-accelerating=\"1\"] .plyr__video-wrapper,\n.mv-gesture-surface {\n  touch-action: none !important;\n}\nhtml[data-mv-touching=\"1\"] video,\nhtml[data-mv-accelerating=\"1\"] video {\n  pointer-events: none !important;\n}\n.mv-gesture-surface {\n  position: absolute; inset: 0; z-index: 2;\n  background: rgba(0, 0, 0, 0.001); touch-action: none;\n  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;\n}\n.mv-gesture-surface[hidden] { display: none; }\n.mv-speed-hud {\n  pointer-events: none; user-select: none;\n  display: inline-flex; align-items: center; justify-content: center;\n  background: rgba(10, 10, 10, 0.85);\n  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 9999px;\n  padding: 8px 18px; color: #ededed; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);\n  animation: mv-hud-pulse 1.2s ease-in-out infinite alternate;\n  transition: border-color .15s ease-out, background-color .15s ease-out;\n}\n.mv-speed-hud-content { display: flex; align-items: center; gap: 8px; font: 500 14px/1 var(--mv-font); letter-spacing: -0.2px; }\n.mv-speed-hud-rate { font-family: \"Geist Mono\", ui-monospace, monospace; font-size: 14px; font-weight: 600; color: var(--mv-accent, #52a8ff); }\n.mv-speed-hud-arrows { font-size: 12px; letter-spacing: -1px; opacity: 0.85; }\n.mv-hud-fade-enter-active, .mv-hud-fade-leave-active { transition: opacity .15s ease-out, transform .15s ease-out; }\n.mv-hud-fade-enter-from, .mv-hud-fade-leave-to { opacity: 0; transform: translateY(-8px) scale(0.96); }\n@keyframes mv-hud-pulse { from { transform: scale(1); } to { transform: scale(1.03); } }\n.mv-gesture-hud {\n  pointer-events: none;\n  user-select: none;\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  background: rgba(10, 10, 10, 0.85);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  border-radius: 9999px;\n  height: 38px;\n  padding: 0 16px;\n  color: #ededed;\n  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);\n  z-index: 27;\n  position: absolute;\n  box-sizing: border-box;\n  white-space: nowrap;\n}\n.mv-gesture-hud.mv-pos-middle {\n  top: 50%;\n  left: 50%;\n  --mv-hud-x: -50%;\n  --mv-hud-y: -50%;\n  transform: translate(-50%, -50%);\n}\n.mv-gesture-hud.mv-pos-top {\n  top: 24px;\n  left: 50%;\n  --mv-hud-x: -50%;\n  --mv-hud-y: 0px;\n  transform: translateX(-50%);\n}\n.mv-gesture-hud.mv-pos-bottom {\n  bottom: 80px;\n  left: 50%;\n  --mv-hud-x: -50%;\n  --mv-hud-y: 0px;\n  transform: translateX(-50%);\n}\n.mv-gesture-hud.mv-hud-fade-enter-from,\n.mv-gesture-hud.mv-hud-fade-leave-to {\n  opacity: 0;\n  transform: translate(var(--mv-hud-x, -50%), calc(var(--mv-hud-y, -50%) - 8px)) scale(0.96);\n}\n.mv-gesture-hud-icon {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex: 0 0 auto;\n  color: var(--mv-accent, #52a8ff);\n}\n.mv-gesture-hud-icon .mv-line-icon {\n  width: 16px;\n  height: 16px;\n  flex: 0 0 16px;\n  stroke-width: 1.8;\n}\n.mv-hud-icon-text {\n  font-size: 15px;\n  line-height: 1;\n}\n.mv-gesture-hud-content {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font: 500 13px/1 var(--mv-font);\n  letter-spacing: -0.2px;\n}\n.mv-gesture-hud-title {\n  color: #ededed;\n  font-weight: 500;\n  font-size: 13px;\n  line-height: 1;\n}\n.mv-gesture-hud-mini-bar {\n  width: 44px;\n  height: 4px;\n  background: rgba(255, 255, 255, 0.18);\n  border-radius: 9999px;\n  overflow: hidden;\n  flex: 0 0 44px;\n  margin-left: 2px;\n}\n.mv-gesture-hud-mini-fill {\n  height: 100%;\n  background: var(--mv-accent, #52a8ff);\n  border-radius: 9999px;\n  transition: width 0.06s ease-out;\n}\n.mv-orientation-unlock-btn {\n  position: absolute;\n  top: 20px;\n  right: 20px;\n  z-index: 29;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 36px;\n  padding: 0 14px;\n  background: rgba(10, 10, 10, 0.85);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.16);\n  border-radius: 9999px;\n  font: 500 13px/1 var(--mv-font);\n  letter-spacing: -0.2px;\n  color: #ededed;\n  cursor: pointer;\n  pointer-events: auto;\n  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);\n  transition: background-color .15s ease-out, border-color .15s ease-out, transform .15s ease-out, color .15s ease-out;\n}\n.mv-orientation-unlock-btn:hover {\n  background: rgba(255, 255, 255, 0.12);\n  border-color: rgba(255, 255, 255, 0.3);\n  color: #ffffff;\n}\n.mv-orientation-unlock-btn:active {\n  transform: scale(0.96);\n}\n.mv-orientation-unlock-btn .mv-line-icon {\n  width: 15px;\n  height: 15px;\n  flex: 0 0 15px;\n  color: var(--mv-accent, #52a8ff);\n}\n.mv-fade-enter-active, .mv-fade-leave-active, .mv-return-enter-active, .mv-return-leave-active { transition: opacity .15s ease-out; }\n.mv-fade-enter-from, .mv-fade-leave-to, .mv-return-enter-from, .mv-return-leave-to { opacity: 0; }\n.mv-panel-enter-active #mv-panel-drawer, .mv-panel-leave-active #mv-panel-drawer { transition: transform .18s cubic-bezier(.16,1,.3,1), opacity .18s ease-out; }\n.mv-panel-enter-from #mv-panel-drawer, .mv-panel-leave-to #mv-panel-drawer { transform: translateY(8px); opacity: 0; }\n.mv-show-full-titles .mv-full-title { display: block !important; max-height: none !important; overflow: visible !important; white-space: normal !important; text-overflow: clip !important; }\n.mv-full-title { overflow: hidden; text-overflow: ellipsis; }\n\n@media (min-width: 640px) { #mv-player-toolbar { margin: 0; border-radius: 0 0 12px 12px; } }\n@container (max-width: 960px) {\n  .mv-controls { gap: 8px; }\n  .mv-progress-cluster button { min-width: 42px; padding: 0 6px; }\n  .mv-inline-playback { gap: 4px; }\n  .mv-ui .mv-playback-trigger { gap: 6px; padding: 0 8px; }\n  .mv-rate-control { width: 84px; }\n  .mv-volume-control { width: 92px; }\n}\n\n/* Seek steps are tiered dynamically from actual available width\n   (data-seek-tier=\"none|play|10|60|300\" computed by updateToolbarSeekTier) so\n   hiding side controls immediately returns that space to seek controls. */\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls[data-seek-tier=\"none\"] .mv-progress-area { display: none; }\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls[data-seek-tier=\"play\"] .mv-progress-cluster [data-seek],\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls[data-seek-tier=\"10\"] .mv-progress-cluster [data-seek=\"60\"],\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls[data-seek-tier=\"10\"] .mv-progress-cluster [data-seek=\"300\"],\n#mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls[data-seek-tier=\"60\"] .mv-progress-cluster [data-seek=\"300\"] { display: none; }\n.mv-drawer-grab-handle {\n  display: none;\n  width: 36px;\n  height: 4px;\n  margin: 8px auto -4px;\n  background: rgba(255, 255, 255, 0.25);\n  border-radius: 9999px;\n}\n\n.mv-small-screen #mv-toolbar-host:not(.mv-fullscreen-controls) .mv-progress-area,\n.mv-small-screen #mv-toolbar-host:not(.mv-fullscreen-controls) .mv-progress-cluster,\n.mv-small-screen .mv-fs-cluster,\n.mv-small-screen .mv-fullscreen-drag-handle,\n.mv-small-screen .mv-cinema-toggle { display: none !important; }\n.mv-small-screen #mv-toolbar-host:not(.mv-fullscreen-controls) .mv-controls {\n  display: flex;\n  justify-content: space-between;\n  width: 100%;\n}\n\n@media (max-width: 720px) {\n  .mv-ui { --mv-control: 36px; }\n  /* The fullscreen host sits outside the toolbar's query container, so it\n     degrades on viewport width in the block below instead. */\n  .mv-fs-cluster,\n  .mv-fullscreen-drag-handle,\n  .mv-cinema-toggle { display: none !important; }\n  .mv-controls { gap: 6px; }\n  .mv-ui .mv-playback-trigger { grid-template-columns: 16px minmax(0, 1fr) 8px; gap: 6px; }\n  .mv-toolbar-tools { gap: 4px; }\n  .mv-progress-cluster { gap: 2px; }\n  .mv-progress-cluster button { min-width: 34px; padding: 0 4px; }\n  .mv-rate-control { width: 78px; }\n  .mv-volume-control { width: 84px; }\n  .mv-drawer-layer { justify-content: center; padding: max(16px, env(safe-area-inset-top)) 0 0 0; }\n  #mv-panel-drawer { width: 100%; min-width: 0; max-width: 100%; height: auto; max-height: 85%; border-radius: 14px 14px 0 0; border-bottom: 0; }\n  .mv-drawer-grab-handle { display: block; }\n  .mv-settings-tabs { padding: 6px 14px; gap: 4px; }\n  .mv-settings-tab { padding: 5px 8px; font-size: 12px; min-height: 32px; }\n  .mv-summary-badge { font-size: 10.5px; padding: 1px 6px; }\n  .mv-setting-card-group { padding: 10px 12px; gap: 10px; }\n  .mv-section { padding: 16px 20px; }\n  .mv-disclosure > summary { padding: 16px 20px; }\n  .mv-disclosure-body { padding: 0 20px 20px; }\n  .mv-results { padding: 16px 20px; }\n  .mv-results-header {\n    position: sticky;\n    top: 0;\n    z-index: 2;\n    flex-wrap: wrap;\n    background: var(--mv-panel);\n    margin: -16px -20px 14px;\n    padding: 12px 20px;\n    border-bottom: 1px solid var(--mv-border);\n  }\n  .mv-offset-nudge-badge { flex-basis: 100%; margin-right: 0; margin-bottom: 2px; }\n  .mv-offset-nudge-row button, .mv-video-id-row button, .mv-current-subtitle > button { min-height: 36px; height: auto; padding: 4px 10px; }\n  .mv-drawer-footer { padding: 12px 20px max(12px, env(safe-area-inset-bottom)); }\n  .mv-drawer-footer > p { max-width: 110px; }\n  .mv-ui .mv-web-search { min-height: 36px; margin-top: 4px; }\n  .mv-range-list input { height: 32px; }\n  .mv-switch { min-height: 36px; }\n  .mv-result-actions button { min-height: 36px; flex: 1; }\n  #mv-toolbar-host.mv-fullscreen-controls { padding: 4px; width: max-content; max-width: calc(100vw - 16px); }\n  .mv-fullscreen-controls .mv-progress-cluster { gap: 4px; }\n  button.mv-return-video, button.mv-fab-gear { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }\n  a.mv-fab-library { right: calc(max(12px, env(safe-area-inset-right)) + 52px); bottom: max(12px, env(safe-area-inset-bottom)); }\n  button.mv-fab-subtitles { right: calc(max(12px, env(safe-area-inset-right)) + 104px); bottom: max(12px, env(safe-area-inset-bottom)); }\n  button.mv-fab-subtitles.mv-fab-shifted-right { right: calc(max(12px, env(safe-area-inset-right)) + 52px); }\n  button.mv-fab-gear.mv-fab-raised { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 52px); }\n  #mv-cinema-stage { --mv-cinema-toolbar-height: 56px; }\n  #mv-cinema-stage #mv-player-toolbar { border-left: 0; border-right: 0; border-radius: 0; }\n}\n\n@media (max-height: 520px) {\n  #mv-toolbar-host.mv-fullscreen-controls { bottom: max(54px, calc(42px + env(safe-area-inset-bottom))); }\n  .mv-drawer-layer { padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }\n  #mv-panel-drawer { max-height: 100%; border-radius: 12px; }\n  .mv-drawer-grab-handle { display: none; }\n  .mv-drawer-header { padding: 10px 14px 8px; gap: 8px; }\n  .mv-drawer-header h2 { font-size: 15px; line-height: 20px; }\n  .mv-drawer-header p { display: none; }\n  .mv-drawer-footer { padding: 8px 14px max(8px, env(safe-area-inset-bottom)); }\n  .mv-section, .mv-results { padding: 12px 14px; }\n  .mv-results-header { margin: -12px -14px 12px; padding: 8px 14px; }\n  .mv-disclosure > summary { min-height: 44px; padding: 10px 14px; }\n  .mv-disclosure-body { padding: 0 14px 14px; gap: 12px; }\n}\n\n/* Tablets (both landscape and portrait) adapt panel size to content and\n   available viewport while giving touch inputs roomier bounds. */\n@media (any-pointer: coarse) and (min-width: 721px) {\n  #mv-panel-drawer {\n    min-width: min(340px, 100%);\n    max-width: min(560px, 100%);\n    max-height: 100%;\n  }\n  .mv-drawer-footer { padding-bottom: max(16px, env(safe-area-inset-bottom)); }\n}\n\n@container (max-width: 320px) {\n  .mv-fs-cluster,\n  .mv-fullscreen-drag-handle,\n  .mv-cinema-toggle { display: none !important; }\n  .mv-controls {\n    display: flex !important;\n    justify-content: space-between !important;\n    align-items: center !important;\n    width: 100% !important;\n    min-width: 0 !important;\n    gap: 6px !important;\n  }\n}\n/* Fullscreen keeps only the compact ±1m seek pair on every viewport width. */\n@media (max-width: 360px) {\n  .mv-progress-cluster button { min-width: 34px; padding: 0 3px; }\n  .mv-drawer-header, .mv-section, .mv-disclosure > summary, .mv-results { padding-left: 16px; padding-right: 16px; }\n  .mv-results-header { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }\n  .mv-disclosure-body { padding-left: 16px; padding-right: 16px; }\n  .mv-drawer-footer { flex-wrap: wrap; padding-left: 16px; padding-right: 16px; }\n  .mv-drawer-footer > div { margin-left: auto; }\n  .mv-field-grid { grid-template-columns: 1fr; }\n  .mv-info-hub-body { padding: 12px; }\n  .mv-ui .mv-info-hub-header-toggle { padding: 10px 12px; }\n  .mv-review-card { padding: 10px 12px; }\n  .mv-list-movies-container { padding: 10px 12px; }\n}\n@media (pointer: coarse), (max-width: 720px) {\n  /* Prevent iOS Safari auto-zoom on <16px inputs when typing video IDs or filtering subtitles. */\n  .mv-ui :where(input:not([type=\"range\"]):not([type=\"checkbox\"]), textarea, select:not(.mv-select)) {\n    font-size: 16px;\n  }\n}\n@media (pointer: coarse) {\n  .mv-ui { --mv-control: 44px; }\n  .mv-accent-row { --mv-swatch-target: 44px; gap: 4px; }\n  .mv-ui .mv-playback-option,\n  .mv-ui .mv-text-button,\n  .mv-switch,\n  .mv-result-actions button { min-height: 44px; }\n  .mv-ui .mv-hub-tab,\n  .mv-ui .mv-list-action-btn,\n  .mv-ui .mv-list-retry-btn,\n  .mv-ui .mv-list-fallback-action { min-height: 44px; }\n  .mv-ui .mv-lightbox-close { width: 44px; height: 44px; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .mv-ui, .mv-ui *, .mv-ui *::before, .mv-ui *::after, #mv-panel-drawer { animation: none !important; transition: none !important; scroll-behavior: auto !important; }\n  .mv-ui :is(.mv-spinner, .mv-resume-spinner) { animation: mv-loading-pulse 1.8s ease-in-out infinite !important; }\n}\n\n/* Existing site cleanup and title behavior. */\n.ads,.ad,.advertisement,.banner,.popup,.popunder,.floating-ad,.video-ad,.sticky-ad,.right-bottom-ad,.bottom-ad,.top-ad,.ts-outstream-video,iframe[src*=\"exoclick\" i],iframe[src*=\"juicyads\" i],iframe[src*=\"trafficjunky\" i],iframe[src*=\"trafficfactory\" i],iframe[src*=\"tsyndicate\" i],iframe[src*=\"adsterra\" i],iframe[src*=\"popads\" i],iframe[src*=\"popcash\" i],iframe[src*=\"doubleclick\" i],iframe[src*=\"googlesyndication\" i],iframe[src*=\"myavlive\" i],iframe[src*=\"wy2026\" i],iframe[src*=\"mavrtracktor\" i],iframe[src*=\"snaptrckr\" i],iframe[src*=\"mayzaent\" i],iframe[src*=\"smartpop\" i],img[alt=\"MissAV takeover Fanza\"],[id^=\"ads-\"],[id*=\"_ads\"],[id*=\"ad_\"],[id^=\"ad-\"],[class~=\"ads\"],[class^=\"ads-\"],[class*=\" ads-\"],[class^=\"popup\"],[class*=\" popup\"],[class^=\"banner\"],[class*=\" banner\"],[class^=\"sponsor\"],[class*=\" sponsor\"],[id^=\"ts_t_\"],[id^=\"ts_ms_\"]{display:none!important}\nhtml.mv-show-full-titles .truncate{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}\nhtml.mv-show-full-titles .video-img-box .detail .title,\nhtml.mv-show-full-titles .video-img-box .detail .title a,\nhtml.mv-show-full-titles .card__title{display:block!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;max-height:none!important;height:auto!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important}\n\n/* Privacy blur lives in the Site Cleanup switches (src/polish.ts): covers and\n   titles blur independently, and press-and-hold still peeks. The InfoHub\n   lightbox stays clear on purpose — opening it is an explicit view action. */\n\n/* ==========================================================================\n   Community Info Hub & Lightbox & Badges\n   ========================================================================== */\n\n#mv-hub-host { margin: 12px -1rem; }\n#mv-hub-host:empty { display: none; }\n@media (min-width: 640px) { #mv-hub-host { margin-left: 0; margin-right: 0; } }\n\n.mv-info-hub {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 0;\n  overflow: hidden;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);\n  transition: border-color .15s ease;\n}\n\n@media (min-width: 640px) { .mv-info-hub { border-radius: 0 0 12px 12px; } }\n\n.mv-info-hub:hover {\n  border-color: rgba(255, 255, 255, 0.2);\n}\n\n.mv-info-hub-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 0;\n  cursor: pointer;\n  user-select: none;\n  background: rgba(255, 255, 255, 0.02);\n  transition: background .15s ease;\n}\n\n.mv-info-hub-header:hover {\n  background: rgba(255, 255, 255, 0.05);\n}\n\n.mv-ui .mv-info-hub-header-toggle {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: center;\n  gap: 12px;\n  width: 100%;\n  min-height: 0;\n  margin: 0;\n  justify-content: space-between;\n  padding: 10px 16px;\n  border: 0;\n  border-radius: 0;\n  background: transparent;\n  color: inherit;\n  font: inherit;\n  text-align: left;\n  cursor: pointer;\n}\n\n.mv-ui .mv-info-hub-header-toggle:hover {\n  background: rgba(255, 255, 255, 0.05);\n}\n\n.mv-ui .mv-info-hub-header-toggle:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: -2px;\n}\n\n.mv-info-hub-title {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  letter-spacing: -0.01em;\n}\n\n.mv-info-hub-title .mv-line-icon {\n  width: 16px;\n  height: 16px;\n  stroke: var(--mv-soft);\n}\n\n.mv-info-hub-meta {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-hub-badge {\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: rgba(255, 255, 255, 0.06);\n  border: 1px solid var(--mv-border);\n  padding: 2px 8px;\n  border-radius: 9999px;\n  line-height: 1.3;\n}\n\n.mv-info-hub-body {\n  border-top: 1px solid var(--mv-border);\n  padding: 14px 16px;\n  background: var(--mv-canvas);\n}\n\n.mv-hub-tabs {\n  display: flex;\n  gap: 8px;\n  margin-bottom: 14px;\n}\n\n.mv-hub-tab {\n  font-size: 12px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  padding: 6px 14px;\n  border-radius: 6px;\n  cursor: pointer;\n  transition: all .15s ease;\n}\n\n.mv-hub-tab:hover {\n  color: var(--mv-text);\n  border-color: var(--mv-border-hover);\n}\n\n.mv-hub-tab.active {\n  color: var(--mv-text);\n  background: var(--mv-hover);\n  border-color: var(--mv-border-control);\n}\n\n.mv-stills-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));\n  gap: 10px;\n}\n\n.mv-still-item {\n  margin: 0;\n  position: relative;\n  aspect-ratio: 16 / 10;\n  border-radius: 12px;\n  overflow: hidden;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  cursor: zoom-in;\n  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;\n}\n\n.mv-still-item:hover {\n  transform: translateY(-2px);\n  border-color: rgba(255, 255, 255, 0.35);\n  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n}\n\n.mv-still-item img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  transition: transform .2s ease;\n}\n\n.mv-still-item:hover img {\n  transform: scale(1.04);\n}\n\n.mv-ui .mv-still-open {\n  display: block;\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  border-radius: inherit;\n  overflow: hidden;\n  background: transparent;\n  cursor: zoom-in;\n}\n\n.mv-ui .mv-still-open:focus-visible {\n  outline: 2px solid var(--mv-focus);\n  outline-offset: -2px;\n}\n\n.mv-ui .mv-still-open:focus-visible img {\n  transform: scale(1.04);\n}\n\n.mv-reviews-list {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: 420px;\n  overflow-y: auto;\n  padding-right: 4px;\n}\n\n.mv-review-card {\n  padding: 10px 14px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 12px;\n}\n\n.mv-review-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  margin-bottom: 6px;\n  font-size: 12px;\n}\n\n.mv-review-header strong {\n  color: var(--mv-text);\n  font-weight: 600;\n}\n\n.mv-review-meta-group {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-review-score {\n  color: var(--mv-gold, #ffbe2e);\n  font-size: 11.5px;\n  font-weight: 600;\n}\n\n.mv-review-header time {\n  color: var(--mv-soft);\n}\n\n.mv-review-text {\n  font-size: 12px;\n  line-height: 1.5;\n  color: var(--mv-soft);\n  word-break: break-word;\n  white-space: pre-wrap;\n  margin: 0;\n}\n\n.mv-hub-empty {\n  text-align: center;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 28px 0;\n  margin: 0;\n}\n\n.mv-hub-loading-state {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 28px 0;\n}\n\n.mv-hub-load-more-wrap {\n  display: flex;\n  justify-content: center;\n  padding: 10px 0 6px;\n}\n\n.mv-hub-load-more-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 8px;\n  min-width: 140px;\n  padding: 7px 18px;\n  font-size: 13px;\n  font-weight: 500;\n  color: var(--mv-text);\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 9999px;\n  cursor: pointer;\n  transition: all 0.18s ease;\n  user-select: none;\n}\n\n.mv-hub-load-more-btn:hover:not(:disabled) {\n  border-color: rgba(255, 255, 255, 0.3);\n  background: rgba(255, 255, 255, 0.08);\n  transform: translateY(-1px);\n}\n\n.mv-hub-load-more-btn:disabled {\n  opacity: 0.65;\n  cursor: not-allowed;\n  transform: none;\n}\n\n.mv-hub-load-more-btn .mv-spinner {\n  width: 12px;\n  height: 12px;\n}\n\n.mv-hub-no-more {\n  text-align: center;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding: 12px 0 6px;\n  opacity: 0.8;\n}\n\n/* Lists Tab */\n.mv-lists-section {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  max-height: 480px;\n  overflow-y: auto;\n  padding-right: 4px;\n}\n\n.mv-lists-list {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.mv-list-card {\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 12px;\n  overflow: hidden;\n  transition: border-color .15s ease, background .15s ease;\n}\n\n.mv-list-card:hover {\n  border-color: rgba(255, 255, 255, 0.22);\n}\n\n.mv-list-card.is-expanded {\n  border-color: rgba(255, 255, 255, 0.3);\n  background: rgba(255, 255, 255, 0.03);\n}\n\n.mv-list-card-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 10px 14px;\n  cursor: pointer;\n  user-select: none;\n}\n\n.mv-list-title-wrap {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  flex: 1;\n}\n\n.mv-list-icon {\n  display: inline-flex;\n  align-items: center;\n  font-size: 14px;\n  flex-shrink: 0;\n}\n\n.mv-list-icon .mv-line-icon {\n  width: 14px;\n  height: 14px;\n  flex: 0 0 14px;\n}\n\n.mv-list-title {\n  font-size: 14px;\n  font-weight: 600;\n  color: var(--mv-text);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.mv-list-meta-wrap {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-shrink: 0;\n}\n\n.mv-list-pill {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  color: var(--mv-soft);\n  background: rgba(255, 255, 255, 0.05);\n  border: 1px solid var(--mv-border);\n  padding: 2px 7px;\n  border-radius: 9999px;\n  white-space: nowrap;\n}\n\n.mv-list-pill .mv-line-icon {\n  width: 12px;\n  height: 12px;\n  flex: 0 0 12px;\n}\n\n.mv-list-pill-count {\n  color: var(--mv-text);\n  background: var(--mv-hover);\n  border-color: var(--mv-border-control);\n  font-weight: 600;\n}\n\n.mv-list-action-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  font-size: 12px;\n  font-weight: 500;\n  padding: 3px 9px;\n  border-radius: 6px;\n  cursor: pointer;\n  text-decoration: none;\n  transition: all .15s ease;\n  line-height: 1.3;\n}\n\n.mv-list-expand-btn {\n  background: rgba(255, 255, 255, 0.08);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-text);\n}\n\n.mv-list-expand-btn:hover {\n  background: rgba(255, 255, 255, 0.15);\n  border-color: rgba(255, 255, 255, 0.3);\n}\n\n.mv-list-out-btn {\n  background: transparent;\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n}\n\n.mv-list-out-btn:hover {\n  color: var(--mv-text);\n  border-color: rgba(255, 255, 255, 0.25);\n  background: rgba(255, 255, 255, 0.05);\n}\n\n.mv-list-movies-container {\n  border-top: 1px solid var(--mv-border);\n  padding: 12px 14px;\n  background: rgba(0, 0, 0, 0.15);\n}\n\n.mv-list-movies-wrapper {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.mv-list-movies-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));\n  gap: 8px;\n}\n\n.mv-list-movie-card {\n  display: flex;\n  flex-direction: column;\n  border-radius: 6px;\n  overflow: hidden;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  text-decoration: none;\n  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;\n}\n\n.mv-list-movie-card:hover {\n  transform: translateY(-2px);\n  border-color: rgba(255, 255, 255, 0.35);\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);\n}\n\n.mv-list-movie-cover {\n  position: relative;\n  aspect-ratio: 16 / 10;\n  background: rgba(0, 0, 0, 0.25);\n  overflow: hidden;\n}\n\n.mv-list-movie-cover img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  transition: transform .2s ease;\n}\n\n.mv-list-movie-card:hover .mv-list-movie-cover img {\n  transform: scale(1.05);\n}\n\n.mv-list-movie-no-cover {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: 100%;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 600;\n}\n\n.mv-list-movie-score {\n  position: absolute;\n  top: 4px;\n  right: 4px;\n  font-size: 12px;\n  font-weight: 700;\n  color: #f5a623;\n  background: rgba(0, 0, 0, 0.7);\n  padding: 1px 5px;\n  border-radius: 6px;\n}\n\n.mv-list-movie-info {\n  display: flex;\n  flex-direction: column;\n  padding: 6px 8px;\n  gap: 2px;\n}\n\n.mv-list-movie-code {\n  font-size: 12px;\n  font-weight: 700;\n  color: var(--mv-text);\n  line-height: 1.2;\n}\n\n.mv-list-movie-title {\n  font-size: 12px;\n  color: var(--mv-soft);\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  line-height: 1.2;\n}\n\n.mv-list-movies-footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  font-size: 12px;\n  color: var(--mv-soft);\n  padding-top: 4px;\n}\n\n.mv-list-footer-link {\n  color: var(--mv-accent);\n  text-decoration: none;\n  font-weight: 500;\n}\n\n.mv-list-footer-link:hover {\n  text-decoration: underline;\n}\n\n/* Fallback & error states */\n.mv-list-fallback-box {\n  padding: 12px;\n  background: rgba(255, 255, 255, 0.02);\n  border: 1px dashed var(--mv-border);\n  border-radius: 6px;\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n}\n\n.mv-list-fallback-header {\n  display: flex;\n  gap: 10px;\n  align-items: flex-start;\n}\n\n.mv-list-fallback-icon {\n  font-size: 20px;\n  line-height: 1;\n  flex-shrink: 0;\n}\n\n.mv-list-fallback-text strong {\n  display: block;\n  font-size: 12px;\n  color: var(--mv-text);\n  margin-bottom: 2px;\n}\n\n.mv-list-fallback-text p {\n  font-size: 12px;\n  line-height: 1.4;\n  color: var(--mv-soft);\n  margin: 0;\n}\n\n.mv-list-fallback-action {\n  align-self: flex-start;\n  display: inline-flex;\n  align-items: center;\n  font-size: 12px;\n  font-weight: 600;\n  color: var(--mv-accent);\n  background: rgba(82, 168, 255, 0.1);\n  border: 1px solid rgba(82, 168, 255, 0.25);\n  padding: 5px 12px;\n  border-radius: 6px;\n  text-decoration: none;\n  transition: all .15s ease;\n}\n\n.mv-list-fallback-action:hover {\n  background: rgba(82, 168, 255, 0.18);\n  border-color: rgba(82, 168, 255, 0.4);\n}\n\n.mv-list-fallback-actions {\n  display: flex;\n  gap: 8px;\n  align-items: center;\n}\n\n.mv-list-retry-btn {\n  font-size: 12px;\n  font-weight: 500;\n  padding: 4px 10px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: 6px;\n  color: var(--mv-text);\n  cursor: pointer;\n}\n\n.mv-list-retry-btn:hover {\n  background: rgba(255, 255, 255, 0.1);\n}\n\n/* Touch devices have no hover: effects bound to :hover would stick after a\n   tap until the pointer lands elsewhere. Tap feedback comes from the base\n   styles and the site's own :active handling instead. */\n@media (hover: none) {\n  .mv-still-item:hover, .mv-list-movie-card:hover, .mv-lightbox-close:hover { transform: none; box-shadow: none; }\n  .mv-still-item:hover img, .mv-list-movie-card:hover .mv-list-movie-cover img { transform: none; }\n  .mv-lightbox-nav:hover { transform: translateY(-50%); }\n  .mv-ui .mv-info-hub-header-toggle:hover { background: transparent; }\n  .mv-info-hub-header:hover { background: rgba(255, 255, 255, 0.02); }\n  .mv-info-hub:hover, .mv-list-card:hover, .mv-list-expand-btn:hover { border-color: var(--mv-border); }\n  .mv-list-expand-btn:hover { background: rgba(255, 255, 255, 0.08); }\n}\n\n@media (max-width: 640px) {\n  .mv-info-hub-body { padding: 12px 14px; }\n  .mv-ui .mv-info-hub-header-toggle {\n    position: relative;\n    display: flex;\n    flex-direction: column;\n    align-items: flex-start;\n    gap: 8px;\n    padding: 12px 14px;\n    width: 100%;\n  }\n  .mv-info-hub-title {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    width: calc(100% - 28px);\n    font-size: 13.5px;\n    font-weight: 600;\n  }\n  .mv-info-hub-meta {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    flex-wrap: wrap;\n    width: 100%;\n    margin-left: 0;\n  }\n  .mv-info-hub-header-toggle .mv-chevron {\n    position: absolute;\n    right: 14px;\n    top: 14px;\n  }\n  .mv-hub-tabs { gap: 6px; margin-bottom: 12px; }\n  .mv-hub-tab {\n    flex: 1 1 0;\n    min-width: 0;\n    min-height: 38px;\n    padding: 0 4px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 12px;\n    text-align: center;\n    white-space: nowrap;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    border-radius: 8px;\n    touch-action: manipulation;\n    -webkit-tap-highlight-color: transparent;\n  }\n  .mv-stills-grid {\n    grid-template-columns: repeat(2, 1fr);\n    gap: 8px;\n  }\n  .mv-still-item {\n    border-radius: 8px;\n  }\n  .mv-reviews-list { max-height: min(420px, 52dvh); }\n  .mv-review-text { font-size: 13.5px; line-height: 1.5; }\n  .mv-lists-section { max-height: min(480px, 56dvh); }\n  .mv-list-card-header { flex-direction: column; align-items: flex-start; gap: 8px; }\n  .mv-list-meta-wrap { width: 100%; flex-wrap: wrap; row-gap: 6px; justify-content: flex-start; }\n  .mv-list-expand-btn { margin-left: auto; min-height: 34px; padding: 0 10px; }\n  .mv-list-movies-grid { grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 8px; }\n}\n\n@media (min-width: 641px) and (max-width: 1024px) {\n  .mv-reviews-list { max-height: min(520px, 50dvh); }\n  .mv-lists-section { max-height: min(560px, 55dvh); }\n  .mv-stills-grid {\n    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));\n    gap: 10px;\n  }\n}\n\n/* Lightbox Modal */\n.mv-lightbox-layer {\n  position: fixed;\n  inset: 0;\n  z-index: 2147483647;\n  background: rgba(0, 0, 0, 0.94);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  user-select: none;\n  touch-action: none;\n  cursor: grab;\n}\n\n.mv-lightbox-layer.is-dragging {\n  cursor: grabbing;\n}\n\n.mv-lightbox-topbar {\n  position: absolute;\n  top: max(16px, env(safe-area-inset-top));\n  left: max(20px, env(safe-area-inset-left));\n  right: max(20px, env(safe-area-inset-right));\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  z-index: 10;\n  pointer-events: auto;\n}\n\n.mv-lightbox-meta {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n}\n\n.mv-lightbox-counter {\n  font-size: 14px;\n  font-weight: 500;\n  color: var(--mv-soft);\n  background: rgba(0, 0, 0, 0.6);\n  padding: 4px 12px;\n  border-radius: 9999px;\n  border: 1px solid rgba(255, 255, 255, 0.15);\n}\n\n.mv-lightbox-hint {\n  font-size: 12px;\n  color: rgba(255, 255, 255, 0.4);\n  letter-spacing: 0.2px;\n  user-select: none;\n}\n\n@media (max-width: 480px) {\n  .mv-lightbox-hint {\n    font-size: 11px;\n    opacity: 0.8;\n  }\n}\n\n/* Phones: keep the counter clear of the notch and let the arrows sit at the bottom corners\n   so they never obstruct the center of photos; swipe gestures carry the rest. */\n@media (max-width: 600px) {\n  .mv-lightbox-topbar {\n    top: max(14px, env(safe-area-inset-top));\n    left: max(14px, env(safe-area-inset-left));\n    right: max(14px, env(safe-area-inset-right));\n  }\n  .mv-lightbox-counter { font-size: 12px; padding: 4px 12px; }\n  .mv-lightbox-nav {\n    width: 40px !important;\n    height: 40px !important;\n    min-height: 0 !important;\n    padding: 0 !important;\n    border-radius: 50% !important;\n    top: auto !important;\n    bottom: max(20px, env(safe-area-inset-bottom)) !important;\n    transform: none !important;\n    background: rgba(0, 0, 0, 0.65) !important;\n    border: 1px solid rgba(255, 255, 255, 0.25) !important;\n    opacity: 0.85;\n    touch-action: manipulation;\n    -webkit-tap-highlight-color: transparent;\n  }\n  .mv-lightbox-nav:hover {\n    transform: scale(1.05) !important;\n  }\n  .mv-lightbox-nav.prev { left: max(20px, env(safe-area-inset-left)) !important; }\n  .mv-lightbox-nav.next { right: max(20px, env(safe-area-inset-right)) !important; }\n}\n\n.mv-lightbox-close {\n  width: 42px;\n  height: 42px;\n  min-height: 0;\n  padding: 0;\n  border-radius: 50%;\n  background: rgba(255, 255, 255, 0.12);\n  border: 1px solid rgba(255, 255, 255, 0.25);\n  color: #fff;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  touch-action: manipulation;\n  -webkit-tap-highlight-color: transparent;\n  transition: all .15s ease;\n}\n\n.mv-lightbox-close:hover {\n  background: rgba(255, 255, 255, 0.2);\n  transform: scale(1.06);\n}\n\n.mv-lightbox-nav {\n  position: absolute;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 44px;\n  height: 44px;\n  min-height: 0;\n  padding: 0;\n  border-radius: 50%;\n  background: rgba(0, 0, 0, 0.6);\n  border: 1px solid rgba(255, 255, 255, 0.2);\n  color: #fff;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  z-index: 10;\n  transition: all .15s ease;\n}\n\n.mv-lightbox-nav:hover {\n  background: rgba(255, 255, 255, 0.18);\n  border-color: rgba(255, 255, 255, 0.35);\n  transform: translateY(-50%) scale(1.08);\n}\n\n.mv-lightbox-nav.prev {\n  left: max(20px, env(safe-area-inset-left));\n}\n\n.mv-lightbox-nav.next {\n  right: max(20px, env(safe-area-inset-right));\n}\n\n.mv-lightbox-stage {\n  margin: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  max-width: 92vw;\n  max-height: 86vh;\n  touch-action: none;\n}\n\n.mv-lightbox-img {\n  max-width: 92vw;\n  max-height: 86vh;\n  object-fit: contain;\n  border-radius: 12px;\n  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);\n  border: 1px solid rgba(255, 255, 255, 0.12);\n  user-select: none;\n  -webkit-user-drag: none;\n  will-change: transform, opacity;\n}\n\n/* Actress social media badges */\n.mv-social-badges {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  margin-left: 6px;\n  vertical-align: middle;\n}\n\n.mv-social-badge {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 20px;\n  height: 20px;\n  border-radius: 6px;\n  font-size: 12px;\n  text-decoration: none !important;\n  font-weight: 600;\n  line-height: 1;\n  background: rgba(255, 255, 255, 0.08);\n  border: 1px solid rgba(255, 255, 255, 0.15);\n  transition: all .15s ease;\n}\n\n.mv-social-badge svg { width: 13px; height: 13px; display: block; }\n\n.mv-social-x {\n  color: var(--mv-text) !important;\n}\n\n.mv-social-x:hover {\n  background: #000;\n  color: #fff !important;\n  border-color: rgba(255, 255, 255, 0.4);\n  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);\n}\n\n.mv-social-ig {\n  color: #f43f5e !important;\n}\n\n.mv-social-ig:hover {\n  background: #e1306c;\n  border-color: #e1306c;\n  color: #fff !important;\n}\n\n/* Animation */\n.mv-hub-expand-enter-active, .mv-hub-expand-leave-active {\n  transition: opacity .2s ease, transform .2s ease;\n}\n\n.mv-hub-expand-enter-from, .mv-hub-expand-leave-to {\n  opacity: 0;\n  transform: translateY(-4px);\n}\n\n/* Storage status card & roaming badge */\n.mv-storage-status-card {\n  padding: 10px 12px;\n  background: var(--mv-panel);\n  border: 1px solid var(--mv-border);\n  border-radius: var(--mv-radius);\n  margin-bottom: 12px;\n}\n\n.mv-storage-status-info p {\n  margin: 6px 0 0;\n  font-size: 12px;\n  line-height: 1.45;\n  color: var(--mv-soft);\n}\n\n.mv-storage-badge {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  padding: 2px 8px;\n  font-size: 12px;\n  font-weight: 600;\n  border-radius: 9999px;\n  background: var(--mv-hover);\n  border: 1px solid var(--mv-border);\n  color: var(--mv-soft);\n}\n\n.mv-storage-badge.is-gm {\n  background: var(--mv-accent-10);\n  border-color: var(--mv-accent-40);\n  color: var(--mv-accent);\n}\n\n/* ==========================================================================\n   In-Page Video Content Filter (Integrated into Native Header & Geist/Nord Dark)\n   ========================================================================== */\n\n.mv-filter-host {\n  display: inline-flex;\n  align-items: center;\n  max-width: 100%;\n}\n\n.mv-filter-native-slot {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n}\n\n.mv-filter-injected-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  padding: 10px 0;\n  border-bottom: 1px solid var(--g-hairline, rgba(255, 255, 255, 0.08));\n  margin-bottom: 16px;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.mv-filter-injected-title {\n  color: var(--g-body, #b4b4b4);\n  font-size: 13px;\n  font-weight: 600;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-filter-actress-badge {\n  display: inline-flex;\n  align-items: center;\n  padding: 2px 8px;\n  border-radius: 6px;\n  background: rgba(255, 255, 255, 0.06);\n  border: 1px solid var(--g-hairline, rgba(255, 255, 255, 0.08));\n  color: var(--g-ink, #ededed);\n  font-size: 12px;\n}\n\n.mv-filter-bar {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  width: auto;\n  max-width: 100%;\n  box-sizing: border-box;\n}\n\n.mv-filter-row {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  flex-wrap: wrap;\n  width: auto;\n}\n\n.mv-filter-label {\n  display: inline;\n}\n\n.mv-filter-text-short {\n  display: none;\n}\n\n.mv-filter-text-full {\n  display: inline;\n}\n\n.mv-filter-bar .mv-dropdown-trigger {\n  gap: 5px;\n}\n\n.mv-filter-bar .mv-dropdown-value {\n  flex: 0 1 auto;\n}\n\n.mv-filter-bar .mv-dropdown-chevron {\n  margin-left: 2px;\n}\n\n.mv-filter-mini-badge {\n  display: none;\n}\n\n.mv-ui :is(button, a, div, span).mv-filter-chip,\n.mv-ui button.mv-filter-chip,\n.mv-filter-chip {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 5px;\n  padding: 0 10px;\n  height: 30px;\n  min-height: 30px;\n  max-height: 30px;\n  border-radius: var(--g-radius-control, 6px);\n  font-size: 12px;\n  font-weight: 500;\n  line-height: 28px;\n  font-family: inherit;\n  color: var(--mv-text, #ededed);\n  background: var(--mv-panel, #111111);\n  border: 1px solid var(--mv-border-control, #3d3d3d);\n  cursor: pointer;\n  white-space: nowrap;\n  box-sizing: border-box;\n  flex-shrink: 0;\n  position: relative;\n  vertical-align: middle;\n  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;\n  user-select: none;\n  touch-action: manipulation;\n  text-decoration: none;\n}\n\n.mv-filter-chip:hover:not(:disabled) {\n  background: var(--mv-hover, #1f1f1f);\n  border-color: var(--mv-border-hover);\n  color: var(--mv-text);\n}\n\n.mv-filter-chip:active:not(:disabled) {\n  transform: scale(0.96);\n}\n\n.mv-filter-chip:disabled {\n  opacity: 0.35;\n  cursor: not-allowed;\n}\n\n.mv-ui :is(button, a, div, span).mv-filter-chip.active,\n.mv-filter-chip.active {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.18)));\n  color: var(--mv-text) !important;\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  font-weight: 550;\n}\n\n.mv-filter-chip.active:hover:not(:disabled) {\n  background: var(--mv-accent-soft, var(--g-link-soft, rgba(82, 168, 255, 0.18)));\n  border-color: var(--mv-accent, var(--g-link, #52a8ff));\n  color: var(--mv-text) !important;\n}\n\n.mv-filter-chip.active .mv-filter-svg {\n  stroke: var(--mv-accent, var(--g-link, #52a8ff));\n}\n\n.mv-filter-chip.active.mv-filter-master {\n  background: var(--mv-accent-soft) !important;\n  border-color: var(--mv-accent) !important;\n}\n\n.mv-filter-chip.active.mv-filter-master .mv-filter-svg {\n  fill: var(--mv-accent) !important;\n  stroke: none;\n}\n\n.mv-ui :is(button, a, div, span).mv-filter-blacklist-chip.active,\n.mv-filter-chip.mv-filter-blacklist-chip.active {\n  background: color-mix(in srgb, var(--mv-danger) 14%, transparent) !important;\n  border-color: color-mix(in srgb, var(--mv-danger) 50%, transparent) !important;\n  color: var(--mv-text) !important;\n}\n\n.mv-filter-chip.mv-filter-blacklist-chip.active .mv-filter-svg {\n  stroke: var(--mv-danger, #ff8080) !important;\n}\n\n.mv-filter-master.paused {\n  background: var(--mv-panel, #111111);\n  color: var(--mv-soft);\n  border-color: var(--mv-border, #262626);\n}\n\n.mv-filter-master.paused:hover {\n  background: var(--mv-hover, #1f1f1f);\n  border-color: var(--mv-border-hover);\n  color: var(--mv-text);\n}\n\n.mv-filter-svg {\n  width: 14px;\n  height: 14px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 2px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  flex-shrink: 0;\n}\n\n.mv-filter-master .mv-filter-svg {\n  fill: currentColor;\n  stroke: none;\n}\n\n.mv-ui div.mv-filter-select-wrap,\n.mv-filter-select-wrap {\n  position: relative;\n  padding-left: 10px;\n  padding-right: 22px;\n}\n\n.mv-ui select.mv-filter-select,\n.mv-ui select.mv-filter-badge-select,\n.mv-filter-select,\n.mv-filter-badge-select {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  min-height: 0;\n  max-height: 100%;\n  opacity: 0;\n  cursor: pointer;\n  appearance: none;\n  -webkit-appearance: none;\n  border: none;\n  margin: 0;\n  padding: 0;\n}\n\n.mv-select-arrow {\n  width: 8px;\n  height: 5px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.5px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  position: absolute;\n  right: 8px;\n  pointer-events: none;\n}\n\n.mv-ui :is(button, span).mv-filter-stat-chip,\n.mv-filter-stat-chip {\n  background: var(--mv-accent-10) !important;\n  border: 1px solid var(--mv-accent-40) !important;\n  color: var(--mv-text);\n  cursor: pointer;\n  gap: 5px;\n  padding: 0 10px;\n  height: 30px;\n  min-height: 30px;\n  max-height: 30px;\n  line-height: 28px;\n}\n\n.mv-ui button.mv-filter-stat-chip.is-bypassed,\n.mv-filter-stat-chip.is-bypassed {\n  background: rgba(245, 166, 35, 0.16) !important;\n  border-color: rgba(245, 166, 35, 0.55) !important;\n}\n\n.mv-filter-stat-chip.is-bypassed .mv-filter-stat-num,\n.mv-filter-stat-chip.is-bypassed .mv-filter-stat-icon {\n  color: #f5a623 !important;\n  stroke: #f5a623 !important;\n}\n\n.mv-filter-stat-chip:hover {\n  background: var(--mv-accent-soft) !important;\n  border-color: rgba(82, 168, 255, 0.5) !important;\n}\n\n.mv-filter-search-wrap {\n  display: inline-flex;\n  align-items: center;\n  position: relative;\n  height: 30px;\n  min-width: 132px;\n  max-width: 200px;\n  border-radius: var(--g-radius-control, 6px);\n  border: 1px solid var(--mv-border-control, #3d3d3d);\n  background: var(--mv-panel, #111111);\n  padding: 0 8px;\n  gap: 6px;\n  box-sizing: border-box;\n  transition: border-color 0.15s ease;\n}\n\n.mv-filter-search-wrap:focus-within {\n  border-color: var(--mv-focus, #52a8ff);\n}\n\n.mv-filter-search-icon {\n  color: var(--mv-soft, #a1a1a1);\n  pointer-events: none;\n}\n\n.mv-ui .mv-filter-search-input {\n  width: 100%;\n  min-width: 0;\n  height: 100%;\n  padding: 0;\n  margin: 0;\n  border: none !important;\n  background: transparent !important;\n  color: var(--mv-text, #ededed);\n  font-size: 12px;\n  outline: none !important;\n  box-shadow: none !important;\n}\n\n.mv-filter-search-input::placeholder {\n  color: var(--mv-soft, #a1a1a1);\n}\n\n.mv-ui button.mv-filter-search-clear {\n  width: 16px;\n  height: 16px;\n  min-height: 16px;\n  padding: 0;\n  border: none;\n  border-radius: 9999px;\n  background: var(--mv-hover);\n  color: var(--mv-text, #ededed);\n  font-size: 12px;\n  line-height: 16px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  cursor: pointer;\n  flex-shrink: 0;\n}\n\n.mv-filter-autofill-chip.is-error {\n  color: var(--mv-danger);\n  border-color: var(--mv-danger);\n}\n\n.mv-filter-empty-banner {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 10px;\n  width: 100%;\n  margin-top: 8px;\n  padding: 10px 12px;\n  border-radius: var(--g-radius-control, 6px);\n  border: 1px solid var(--mv-border, #262626);\n  background: var(--mv-panel, #111111);\n  color: var(--mv-body, #b4b4b4);\n  font-size: 12px;\n  box-sizing: border-box;\n}\n\n.mv-filter-empty-actions {\n  display: inline-flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n\n.mv-filter-stat-icon {\n  color: var(--mv-accent);\n}\n\n.mv-filter-stat-num {\n  font-weight: 700;\n  color: var(--mv-accent, #52a8ff) !important;\n  font-variant-numeric: tabular-nums;\n}\n\n.mv-filter-stat-label {\n  font-size: 11px;\n  color: var(--mv-text);\n  opacity: 0.9;\n}\n\n.mv-filter-ext-arrow {\n  width: 8px;\n  height: 8px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.5px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  opacity: 0.7;\n}\n\n/* Card Filter States */\n.thumbnail.mv-card-hidden,\n.mv-card-hidden,\n.grid > div:has(> .thumbnail.mv-card-hidden:only-child) {\n  display: none !important;\n}\n\n/* Watched Tag / Badge on Video Cards (deprecated / hidden) */\n.mv-watched-badge {\n  display: none !important;\n}\n\n/* Drawer Filter Styles */\n.mv-filter-textarea {\n  width: 100%;\n  box-sizing: border-box;\n  border: 1px solid var(--mv-border);\n  color: var(--mv-text);\n  background: var(--mv-panel);\n  border-radius: var(--mv-radius);\n  padding: 8px 10px;\n  font-family: inherit;\n  font-size: 12px;\n  line-height: 1.5;\n  resize: vertical;\n}\n\n.mv-filter-textarea:focus {\n  border-color: var(--mv-focus);\n}\n\n.mv-watched-stat-card {\n  border-top: 1px solid var(--mv-border);\n  padding-top: 12px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n\n.mv-watched-stat-info {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n\n.mv-watched-stat-info span {\n  font-size: 12px;\n  color: var(--mv-soft);\n}\n\n.mv-watched-stat-info strong {\n  font-size: 15px;\n  color: var(--mv-text);\n  font-variant-numeric: tabular-nums;\n}\n\n.mv-danger-btn {\n  color: var(--mv-danger, #ff8080) !important;\n  border-color: transparent !important;\n}\n\n.mv-danger-btn:hover:not(:disabled) {\n  background: rgba(255, 128, 128, 0.12) !important;\n}\n\n.mv-watched-stat-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n\n.mv-analytics-banner {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  padding: 12px 14px;\n  border-radius: var(--mv-radius, 8px);\n  background: var(--mv-panel);\n  border: 1px solid rgba(82, 168, 255, 0.25);\n}\n\n.mv-analytics-banner-content {\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  min-width: 0;\n}\n\n.mv-analytics-banner-title {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  color: var(--mv-text, #ededed);\n  font-size: 13px;\n  font-weight: 600;\n}\n\n.mv-analytics-banner-icon {\n  width: 16px;\n  height: 16px;\n  fill: none;\n  stroke: var(--mv-accent, var(--g-link, #52a8ff));\n  stroke-width: 2px;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  flex-shrink: 0;\n}\n\n.mv-analytics-banner-desc {\n  margin: 0;\n  font-size: 11px;\n  line-height: 1.4;\n  color: var(--mv-soft);\n}\n\n.mv-analytics-banner-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  background: var(--mv-accent, var(--g-link, #52a8ff)) !important;\n  color: #0b0c10 !important;\n  border: 1px solid var(--mv-accent, var(--g-link, #52a8ff)) !important;\n  border-radius: 6px;\n  padding: 6px 12px;\n  font-size: 12px;\n  font-weight: 600;\n  white-space: nowrap;\n  text-decoration: none !important;\n  flex-shrink: 0;\n  transition: opacity 0.15s ease, transform 0.1s ease;\n}\n\n.mv-analytics-banner-btn:hover {\n  opacity: 0.9;\n  transform: translateY(-1px);\n}\n\n.mv-analytics-link-btn {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  background: var(--mv-accent-soft, rgba(82, 168, 255, 0.12)) !important;\n  color: var(--mv-accent, #52a8ff) !important;\n  border: 1px solid rgba(82, 168, 255, 0.28) !important;\n  border-radius: 6px;\n  padding: 6px 12px;\n  font-size: 12px;\n  font-weight: 550;\n  text-decoration: none !important;\n  transition: all 0.15s ease;\n}\n\n.mv-analytics-link-btn:hover {\n  background: var(--mv-accent-20) !important;\n  border-color: var(--mv-accent, #52a8ff) !important;\n  color: var(--mv-text) !important;\n}\n\n.mv-filter-ext-arrow {\n  width: 9px;\n  height: 9px;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  fill: none;\n  opacity: 0.7;\n}\n\n#mv-analytics-root {\n  width: 100%;\n  min-height: 100vh;\n  margin: 0;\n  padding: 0;\n  background-color: #090a0f;\n}\n\n/* Tablet & Mobile Section Header Wrapping (Allows filter bar to wrap gracefully on tablets & phones) */\n@media (max-width: 1280px) {\n  .mv-filter-section-header,\n  .flex:has(> .mv-filter-native-slot),\n  .flex:has(> #mv-filter-host),\n  .flex:has(> div > #mv-filter-host),\n  .mv-filter-injected-header {\n    flex-wrap: wrap !important;\n    gap: 8px !important;\n  }\n}\n\n@media (max-width: 720px) {\n\n  .mv-filter-native-slot {\n    width: 100% !important;\n    flex: 1 1 100% !important;\n    justify-content: flex-start !important;\n    margin-top: 6px !important;\n  }\n\n  .mv-filter-host {\n    width: 100% !important;\n    flex: 1 1 100% !important;\n    display: block !important;\n  }\n\n  .mv-filter-bar {\n    width: 100% !important;\n    max-width: 100% !important;\n    margin: 6px 0 10px !important;\n    padding: 0 !important;\n  }\n\n  /* Mobile Filter Grid: Row 1 has 3 toggle buttons (each 33.3% = span 2/6),\n     Row 2 has 2 dropdown buttons (each 50% = span 3/6),\n     Row 3 has filtered status chip (100% = span 6/6) */\n  .mv-filter-row {\n    display: grid !important;\n    grid-template-columns: repeat(6, 1fr) !important;\n    width: 100% !important;\n    gap: 6px !important;\n    align-items: stretch !important;\n  }\n\n  /* Row 1: The 3 quick toggles (Master, Watched, Blacklist) */\n  .mv-filter-bar .mv-filter-master {\n    order: 1 !important;\n    grid-column: span 2 !important;\n  }\n\n  .mv-filter-bar .mv-filter-watched-chip {\n    order: 2 !important;\n    grid-column: span 2 !important;\n  }\n\n  .mv-filter-bar .mv-filter-blacklist-chip {\n    order: 3 !important;\n    grid-column: span 2 !important;\n  }\n\n  /* Row 2: The 2 selection dropdowns (Badge/Tag & Duration) */\n  .mv-filter-bar .mv-filter-badge-dropdown {\n    order: 4 !important;\n    grid-column: span 3 !important;\n  }\n\n  .mv-filter-bar .mv-filter-duration-dropdown {\n    order: 5 !important;\n    grid-column: span 3 !important;\n  }\n\n  /* Row 3: Quick search & Stat chip span full width */\n  .mv-filter-bar .mv-filter-search-wrap {\n    order: 6 !important;\n    grid-column: 1 / -1 !important;\n    width: 100% !important;\n    max-width: none !important;\n    height: 44px !important;\n    border-radius: 8px !important;\n  }\n\n  .mv-ui.mv-filter-bar .mv-filter-stat-chip {\n    order: 7 !important;\n    grid-column: 1 / -1 !important;\n    width: 100% !important;\n    height: 36px !important;\n    min-height: 36px !important;\n    max-height: 36px !important;\n    line-height: 34px !important;\n    font-size: 11.5px !important;\n    border-radius: 8px !important;\n    justify-content: center !important;\n    margin-top: 0 !important;\n  }\n\n  .mv-ui.mv-filter-bar .mv-filter-autofill-chip {\n    order: 8 !important;\n    grid-column: 1 / -1 !important;\n    width: 100% !important;\n  }\n\n  .mv-filter-row:has(.mv-filter-stat-chip):has(.mv-filter-autofill-chip) .mv-filter-stat-chip,\n  .mv-filter-row:has(.mv-filter-stat-chip):has(.mv-filter-autofill-chip) .mv-filter-autofill-chip {\n    grid-column: span 3 !important;\n  }\n\n  .mv-filter-empty-actions {\n    width: 100% !important;\n  }\n\n  .mv-filter-empty-actions .mv-filter-chip {\n    flex: 1 1 auto !important;\n    width: auto !important;\n  }\n\n  /* All mobile filter buttons adopt 36px touch height, 8px radius, centered content */\n  .mv-filter-bar .mv-dropdown,\n  .mv-filter-bar .mv-dropdown.is-auto-width {\n    width: 100% !important;\n    display: flex !important;\n  }\n\n  .mv-ui :is(button, a, div, span).mv-filter-chip,\n  .mv-ui button.mv-filter-chip,\n  .mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    width: 100% !important;\n    max-width: 100% !important;\n    height: 36px !important;\n    min-height: 36px !important;\n    max-height: 36px !important;\n    line-height: 34px !important;\n    padding: 0 6px !important;\n    font-size: 12px !important;\n    border-radius: 8px !important;\n    justify-content: center !important;\n    gap: 4px !important;\n    touch-action: manipulation !important;\n    -webkit-tap-highlight-color: transparent !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-value {\n    font-size: 12px !important;\n    max-width: calc(100% - 24px) !important;\n    text-overflow: ellipsis !important;\n    overflow: hidden !important;\n    white-space: nowrap !important;\n  }\n\n  .mv-filter-svg {\n    width: 14px !important;\n    height: 14px !important;\n    flex-basis: 14px !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-chevron {\n    width: 7px !important;\n    height: 4px !important;\n    flex-basis: 7px !important;\n    margin-left: 2px !important;\n  }\n\n  /* Mobile Dropdown Menu: touch-friendly sizing */\n  :is(.mv-playback-menu, .mv-dropdown-menu) {\n    border-radius: 10px !important;\n    padding: 6px !important;\n  }\n\n  .mv-ui :is(.mv-playback-option, .mv-dropdown-item) {\n    min-height: 38px !important;\n    font-size: 13px !important;\n    padding: 0 28px 0 12px !important;\n    border-radius: 6px !important;\n  }\n}\n\n/* Mobile screens <= 480px: swap to concise short labels so buttons never cramp or truncate */\n@media (max-width: 480px) {\n  .mv-filter-row {\n    gap: 5px !important;\n  }\n\n  .mv-filter-text-full {\n    display: none !important;\n  }\n\n  .mv-filter-text-short {\n    display: inline !important;\n  }\n\n  .mv-ui :is(button, a, div, span).mv-filter-chip,\n  .mv-ui button.mv-filter-chip,\n  .mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    font-size: 11.5px !important;\n    padding: 0 4px !important;\n    gap: 3px !important;\n    height: 36px !important;\n    min-height: 36px !important;\n    max-height: 36px !important;\n    line-height: 34px !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-value {\n    font-size: 11.5px !important;\n  }\n\n  .mv-filter-svg {\n    width: 13.5px !important;\n    height: 13.5px !important;\n    flex-basis: 13.5px !important;\n  }\n}\n\n/* Ultra-compact screens <= 360px */\n@media (max-width: 360px) {\n  .mv-filter-row {\n    gap: 3px !important;\n  }\n\n  .mv-ui :is(button, a, div, span).mv-filter-chip,\n  .mv-ui button.mv-filter-chip,\n  .mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    font-size: 11px !important;\n    padding: 0 2px !important;\n    gap: 2px !important;\n    height: 34px !important;\n    min-height: 34px !important;\n    max-height: 34px !important;\n    line-height: 32px !important;\n  }\n\n  .mv-filter-bar .mv-dropdown-value {\n    font-size: 10.5px !important;\n  }\n\n  .mv-filter-svg {\n    width: 12px !important;\n    height: 12px !important;\n    flex-basis: 12px !important;\n  }\n}\n\n/* Keep the injected toolbar independent of native dropdown widths. */\n.mv-filter-section-header > #mv-filter-host { min-width: 0; }\n@media (min-width: 721px) {\n  .mv-filter-section-header { flex-wrap: wrap; }\n  .mv-filter-section-header > #mv-filter-host {\n    flex: 0 0 100%;\n    margin-top: 8px;\n  }\n}\n@media (max-width: 720px) {\n  .mv-filter-section-header > #mv-filter-host {\n    flex: 1 1 100% !important;\n    width: 100% !important;\n    margin-left: 0 !important;\n  }\n  .mv-filter-row { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }\n}\n@media (pointer: coarse), (max-width: 720px) {\n  .mv-filter-bar button.mv-filter-chip,\n  .mv-filter-bar .mv-dropdown-trigger {\n    height: 44px !important;\n    min-height: 44px !important;\n    max-height: none !important;\n    line-height: 1.4 !important;\n  }\n  .mv-dropdown-menu .mv-dropdown-item { min-height: 44px !important; }\n}\n\n/* Embedded player frame: the video fills the iframe, so our toolbar floats over\n   its bottom edge instead of being appended below the fold. */\n/* Reserve a band under the video instead of painting over it: the player\n   shrinks by the toolbar's height, so neither the picture nor Plyr's own\n   controls are covered. */\nhtml.mv-embedded-player .plyr:not(.plyr--fullscreen-active):not(:fullscreen) { height: calc(100% - 61px); }\nhtml.mv-embedded-player.mv-player-fullscreen .plyr { height: 100%; }\nhtml.mv-embedded-player.mv-player-fullscreen #mv-player-toolbar { display: none; }\nhtml.mv-embedded-player #mv-player-toolbar {\n  position: fixed;\n  margin: 0;\n  left: 8px;\n  right: 8px;\n  bottom: 8px;\n  z-index: 2147483000;\n}\n@media (max-width: 720px), (pointer: coarse) {\n  html.mv-embedded-player .plyr:not(.plyr--fullscreen-active):not(:fullscreen) { height: calc(100% - 51px); }\n  html.mv-embedded-player #mv-player-toolbar {\n    --mv-control: 38px;\n    left: 0;\n    right: 0;\n    bottom: 0;\n    padding: 6px 8px;\n    border-radius: 0;\n  }\n}\n@media (max-width: 720px) {\n  html.mv-embedded-player:not(.mv-player-fullscreen) #mv-subtitle-overlay {\n    --mv-subtitle-render-size: clamp(12px, calc(var(--mv-subtitle-size, 26px) * 0.58), 22px);\n  }\n}\n\n/* Grid Density Switcher inside FilterBar */\n.mv-density-group {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  padding: 2px;\n  height: 30px;\n  border-radius: 6px;\n  border: 1px solid var(--mv-border);\n  background: var(--mv-canvas);\n  flex-shrink: 0;\n}\n.mv-ui .mv-density-btn {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  height: 24px;\n  min-height: 24px;\n  padding: 0 8px;\n  border-radius: 4px;\n  border: 1px solid transparent;\n  background: transparent;\n  color: var(--mv-soft);\n  font-size: 12px;\n  font-weight: 500;\n  cursor: pointer;\n  white-space: nowrap;\n}\n.mv-ui .mv-density-btn:hover {\n  color: var(--mv-text);\n  background: var(--mv-hover);\n  border-color: transparent;\n}\n.mv-ui .mv-density-btn.active {\n  background: var(--mv-panel);\n  color: var(--mv-text);\n  border-color: var(--mv-border-control);\n}\n@media (max-width: 720px) {\n  .mv-density-group {\n    order: 9 !important;\n    grid-column: 1 / -1;\n    justify-self: start;\n    height: auto;\n  }\n  .mv-ui .mv-density-btn {\n    min-height: 32px;\n    height: 32px;\n    padding: 0 10px;\n  }\n}\n\n/* Navbar Command Palette / Quick Search Trigger */\n.mv-cmd-trigger {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  height: 30px;\n  padding: 0 10px;\n  border-radius: 6px;\n  border: 1px solid var(--g-control-border, #3d3d3d);\n  background: var(--g-panel, #111111);\n  color: var(--g-mute, #a1a1a1);\n  font-family: var(--g-sans, sans-serif);\n  font-size: 12px;\n  font-weight: 500;\n  cursor: pointer;\n  white-space: nowrap;\n  flex-shrink: 0;\n  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;\n}\n.mv-cmd-trigger:hover {\n  background: var(--g-hover, #1f1f1f);\n  border-color: var(--g-hover-border, #666666);\n  color: var(--g-ink, #ededed);\n}\n.mv-cmd-trigger-icon {\n  width: 14px;\n  height: 14px;\n  flex: 0 0 14px;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.8;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.mv-cmd-trigger kbd {\n  display: inline-flex;\n  align-items: center;\n  padding: 1px 5px;\n  border-radius: 4px;\n  border: 1px solid var(--g-hairline, #262626);\n  background: var(--g-canvas, #0a0a0a);\n  color: var(--g-ink, #ededed);\n  font-family: var(--g-mono, monospace);\n  font-size: 11px;\n  line-height: 1.2;\n}\n@media (max-width: 640px) {\n  .mv-cmd-trigger .mv-cmd-trigger-label,\n  .mv-cmd-trigger kbd { display: none; }\n  .mv-cmd-trigger { padding: 0 8px; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .mv-cmd-trigger { transition: none !important; }\n}\n\n/* Command Palette Modal (Cmd/Ctrl + K) */\n.mv-cmd-backdrop {\n  position: fixed;\n  inset: 0;\n  z-index: 2147483646;\n  display: flex;\n  align-items: flex-start;\n  justify-content: center;\n  padding: min(14vh, 110px) 16px 24px;\n  background: rgba(0, 0, 0, 0.72);\n  backdrop-filter: blur(4px);\n  -webkit-backdrop-filter: blur(4px);\n}\n.mv-cmd-dialog {\n  width: min(620px, 100%);\n  max-height: min(74vh, 520px);\n  display: flex;\n  flex-direction: column;\n  border-radius: 12px;\n  border: 1px solid var(--mv-border-control);\n  background: var(--mv-panel);\n  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);\n  overflow: hidden;\n}\n.mv-cmd-input-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 10px 14px;\n  border-bottom: 1px solid var(--mv-border);\n}\n.mv-cmd-search-icon {\n  width: 16px;\n  height: 16px;\n  flex-shrink: 0;\n  stroke: var(--mv-soft);\n  fill: none;\n  stroke-width: 2;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.mv-ui .mv-cmd-input {\n  flex: 1;\n  min-width: 0;\n  border: 0 !important;\n  background: transparent !important;\n  color: var(--mv-text) !important;\n  font-size: 14px;\n  line-height: 1.5;\n  outline: none !important;\n  box-shadow: none !important;\n}\n.mv-ui .mv-cmd-input::placeholder {\n  color: var(--mv-faint);\n}\n.mv-cmd-esc {\n  font-family: var(--g-mono, monospace);\n  font-size: 11px !important;\n}\n.mv-cmd-list {\n  flex: 1;\n  overflow-y: auto;\n  padding: 6px;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n.mv-ui .mv-cmd-item {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  min-height: 38px;\n  padding: 8px 10px;\n  border-radius: 8px;\n  border: 1px solid transparent;\n  background: transparent;\n  color: var(--mv-body);\n  text-align: left;\n  cursor: pointer;\n}\n.mv-ui .mv-cmd-item.is-active,\n.mv-ui .mv-cmd-item:hover {\n  background: var(--mv-hover);\n  border-color: var(--mv-border);\n  color: var(--mv-text);\n}\n.mv-cmd-item-main {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-width: 0;\n}\n.mv-cmd-item-group {\n  flex-shrink: 0;\n  padding: 2px 6px;\n  border-radius: 4px;\n  border: 1px solid var(--mv-border);\n  background: var(--mv-canvas);\n  color: var(--mv-soft);\n  font-size: 11px;\n  line-height: 1.3;\n}\n.mv-cmd-item-label {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  font-size: 13px;\n  font-weight: 500;\n}\n.mv-cmd-item-hint {\n  flex-shrink: 0;\n  color: var(--mv-faint);\n  font-family: var(--g-mono, monospace);\n  font-size: 11px;\n}\n.mv-cmd-empty {\n  padding: 20px 12px;\n  text-align: center;\n  color: var(--mv-soft);\n  font-size: 13px;\n}\n.mv-cmd-footer {\n  padding: 8px 14px;\n  border-top: 1px solid var(--mv-border);\n  background: var(--mv-canvas);\n  color: var(--mv-faint);\n  font-size: 11px;\n}\n.mv-preset-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.mv-preset-main {\n  flex: 1;\n  min-width: 0;\n}\n.mv-preset-actions {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  flex-shrink: 0;\n}\n.mv-preset-sub-row {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.mv-preset-input {\n  flex: 1;\n  min-width: 0;\n}\n.mv-preset-json-box summary {\n  cursor: pointer;\n  color: var(--mv-soft);\n  font-size: 12px;\n}\n\n\n");
 	var EXTRA_USER_DATA_KEYS = new Set([
 		"jableLocalCollections",
 		"av123LocalCollections",
@@ -5437,6 +5437,12 @@
 		showInfoHub: "missavShowInfoHub",
 		showSocialBadges: "missavShowSocialBadges",
 		showCollectionControls: "missavShowCollectionControls",
+		showPersonalNotes: "missavShowPersonalNotes",
+		showMediaExport: "missavShowMediaExport",
+		showSmartPlaylists: "missavShowSmartPlaylists",
+		showActressLocalStats: "missavShowActressLocalStats",
+		showRatingInsights: "missavShowRatingInsights",
+		showFilterPresets: "missavShowFilterPresets",
 		subSourceXunlei: "missavSubSourceXunlei",
 		subSourceSubtitleCat: "missavSubSourceSubtitleCat",
 		subSourceAvSubtitles: "missavSubSourceAvSubtitles",
@@ -5549,6 +5555,12 @@
 		showInfoHub: storageGetBoolean(keys.showInfoHub, true),
 		showSocialBadges: storageGetBoolean(keys.showSocialBadges, true),
 		showCollectionControls: storageGetBoolean(keys.showCollectionControls, true),
+		showPersonalNotes: storageGetBoolean(keys.showPersonalNotes, true),
+		showMediaExport: storageGetBoolean(keys.showMediaExport, true),
+		showSmartPlaylists: storageGetBoolean(keys.showSmartPlaylists, true),
+		showActressLocalStats: storageGetBoolean(keys.showActressLocalStats, true),
+		showRatingInsights: storageGetBoolean(keys.showRatingInsights, true),
+		showFilterPresets: storageGetBoolean(keys.showFilterPresets, true),
 		showExternalLinks: storageGetBoolean(keys.showExternalLinks, false),
 		cinemaMode: false,
 		themeBeautify: storageGetBoolean(keys.themeBeautify, true),
@@ -5616,6 +5628,12 @@
 			"showInfoHub",
 			"showSocialBadges",
 			"showCollectionControls",
+			"showPersonalNotes",
+			"showMediaExport",
+			"showSmartPlaylists",
+			"showActressLocalStats",
+			"showRatingInsights",
+			"showFilterPresets",
 			"autoRestoreSubtitles",
 			"autoLoadSubtitles",
 			"screenHoldAccelerate",
@@ -7119,6 +7137,328 @@
 	var deleteAnalyticsRecord = (code) => defaultHistoryStore.deleteAnalyticsRecord(code);
 	var clearAnalyticsData = () => defaultHistoryStore.clearAnalyticsData();
 	var updatePlaybackProgress = (code, update) => defaultHistoryStore.updatePlaybackProgress(code, update);
+	var resumeState = reactive({
+		code: "",
+		point: null,
+		busy: false,
+		mismatch: false,
+		error: ""
+	});
+	var handled = new Set();
+	var active = null;
+	function resumePlayback() {
+		active?.restore();
+	}
+	function isResumeRestoring(video) {
+		return active?.video === video && active.restoring();
+	}
+	function bindResume(video, videoCode, seek, play) {
+		const code = normalizeVideoCode(videoCode);
+		let point = getResume(code);
+		let requested = false;
+		let internalSeek = false;
+		let confirmedMismatch = false;
+		let timeout;
+		let retry;
+		let disposed = false;
+		Object.assign(resumeState, {
+			code,
+			point: settings.rememberPlayback && !handled.has(code) ? point : null,
+			busy: false,
+			mismatch: false,
+			error: ""
+		});
+		const stopTimers = () => {
+			window.clearTimeout(timeout);
+			window.clearInterval(retry);
+			timeout = retry = void 0;
+		};
+		const dismiss = () => {
+			requested = internalSeek = false;
+			stopTimers();
+			handled.add(code);
+			Object.assign(resumeState, {
+				point: null,
+				busy: false,
+				error: ""
+			});
+		};
+		const attempt = () => {
+			if (disposed || !point) return;
+			const duration = video.duration;
+			resumeState.mismatch = Number.isFinite(duration) && duration > 0 && Math.abs(duration - point.duration) > Math.max(60, point.duration * .02);
+			if (requested && resumeState.mismatch && !confirmedMismatch) {
+				requested = internalSeek = false;
+				resumeState.busy = false;
+				stopTimers();
+				return;
+			}
+			if (!requested || !Number.isFinite(duration) || duration <= point.position || video.readyState < 1) return;
+			const position = point.position;
+			const ranges = video.seekable;
+			if (!(ranges.length > 0 ? Array.from({ length: ranges.length }, (_, i) => position >= ranges.start(i) && position <= ranges.end(i)).some(Boolean) : video.readyState >= 3)) return;
+			try {
+				if (!internalSeek) {
+					internalSeek = true;
+					seek(point.position);
+				}
+				if (video.seeking || Math.abs(video.currentTime - point.position) > 1) return;
+				dismiss();
+				play().catch(() => {
+					if (!disposed) Object.assign(resumeState, {
+						point,
+						error: "blocked"
+					});
+				});
+			} catch {
+				internalSeek = false;
+			}
+		};
+		const restore = () => {
+			if (!settings.rememberPlayback || !point || disposed) return;
+			stopTimers();
+			requested = true;
+			confirmedMismatch = resumeState.mismatch;
+			internalSeek = false;
+			Object.assign(resumeState, {
+				point,
+				busy: true,
+				error: ""
+			});
+			timeout = window.setTimeout(() => {
+				requested = internalSeek = false;
+				stopTimers();
+				Object.assign(resumeState, {
+					busy: false,
+					error: "failed"
+				});
+			}, 8e3);
+			retry = window.setInterval(attempt, 250);
+			attempt();
+		};
+		const onSeeking = () => {
+			if (settings.rememberPlayback && !internalSeek) dismiss();
+		};
+		for (const event of [
+			"loadedmetadata",
+			"durationchange",
+			"canplay",
+			"seeked",
+			"timeupdate"
+		]) video.addEventListener(event, attempt);
+		video.addEventListener("seeking", onSeeking);
+		active = {
+			video,
+			restore,
+			restoring: () => requested || internalSeek
+		};
+		attempt();
+		const unwatch = watch(() => settings.rememberPlayback, (enabled) => {
+			requested = internalSeek = false;
+			stopTimers();
+			point = getResume(code);
+			Object.assign(resumeState, {
+				point: enabled && !handled.has(code) ? point : null,
+				busy: false,
+				error: ""
+			});
+			attempt();
+		});
+		return () => {
+			disposed = true;
+			unwatch();
+			stopTimers();
+			for (const event of [
+				"loadedmetadata",
+				"durationchange",
+				"canplay",
+				"seeked",
+				"timeupdate"
+			]) video.removeEventListener(event, attempt);
+			video.removeEventListener("seeking", onSeeking);
+			if (active?.video === video) active = null;
+		};
+	}
+	var playbackState = reactive({
+		video: null,
+		videoId: "",
+		paused: true,
+		currentTime: 0,
+		duration: 0,
+		playbackRate: 1,
+		volume: 1,
+		muted: false,
+		holdingSpeed: false,
+		holdRate: void 0,
+		orientationLocked: false,
+		showOrientationUnlock: false,
+		hud: {
+			active: false,
+			type: null,
+			iconType: "",
+			icon: "",
+			title: "",
+			percentage: 0,
+			showBar: false
+		},
+		actressNames: [],
+		toolbarEl: null,
+		subtitleEl: null,
+		overlayEl: null,
+		hudEl: null,
+		hubEl: null,
+		externalLinksEl: null,
+		filterEl: null
+	});
+	function formatSeconds(secs) {
+		if (isNaN(secs) || secs < 0) secs = 0;
+		const total = Math.floor(secs);
+		const hours = Math.floor(total / 3600);
+		const minutes = Math.floor(total % 3600 / 60);
+		const seconds = total % 60;
+		const pad = (n) => n < 10 ? "0" + n : String(n);
+		if (hours > 0) return `${hours}:${pad(minutes)}:${pad(seconds)}`;
+		return `${pad(minutes)}:${pad(seconds)}`;
+	}
+	function calculateSeekDelta(delXRatio, duration) {
+		const dur = duration > 0 ? duration : 1800;
+		const absRatio = Math.abs(delXRatio);
+		let delta = 0;
+		if (absRatio < .5) delta = Math.floor(absRatio * 240);
+		else delta = Math.floor((Math.pow(1e4, absRatio - .5) - 1) / 50 * dur + absRatio * 240);
+		return delXRatio >= 0 ? delta : -delta;
+	}
+	function isPlayerHandle(value) {
+		if (!value || typeof value !== "object") return false;
+		const candidate = value;
+		return typeof candidate.play === "function" || typeof candidate.pause === "function" || typeof candidate.toggleControls === "function" || typeof candidate.speed === "number" || typeof candidate.volume === "number" || typeof candidate.muted === "boolean";
+	}
+	function resolveSitePlayer(video) {
+		const target = video ?? playbackState.video;
+		const win = globalThis;
+		const candidates = [];
+		if (target && typeof target.closest === "function") {
+			const plyrEl = target.closest(".plyr");
+			candidates.push(target.plyr, target.parentElement?.plyr, plyrEl ? plyrEl.plyr : void 0);
+		}
+		try {
+			const pageWindow = win.unsafeWindow ?? win;
+			candidates.push(pageWindow?.player, pageWindow?.players?.[0]);
+		} catch {}
+		for (const candidate of candidates) {
+			if (!candidate || candidate === target) continue;
+			if (candidate.tagName === "VIDEO") continue;
+			try {
+				if (isPlayerHandle(candidate)) return candidate;
+			} catch {}
+		}
+		return null;
+	}
+	function syncSitePlayerRate(video, rate) {
+		const player = resolveSitePlayer(video);
+		if (!player) return;
+		try {
+			if (typeof player.speed === "number") player.speed = rate;
+		} catch {}
+	}
+	function syncSitePlayerMuted(video, muted) {
+		const player = resolveSitePlayer(video);
+		if (!player) return;
+		try {
+			if (typeof player.muted === "boolean") player.muted = muted;
+		} catch {}
+	}
+	function getRealBrightness(level) {
+		return Math.sqrt(Math.max(0, Math.min(1, level))) * .85 + .15;
+	}
+	function setBrightness(video, level) {
+		const clamped = Math.max(0, Math.min(1, level));
+		if (Math.abs(clamped - 1) < .01) video.style.filter = "";
+		else {
+			const real = getRealBrightness(clamped);
+			video.style.filter = `brightness(${real.toFixed(2)})`;
+		}
+	}
+	function setVolume(video, level) {
+		const clamped = Math.max(0, Math.min(1, level));
+		video.volume = clamped;
+		if (clamped > 0 && video.muted) video.muted = false;
+		const player = resolveSitePlayer(video);
+		if (player) try {
+			if (typeof player.volume !== "number") return;
+			player.volume = clamped;
+			if (clamped > 0 && player.muted) player.muted = false;
+		} catch {}
+	}
+	var unlockTimer = null;
+	function lockOrientation(orientation = "landscape") {
+		try {
+			if (typeof screen !== "undefined" && screen.orientation && typeof screen.orientation.lock === "function") {
+				const res = screen.orientation.lock(orientation);
+				if (res && typeof res.catch === "function") res.catch(() => {});
+			}
+		} catch {}
+	}
+	function unlockOrientation() {
+		try {
+			if (typeof screen !== "undefined" && screen.orientation && typeof screen.orientation.unlock === "function") screen.orientation.unlock();
+		} catch {}
+	}
+	function unlockScreenOrientation() {
+		unlockOrientation();
+		playbackState.orientationLocked = false;
+		playbackState.showOrientationUnlock = false;
+		if (unlockTimer !== null) {
+			clearTimeout(unlockTimer);
+			unlockTimer = null;
+		}
+	}
+	function handleFullscreenOrientation(video, isFullscreen, settings) {
+		if (!settings.touchOrientationLock) return;
+		const screenObj = typeof screen !== "undefined" ? screen : typeof window !== "undefined" ? window.screen : null;
+		const isSmallScreen = screenObj ? Math.hypot(screenObj.width || 0, screenObj.height || 0) < 1200 : false;
+		if (!(typeof window !== "undefined" && ("ontouchstart" in window || Boolean(typeof navigator !== "undefined" && navigator.maxTouchPoints && navigator.maxTouchPoints > 0) || Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) || isSmallScreen)) return;
+		if (isFullscreen) {
+			if (video.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight > 1.1 : true) {
+				lockOrientation("landscape");
+				playbackState.orientationLocked = true;
+				playbackState.showOrientationUnlock = true;
+				if (unlockTimer !== null) clearTimeout(unlockTimer);
+				unlockTimer = setTimeout(() => {
+					playbackState.showOrientationUnlock = false;
+					unlockTimer = null;
+				}, 3500);
+			}
+		} else {
+			if (playbackState.orientationLocked) {
+				unlockOrientation();
+				playbackState.orientationLocked = false;
+			}
+			playbackState.showOrientationUnlock = false;
+			if (unlockTimer !== null) {
+				clearTimeout(unlockTimer);
+				unlockTimer = null;
+			}
+		}
+	}
+	var current = null;
+	function setActiveSiteAdapter(adapter) {
+		current = adapter;
+	}
+	function activeSiteAdapter() {
+		return current;
+	}
+	function siteSearchUrl(query) {
+		return current?.searchUrl?.(query) ?? `/search/${encodeURIComponent(query)}`;
+	}
+	function siteVideoUrl(code) {
+		if (current?.videoUrl) return current.videoUrl(code);
+		if (current?.searchUrl) return current.searchUrl(code);
+		return `https://missav.ai/${encodeURIComponent(code)}`;
+	}
+	function siteLabel() {
+		return current?.label ?? "MissAV";
+	}
 	var messages = {
 		zh: {
 			"library.backToLists": "返回片单",
@@ -7530,6 +7870,18 @@
 			"settings.showSocialBadgesDesc": "在女优姓名旁显示 𝕏 与 Instagram 社交链接徽章",
 			"settings.showCollectionControls": "本地收藏与追番控件",
 			"settings.showCollectionControlsDesc": "在标题旁显示收藏/片单/追番按钮，并在右下角显示收藏库入口",
+			"settings.showPersonalNotes": "个人评分、标签与观影笔记",
+			"settings.showPersonalNotesDesc": "在影片页提供星级打分/标签/笔记面板，并在本地库支持按评分与标签筛选",
+			"settings.showMediaExport": "元数据导出与外部播放器",
+			"settings.showMediaExportDesc": "在影片页提供 .nfo 下载、yt-dlp 命令复制及 IINA / PotPlayer 启动入口",
+			"settings.showSmartPlaylists": "动态智能片单",
+			"settings.showSmartPlaylistsDesc": "支持在本地收藏库将筛选条件保存为自动更新的智能片单",
+			"settings.showActressLocalStats": "女优本地观看进度统计",
+			"settings.showActressLocalStatsDesc": "在女优收藏卡片显示本地已看/已藏数量、均分与已收未看筛选",
+			"settings.showRatingInsights": "大屏评分洞察",
+			"settings.showRatingInsightsDesc": "在数据分析驾驶舱展示个人星级分布、标签统计与高分口碑排行",
+			"settings.showFilterPresets": "黑名单规则订阅与预设",
+			"settings.showFilterPresetsDesc": "启用内置/订阅规则包参与视频过滤，并在筛选设置中管理规则包",
 			"settings.browsingPrivacy": "页面浏览",
 			"settings.openInNewTab": "视频在新标签页打开",
 			"settings.openInNewTabDesc": "点击作品卡片时在新标签页打开，保持当前列表滚动位置",
@@ -8040,7 +8392,90 @@
 			"theme.geist": "Geist 暗色",
 			"theme.oled": "纯黑 OLED",
 			"theme.nord": "Nord 极夜",
-			"theme.light": "Geist 浅色"
+			"theme.light": "Geist 浅色",
+			"notes.button": "个人评分与笔记",
+			"notes.title": "评分、标签与笔记",
+			"notes.rating": "个人评分",
+			"notes.ratingValue": "{rating} 星",
+			"notes.clearRating": "清除",
+			"notes.unrated": "未评分",
+			"notes.level1": "1★ 劝退",
+			"notes.level2": "2★ 一般",
+			"notes.level3": "3★ 不错",
+			"notes.level4": "4★ 推荐",
+			"notes.level5": "5★ 神作",
+			"notes.tags": "自定义标签",
+			"notes.tagPlaceholder": "输入标签（可用逗号分隔，回车添加）",
+			"notes.addTag": "添加标签",
+			"notes.note": "观影笔记",
+			"notes.notePlaceholder": "记录片段时间点、观感或备注…",
+			"notes.saveNote": "保存笔记",
+			"notes.autoSaved": "已保存",
+			"notes.saving": "保存中…",
+			"notes.done": "完成",
+			"notes.clear": "清空记录",
+			"library.filterRatingAria": "按个人评分筛选",
+			"library.filterRatingAll": "全部评分",
+			"library.filterRated": "已评分",
+			"library.filterUnrated": "未评分",
+			"library.filterRating5": "5 星神作",
+			"library.filterRating4Plus": "4 星及以上",
+			"library.filterRating3Plus": "3 星及以上",
+			"library.filterTagAria": "按自定义标签筛选",
+			"library.filterTagAll": "全部标签",
+			"library.sortRatingDesc": "个人评分最高",
+			"library.saveSmartPlaylist": "存为智能片单",
+			"library.smartPlaylistName": "智能片单名称",
+			"library.smartPlaylistPlaceholder": "例如：4★+ 未看中字长片",
+			"library.smartPlaylistBadge": "智能规则",
+			"library.smartPlaylistSaved": "已创建智能片单「{name}」",
+			"library.smartPlaylistEmpty": "当前收藏中没有符合该智能规则的影片",
+			"cloud.e2eePassphrase": "端到端加密主密码（可选）",
+			"cloud.e2eePlaceholder": "留空则明文同步；设置后用 AES-256-GCM 本地加密上传",
+			"cloud.e2eeHelp": "主密码仅保存在本机油猴私有存储中，不会上传到网盘；多设备同步需填写一致的主密码。",
+			"filter.presetsTitle": "黑名单规则包与订阅",
+			"filter.presetsDesc": "内置或订阅的规则包与手写规则自动合并，可随时单独开关或退订，不影响你的自定义词条。",
+			"filter.presetRuleCount": "{count} 条规则",
+			"filter.presetUrlPlaceholder": "输入规则包 JSON 订阅 URL（https://...）",
+			"filter.presetSubscribe": "订阅规则",
+			"filter.presetRefresh": "更新订阅",
+			"filter.presetRemove": "移除规则包",
+			"filter.presetImportJsonTitle": "或直接粘贴规则包 JSON 导入",
+			"filter.presetJsonPlaceholder": "{\"name\":\"自定义规则包\",\"keywords\":[\"切片\"],\"prefixes\":[\"FC2\"]}",
+			"filter.presetImportJsonBtn": "导入规则包",
+			"filter.presetAdded": "已启用规则包「{name}」",
+			"filter.presetUpdated": "已更新规则包「{name}」",
+			"export.menuTitle": "导出与外部播放器",
+			"export.nfo": "导出 .nfo",
+			"export.nfoDone": "已下载 {code}.nfo 元数据",
+			"export.ytdlp": "复制 yt-dlp 命令",
+			"export.ytdlpCopied": "已复制 {code} 的下载命令",
+			"export.openIina": "用 IINA 打开",
+			"export.openPotplayer": "用 PotPlayer 打开",
+			"export.noStream": "未检测到直链流地址，请先开始播放",
+			"actress.localStatsBtn": "观看 {watched} · 收藏 {saved}",
+			"actress.localSummary": "{name} · 本地已看 {watched} 部 · 已收 {saved} 部 · 累计 {duration}",
+			"actress.localAvgRating": "均分 ★{rating}",
+			"actress.localAll": "全部本地记录",
+			"actress.localUnwatchedSaved": "已收未看 ({count})",
+			"actress.localEmpty": "本地暂无该女优的观看或收藏记录",
+			"actress.watchedBadge": "已看",
+			"actress.unwatchedBadge": "未看",
+			"analytics.ratingTitle": "评分洞察",
+			"analytics.ratingSubtitle": "基于个人星级评价与自定义标签统计的口碑画像",
+			"analytics.ratingEmpty": "暂无个人评分数据。在任意影片详情页点击 ★ 按钮打分后，这里会自动展示星级分布与高分口碑排行。",
+			"analytics.ratingCount": "已评分作品",
+			"analytics.ratingAvg": "平均评分",
+			"analytics.ratingFiveStar": "5 星神作",
+			"analytics.ratingHighShare": "4★+ 好评率",
+			"analytics.ratingDist": "星级分布",
+			"analytics.ratingTags": "常用个人标签",
+			"analytics.ratingTabActresses": "高分女优",
+			"analytics.ratingTabMakers": "高分厂牌",
+			"analytics.ratingTabGenres": "高分题材",
+			"analytics.ratingNoRankedMeta": "暂无足够关联元数据",
+			"analytics.ratingHighlights": "高分精选",
+			"analytics.ratingWorksCount": "{count} 部"
 		},
 		en: {
 			"library.backToLists": "Back to playlists",
@@ -8452,6 +8887,18 @@
 			"settings.showSocialBadgesDesc": "Show 𝕏 and Instagram link badges beside actress names",
 			"settings.showCollectionControls": "Collections & Follows Controls",
 			"settings.showCollectionControlsDesc": "Show favorite/playlist/follow buttons and floating library entry",
+			"settings.showPersonalNotes": "Personal Rating, Tags & Notes",
+			"settings.showPersonalNotesDesc": "Show ★ rating/tag/note popover on video pages and enable rating/tag filters in the local library",
+			"settings.showMediaExport": "Metadata Export & External Players",
+			"settings.showMediaExportDesc": "Show .nfo export, yt-dlp command copy, and IINA / PotPlayer launch shortcuts",
+			"settings.showSmartPlaylists": "Dynamic Smart Playlists",
+			"settings.showSmartPlaylistsDesc": "Save library filter criteria as auto-updating smart playlists",
+			"settings.showActressLocalStats": "Actress Local Watch Stats",
+			"settings.showActressLocalStatsDesc": "Show watched/saved counts, average ratings, and unwatched filters on actress cards",
+			"settings.showRatingInsights": "Analytics Rating Insights",
+			"settings.showRatingInsightsDesc": "Show star distribution, personal tags, and top-rated rankings in the Analytics Cockpit",
+			"settings.showFilterPresets": "Blacklist Rule Presets & Subscriptions",
+			"settings.showFilterPresetsDesc": "Apply built-in and subscribed rule packs during filtering and manage them in Filter settings",
 			"settings.browsingPrivacy": "Browsing & Privacy",
 			"settings.openInNewTab": "Open Videos in New Tab",
 			"settings.openInNewTabDesc": "Open card clicks in a new tab to preserve list scroll position",
@@ -8962,7 +9409,90 @@
 			"theme.geist": "Geist Dark",
 			"theme.oled": "Pure Black OLED",
 			"theme.nord": "Nord Polar Night",
-			"theme.light": "Geist Light"
+			"theme.light": "Geist Light",
+			"notes.button": "Personal rating & notes",
+			"notes.title": "Rating, tags & notes",
+			"notes.rating": "Personal rating",
+			"notes.ratingValue": "{rating} stars",
+			"notes.clearRating": "Clear",
+			"notes.unrated": "Unrated",
+			"notes.level1": "1★ Pass",
+			"notes.level2": "2★ Meh",
+			"notes.level3": "3★ Good",
+			"notes.level4": "4★ Great",
+			"notes.level5": "5★ Favorite",
+			"notes.tags": "Custom tags",
+			"notes.tagPlaceholder": "Add tags (comma-separated, Enter to add)",
+			"notes.addTag": "Add tag",
+			"notes.note": "Viewing notes",
+			"notes.notePlaceholder": "Jot down timestamps, impressions, or reminders…",
+			"notes.saveNote": "Save note",
+			"notes.autoSaved": "Saved",
+			"notes.saving": "Saving…",
+			"notes.done": "Done",
+			"notes.clear": "Clear entry",
+			"library.filterRatingAria": "Filter by personal rating",
+			"library.filterRatingAll": "All ratings",
+			"library.filterRated": "Rated",
+			"library.filterUnrated": "Unrated",
+			"library.filterRating5": "5 stars",
+			"library.filterRating4Plus": "4+ stars",
+			"library.filterRating3Plus": "3+ stars",
+			"library.filterTagAria": "Filter by custom tag",
+			"library.filterTagAll": "All tags",
+			"library.sortRatingDesc": "Highest personal rating",
+			"library.saveSmartPlaylist": "Save as smart list",
+			"library.smartPlaylistName": "Smart playlist name",
+			"library.smartPlaylistPlaceholder": "e.g. Unwatched 4★+ Subtitled",
+			"library.smartPlaylistBadge": "Smart rule",
+			"library.smartPlaylistSaved": "Smart playlist \"{name}\" created",
+			"library.smartPlaylistEmpty": "No movies match this smart rule yet",
+			"cloud.e2eePassphrase": "E2E encryption passphrase (optional)",
+			"cloud.e2eePlaceholder": "Leave blank for plain JSON; encrypts with AES-256-GCM before upload",
+			"cloud.e2eeHelp": "Stored only in private GM storage, never uploaded. Use the same passphrase on all synced devices.",
+			"filter.presetsTitle": "Blacklist rule presets & subscriptions",
+			"filter.presetsDesc": "Presets merge alongside your manual blacklist rules without overwriting them and can be toggled anytime.",
+			"filter.presetRuleCount": "{count} rules",
+			"filter.presetUrlPlaceholder": "Preset JSON subscription URL (https://...)",
+			"filter.presetSubscribe": "Subscribe",
+			"filter.presetRefresh": "Refresh subscription",
+			"filter.presetRemove": "Remove preset",
+			"filter.presetImportJsonTitle": "Or import a rule preset from JSON",
+			"filter.presetJsonPlaceholder": "{\"name\":\"My Preset\",\"keywords\":[\"clip\"],\"prefixes\":[\"FC2\"]}",
+			"filter.presetImportJsonBtn": "Import JSON preset",
+			"filter.presetAdded": "Added rule preset \"{name}\"",
+			"filter.presetUpdated": "Updated rule preset \"{name}\"",
+			"export.menuTitle": "Export & external player",
+			"export.nfo": "Export .nfo",
+			"export.nfoDone": "Downloaded {code}.nfo metadata",
+			"export.ytdlp": "Copy yt-dlp cmd",
+			"export.ytdlpCopied": "Copied download command for {code}",
+			"export.openIina": "Open in IINA",
+			"export.openPotplayer": "Open in PotPlayer",
+			"export.noStream": "No active stream URL detected yet; start playback first",
+			"actress.localStatsBtn": "Watched {watched} · Saved {saved}",
+			"actress.localSummary": "{name} · Watched {watched} · Saved {saved} · {duration}",
+			"actress.localAvgRating": "Avg ★{rating}",
+			"actress.localAll": "All local entries",
+			"actress.localUnwatchedSaved": "Unwatched saved ({count})",
+			"actress.localEmpty": "No local watch or collection records for this actress yet",
+			"actress.watchedBadge": "Watched",
+			"actress.unwatchedBadge": "Unwatched",
+			"analytics.ratingTitle": "Rating insights",
+			"analytics.ratingSubtitle": "Your personal score distribution, tags, and top-rated favorites",
+			"analytics.ratingEmpty": "No personal ratings yet. Rate any movie via the ★ button on its detail page to unlock rating insights here.",
+			"analytics.ratingCount": "Rated movies",
+			"analytics.ratingAvg": "Average score",
+			"analytics.ratingFiveStar": "5-star picks",
+			"analytics.ratingHighShare": "4★+ rate",
+			"analytics.ratingDist": "Star distribution",
+			"analytics.ratingTags": "Top personal tags",
+			"analytics.ratingTabActresses": "Top actresses",
+			"analytics.ratingTabMakers": "Top studios",
+			"analytics.ratingTabGenres": "Top genres",
+			"analytics.ratingNoRankedMeta": "Not enough linked metadata yet",
+			"analytics.ratingHighlights": "Top-rated highlights",
+			"analytics.ratingWorksCount": "{count} rated"
 		},
 		ja: {
 			"library.backToLists": "リストに戻る",
@@ -9374,6 +9904,18 @@
 			"settings.showSocialBadgesDesc": "女優名の横に 𝕏・Instagram リンクバッジを表示",
 			"settings.showCollectionControls": "お気に入り・フォロー操作",
 			"settings.showCollectionControlsDesc": "お気に入り/プレイリスト/フォローボタンとライブラリ入口を表示",
+			"settings.showPersonalNotes": "個人評価・タグ・視聴メモ",
+			"settings.showPersonalNotesDesc": "動画ページに★評価・タグ・メモ入力を表示し、ライブラリで評価・タグ絞り込みを有効化",
+			"settings.showMediaExport": "メタデータ出力・外部プレイヤー",
+			"settings.showMediaExportDesc": "動画ページに .nfo 出力、yt-dlp コマンドコピー、IINA / PotPlayer 起動メニューを表示",
+			"settings.showSmartPlaylists": "動的スマートプレイリスト",
+			"settings.showSmartPlaylistsDesc": "ローカルライブラリの絞り込み条件を自動更新リストとして保存",
+			"settings.showActressLocalStats": "女優ローカル視聴統計",
+			"settings.showActressLocalStatsDesc": "お気に入り女優カードにローカル視聴・保存数、平均評価、未視聴フィルターを表示",
+			"settings.showRatingInsights": "分析ダッシュボード評価インサイト",
+			"settings.showRatingInsightsDesc": "アナリティクス画面に個人評価の分布・タグ・高評価ランキングを表示",
+			"settings.showFilterPresets": "ブラックリストルールプリセット",
+			"settings.showFilterPresetsDesc": "内蔵・購読ルールパックをフィルタリングに適用し、設定画面で管理する",
 			"settings.browsingPrivacy": "ブラウジングとプライバシー",
 			"settings.openInNewTab": "動画を新しいタブで開く",
 			"settings.openInNewTabDesc": "作品クリック時に新タブで開き、一覧のスクロール位置を維持",
@@ -9884,7 +10426,90 @@
 			"theme.geist": "Geist ダーク",
 			"theme.oled": "漆黒 OLED",
 			"theme.nord": "Nord 極夜",
-			"theme.light": "Geist ライト"
+			"theme.light": "Geist ライト",
+			"notes.button": "個人評価・メモ",
+			"notes.title": "評価・タグ・メモ",
+			"notes.rating": "個人評価",
+			"notes.ratingValue": "★{rating}",
+			"notes.clearRating": "クリア",
+			"notes.unrated": "未評価",
+			"notes.level1": "★1 いまいち",
+			"notes.level2": "★2 普通",
+			"notes.level3": "★3 良い",
+			"notes.level4": "★4 おすすめ",
+			"notes.level5": "★5 最高",
+			"notes.tags": "カスタムタグ",
+			"notes.tagPlaceholder": "タグを追加（カンマ区切り・Enter）",
+			"notes.addTag": "タグを追加",
+			"notes.note": "視聴メモ",
+			"notes.notePlaceholder": "見どころの時間や感想などをメモ…",
+			"notes.saveNote": "メモを保存",
+			"notes.autoSaved": "保存済み",
+			"notes.saving": "保存中…",
+			"notes.done": "完了",
+			"notes.clear": "記録を消去",
+			"library.filterRatingAria": "個人評価で絞り込む",
+			"library.filterRatingAll": "すべての評価",
+			"library.filterRated": "評価済み",
+			"library.filterUnrated": "未評価",
+			"library.filterRating5": "★5",
+			"library.filterRating4Plus": "★4 以上",
+			"library.filterRating3Plus": "★3 以上",
+			"library.filterTagAria": "カスタムタグで絞り込む",
+			"library.filterTagAll": "すべてのタグ",
+			"library.sortRatingDesc": "個人評価が高い順",
+			"library.saveSmartPlaylist": "スマートリストに保存",
+			"library.smartPlaylistName": "スマートリスト名",
+			"library.smartPlaylistPlaceholder": "例：未視聴 ★4+ 字幕付き",
+			"library.smartPlaylistBadge": "スマート",
+			"library.smartPlaylistSaved": "スマートリスト「{name}」を作成しました",
+			"library.smartPlaylistEmpty": "この条件に一致する動画はまだありません",
+			"cloud.e2eePassphrase": "E2E 暗号化パスフレーズ（任意）",
+			"cloud.e2eePlaceholder": "空欄は平文同期；設定すると AES-256-GCM で暗号化して送信",
+			"cloud.e2eeHelp": "パスフレーズはローカルの GM プライベート領域のみに保存されます。複数端末では同じパスフレーズを設定してください。",
+			"filter.presetsTitle": "ルールパックと購読",
+			"filter.presetsDesc": "プリセットは手動ルールを上書きせずに統合され、いつでも個別にオン／オフできます。",
+			"filter.presetRuleCount": "{count} 件のルール",
+			"filter.presetUrlPlaceholder": "ルールパック JSON の購読 URL（https://...）",
+			"filter.presetSubscribe": "購読",
+			"filter.presetRefresh": "購読を更新",
+			"filter.presetRemove": "ルールパックを削除",
+			"filter.presetImportJsonTitle": "または JSON からルールパックを読み込む",
+			"filter.presetJsonPlaceholder": "{\"name\":\"カスタム\",\"keywords\":[\"切り抜き\"],\"prefixes\":[\"FC2\"]}",
+			"filter.presetImportJsonBtn": "JSON を読み込む",
+			"filter.presetAdded": "ルールパック「{name}」を追加しました",
+			"filter.presetUpdated": "ルールパック「{name}」を更新しました",
+			"export.menuTitle": "エクスポート・外部プレイヤー",
+			"export.nfo": ".nfo 出力",
+			"export.nfoDone": "{code}.nfo をダウンロードしました",
+			"export.ytdlp": "yt-dlp コマンド",
+			"export.ytdlpCopied": "{code} のコマンドをコピーしました",
+			"export.openIina": "IINA で開く",
+			"export.openPotplayer": "PotPlayer で開く",
+			"export.noStream": "再生中のストリーム URL が見つかりません",
+			"actress.localStatsBtn": "視聴 {watched} · 保存 {saved}",
+			"actress.localSummary": "{name} · 視聴 {watched} 本 · 保存 {saved} 本 · {duration}",
+			"actress.localAvgRating": "平均 ★{rating}",
+			"actress.localAll": "すべて表示",
+			"actress.localUnwatchedSaved": "未視聴の保存 ({count})",
+			"actress.localEmpty": "この女優のローカル視聴・保存記録はまだありません",
+			"actress.watchedBadge": "視聴済",
+			"actress.unwatchedBadge": "未視聴",
+			"analytics.ratingTitle": "評価インサイト",
+			"analytics.ratingSubtitle": "個人スコア分布・タグ・高評価お気に入りランキング",
+			"analytics.ratingEmpty": "個人評価がまだありません。動画ページで ★ ボタンから評価すると、ここに分布やランキングが表示されます。",
+			"analytics.ratingCount": "評価済み作品",
+			"analytics.ratingAvg": "平均スコア",
+			"analytics.ratingFiveStar": "★5 作品",
+			"analytics.ratingHighShare": "★4+ 割合",
+			"analytics.ratingDist": "星別分布",
+			"analytics.ratingTags": "よく使うタグ",
+			"analytics.ratingTabActresses": "高評価女優",
+			"analytics.ratingTabMakers": "高評価メーカー",
+			"analytics.ratingTabGenres": "高評価ジャンル",
+			"analytics.ratingNoRankedMeta": "関連メタデータが不足しています",
+			"analytics.ratingHighlights": "高評価ピックアップ",
+			"analytics.ratingWorksCount": "{count} 本"
 		}
 	};
 	var siteLocaleDetector = null;
@@ -10035,327 +10660,526 @@
 			day: "numeric"
 		});
 	}
-	var resumeState = reactive({
-		code: "",
-		point: null,
-		busy: false,
-		mismatch: false,
-		error: ""
-	});
-	var handled = new Set();
-	var active = null;
-	function resumePlayback() {
-		active?.restore();
-	}
-	function isResumeRestoring(video) {
-		return active?.video === video && active.restoring();
-	}
-	function bindResume(video, videoCode, seek, play) {
-		const code = normalizeVideoCode(videoCode);
-		let point = getResume(code);
-		let requested = false;
-		let internalSeek = false;
-		let confirmedMismatch = false;
-		let timeout;
-		let retry;
-		let disposed = false;
-		Object.assign(resumeState, {
-			code,
-			point: settings.rememberPlayback && !handled.has(code) ? point : null,
-			busy: false,
-			mismatch: false,
-			error: ""
-		});
-		const stopTimers = () => {
-			window.clearTimeout(timeout);
-			window.clearInterval(retry);
-			timeout = retry = void 0;
-		};
-		const dismiss = () => {
-			requested = internalSeek = false;
-			stopTimers();
-			handled.add(code);
-			Object.assign(resumeState, {
-				point: null,
-				busy: false,
-				error: ""
-			});
-		};
-		const attempt = () => {
-			if (disposed || !point) return;
-			const duration = video.duration;
-			resumeState.mismatch = Number.isFinite(duration) && duration > 0 && Math.abs(duration - point.duration) > Math.max(60, point.duration * .02);
-			if (requested && resumeState.mismatch && !confirmedMismatch) {
-				requested = internalSeek = false;
-				resumeState.busy = false;
-				stopTimers();
+	var rateGuardTimer = null;
+	var rateGuardUntil = 0;
+	var seekGuardTarget = null;
+	var seekGuardReturn = null;
+	var seekGuardArmedAt = 0;
+	var seekTransitionAt = 0;
+	var unmuteCleanup = null;
+	var qualityCleanup = null;
+	var autoPlayAttempts = new WeakMap();
+	function startRateGuard(duration, enforce) {
+		rateGuardUntil = Math.max(rateGuardUntil, Date.now() + duration);
+		enforce();
+		if (rateGuardTimer !== null) return;
+		rateGuardTimer = window.setInterval(() => {
+			if (Date.now() > rateGuardUntil) {
+				window.clearInterval(rateGuardTimer);
+				rateGuardTimer = null;
 				return;
 			}
-			if (!requested || !Number.isFinite(duration) || duration <= point.position || video.readyState < 1) return;
-			const position = point.position;
-			const ranges = video.seekable;
-			if (!(ranges.length > 0 ? Array.from({ length: ranges.length }, (_, i) => position >= ranges.start(i) && position <= ranges.end(i)).some(Boolean) : video.readyState >= 3)) return;
-			try {
-				if (!internalSeek) {
-					internalSeek = true;
-					seek(point.position);
-				}
-				if (video.seeking || Math.abs(video.currentTime - point.position) > 1) return;
-				dismiss();
-				play().catch(() => {
-					if (!disposed) Object.assign(resumeState, {
-						point,
-						error: "blocked"
-					});
-				});
-			} catch {
-				internalSeek = false;
-			}
-		};
-		const restore = () => {
-			if (!settings.rememberPlayback || !point || disposed) return;
-			stopTimers();
-			requested = true;
-			confirmedMismatch = resumeState.mismatch;
-			internalSeek = false;
-			Object.assign(resumeState, {
-				point,
-				busy: true,
-				error: ""
-			});
-			timeout = window.setTimeout(() => {
-				requested = internalSeek = false;
-				stopTimers();
-				Object.assign(resumeState, {
-					busy: false,
-					error: "failed"
-				});
-			}, 8e3);
-			retry = window.setInterval(attempt, 250);
-			attempt();
-		};
-		const onSeeking = () => {
-			if (settings.rememberPlayback && !internalSeek) dismiss();
-		};
-		for (const event of [
-			"loadedmetadata",
-			"durationchange",
-			"canplay",
-			"seeked",
-			"timeupdate"
-		]) video.addEventListener(event, attempt);
-		video.addEventListener("seeking", onSeeking);
-		active = {
-			video,
-			restore,
-			restoring: () => requested || internalSeek
-		};
-		attempt();
-		const unwatch = watch(() => settings.rememberPlayback, (enabled) => {
-			requested = internalSeek = false;
-			stopTimers();
-			point = getResume(code);
-			Object.assign(resumeState, {
-				point: enabled && !handled.has(code) ? point : null,
-				busy: false,
-				error: ""
-			});
-			attempt();
-		});
-		return () => {
-			disposed = true;
-			unwatch();
-			stopTimers();
-			for (const event of [
-				"loadedmetadata",
-				"durationchange",
-				"canplay",
-				"seeked",
-				"timeupdate"
-			]) video.removeEventListener(event, attempt);
-			video.removeEventListener("seeking", onSeeking);
-			if (active?.video === video) active = null;
-		};
-	}
-	var current = null;
-	function setActiveSiteAdapter(adapter) {
-		current = adapter;
-	}
-	function activeSiteAdapter() {
-		return current;
-	}
-	function siteSearchUrl(query) {
-		return current?.searchUrl?.(query) ?? `/search/${encodeURIComponent(query)}`;
-	}
-	function siteVideoUrl(code) {
-		if (current?.videoUrl) return current.videoUrl(code);
-		if (current?.searchUrl) return current.searchUrl(code);
-		return `https://missav.ai/${encodeURIComponent(code)}`;
-	}
-	function siteLabel() {
-		return current?.label ?? "MissAV";
-	}
-	var playbackState = reactive({
-		video: null,
-		videoId: "",
-		paused: true,
-		currentTime: 0,
-		duration: 0,
-		playbackRate: 1,
-		volume: 1,
-		muted: false,
-		holdingSpeed: false,
-		holdRate: void 0,
-		orientationLocked: false,
-		showOrientationUnlock: false,
-		hud: {
-			active: false,
-			type: null,
-			iconType: "",
-			icon: "",
-			title: "",
-			percentage: 0,
-			showBar: false
-		},
-		actressNames: [],
-		toolbarEl: null,
-		subtitleEl: null,
-		overlayEl: null,
-		hudEl: null,
-		hubEl: null,
-		externalLinksEl: null,
-		filterEl: null
-	});
-	function formatSeconds(secs) {
-		if (isNaN(secs) || secs < 0) secs = 0;
-		const total = Math.floor(secs);
-		const hours = Math.floor(total / 3600);
-		const minutes = Math.floor(total % 3600 / 60);
-		const seconds = total % 60;
-		const pad = (n) => n < 10 ? "0" + n : String(n);
-		if (hours > 0) return `${hours}:${pad(minutes)}:${pad(seconds)}`;
-		return `${pad(minutes)}:${pad(seconds)}`;
-	}
-	function calculateSeekDelta(delXRatio, duration) {
-		const dur = duration > 0 ? duration : 1800;
-		const absRatio = Math.abs(delXRatio);
-		let delta = 0;
-		if (absRatio < .5) delta = Math.floor(absRatio * 240);
-		else delta = Math.floor((Math.pow(1e4, absRatio - .5) - 1) / 50 * dur + absRatio * 240);
-		return delXRatio >= 0 ? delta : -delta;
-	}
-	function isPlayerHandle(value) {
-		if (!value || typeof value !== "object") return false;
-		const candidate = value;
-		return typeof candidate.play === "function" || typeof candidate.pause === "function" || typeof candidate.toggleControls === "function" || typeof candidate.speed === "number" || typeof candidate.volume === "number" || typeof candidate.muted === "boolean";
-	}
-	function resolveSitePlayer(video) {
-		const target = video ?? playbackState.video;
-		const win = globalThis;
-		const candidates = [];
-		if (target && typeof target.closest === "function") {
-			const plyrEl = target.closest(".plyr");
-			candidates.push(target.plyr, target.parentElement?.plyr, plyrEl ? plyrEl.plyr : void 0);
-		}
+			enforce();
+		}, 500);
 		try {
-			const pageWindow = win.unsafeWindow ?? win;
-			candidates.push(pageWindow?.player, pageWindow?.players?.[0]);
-		} catch {}
-		for (const candidate of candidates) {
-			if (!candidate || candidate === target) continue;
-			if (candidate.tagName === "VIDEO") continue;
-			try {
-				if (isPlayerHandle(candidate)) return candidate;
-			} catch {}
-		}
-		return null;
-	}
-	function syncSitePlayerRate(video, rate) {
-		const player = resolveSitePlayer(video);
-		if (!player) return;
-		try {
-			if (typeof player.speed === "number") player.speed = rate;
+			rateGuardTimer?.unref?.();
 		} catch {}
 	}
-	function syncSitePlayerMuted(video, muted) {
-		const player = resolveSitePlayer(video);
-		if (!player) return;
-		try {
-			if (typeof player.muted === "boolean") player.muted = muted;
-		} catch {}
-	}
-	function getRealBrightness(level) {
-		return Math.sqrt(Math.max(0, Math.min(1, level))) * .85 + .15;
-	}
-	function setBrightness(video, level) {
-		const clamped = Math.max(0, Math.min(1, level));
-		if (Math.abs(clamped - 1) < .01) video.style.filter = "";
-		else {
-			const real = getRealBrightness(clamped);
-			video.style.filter = `brightness(${real.toFixed(2)})`;
+	function enforceVolume(settings, targetVideo) {
+		if (unmuteCleanup !== null) return;
+		const video = targetVideo ?? playbackState.video;
+		if (!video || settings.volumePreset === null || !Number.isFinite(settings.volumePreset)) return;
+		const preset = Math.max(0, Math.min(1, settings.volumePreset));
+		if (Math.abs(video.volume - preset) > .001 || video.muted !== (preset === 0)) {
+			video.volume = preset;
+			video.muted = preset === 0;
 		}
 	}
-	function setVolume(video, level) {
-		const clamped = Math.max(0, Math.min(1, level));
-		video.volume = clamped;
-		if (clamped > 0 && video.muted) video.muted = false;
+	function enforcePlaybackRate(settings, force = false, targetVideo) {
+		enforceVolume(settings, targetVideo);
+		const video = targetVideo ?? playbackState.video;
+		if (!video || !force && document.documentElement?.dataset?.mvAccelerating) return;
+		const rate = Math.max(.25, Math.min(4, Number(settings.basePlaybackRate) || 1));
+		video.defaultPlaybackRate = rate;
+		if (Math.abs(video.playbackRate - rate) > .001) video.playbackRate = rate;
 		const player = resolveSitePlayer(video);
 		if (player) try {
-			if (typeof player.volume !== "number") return;
-			player.volume = clamped;
-			if (clamped > 0 && player.muted) player.muted = false;
+			if (typeof player.speed === "number" && Math.abs(player.speed - rate) > .001) player.speed = rate;
 		} catch {}
 	}
-	var unlockTimer = null;
-	function lockOrientation(orientation = "landscape") {
-		try {
-			if (typeof screen !== "undefined" && screen.orientation && typeof screen.orientation.lock === "function") {
-				const res = screen.orientation.lock(orientation);
-				if (res && typeof res.catch === "function") res.catch(() => {});
-			}
-		} catch {}
-	}
-	function unlockOrientation() {
-		try {
-			if (typeof screen !== "undefined" && screen.orientation && typeof screen.orientation.unlock === "function") screen.orientation.unlock();
-		} catch {}
-	}
-	function unlockScreenOrientation() {
-		unlockOrientation();
-		playbackState.orientationLocked = false;
-		playbackState.showOrientationUnlock = false;
-		if (unlockTimer !== null) {
-			clearTimeout(unlockTimer);
-			unlockTimer = null;
+	function applyPlayback(rate, settings, targetVideo) {
+		const video = targetVideo ?? playbackState.video;
+		if (!video) return;
+		video.playbackRate = rate;
+		syncSitePlayerRate(video, rate);
+		if (settings) {
+			settings.basePlaybackRate = rate;
+			startRateGuard(5e3, () => enforcePlaybackRate(settings, false, video));
 		}
 	}
-	function handleFullscreenOrientation(video, isFullscreen, settings) {
-		if (!settings.touchOrientationLock) return;
-		const screenObj = typeof screen !== "undefined" ? screen : typeof window !== "undefined" ? window.screen : null;
-		const isSmallScreen = screenObj ? Math.hypot(screenObj.width || 0, screenObj.height || 0) < 1200 : false;
-		if (!(typeof window !== "undefined" && ("ontouchstart" in window || Boolean(typeof navigator !== "undefined" && navigator.maxTouchPoints && navigator.maxTouchPoints > 0) || Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) || isSmallScreen)) return;
-		if (isFullscreen) {
-			if (video.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight > 1.1 : true) {
-				lockOrientation("landscape");
-				playbackState.orientationLocked = true;
-				playbackState.showOrientationUnlock = true;
-				if (unlockTimer !== null) clearTimeout(unlockTimer);
-				unlockTimer = setTimeout(() => {
-					playbackState.showOrientationUnlock = false;
-					unlockTimer = null;
-				}, 3500);
-			}
+	function applyVolumePreset(first, second) {
+		let preset = null;
+		let video = null;
+		if (first instanceof HTMLElement || first && typeof first === "object" && "tagName" in first) {
+			video = first;
+			preset = typeof second === "number" || second === null ? second : null;
 		} else {
-			if (playbackState.orientationLocked) {
-				unlockOrientation();
-				playbackState.orientationLocked = false;
+			preset = typeof first === "number" || first === null ? first : null;
+			video = second ?? null;
+		}
+		video = video ?? playbackState.video;
+		if (!video) return;
+		if (preset === 0 && unmuteCleanup) {
+			unmuteCleanup();
+			unmuteCleanup = null;
+		}
+		if (preset === null) {
+			if (video.dataset?.mvVolumeOverridden === "1") {
+				const native = Number(video.dataset.mvNativeVolume);
+				const clampedNative = Number.isFinite(native) ? Math.max(0, Math.min(1, native)) : video.volume;
+				if (Number.isFinite(native)) video.volume = clampedNative;
+				const nativeMuted = video.dataset.mvNativeMuted === "1";
+				video.muted = nativeMuted;
+				delete video.dataset.mvVolumeOverridden;
+				const player = resolveSitePlayer(video);
+				if (player) try {
+					if (typeof player.volume === "number") player.volume = clampedNative;
+					if (typeof player.muted === "boolean") player.muted = nativeMuted;
+				} catch {}
 			}
-			playbackState.showOrientationUnlock = false;
-			if (unlockTimer !== null) {
-				clearTimeout(unlockTimer);
-				unlockTimer = null;
+			return;
+		}
+		if (video.dataset) {
+			if (video.dataset.mvVolumeOverridden !== "1") {
+				video.dataset.mvNativeVolume = String(video.volume);
+				video.dataset.mvNativeMuted = video.muted ? "1" : "0";
+				video.dataset.mvVolumeOverridden = "1";
 			}
 		}
+		const clamped = Math.max(0, Math.min(1, preset));
+		video.volume = clamped;
+		video.muted = clamped === 0;
+		const player = resolveSitePlayer(video);
+		if (player) try {
+			if (typeof player.volume === "number") player.volume = clamped;
+			if (typeof player.muted === "boolean") player.muted = clamped === 0;
+		} catch {}
+	}
+	function enforceSeekPosition(targetVideo) {
+		const video = targetVideo ?? playbackState.video;
+		if (!video || seekGuardTarget === null || video.isConnected !== void 0 && !video.isConnected) return;
+		if (video.seeking || Math.abs(video.currentTime - seekGuardTarget) <= 1.5) return;
+		video.currentTime = seekGuardTarget;
+	}
+	function wireSeekGuard(video) {
+		const forgetSeek = () => {
+			seekGuardTarget = null;
+			seekGuardReturn = null;
+		};
+		const onTransition = () => {
+			seekTransitionAt = Date.now();
+		};
+		const onEnforce = () => {
+			enforceSeekPosition(video);
+		};
+		const onTimeUpdate = () => {
+			if (seekGuardTarget === null) return;
+			if (video.currentTime > seekGuardTarget + .5) {
+				forgetSeek();
+				return;
+			}
+			if (!video.seeking && video.currentTime < seekGuardTarget - 1.5) onEnforce();
+		};
+		const onSeeking = () => {
+			if (seekGuardTarget === null) return;
+			if (Date.now() - seekTransitionAt <= 1e3) return;
+			const pos = video.currentTime;
+			if (Math.abs(pos - seekGuardTarget) <= 1.5) return;
+			if (Date.now() - seekGuardArmedAt <= 3e4 && seekGuardReturn !== null && Math.abs(pos - seekGuardReturn) <= .75) return;
+			forgetSeek();
+		};
+		for (const event of [
+			"play",
+			"playing",
+			"pause"
+		]) video.addEventListener(event, onTransition, { passive: true });
+		for (const event of [
+			"play",
+			"playing",
+			"seeked"
+		]) video.addEventListener(event, onEnforce, { passive: true });
+		video.addEventListener("timeupdate", onTimeUpdate, { passive: true });
+		video.addEventListener("ended", forgetSeek);
+		video.addEventListener("seeking", onSeeking);
+		return () => {
+			forgetSeek();
+			for (const event of [
+				"play",
+				"playing",
+				"pause"
+			]) video.removeEventListener(event, onTransition);
+			for (const event of [
+				"play",
+				"playing",
+				"seeked"
+			]) video.removeEventListener(event, onEnforce);
+			video.removeEventListener("timeupdate", onTimeUpdate);
+			video.removeEventListener("ended", forgetSeek);
+			video.removeEventListener("seeking", onSeeking);
+		};
+	}
+	function seekVideo(first, second) {
+		let seconds;
+		let targetVideo = null;
+		if (typeof first === "number") {
+			seconds = first;
+			targetVideo = second ?? null;
+		} else {
+			targetVideo = first;
+			seconds = typeof second === "number" ? second : 0;
+		}
+		const video = targetVideo ?? playbackState.video;
+		if (!video) return;
+		const observed = video.currentTime;
+		const continuingBurst = seekGuardTarget !== null && Date.now() - seekGuardArmedAt <= 2e3 && (Math.abs(observed - seekGuardTarget) <= 1.5 || seekGuardReturn !== null && Math.abs(observed - seekGuardReturn) <= 1.5);
+		const before = continuingBurst ? seekGuardTarget : observed;
+		const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : Infinity;
+		const target = Math.max(0, Math.min(before + seconds, duration));
+		if (Math.abs(target - before) >= .05) {
+			seekGuardTarget = target;
+			if (!continuingBurst) seekGuardReturn = observed;
+			seekGuardArmedAt = Date.now();
+			video.currentTime = target;
+		}
+	}
+	function patchPlayerPlay(player) {
+		if (!player || player.__mvPlayPatched) return;
+		const originalPlay = player.play;
+		if (typeof originalPlay !== "function") return;
+		try {
+			player.__mvPlayPatched = true;
+			player.play = function(...args) {
+				try {
+					const result = originalPlay.apply(this, args);
+					if (result && typeof result.catch === "function") result.catch(() => {});
+					return result;
+				} catch (err) {
+					return Promise.reject(err);
+				}
+			};
+		} catch {}
+	}
+	if (typeof window !== "undefined" && typeof window.addEventListener === "function") window.addEventListener("unhandledrejection", (event) => {
+		const reason = event.reason;
+		const name = reason?.name;
+		const msg = String(reason?.message || "");
+		if (name === "NotSupportedError" || name === "AbortError" || msg.includes("no supported sources") || msg.includes("play() request was interrupted")) event.preventDefault();
+	});
+	function getVideoPlayer(video) {
+		const player = resolveSitePlayer(video);
+		if (!player || typeof player.play !== "function") return null;
+		patchPlayerPlay(player);
+		if (player.media && player.media !== video) return null;
+		return player;
+	}
+	function playVideo(video) {
+		const player = getVideoPlayer(video);
+		return Promise.resolve(player && typeof player.play === "function" ? player.play() : video.play());
+	}
+	var manualPlaybackIntervened = false;
+	var needsReadyRetry = false;
+	async function toggleVideoPlayback(first, second) {
+		let video = null;
+		let settings = void 0;
+		if (first instanceof HTMLElement || first && typeof first === "object" && "tagName" in first) {
+			video = first;
+			settings = second ?? void 0;
+		} else {
+			settings = first ?? void 0;
+			video = second ?? null;
+		}
+		video = video ?? playbackState.video;
+		if (!video) return;
+		manualPlaybackIntervened = true;
+		needsReadyRetry = false;
+		autoPlayAttempts.delete(video);
+		if (video.dataset) video.dataset.mvAutoPlayTried = "1";
+		if (unmuteCleanup) {
+			unmuteCleanup();
+			unmuteCleanup = null;
+			if (settings) {
+				video.muted = settings.volumePreset === 0;
+				applyVolumePreset(settings.volumePreset, video);
+			}
+		}
+		const player = getVideoPlayer(video);
+		try {
+			if (video.paused) {
+				const pendingPlay = playVideo(video);
+				playbackState.paused = video.paused;
+				await pendingPlay;
+			} else if (player && typeof player.pause === "function") player.pause();
+			else video.pause();
+		} catch {} finally {
+			playbackState.paused = video.paused;
+		}
+	}
+	function installOneTimeUnmute(video, settings) {
+		if (unmuteCleanup) return;
+		const controller = new AbortController();
+		const { signal } = controller;
+		const onInteraction = () => {
+			if (unmuteCleanup) {
+				unmuteCleanup();
+				unmuteCleanup = null;
+			}
+			if (!video.isConnected) return;
+			const targetPreset = settings.volumePreset;
+			video.muted = targetPreset === 0;
+			applyVolumePreset(targetPreset, video);
+			syncSitePlayerMuted(video, targetPreset === 0);
+		};
+		unmuteCleanup = () => controller.abort();
+		for (const evt of [
+			"click",
+			"keydown",
+			"touchstart",
+			"pointerdown"
+		]) document.addEventListener(evt, onInteraction, {
+			capture: true,
+			once: true,
+			passive: true,
+			signal
+		});
+	}
+	async function triggerAutoPlay(first, second) {
+		let video = null;
+		let settings = void 0;
+		if (first instanceof HTMLElement || first && typeof first === "object" && "tagName" in first) {
+			video = first;
+			settings = second ?? void 0;
+		} else {
+			settings = first ?? void 0;
+			video = second ?? null;
+		}
+		video = video ?? playbackState.video;
+		if (!video || !settings || !settings.autoPlay || manualPlaybackIntervened || video.isConnected !== void 0 && !video.isConnected || video.dataset?.mvAutoPlayTried === "1" || !video.paused) return;
+		if (video.dataset) video.dataset.mvAutoPlayTried = "1";
+		const attempt = { readyWhilePending: false };
+		autoPlayAttempts.set(video, attempt);
+		applyVolumePreset(settings.volumePreset, video);
+		if (settings.volumePreset !== 0) {
+			video.muted = false;
+			syncSitePlayerMuted(video, false);
+		}
+		try {
+			await playVideo(video);
+		} catch (error) {
+			if (autoPlayAttempts.get(video) !== attempt) return;
+			if (!settings.autoPlay || manualPlaybackIntervened || video.isConnected !== void 0 && !video.isConnected || !video.paused) return;
+			if (error?.name === "AbortError" || error?.name === "NotSupportedError") {
+				if (attempt.readyWhilePending && !manualPlaybackIntervened && settings.autoPlay) {
+					attempt.readyWhilePending = false;
+					try {
+						await playVideo(video);
+					} catch {}
+				} else {
+					needsReadyRetry = true;
+					if (video.dataset) delete video.dataset.mvAutoPlayTried;
+				}
+				return;
+			}
+			video.muted = true;
+			syncSitePlayerMuted(video, true);
+			installOneTimeUnmute(video, settings);
+			try {
+				await playVideo(video);
+			} catch {}
+		} finally {
+			if (autoPlayAttempts.get(video) === attempt) autoPlayAttempts.delete(video);
+			playbackState.paused = video.paused;
+		}
+	}
+	function isWifiOrBroadband() {
+		const nav = typeof navigator !== "undefined" ? navigator : null;
+		if (!nav) return true;
+		const conn = nav.connection;
+		if (conn) {
+			if (conn.saveData) return false;
+			if (conn.type === "cellular") return false;
+			if (conn.type === "wifi" || conn.type === "ethernet") return true;
+			if (conn.effectiveType === "2g" || conn.effectiveType === "slow-2g") return false;
+		}
+		if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(nav.userAgent)) return false;
+		return true;
+	}
+	function applyQuality(targetQuality, root = document) {
+		let applied = false;
+		try {
+			const player = globalThis.unsafeWindow?.player;
+			if (player && typeof player.quality !== "undefined") {
+				player.quality = targetQuality;
+				return true;
+			}
+		} catch {}
+		try {
+			const hls = globalThis.unsafeWindow?.hls;
+			if (hls && Array.isArray(hls.levels)) {
+				if (targetQuality === 0) {
+					if (hls.currentLevel !== -1) hls.currentLevel = -1;
+					applied = true;
+				} else {
+					const idx = hls.levels.findIndex((lvl) => lvl?.height === targetQuality);
+					if (idx !== -1) {
+						if (hls.currentLevel !== idx) hls.currentLevel = idx;
+						applied = true;
+					}
+				}
+			}
+		} catch {}
+		if (!applied) {
+			const btn = root.querySelector(`button[data-plyr="quality"][value="${targetQuality}"]`);
+			if (btn) {
+				btn.click();
+				applied = true;
+			}
+		}
+		return applied;
+	}
+	function findAvailableQualities(player, hls, root = document) {
+		const set = new Set();
+		const plyrOptions = player?.options?.quality?.options;
+		if (Array.isArray(plyrOptions)) {
+			for (const opt of plyrOptions) if (typeof opt === "number" && opt > 0) set.add(opt);
+		}
+		if (Array.isArray(hls?.levels)) {
+			for (const lvl of hls.levels) if (lvl && typeof lvl.height === "number" && lvl.height > 0) set.add(lvl.height);
+		}
+		const buttons = Array.from(root.querySelectorAll("button[data-plyr=\"quality\"]"));
+		for (const btn of buttons) {
+			const val = Number(btn.value);
+			if (!Number.isNaN(val) && val > 0) set.add(val);
+		}
+		const available = Array.from(set).sort((a, b) => b - a);
+		return {
+			highest: available.length > 0 ? available[0] : null,
+			available
+		};
+	}
+	function setupNetworkAdaptiveQuality(video, settings) {
+		let attempts = 0;
+		const maxAttempts = 20;
+		let timer = null;
+		const tryApply = () => {
+			if (!video.isConnected || !settings.wifiAutoHighQuality) {
+				if (timer) window.clearInterval(timer);
+				timer = null;
+				return;
+			}
+			if (playbackState.holdingSpeed || document.documentElement?.dataset?.mvAccelerating || video.readyState < 2) return;
+			const isWifi = isWifiOrBroadband();
+			const player = globalThis.unsafeWindow?.player;
+			const hls = globalThis.unsafeWindow?.hls;
+			const { highest } = findAvailableQualities(player, hls);
+			if (isWifi) {
+				if (highest !== null && applyQuality(highest)) {
+					video.dataset.mvQualityApplied = "highest";
+					video.dataset.mvCurrentQuality = String(highest);
+					if (timer) {
+						window.clearInterval(timer);
+						timer = null;
+					}
+					return;
+				}
+			} else if (applyQuality(0)) {
+				video.dataset.mvQualityApplied = "default";
+				video.dataset.mvCurrentQuality = "0";
+				if (timer) {
+					window.clearInterval(timer);
+					timer = null;
+				}
+				return;
+			}
+			attempts++;
+			if (attempts >= maxAttempts && timer) {
+				window.clearInterval(timer);
+				timer = null;
+			}
+		};
+		tryApply();
+		if (!video.dataset.mvQualityApplied) timer = window.setInterval(tryApply, 300);
+		const onReady = () => {
+			if (!video.dataset.mvQualityApplied) tryApply();
+		};
+		for (const evt of [
+			"loadedmetadata",
+			"loadeddata",
+			"canplay",
+			"canplaythrough"
+		]) video.addEventListener(evt, onReady, { passive: true });
+		const conn = (typeof navigator !== "undefined" ? navigator : null)?.connection;
+		const onNetworkChange = () => {
+			if (!video.isConnected || !settings.wifiAutoHighQuality) return;
+			delete video.dataset.mvQualityApplied;
+			tryApply();
+		};
+		if (conn && typeof conn.addEventListener === "function") conn.addEventListener("change", onNetworkChange);
+		return () => {
+			if (timer) {
+				window.clearInterval(timer);
+				timer = null;
+			}
+			for (const evt of [
+				"loadedmetadata",
+				"loadeddata",
+				"canplay",
+				"canplaythrough"
+			]) video.removeEventListener(evt, onReady);
+			if (conn && typeof conn.removeEventListener === "function") conn.removeEventListener("change", onNetworkChange);
+		};
+	}
+	function triggerQualityAdaptation(settings, targetVideo) {
+		const video = targetVideo ?? playbackState.video;
+		if (!video || video.isConnected !== void 0 && !video.isConnected) return;
+		const wasApplied = video.dataset?.mvQualityApplied === "highest";
+		if (qualityCleanup) {
+			qualityCleanup();
+			qualityCleanup = null;
+		}
+		if (video.dataset) delete video.dataset.mvQualityApplied;
+		if (!settings.wifiAutoHighQuality) {
+			if (wasApplied) {
+				applyQuality(0);
+				video.dataset.mvQualityApplied = "default";
+				video.dataset.mvCurrentQuality = "0";
+			}
+			return;
+		}
+		qualityCleanup = setupNetworkAdaptiveQuality(video, settings);
+	}
+	function resetSeekGuard() {
+		seekGuardTarget = null;
+		seekGuardReturn = null;
+	}
+	function resetAutoPlayRuntime(video) {
+		if (video) autoPlayAttempts.delete(video);
+		manualPlaybackIntervened = false;
+		needsReadyRetry = false;
+	}
+	function handleAutoPlayReady(video, settings) {
+		const attempt = autoPlayAttempts.get(video);
+		if (attempt) {
+			attempt.readyWhilePending = true;
+			return;
+		}
+		if (!settings.autoPlay || manualPlaybackIntervened || !video.paused) return;
+		if (needsReadyRetry) {
+			needsReadyRetry = false;
+			triggerAutoPlay(settings, video);
+		}
+	}
+	function clearNeedsReadyRetry() {
+		needsReadyRetry = false;
 	}
 	var INTERACTIVE_SELECTOR = "#mv-player-toolbar, #mv-toolbar-host, #mv-subtitle-overlay, #mv-orientation-unlock, .plyr__controls, .plyr__control, .plyr__menu, .plyr__progress, button, input, select, textarea, a, [role=\"button\"]";
 	var siteInteractiveSelector = "";
@@ -11095,503 +11919,6 @@
 		});
 		return cleanup;
 	}
-	var rateGuardTimer = null;
-	var rateGuardUntil = 0;
-	var seekGuardTarget = null;
-	var seekGuardReturn = null;
-	var seekGuardArmedAt = 0;
-	var seekTransitionAt = 0;
-	var unmuteCleanup = null;
-	var qualityCleanup = null;
-	var autoPlayAttempts = new WeakMap();
-	function startRateGuard(duration, enforce) {
-		rateGuardUntil = Math.max(rateGuardUntil, Date.now() + duration);
-		enforce();
-		if (rateGuardTimer !== null) return;
-		rateGuardTimer = window.setInterval(() => {
-			if (Date.now() > rateGuardUntil) {
-				window.clearInterval(rateGuardTimer);
-				rateGuardTimer = null;
-				return;
-			}
-			enforce();
-		}, 500);
-		try {
-			rateGuardTimer?.unref?.();
-		} catch {}
-	}
-	function enforceVolume(settings, targetVideo) {
-		if (unmuteCleanup !== null) return;
-		const video = targetVideo ?? playbackState.video;
-		if (!video || settings.volumePreset === null || !Number.isFinite(settings.volumePreset)) return;
-		const preset = Math.max(0, Math.min(1, settings.volumePreset));
-		if (Math.abs(video.volume - preset) > .001 || video.muted !== (preset === 0)) {
-			video.volume = preset;
-			video.muted = preset === 0;
-		}
-	}
-	function enforcePlaybackRate(settings, force = false, targetVideo) {
-		enforceVolume(settings, targetVideo);
-		const video = targetVideo ?? playbackState.video;
-		if (!video || !force && document.documentElement?.dataset?.mvAccelerating) return;
-		const rate = Math.max(.25, Math.min(4, Number(settings.basePlaybackRate) || 1));
-		video.defaultPlaybackRate = rate;
-		if (Math.abs(video.playbackRate - rate) > .001) video.playbackRate = rate;
-		const player = resolveSitePlayer(video);
-		if (player) try {
-			if (typeof player.speed === "number" && Math.abs(player.speed - rate) > .001) player.speed = rate;
-		} catch {}
-	}
-	function applyPlayback(rate, settings, targetVideo) {
-		const video = targetVideo ?? playbackState.video;
-		if (!video) return;
-		video.playbackRate = rate;
-		syncSitePlayerRate(video, rate);
-		if (settings) {
-			settings.basePlaybackRate = rate;
-			startRateGuard(5e3, () => enforcePlaybackRate(settings, false, video));
-		}
-	}
-	function applyVolumePreset(first, second) {
-		let preset = null;
-		let video = null;
-		if (first instanceof HTMLElement || first && typeof first === "object" && "tagName" in first) {
-			video = first;
-			preset = typeof second === "number" || second === null ? second : null;
-		} else {
-			preset = typeof first === "number" || first === null ? first : null;
-			video = second ?? null;
-		}
-		video = video ?? playbackState.video;
-		if (!video) return;
-		if (preset === 0 && unmuteCleanup) {
-			unmuteCleanup();
-			unmuteCleanup = null;
-		}
-		if (preset === null) {
-			if (video.dataset?.mvVolumeOverridden === "1") {
-				const native = Number(video.dataset.mvNativeVolume);
-				const clampedNative = Number.isFinite(native) ? Math.max(0, Math.min(1, native)) : video.volume;
-				if (Number.isFinite(native)) video.volume = clampedNative;
-				const nativeMuted = video.dataset.mvNativeMuted === "1";
-				video.muted = nativeMuted;
-				delete video.dataset.mvVolumeOverridden;
-				const player = resolveSitePlayer(video);
-				if (player) try {
-					if (typeof player.volume === "number") player.volume = clampedNative;
-					if (typeof player.muted === "boolean") player.muted = nativeMuted;
-				} catch {}
-			}
-			return;
-		}
-		if (video.dataset) {
-			if (video.dataset.mvVolumeOverridden !== "1") {
-				video.dataset.mvNativeVolume = String(video.volume);
-				video.dataset.mvNativeMuted = video.muted ? "1" : "0";
-				video.dataset.mvVolumeOverridden = "1";
-			}
-		}
-		const clamped = Math.max(0, Math.min(1, preset));
-		video.volume = clamped;
-		video.muted = clamped === 0;
-		const player = resolveSitePlayer(video);
-		if (player) try {
-			if (typeof player.volume === "number") player.volume = clamped;
-			if (typeof player.muted === "boolean") player.muted = clamped === 0;
-		} catch {}
-	}
-	function enforceSeekPosition(targetVideo) {
-		const video = targetVideo ?? playbackState.video;
-		if (!video || seekGuardTarget === null || video.isConnected !== void 0 && !video.isConnected) return;
-		if (video.seeking || Math.abs(video.currentTime - seekGuardTarget) <= 1.5) return;
-		video.currentTime = seekGuardTarget;
-	}
-	function wireSeekGuard(video) {
-		const forgetSeek = () => {
-			seekGuardTarget = null;
-			seekGuardReturn = null;
-		};
-		const onTransition = () => {
-			seekTransitionAt = Date.now();
-		};
-		const onEnforce = () => {
-			enforceSeekPosition(video);
-		};
-		const onTimeUpdate = () => {
-			if (seekGuardTarget === null) return;
-			if (video.currentTime > seekGuardTarget + .5) {
-				forgetSeek();
-				return;
-			}
-			if (!video.seeking && video.currentTime < seekGuardTarget - 1.5) onEnforce();
-		};
-		const onSeeking = () => {
-			if (seekGuardTarget === null) return;
-			if (Date.now() - seekTransitionAt <= 1e3) return;
-			const pos = video.currentTime;
-			if (Math.abs(pos - seekGuardTarget) <= 1.5) return;
-			if (Date.now() - seekGuardArmedAt <= 3e4 && seekGuardReturn !== null && Math.abs(pos - seekGuardReturn) <= .75) return;
-			forgetSeek();
-		};
-		for (const event of [
-			"play",
-			"playing",
-			"pause"
-		]) video.addEventListener(event, onTransition, { passive: true });
-		for (const event of [
-			"play",
-			"playing",
-			"seeked"
-		]) video.addEventListener(event, onEnforce, { passive: true });
-		video.addEventListener("timeupdate", onTimeUpdate, { passive: true });
-		video.addEventListener("ended", forgetSeek);
-		video.addEventListener("seeking", onSeeking);
-		return () => {
-			forgetSeek();
-			for (const event of [
-				"play",
-				"playing",
-				"pause"
-			]) video.removeEventListener(event, onTransition);
-			for (const event of [
-				"play",
-				"playing",
-				"seeked"
-			]) video.removeEventListener(event, onEnforce);
-			video.removeEventListener("timeupdate", onTimeUpdate);
-			video.removeEventListener("ended", forgetSeek);
-			video.removeEventListener("seeking", onSeeking);
-		};
-	}
-	function seekVideo(first, second) {
-		let seconds;
-		let targetVideo = null;
-		if (typeof first === "number") {
-			seconds = first;
-			targetVideo = second ?? null;
-		} else {
-			targetVideo = first;
-			seconds = typeof second === "number" ? second : 0;
-		}
-		const video = targetVideo ?? playbackState.video;
-		if (!video) return;
-		const observed = video.currentTime;
-		const continuingBurst = seekGuardTarget !== null && Date.now() - seekGuardArmedAt <= 2e3 && (Math.abs(observed - seekGuardTarget) <= 1.5 || seekGuardReturn !== null && Math.abs(observed - seekGuardReturn) <= 1.5);
-		const before = continuingBurst ? seekGuardTarget : observed;
-		const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : Infinity;
-		const target = Math.max(0, Math.min(before + seconds, duration));
-		if (Math.abs(target - before) >= .05) {
-			seekGuardTarget = target;
-			if (!continuingBurst) seekGuardReturn = observed;
-			seekGuardArmedAt = Date.now();
-			video.currentTime = target;
-		}
-	}
-	function patchPlayerPlay(player) {
-		if (!player || player.__mvPlayPatched) return;
-		const originalPlay = player.play;
-		if (typeof originalPlay !== "function") return;
-		try {
-			player.__mvPlayPatched = true;
-			player.play = function(...args) {
-				try {
-					const result = originalPlay.apply(this, args);
-					if (result && typeof result.catch === "function") result.catch(() => {});
-					return result;
-				} catch (err) {
-					return Promise.reject(err);
-				}
-			};
-		} catch {}
-	}
-	if (typeof window !== "undefined" && typeof window.addEventListener === "function") window.addEventListener("unhandledrejection", (event) => {
-		const reason = event.reason;
-		const name = reason?.name;
-		const msg = String(reason?.message || "");
-		if (name === "NotSupportedError" || name === "AbortError" || msg.includes("no supported sources") || msg.includes("play() request was interrupted")) event.preventDefault();
-	});
-	function getVideoPlayer(video) {
-		const player = resolveSitePlayer(video);
-		if (!player || typeof player.play !== "function") return null;
-		patchPlayerPlay(player);
-		if (player.media && player.media !== video) return null;
-		return player;
-	}
-	function playVideo(video) {
-		const player = getVideoPlayer(video);
-		return Promise.resolve(player && typeof player.play === "function" ? player.play() : video.play());
-	}
-	var manualPlaybackIntervened = false;
-	var needsReadyRetry = false;
-	async function toggleVideoPlayback(first, second) {
-		let video = null;
-		let settings = void 0;
-		if (first instanceof HTMLElement || first && typeof first === "object" && "tagName" in first) {
-			video = first;
-			settings = second ?? void 0;
-		} else {
-			settings = first ?? void 0;
-			video = second ?? null;
-		}
-		video = video ?? playbackState.video;
-		if (!video) return;
-		manualPlaybackIntervened = true;
-		needsReadyRetry = false;
-		autoPlayAttempts.delete(video);
-		if (video.dataset) video.dataset.mvAutoPlayTried = "1";
-		if (unmuteCleanup) {
-			unmuteCleanup();
-			unmuteCleanup = null;
-			if (settings) {
-				video.muted = settings.volumePreset === 0;
-				applyVolumePreset(settings.volumePreset, video);
-			}
-		}
-		const player = getVideoPlayer(video);
-		try {
-			if (video.paused) {
-				const pendingPlay = playVideo(video);
-				playbackState.paused = video.paused;
-				await pendingPlay;
-			} else if (player && typeof player.pause === "function") player.pause();
-			else video.pause();
-		} catch {} finally {
-			playbackState.paused = video.paused;
-		}
-	}
-	function installOneTimeUnmute(video, settings) {
-		if (unmuteCleanup) return;
-		const controller = new AbortController();
-		const { signal } = controller;
-		const onInteraction = () => {
-			if (unmuteCleanup) {
-				unmuteCleanup();
-				unmuteCleanup = null;
-			}
-			if (!video.isConnected) return;
-			const targetPreset = settings.volumePreset;
-			video.muted = targetPreset === 0;
-			applyVolumePreset(targetPreset, video);
-			syncSitePlayerMuted(video, targetPreset === 0);
-		};
-		unmuteCleanup = () => controller.abort();
-		for (const evt of [
-			"click",
-			"keydown",
-			"touchstart",
-			"pointerdown"
-		]) document.addEventListener(evt, onInteraction, {
-			capture: true,
-			once: true,
-			passive: true,
-			signal
-		});
-	}
-	async function triggerAutoPlay(first, second) {
-		let video = null;
-		let settings = void 0;
-		if (first instanceof HTMLElement || first && typeof first === "object" && "tagName" in first) {
-			video = first;
-			settings = second ?? void 0;
-		} else {
-			settings = first ?? void 0;
-			video = second ?? null;
-		}
-		video = video ?? playbackState.video;
-		if (!video || !settings || !settings.autoPlay || manualPlaybackIntervened || video.isConnected !== void 0 && !video.isConnected || video.dataset?.mvAutoPlayTried === "1" || !video.paused) return;
-		if (video.dataset) video.dataset.mvAutoPlayTried = "1";
-		const attempt = { readyWhilePending: false };
-		autoPlayAttempts.set(video, attempt);
-		applyVolumePreset(settings.volumePreset, video);
-		if (settings.volumePreset !== 0) {
-			video.muted = false;
-			syncSitePlayerMuted(video, false);
-		}
-		try {
-			await playVideo(video);
-		} catch (error) {
-			if (autoPlayAttempts.get(video) !== attempt) return;
-			if (!settings.autoPlay || manualPlaybackIntervened || video.isConnected !== void 0 && !video.isConnected || !video.paused) return;
-			if (error?.name === "AbortError" || error?.name === "NotSupportedError") {
-				if (attempt.readyWhilePending && !manualPlaybackIntervened && settings.autoPlay) {
-					attempt.readyWhilePending = false;
-					try {
-						await playVideo(video);
-					} catch {}
-				} else {
-					needsReadyRetry = true;
-					if (video.dataset) delete video.dataset.mvAutoPlayTried;
-				}
-				return;
-			}
-			video.muted = true;
-			syncSitePlayerMuted(video, true);
-			installOneTimeUnmute(video, settings);
-			try {
-				await playVideo(video);
-			} catch {}
-		} finally {
-			if (autoPlayAttempts.get(video) === attempt) autoPlayAttempts.delete(video);
-			playbackState.paused = video.paused;
-		}
-	}
-	function isWifiOrBroadband() {
-		const nav = typeof navigator !== "undefined" ? navigator : null;
-		if (!nav) return true;
-		const conn = nav.connection;
-		if (conn) {
-			if (conn.saveData) return false;
-			if (conn.type === "cellular") return false;
-			if (conn.type === "wifi" || conn.type === "ethernet") return true;
-			if (conn.effectiveType === "2g" || conn.effectiveType === "slow-2g") return false;
-		}
-		if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(nav.userAgent)) return false;
-		return true;
-	}
-	function applyQuality(targetQuality, root = document) {
-		let applied = false;
-		try {
-			const player = globalThis.unsafeWindow?.player;
-			if (player && typeof player.quality !== "undefined") {
-				player.quality = targetQuality;
-				return true;
-			}
-		} catch {}
-		try {
-			const hls = globalThis.unsafeWindow?.hls;
-			if (hls && Array.isArray(hls.levels)) {
-				if (targetQuality === 0) {
-					if (hls.currentLevel !== -1) hls.currentLevel = -1;
-					applied = true;
-				} else {
-					const idx = hls.levels.findIndex((lvl) => lvl?.height === targetQuality);
-					if (idx !== -1) {
-						if (hls.currentLevel !== idx) hls.currentLevel = idx;
-						applied = true;
-					}
-				}
-			}
-		} catch {}
-		if (!applied) {
-			const btn = root.querySelector(`button[data-plyr="quality"][value="${targetQuality}"]`);
-			if (btn) {
-				btn.click();
-				applied = true;
-			}
-		}
-		return applied;
-	}
-	function findAvailableQualities(player, hls, root = document) {
-		const set = new Set();
-		const plyrOptions = player?.options?.quality?.options;
-		if (Array.isArray(plyrOptions)) {
-			for (const opt of plyrOptions) if (typeof opt === "number" && opt > 0) set.add(opt);
-		}
-		if (Array.isArray(hls?.levels)) {
-			for (const lvl of hls.levels) if (lvl && typeof lvl.height === "number" && lvl.height > 0) set.add(lvl.height);
-		}
-		const buttons = Array.from(root.querySelectorAll("button[data-plyr=\"quality\"]"));
-		for (const btn of buttons) {
-			const val = Number(btn.value);
-			if (!Number.isNaN(val) && val > 0) set.add(val);
-		}
-		const available = Array.from(set).sort((a, b) => b - a);
-		return {
-			highest: available.length > 0 ? available[0] : null,
-			available
-		};
-	}
-	function setupNetworkAdaptiveQuality(video, settings) {
-		let attempts = 0;
-		const maxAttempts = 20;
-		let timer = null;
-		const tryApply = () => {
-			if (!video.isConnected || !settings.wifiAutoHighQuality) {
-				if (timer) window.clearInterval(timer);
-				timer = null;
-				return;
-			}
-			if (playbackState.holdingSpeed || document.documentElement?.dataset?.mvAccelerating || video.readyState < 2) return;
-			const isWifi = isWifiOrBroadband();
-			const player = globalThis.unsafeWindow?.player;
-			const hls = globalThis.unsafeWindow?.hls;
-			const { highest } = findAvailableQualities(player, hls);
-			if (isWifi) {
-				if (highest !== null && applyQuality(highest)) {
-					video.dataset.mvQualityApplied = "highest";
-					video.dataset.mvCurrentQuality = String(highest);
-					if (timer) {
-						window.clearInterval(timer);
-						timer = null;
-					}
-					return;
-				}
-			} else if (applyQuality(0)) {
-				video.dataset.mvQualityApplied = "default";
-				video.dataset.mvCurrentQuality = "0";
-				if (timer) {
-					window.clearInterval(timer);
-					timer = null;
-				}
-				return;
-			}
-			attempts++;
-			if (attempts >= maxAttempts && timer) {
-				window.clearInterval(timer);
-				timer = null;
-			}
-		};
-		tryApply();
-		if (!video.dataset.mvQualityApplied) timer = window.setInterval(tryApply, 300);
-		const onReady = () => {
-			if (!video.dataset.mvQualityApplied) tryApply();
-		};
-		for (const evt of [
-			"loadedmetadata",
-			"loadeddata",
-			"canplay",
-			"canplaythrough"
-		]) video.addEventListener(evt, onReady, { passive: true });
-		const conn = (typeof navigator !== "undefined" ? navigator : null)?.connection;
-		const onNetworkChange = () => {
-			if (!video.isConnected || !settings.wifiAutoHighQuality) return;
-			delete video.dataset.mvQualityApplied;
-			tryApply();
-		};
-		if (conn && typeof conn.addEventListener === "function") conn.addEventListener("change", onNetworkChange);
-		return () => {
-			if (timer) {
-				window.clearInterval(timer);
-				timer = null;
-			}
-			for (const evt of [
-				"loadedmetadata",
-				"loadeddata",
-				"canplay",
-				"canplaythrough"
-			]) video.removeEventListener(evt, onReady);
-			if (conn && typeof conn.removeEventListener === "function") conn.removeEventListener("change", onNetworkChange);
-		};
-	}
-	function triggerQualityAdaptation(settings, targetVideo) {
-		const video = targetVideo ?? playbackState.video;
-		if (!video || video.isConnected !== void 0 && !video.isConnected) return;
-		const wasApplied = video.dataset?.mvQualityApplied === "highest";
-		if (qualityCleanup) {
-			qualityCleanup();
-			qualityCleanup = null;
-		}
-		if (video.dataset) delete video.dataset.mvQualityApplied;
-		if (!settings.wifiAutoHighQuality) {
-			if (wasApplied) {
-				applyQuality(0);
-				video.dataset.mvQualityApplied = "default";
-				video.dataset.mvCurrentQuality = "0";
-			}
-			return;
-		}
-		qualityCleanup = setupNetworkAdaptiveQuality(video, settings);
-	}
 	var metadataExtractor = null;
 	function setMetadataExtractor(extractor) {
 		metadataExtractor = extractor;
@@ -11599,7 +11926,6 @@
 	var activeSession = null;
 	var heartbeatInterval = null;
 	var trackingCleanup = null;
-	var activeSessionCleanup = null;
 	function captureResumePosition(session) {
 		if (!settings.rememberPlayback) {
 			session.observedPosition = session.video.currentTime;
@@ -11782,6 +12108,7 @@
 			if (document.visibilityState === "hidden") onFlush();
 		}, { signal });
 	}
+	var activeSessionCleanup = null;
 	function setActressNames(names) {
 		const current = playbackState.actressNames;
 		if (current.length === names.length && current.every((name, index) => name === names[index])) return;
@@ -11792,7 +12119,7 @@
 		activeContainerSync?.();
 	}
 	function seekVideoTo(video, position) {
-		seekGuardTarget = seekGuardReturn = null;
+		resetSeekGuard();
 		seekVideo(video, position - video.currentTime);
 	}
 	function attachPlayer(video, options = {}) {
@@ -11891,7 +12218,7 @@
 				passive: true
 			});
 			video.addEventListener("pause", () => {
-				needsReadyRetry = false;
+				clearNeedsReadyRetry();
 			}, {
 				signal,
 				passive: true
@@ -11916,17 +12243,8 @@
 				playVideo(video).catch(() => {});
 			}, { signal });
 			const onAutoPlayReady = () => {
-				if (playbackState.video !== video || !video.isConnected) return;
-				const attempt = autoPlayAttempts.get(video);
-				if (attempt) {
-					attempt.readyWhilePending = true;
-					return;
-				}
-				if (!options.settings?.autoPlay || manualPlaybackIntervened || !video.paused) return;
-				if (needsReadyRetry) {
-					needsReadyRetry = false;
-					triggerAutoPlay(options.settings, video);
-				}
+				if (playbackState.video !== video || !video.isConnected || !options.settings) return;
+				handleAutoPlayReady(video, options.settings);
 			};
 			for (const event of [
 				"loadedmetadata",
@@ -11946,8 +12264,7 @@
 			if (unhookGestures) unhookGestures();
 			stopPlaybackTracking();
 			unhookResume();
-			manualPlaybackIntervened = false;
-			needsReadyRetry = false;
+			resetAutoPlayRuntime(video);
 			if (playbackState.video === video) {
 				playbackState.video = null;
 				playbackState.videoId = "";
@@ -12608,6 +12925,508 @@
 		for (const el of document.querySelectorAll(".mv-social-badges")) el.remove();
 		for (const link of document.querySelectorAll("[data-mv-social-injected]")) delete link.dataset.mvSocialInjected;
 	}
+	var COLLECTIONS_KEY = "missavLocalCollections";
+	function collectionsKey() {
+		if (typeof location === "undefined") return COLLECTIONS_KEY;
+		const host = location.hostname.toLowerCase();
+		if (/(^|\.)jable\.tv$/.test(host)) return "jableLocalCollections";
+		if (/(^|\.)123av\.com$/.test(host)) return "av123LocalCollections";
+		return COLLECTIONS_KEY;
+	}
+	var empty$1 = () => ({
+		version: 1,
+		movies: [],
+		actresses: [],
+		playlists: []
+	});
+	var collections = shallowRef(empty$1());
+	var collectionError = shallowRef("");
+	var collectionPage = shallowRef({
+		movie: null,
+		actresses: []
+	});
+	function collectionPath(path) {
+		if (!path.startsWith("/") || path.startsWith("//") || /[\\?#]/.test(path)) throw new Error(t("library.invalidData"));
+		const url = new URL(path, location.origin);
+		if (url.origin !== location.origin) throw new Error(t("library.invalidData"));
+		return url.pathname.replace(/^\/dm\d+(?=\/)/i, "");
+	}
+	function getCollectionsUrl(tab = "movies") {
+		const url = new URL(location.href);
+		url.hash = `mv-library/${tab}`;
+		return url.href;
+	}
+	function collectionCover(value) {
+		if (typeof value !== "string" || !value) return {};
+		try {
+			const url = new URL(value, location.origin);
+			if (/^https?:$/.test(url.protocol) && !url.username && !url.password) return { cover: url.href };
+		} catch {}
+		return {};
+	}
+	function record(value) {
+		return !!value && typeof value === "object" && !Array.isArray(value);
+	}
+	function text$1(value) {
+		return typeof value === "string" && !!value.trim();
+	}
+	function slug$1(path) {
+		const parts = path.split("/").filter(Boolean);
+		return decodeURIComponent(parts[parts.length - 1] ?? "").normalize("NFC");
+	}
+	function collectionId(path) {
+		return slug$1(collectionPath(path));
+	}
+	function stringArray(value) {
+		if (!Array.isArray(value)) return void 0;
+		const list = [...new Set(value.filter((item) => typeof item === "string").map((item) => item.trim()).filter(Boolean))];
+		return list.length ? list : void 0;
+	}
+	function optionalText(value) {
+		return typeof value === "string" && value.trim() ? value.trim() : void 0;
+	}
+	function positiveInt(value) {
+		return typeof value === "number" && Number.isFinite(value) && value > 0 ? Math.round(value) : void 0;
+	}
+	function validateCollections(value) {
+		const invalid = () => {
+			throw new Error(t("library.invalidData"));
+		};
+		if (!record(value) || value.version !== 1 || !Array.isArray(value.movies) || !Array.isArray(value.actresses) || !Array.isArray(value.playlists)) return invalid();
+		const movies = value.movies.map((item) => {
+			if (!record(item) || !text$1(item.id) || !text$1(item.title) || !text$1(item.path) || typeof item.favorite !== "boolean") return invalid();
+			const path = collectionPath(item.path);
+			if (slug$1(path).toLowerCase() !== item.id || /\/(?:actresses|saved|playlists)\//i.test(path)) return invalid();
+			const actresses = stringArray(item.actresses);
+			const genres = stringArray(item.genres);
+			const maker = optionalText(item.maker);
+			const duration = positiveInt(item.duration);
+			const addedAt = positiveInt(item.addedAt);
+			const hasChineseSub = item.hasChineseSub === true ? true : void 0;
+			const hasUncensoredLeak = item.hasUncensoredLeak === true ? true : void 0;
+			return {
+				id: item.id,
+				title: item.title,
+				path,
+				favorite: item.favorite,
+				...collectionCover(item.cover),
+				...actresses ? { actresses } : {},
+				...genres ? { genres } : {},
+				...maker ? { maker } : {},
+				...duration ? { duration } : {},
+				...addedAt ? { addedAt } : {},
+				...hasChineseSub ? { hasChineseSub } : {},
+				...hasUncensoredLeak ? { hasUncensoredLeak } : {}
+			};
+		});
+		const actresses = value.actresses.map((item) => {
+			if (!record(item) || !text$1(item.id) || !text$1(item.name) || !text$1(item.path)) return invalid();
+			const path = collectionPath(item.path);
+			if (!/\/actresses\/[^/]+\/?$/.test(path) || slug$1(path) !== item.id.normalize("NFC")) return invalid();
+			return {
+				id: item.id.normalize("NFC"),
+				name: item.name,
+				path,
+				...collectionCover(item.cover)
+			};
+		});
+		const movieIds = new Set(movies.map((item) => item.id));
+		const playlists = value.playlists.map((item) => {
+			if (!record(item) || !text$1(item.id) || !text$1(item.name) || !Array.isArray(item.movieIds) || !item.movieIds.every((id) => text$1(id) && movieIds.has(id))) return invalid();
+			return {
+				id: item.id,
+				name: item.name,
+				movieIds: [...new Set(item.movieIds)]
+			};
+		});
+		if (movieIds.size !== movies.length || new Set(actresses.map((item) => item.id)).size !== actresses.length || new Set(playlists.map((item) => item.id)).size !== playlists.length) return invalid();
+		return {
+			version: 1,
+			movies,
+			actresses,
+			playlists
+		};
+	}
+	function read$3() {
+		const raw = storageGet(collectionsKey());
+		if (raw === null) return empty$1();
+		try {
+			return validateCollections(JSON.parse(raw));
+		} catch {
+			throw new Error(t("library.invalidData"));
+		}
+	}
+	function reloadCollections() {
+		try {
+			collections.value = read$3();
+			collectionError.value = "";
+		} catch (error) {
+			collectionError.value = error.message;
+		}
+	}
+	function update$1(change) {
+		const data = read$3();
+		change(data);
+		const used = new Set(data.playlists.flatMap((list) => list.movieIds));
+		data.movies = data.movies.filter((movie) => movie.favorite || used.has(movie.id));
+		const validated = validateCollections(data);
+		try {
+			storageSetStrict(collectionsKey(), JSON.stringify(validated));
+		} catch {
+			throw new Error(t("library.saveFailed"));
+		}
+		collections.value = validated;
+		collectionError.value = "";
+	}
+	function mergeMovieMetadata(target, source) {
+		let changed = false;
+		if (source.cover && source.cover !== target.cover) {
+			target.cover = source.cover;
+			changed = true;
+		}
+		if (source.actresses?.length && !target.actresses?.length) {
+			target.actresses = [...source.actresses];
+			changed = true;
+		}
+		if (source.genres?.length && !target.genres?.length) {
+			target.genres = [...source.genres];
+			changed = true;
+		}
+		if (source.maker && !target.maker) {
+			target.maker = source.maker;
+			changed = true;
+		}
+		if (source.duration && source.duration > 0 && !target.duration) {
+			target.duration = source.duration;
+			changed = true;
+		}
+		if (source.hasChineseSub && !target.hasChineseSub) {
+			target.hasChineseSub = true;
+			changed = true;
+		}
+		if (source.hasUncensoredLeak && !target.hasUncensoredLeak) {
+			target.hasUncensoredLeak = true;
+			changed = true;
+		}
+		return changed;
+	}
+	function movieIn(data, movie) {
+		const existing = data.movies.find((item) => item.id === movie.id);
+		if (existing) {
+			mergeMovieMetadata(existing, movie);
+			return existing;
+		}
+		const added = {
+			...movie,
+			favorite: false,
+			addedAt: movie.addedAt || Date.now()
+		};
+		data.movies.push(added);
+		return added;
+	}
+	function enrichSavedMovie(movie) {
+		const existing = collections.value.movies.find((item) => item.id === movie.id);
+		if (!existing) return;
+		if (!(Boolean(movie.cover) && movie.cover !== existing.cover || Boolean(movie.actresses?.length) && !existing.actresses?.length || Boolean(movie.genres?.length) && !existing.genres?.length || Boolean(movie.maker) && !existing.maker || Boolean(movie.duration && movie.duration > 0) && !existing.duration || Boolean(movie.hasChineseSub) && !existing.hasChineseSub || Boolean(movie.hasUncensoredLeak) && !existing.hasUncensoredLeak)) return;
+		try {
+			update$1((data) => {
+				const target = data.movies.find((item) => item.id === movie.id);
+				if (target) mergeMovieMetadata(target, movie);
+			});
+		} catch {}
+	}
+	function toggleMovieFavorite(movie) {
+		update$1((data) => {
+			const item = movieIn(data, movie);
+			item.favorite = !item.favorite;
+		});
+	}
+	function toggleActressFavorite(actress) {
+		update$1((data) => {
+			const index = data.actresses.findIndex((item) => item.id === actress.id);
+			if (index < 0) data.actresses.push({ ...actress });
+			else data.actresses.splice(index, 1);
+		});
+	}
+	function createPlaylist(name, movie) {
+		const id = `local:${crypto.randomUUID()}`;
+		update$1((data) => {
+			if (!name.trim()) throw new Error(t("library.nameRequired"));
+			if (movie) movieIn(data, movie);
+			data.playlists.push({
+				id,
+				name: name.trim(),
+				movieIds: movie ? [movie.id] : []
+			});
+		});
+		return id;
+	}
+	function renamePlaylist(id, name) {
+		update$1((data) => {
+			if (!name.trim()) throw new Error(t("library.nameRequired"));
+			const list = data.playlists.find((item) => item.id === id);
+			if (!list) throw new Error(t("library.listMissing"));
+			list.name = name.trim();
+		});
+	}
+	function deletePlaylist(id) {
+		update$1((data) => {
+			data.playlists = data.playlists.filter((item) => item.id !== id);
+		});
+	}
+	function togglePlaylistMovie(id, movie) {
+		update$1((data) => {
+			const list = data.playlists.find((item) => item.id === id);
+			if (!list) throw new Error(t("library.listMissing"));
+			if (list.movieIds.includes(movie.id)) list.movieIds = list.movieIds.filter((key) => key !== movie.id);
+			else {
+				movieIn(data, movie);
+				list.movieIds.push(movie.id);
+			}
+		});
+	}
+	function clearCollections() {
+		update$1((data) => {
+			data.movies = [];
+			data.actresses = [];
+			data.playlists = [];
+		});
+	}
+	function mergeWebsiteCollections(imported) {
+		const incoming = validateCollections({
+			...imported,
+			version: 1
+		});
+		update$1((data) => {
+			for (const movie of incoming.movies) {
+				const existing = movieIn(data, movie);
+				existing.favorite ||= movie.favorite;
+			}
+			for (const actress of incoming.actresses) if (!data.actresses.some((item) => item.id === actress.id)) data.actresses.push(actress);
+			for (const list of incoming.playlists) {
+				const existing = data.playlists.find((item) => item.id === list.id);
+				if (existing) existing.movieIds = [...new Set([...existing.movieIds, ...list.movieIds])];
+				else data.playlists.push(list);
+			}
+		});
+	}
+	function refreshCollectionPage() {
+		const snapshot = activeSiteAdapter()?.resolveCollectionPage?.();
+		if (snapshot) {
+			const next = {
+				movie: snapshot.movie,
+				actresses: snapshot.actresses
+			};
+			if (JSON.stringify(next) !== JSON.stringify(collectionPage.value)) collectionPage.value = next;
+			return;
+		}
+		const path = collectionPath(location.pathname);
+		const actresses = [];
+		const addActress = (name, actressPath) => {
+			try {
+				const normalized = collectionPath(actressPath);
+				const id = slug$1(normalized);
+				if (!name.trim() || !/\/actresses\/[^/]+\/?$/.test(normalized) || ["ranking", "news"].includes(id.toLowerCase()) || actresses.some((item) => item.id === id)) return;
+				actresses.push({
+					id,
+					name: name.trim(),
+					path: normalized
+				});
+			} catch {}
+		};
+		const actressPage = /\/actresses\/[^/]+\/?$/.test(path) && !/\/actresses\/ranking\/?$/.test(path);
+		const code = actressPage ? "" : getPageVideoCode();
+		if (actressPage) {
+			const heading = document.querySelector("h4");
+			addActress(heading?.textContent?.trim() || slug$1(path), path);
+			Object.assign(actresses[0] ?? {}, collectionCover(heading?.closest("[x-data]")?.querySelector("img")?.src));
+		}
+		const genres = [];
+		let maker = "";
+		let duration = 0;
+		if (code) {
+			for (const anchor of document.querySelectorAll(".text-secondary a[href*=\"/actresses/\"]")) if (anchor.origin === location.origin) addActress(anchor.textContent || "", anchor.pathname);
+			for (const anchor of document.querySelectorAll(".text-secondary a[href*=\"/genres/\"], .text-secondary a[href*=\"/genre/\"]")) {
+				const val = anchor.textContent?.trim();
+				if (val && !genres.includes(val)) genres.push(val);
+			}
+			maker = document.querySelector(".text-secondary a[href*=\"/makers/\"], .text-secondary a[href*=\"/maker/\"], .text-secondary a[href*=\"/labels/\"]")?.textContent?.trim() || "";
+			const video = document.querySelector("video");
+			if (video && Number.isFinite(video.duration) && video.duration > 0) duration = Math.round(video.duration);
+		}
+		const title = document.querySelector("h1")?.textContent?.trim() || code;
+		const movieActresses = actresses.map((item) => item.name);
+		const next = {
+			movie: code ? {
+				id: slug$1(path).toLowerCase(),
+				title,
+				path,
+				favorite: false,
+				...collectionCover(document.querySelector("meta[property=\"og:image\"]")?.content),
+				...movieActresses.length ? { actresses: movieActresses } : {},
+				...genres.length ? { genres } : {},
+				...maker ? { maker } : {},
+				...duration > 0 ? { duration } : {}
+			} : null,
+			actresses
+		};
+		if (JSON.stringify(next) !== JSON.stringify(collectionPage.value)) collectionPage.value = next;
+	}
+	reloadCollections();
+	var NOTES_KEY = "missavVideoNotes_v1";
+	var videoNotes = shallowRef({});
+	function cleanTags(tags) {
+		if (!Array.isArray(tags)) return [];
+		const seen = new Set();
+		const out = [];
+		for (const item of tags) {
+			if (typeof item !== "string") continue;
+			const trimmed = item.trim().slice(0, 32);
+			if (!trimmed) continue;
+			const key = trimmed.toLocaleLowerCase();
+			if (seen.has(key)) continue;
+			seen.add(key);
+			out.push(trimmed);
+		}
+		return out.slice(0, 20);
+	}
+	function clampRating(value) {
+		if (typeof value !== "number" || !Number.isFinite(value)) return void 0;
+		const rounded = Math.round(value);
+		if (rounded < 1 || rounded > 5) return void 0;
+		return rounded;
+	}
+	function validateVideoNotes(raw) {
+		if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+		const result = {};
+		for (const [rawKey, entry] of Object.entries(raw)) {
+			if (!entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+			const obj = entry;
+			const code = normalizeVideoCode(typeof obj.code === "string" && obj.code ? obj.code : rawKey);
+			if (!code) continue;
+			const rating = clampRating(obj.rating);
+			const tags = cleanTags(obj.tags);
+			const note = typeof obj.note === "string" ? obj.note.trim().slice(0, 2e3) : "";
+			const updatedAt = typeof obj.updatedAt === "number" && Number.isFinite(obj.updatedAt) && obj.updatedAt > 0 ? Math.round(obj.updatedAt) : Date.now();
+			if (!rating && !tags.length && !note) continue;
+			const existing = result[code];
+			if (!existing || updatedAt >= existing.updatedAt) result[code] = {
+				code,
+				...rating ? { rating } : {},
+				tags,
+				note,
+				updatedAt
+			};
+		}
+		return result;
+	}
+	function readVideoNotes() {
+		const raw = storageGet(NOTES_KEY);
+		if (!raw) return {};
+		try {
+			return validateVideoNotes(JSON.parse(raw));
+		} catch {
+			return {};
+		}
+	}
+	function reloadVideoNotes() {
+		videoNotes.value = readVideoNotes();
+	}
+	function saveStore(next) {
+		storageSetStrict(NOTES_KEY, JSON.stringify(next));
+		videoNotes.value = next;
+	}
+	function normalizeCodeKey(code) {
+		return normalizeVideoCode(code);
+	}
+	function getVideoNote(code) {
+		const key = normalizeCodeKey(code);
+		if (!key) return null;
+		return videoNotes.value[key] ?? null;
+	}
+	function mutateNote(code, mutator) {
+		const key = normalizeCodeKey(code);
+		if (!key) return null;
+		const current = readVideoNotes();
+		const prev = current[key] ?? {
+			code: key,
+			tags: [],
+			note: "",
+			updatedAt: 0
+		};
+		const nextItem = mutator({
+			...prev,
+			tags: [...prev.tags]
+		});
+		const rating = clampRating(nextItem.rating);
+		const tags = cleanTags(nextItem.tags);
+		const note = (nextItem.note || "").trim().slice(0, 2e3);
+		const nextStore = { ...current };
+		if (!rating && !tags.length && !note) {
+			delete nextStore[key];
+			saveStore(nextStore);
+			return null;
+		}
+		const saved = {
+			code: key,
+			...rating ? { rating } : {},
+			tags,
+			note,
+			updatedAt: Date.now()
+		};
+		nextStore[key] = saved;
+		saveStore(nextStore);
+		return saved;
+	}
+	function setVideoRating(code, rating) {
+		return mutateNote(code, (prev) => ({
+			...prev,
+			rating: prev.rating === rating ? void 0 : rating
+		}));
+	}
+	function addVideoTag(code, tag) {
+		const trimmed = tag.trim().slice(0, 32);
+		if (!trimmed) return getVideoNote(code);
+		return mutateNote(code, (prev) => ({
+			...prev,
+			tags: [...prev.tags, trimmed]
+		}));
+	}
+	function removeVideoTag(code, tag) {
+		const target = tag.trim().toLocaleLowerCase();
+		return mutateNote(code, (prev) => ({
+			...prev,
+			tags: prev.tags.filter((item) => item.toLocaleLowerCase() !== target)
+		}));
+	}
+	function setVideoNoteText(code, note) {
+		return mutateNote(code, (prev) => ({
+			...prev,
+			note
+		}));
+	}
+	function clearVideoNote(code) {
+		const key = normalizeCodeKey(code);
+		if (!key) return;
+		const current = readVideoNotes();
+		if (!(key in current)) return;
+		const next = { ...current };
+		delete next[key];
+		saveStore(next);
+	}
+	var allNoteTags = computed(() => {
+		const counts = new Map();
+		for (const entry of Object.values(videoNotes.value)) for (const tag of entry.tags) {
+			const key = tag.toLocaleLowerCase();
+			const prev = counts.get(key);
+			if (prev) prev.count++;
+			else counts.set(key, {
+				tag,
+				count: 1
+			});
+		}
+		return [...counts.values()].sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+	});
 	function getAnalyticsUrl() {
 		try {
 			const url = new URL(location.href);
@@ -12752,7 +13571,7 @@
 			const hour = dateObj.getHours();
 			hourlyCount[hour] = (hourlyCount[hour] || 0) + 1;
 			hourlySeconds[hour] = (hourlySeconds[hour] || 0) + r.watchedSeconds;
-			for (const act of r.actresses) {
+			for (const act of Array.isArray(r.actresses) ? r.actresses : []) {
 				const trimmed = act.trim();
 				if (!trimmed) continue;
 				const prev = actressMap.get(trimmed) || {
@@ -12763,7 +13582,7 @@
 				prev.seconds += r.watchedSeconds;
 				actressMap.set(trimmed, prev);
 			}
-			for (const g of r.genres) {
+			for (const g of Array.isArray(r.genres) ? r.genres : []) {
 				const trimmed = g.trim();
 				if (!trimmed) continue;
 				genreMap.set(trimmed, (genreMap.get(trimmed) || 0) + 1);
@@ -13046,6 +13865,179 @@
 			signatureTags
 		};
 	}
+	function computeRatingInsights(records, movies, notes, range = "all", now = Date.now()) {
+		let cutoff = 0;
+		if (range === "7d") cutoff = now - 6048e5;
+		else if (range === "30d") cutoff = now - 2592e6;
+		const metaByCode = new Map();
+		for (const m of movies) {
+			const code = normalizeVideoCode(m.id);
+			if (!code) continue;
+			metaByCode.set(code, {
+				title: m.title || code,
+				actresses: Array.isArray(m.actresses) ? [...m.actresses] : [],
+				genres: Array.isArray(m.genres) ? [...m.genres] : [],
+				maker: typeof m.maker === "string" ? m.maker.trim() : "",
+				watchedAt: m.addedAt || 0
+			});
+		}
+		for (const r of records) {
+			const code = normalizeVideoCode(r.code);
+			if (!code) continue;
+			const prev = metaByCode.get(code);
+			const recActresses = Array.isArray(r.actresses) ? r.actresses : [];
+			const recGenres = Array.isArray(r.genres) ? r.genres : [];
+			metaByCode.set(code, {
+				title: r.title && r.title !== code ? r.title : prev?.title || code,
+				actresses: recActresses.length ? [...recActresses] : prev?.actresses ?? [],
+				genres: recGenres.length ? [...recGenres] : prev?.genres ?? [],
+				maker: (typeof r.maker === "string" ? r.maker.trim() : "") || prev?.maker || "",
+				watchedAt: Math.max(prev?.watchedAt || 0, r.watchedAt || 0)
+			});
+		}
+		const starCounts = new Map([
+			[5, 0],
+			[4, 0],
+			[3, 0],
+			[2, 0],
+			[1, 0]
+		]);
+		const actressAgg = new Map();
+		const makerAgg = new Map();
+		const genreAgg = new Map();
+		const tagAgg = new Map();
+		const highlights = [];
+		let ratedCount = 0;
+		let ratingSum = 0;
+		let fiveStarCount = 0;
+		let highRatedCount = 0;
+		for (const entry of Object.values(notes)) {
+			const code = normalizeVideoCode(entry.code);
+			if (!code) continue;
+			const meta = metaByCode.get(code);
+			const activityTs = Math.max(entry.updatedAt || 0, meta?.watchedAt || 0);
+			if (cutoff > 0 && activityTs < cutoff) continue;
+			const rating = typeof entry.rating === "number" && entry.rating >= 1 && entry.rating <= 5 ? Math.round(entry.rating) : 0;
+			for (const rawTag of Array.isArray(entry.tags) ? entry.tags : []) {
+				const clean = typeof rawTag === "string" ? rawTag.trim() : "";
+				if (!clean) continue;
+				const key = clean.toLocaleLowerCase();
+				const prev = tagAgg.get(key) ?? {
+					tag: clean,
+					count: 0,
+					ratedSum: 0,
+					ratedCount: 0
+				};
+				prev.count++;
+				if (rating > 0) {
+					prev.ratedSum += rating;
+					prev.ratedCount++;
+				}
+				tagAgg.set(key, prev);
+			}
+			if (rating <= 0) continue;
+			ratedCount++;
+			ratingSum += rating;
+			if (rating === 5) fiveStarCount++;
+			if (rating >= 4) highRatedCount++;
+			starCounts.set(rating, (starCounts.get(rating) ?? 0) + 1);
+			if (meta) {
+				const seenActress = new Set();
+				for (const act of meta.actresses) {
+					const clean = act.trim();
+					if (!clean || seenActress.has(clean)) continue;
+					seenActress.add(clean);
+					const prev = actressAgg.get(clean) ?? {
+						sum: 0,
+						count: 0
+					};
+					prev.sum += rating;
+					prev.count++;
+					actressAgg.set(clean, prev);
+				}
+				if (meta.maker) {
+					const prev = makerAgg.get(meta.maker) ?? {
+						sum: 0,
+						count: 0
+					};
+					prev.sum += rating;
+					prev.count++;
+					makerAgg.set(meta.maker, prev);
+				}
+				const seenGenre = new Set();
+				for (const g of meta.genres) {
+					const clean = g.trim();
+					if (!clean || seenGenre.has(clean)) continue;
+					seenGenre.add(clean);
+					const prev = genreAgg.get(clean) ?? {
+						sum: 0,
+						count: 0
+					};
+					prev.sum += rating;
+					prev.count++;
+					genreAgg.set(clean, prev);
+				}
+			}
+			highlights.push({
+				code,
+				title: meta?.title || code,
+				rating,
+				tags: [...entry.tags ?? []],
+				note: entry.note || "",
+				updatedAt: entry.updatedAt || 0
+			});
+		}
+		const maxStarCount = Math.max(1, ...starCounts.values());
+		const distribution = [
+			5,
+			4,
+			3,
+			2,
+			1
+		].map((stars) => {
+			const count = starCounts.get(stars) ?? 0;
+			return {
+				stars,
+				count,
+				percentage: ratedCount > 0 ? Math.round(count / maxStarCount * 100) : 0
+			};
+		});
+		const sortRanked = (items) => items.sort((a, b) => b.avgRating - a.avgRating || b.count - a.count);
+		const topRatedActresses = sortRanked([...actressAgg.entries()].map(([name, agg]) => ({
+			name,
+			avgRating: Number((agg.sum / agg.count).toFixed(1)),
+			count: agg.count
+		}))).slice(0, 5);
+		const topRatedMakers = sortRanked([...makerAgg.entries()].map(([maker, agg]) => ({
+			maker,
+			avgRating: Number((agg.sum / agg.count).toFixed(1)),
+			count: agg.count
+		}))).slice(0, 5);
+		const topRatedGenres = sortRanked([...genreAgg.entries()].map(([genre, agg]) => ({
+			genre,
+			avgRating: Number((agg.sum / agg.count).toFixed(1)),
+			count: agg.count
+		}))).slice(0, 6);
+		const topTags = [...tagAgg.values()].sort((a, b) => b.count - a.count || b.ratedSum / Math.max(1, b.ratedCount) - a.ratedSum / Math.max(1, a.ratedCount)).slice(0, 10).map((item) => ({
+			tag: item.tag,
+			count: item.count,
+			avgRating: item.ratedCount > 0 ? Number((item.ratedSum / item.ratedCount).toFixed(1)) : 0
+		}));
+		highlights.sort((a, b) => b.rating - a.rating || b.updatedAt - a.updatedAt);
+		return {
+			ratedCount,
+			averageRating: ratedCount > 0 ? Number((ratingSum / ratedCount).toFixed(1)) : 0,
+			fiveStarCount,
+			highRatedCount,
+			highRatedShare: ratedCount > 0 ? Math.round(highRatedCount / ratedCount * 100) : 0,
+			distribution,
+			topRatedActresses,
+			topRatedMakers,
+			topRatedGenres,
+			topTags,
+			highlights: highlights.slice(0, 5)
+		};
+	}
 	function exportAnalyticsJson() {
 		const records = loadAnalyticsRecords();
 		const exportPayload = {
@@ -13114,354 +14106,6 @@
 			}
 		}
 	};
-	var COLLECTIONS_KEY = "missavLocalCollections";
-	function collectionsKey() {
-		if (typeof location === "undefined") return COLLECTIONS_KEY;
-		const host = location.hostname.toLowerCase();
-		if (/(^|\.)jable\.tv$/.test(host)) return "jableLocalCollections";
-		if (/(^|\.)123av\.com$/.test(host)) return "av123LocalCollections";
-		return COLLECTIONS_KEY;
-	}
-	var empty$1 = () => ({
-		version: 1,
-		movies: [],
-		actresses: [],
-		playlists: []
-	});
-	var collections = shallowRef(empty$1());
-	var collectionError = shallowRef("");
-	var collectionPage = shallowRef({
-		movie: null,
-		actresses: []
-	});
-	function collectionPath(path) {
-		if (!path.startsWith("/") || path.startsWith("//") || /[\\?#]/.test(path)) throw new Error(t("library.invalidData"));
-		const url = new URL(path, location.origin);
-		if (url.origin !== location.origin) throw new Error(t("library.invalidData"));
-		return url.pathname.replace(/^\/dm\d+(?=\/)/i, "");
-	}
-	function getCollectionsUrl(tab = "movies") {
-		const url = new URL(location.href);
-		url.hash = `mv-library/${tab}`;
-		return url.href;
-	}
-	function collectionCover(value) {
-		if (typeof value !== "string" || !value) return {};
-		try {
-			const url = new URL(value, location.origin);
-			if (/^https?:$/.test(url.protocol) && !url.username && !url.password) return { cover: url.href };
-		} catch {}
-		return {};
-	}
-	function record(value) {
-		return !!value && typeof value === "object" && !Array.isArray(value);
-	}
-	function text$1(value) {
-		return typeof value === "string" && !!value.trim();
-	}
-	function slug$1(path) {
-		const parts = path.split("/").filter(Boolean);
-		return decodeURIComponent(parts[parts.length - 1] ?? "").normalize("NFC");
-	}
-	function collectionId(path) {
-		return slug$1(collectionPath(path));
-	}
-	function stringArray(value) {
-		if (!Array.isArray(value)) return void 0;
-		const list = [...new Set(value.filter((item) => typeof item === "string").map((item) => item.trim()).filter(Boolean))];
-		return list.length ? list : void 0;
-	}
-	function optionalText(value) {
-		return typeof value === "string" && value.trim() ? value.trim() : void 0;
-	}
-	function positiveInt(value) {
-		return typeof value === "number" && Number.isFinite(value) && value > 0 ? Math.round(value) : void 0;
-	}
-	function validateCollections(value) {
-		const invalid = () => {
-			throw new Error(t("library.invalidData"));
-		};
-		if (!record(value) || value.version !== 1 || !Array.isArray(value.movies) || !Array.isArray(value.actresses) || !Array.isArray(value.playlists)) return invalid();
-		const movies = value.movies.map((item) => {
-			if (!record(item) || !text$1(item.id) || !text$1(item.title) || !text$1(item.path) || typeof item.favorite !== "boolean") return invalid();
-			const path = collectionPath(item.path);
-			if (slug$1(path).toLowerCase() !== item.id || /\/(?:actresses|saved|playlists)\//i.test(path)) return invalid();
-			const actresses = stringArray(item.actresses);
-			const genres = stringArray(item.genres);
-			const maker = optionalText(item.maker);
-			const duration = positiveInt(item.duration);
-			const addedAt = positiveInt(item.addedAt);
-			const hasChineseSub = item.hasChineseSub === true ? true : void 0;
-			const hasUncensoredLeak = item.hasUncensoredLeak === true ? true : void 0;
-			return {
-				id: item.id,
-				title: item.title,
-				path,
-				favorite: item.favorite,
-				...collectionCover(item.cover),
-				...actresses ? { actresses } : {},
-				...genres ? { genres } : {},
-				...maker ? { maker } : {},
-				...duration ? { duration } : {},
-				...addedAt ? { addedAt } : {},
-				...hasChineseSub ? { hasChineseSub } : {},
-				...hasUncensoredLeak ? { hasUncensoredLeak } : {}
-			};
-		});
-		const actresses = value.actresses.map((item) => {
-			if (!record(item) || !text$1(item.id) || !text$1(item.name) || !text$1(item.path)) return invalid();
-			const path = collectionPath(item.path);
-			if (!/\/actresses\/[^/]+\/?$/.test(path) || slug$1(path) !== item.id.normalize("NFC")) return invalid();
-			return {
-				id: item.id.normalize("NFC"),
-				name: item.name,
-				path,
-				...collectionCover(item.cover)
-			};
-		});
-		const movieIds = new Set(movies.map((item) => item.id));
-		const playlists = value.playlists.map((item) => {
-			if (!record(item) || !text$1(item.id) || !text$1(item.name) || !Array.isArray(item.movieIds) || !item.movieIds.every((id) => text$1(id) && movieIds.has(id))) return invalid();
-			return {
-				id: item.id,
-				name: item.name,
-				movieIds: [...new Set(item.movieIds)]
-			};
-		});
-		if (movieIds.size !== movies.length || new Set(actresses.map((item) => item.id)).size !== actresses.length || new Set(playlists.map((item) => item.id)).size !== playlists.length) return invalid();
-		return {
-			version: 1,
-			movies,
-			actresses,
-			playlists
-		};
-	}
-	function read$1() {
-		const raw = storageGet(collectionsKey());
-		if (raw === null) return empty$1();
-		try {
-			return validateCollections(JSON.parse(raw));
-		} catch {
-			throw new Error(t("library.invalidData"));
-		}
-	}
-	function reloadCollections() {
-		try {
-			collections.value = read$1();
-			collectionError.value = "";
-		} catch (error) {
-			collectionError.value = error.message;
-		}
-	}
-	function update$1(change) {
-		const data = read$1();
-		change(data);
-		const used = new Set(data.playlists.flatMap((list) => list.movieIds));
-		data.movies = data.movies.filter((movie) => movie.favorite || used.has(movie.id));
-		const validated = validateCollections(data);
-		try {
-			storageSetStrict(collectionsKey(), JSON.stringify(validated));
-		} catch {
-			throw new Error(t("library.saveFailed"));
-		}
-		collections.value = validated;
-		collectionError.value = "";
-	}
-	function mergeMovieMetadata(target, source) {
-		let changed = false;
-		if (source.cover && source.cover !== target.cover) {
-			target.cover = source.cover;
-			changed = true;
-		}
-		if (source.actresses?.length && !target.actresses?.length) {
-			target.actresses = [...source.actresses];
-			changed = true;
-		}
-		if (source.genres?.length && !target.genres?.length) {
-			target.genres = [...source.genres];
-			changed = true;
-		}
-		if (source.maker && !target.maker) {
-			target.maker = source.maker;
-			changed = true;
-		}
-		if (source.duration && source.duration > 0 && !target.duration) {
-			target.duration = source.duration;
-			changed = true;
-		}
-		if (source.hasChineseSub && !target.hasChineseSub) {
-			target.hasChineseSub = true;
-			changed = true;
-		}
-		if (source.hasUncensoredLeak && !target.hasUncensoredLeak) {
-			target.hasUncensoredLeak = true;
-			changed = true;
-		}
-		return changed;
-	}
-	function movieIn(data, movie) {
-		const existing = data.movies.find((item) => item.id === movie.id);
-		if (existing) {
-			mergeMovieMetadata(existing, movie);
-			return existing;
-		}
-		const added = {
-			...movie,
-			favorite: false,
-			addedAt: movie.addedAt || Date.now()
-		};
-		data.movies.push(added);
-		return added;
-	}
-	function enrichSavedMovie(movie) {
-		const existing = collections.value.movies.find((item) => item.id === movie.id);
-		if (!existing) return;
-		if (!(Boolean(movie.cover) && movie.cover !== existing.cover || Boolean(movie.actresses?.length) && !existing.actresses?.length || Boolean(movie.genres?.length) && !existing.genres?.length || Boolean(movie.maker) && !existing.maker || Boolean(movie.duration && movie.duration > 0) && !existing.duration || Boolean(movie.hasChineseSub) && !existing.hasChineseSub || Boolean(movie.hasUncensoredLeak) && !existing.hasUncensoredLeak)) return;
-		try {
-			update$1((data) => {
-				const target = data.movies.find((item) => item.id === movie.id);
-				if (target) mergeMovieMetadata(target, movie);
-			});
-		} catch {}
-	}
-	function toggleMovieFavorite(movie) {
-		update$1((data) => {
-			const item = movieIn(data, movie);
-			item.favorite = !item.favorite;
-		});
-	}
-	function toggleActressFavorite(actress) {
-		update$1((data) => {
-			const index = data.actresses.findIndex((item) => item.id === actress.id);
-			if (index < 0) data.actresses.push({ ...actress });
-			else data.actresses.splice(index, 1);
-		});
-	}
-	function createPlaylist(name, movie) {
-		const id = `local:${crypto.randomUUID()}`;
-		update$1((data) => {
-			if (!name.trim()) throw new Error(t("library.nameRequired"));
-			if (movie) movieIn(data, movie);
-			data.playlists.push({
-				id,
-				name: name.trim(),
-				movieIds: movie ? [movie.id] : []
-			});
-		});
-		return id;
-	}
-	function renamePlaylist(id, name) {
-		update$1((data) => {
-			if (!name.trim()) throw new Error(t("library.nameRequired"));
-			const list = data.playlists.find((item) => item.id === id);
-			if (!list) throw new Error(t("library.listMissing"));
-			list.name = name.trim();
-		});
-	}
-	function deletePlaylist(id) {
-		update$1((data) => {
-			data.playlists = data.playlists.filter((item) => item.id !== id);
-		});
-	}
-	function togglePlaylistMovie(id, movie) {
-		update$1((data) => {
-			const list = data.playlists.find((item) => item.id === id);
-			if (!list) throw new Error(t("library.listMissing"));
-			if (list.movieIds.includes(movie.id)) list.movieIds = list.movieIds.filter((key) => key !== movie.id);
-			else {
-				movieIn(data, movie);
-				list.movieIds.push(movie.id);
-			}
-		});
-	}
-	function clearCollections() {
-		update$1((data) => {
-			data.movies = [];
-			data.actresses = [];
-			data.playlists = [];
-		});
-	}
-	function mergeWebsiteCollections(imported) {
-		const incoming = validateCollections({
-			...imported,
-			version: 1
-		});
-		update$1((data) => {
-			for (const movie of incoming.movies) {
-				const existing = movieIn(data, movie);
-				existing.favorite ||= movie.favorite;
-			}
-			for (const actress of incoming.actresses) if (!data.actresses.some((item) => item.id === actress.id)) data.actresses.push(actress);
-			for (const list of incoming.playlists) {
-				const existing = data.playlists.find((item) => item.id === list.id);
-				if (existing) existing.movieIds = [...new Set([...existing.movieIds, ...list.movieIds])];
-				else data.playlists.push(list);
-			}
-		});
-	}
-	function refreshCollectionPage() {
-		const snapshot = activeSiteAdapter()?.resolveCollectionPage?.();
-		if (snapshot) {
-			const next = {
-				movie: snapshot.movie,
-				actresses: snapshot.actresses
-			};
-			if (JSON.stringify(next) !== JSON.stringify(collectionPage.value)) collectionPage.value = next;
-			return;
-		}
-		const path = collectionPath(location.pathname);
-		const actresses = [];
-		const addActress = (name, actressPath) => {
-			try {
-				const normalized = collectionPath(actressPath);
-				const id = slug$1(normalized);
-				if (!name.trim() || !/\/actresses\/[^/]+\/?$/.test(normalized) || ["ranking", "news"].includes(id.toLowerCase()) || actresses.some((item) => item.id === id)) return;
-				actresses.push({
-					id,
-					name: name.trim(),
-					path: normalized
-				});
-			} catch {}
-		};
-		const actressPage = /\/actresses\/[^/]+\/?$/.test(path) && !/\/actresses\/ranking\/?$/.test(path);
-		const code = actressPage ? "" : getPageVideoCode();
-		if (actressPage) {
-			const heading = document.querySelector("h4");
-			addActress(heading?.textContent?.trim() || slug$1(path), path);
-			Object.assign(actresses[0] ?? {}, collectionCover(heading?.closest("[x-data]")?.querySelector("img")?.src));
-		}
-		const genres = [];
-		let maker = "";
-		let duration = 0;
-		if (code) {
-			for (const anchor of document.querySelectorAll(".text-secondary a[href*=\"/actresses/\"]")) if (anchor.origin === location.origin) addActress(anchor.textContent || "", anchor.pathname);
-			for (const anchor of document.querySelectorAll(".text-secondary a[href*=\"/genres/\"], .text-secondary a[href*=\"/genre/\"]")) {
-				const val = anchor.textContent?.trim();
-				if (val && !genres.includes(val)) genres.push(val);
-			}
-			maker = document.querySelector(".text-secondary a[href*=\"/makers/\"], .text-secondary a[href*=\"/maker/\"], .text-secondary a[href*=\"/labels/\"]")?.textContent?.trim() || "";
-			const video = document.querySelector("video");
-			if (video && Number.isFinite(video.duration) && video.duration > 0) duration = Math.round(video.duration);
-		}
-		const title = document.querySelector("h1")?.textContent?.trim() || code;
-		const movieActresses = actresses.map((item) => item.name);
-		const next = {
-			movie: code ? {
-				id: slug$1(path).toLowerCase(),
-				title,
-				path,
-				favorite: false,
-				...collectionCover(document.querySelector("meta[property=\"og:image\"]")?.content),
-				...movieActresses.length ? { actresses: movieActresses } : {},
-				...genres.length ? { genres } : {},
-				...maker ? { maker } : {},
-				...duration > 0 ? { duration } : {}
-			} : null,
-			actresses
-		};
-		if (JSON.stringify(next) !== JSON.stringify(collectionPage.value)) collectionPage.value = next;
-	}
-	reloadCollections();
 	var AD_SELECTOR = [
 		".ads",
 		".ad",
@@ -13581,6 +14225,228 @@
 			}
 		} catch {}
 		return fromDocumentLang();
+	}
+	var FILTER_PRESETS_KEY = "missavFilterPresets_v1";
+	var BUILTIN_PRESET_TEMPLATES = [
+		{
+			id: "builtin:ai-deepfake",
+			name: "AI 换脸 / 深度伪造",
+			keywords: [
+				"AI換臉",
+				"AI换脸",
+				"deepfake",
+				"AIリマスター",
+				"AI生成"
+			],
+			prefixes: [],
+			builtin: true
+		},
+		{
+			id: "builtin:vr",
+			name: "VR 专用视角视频",
+			keywords: [
+				"【VR】",
+				"VR専用",
+				"[VR]",
+				"8KVR",
+				"VR2D"
+			],
+			prefixes: [],
+			builtin: true
+		},
+		{
+			id: "builtin:compilation",
+			name: "总集篇 / 精选合集",
+			keywords: [
+				"総集編",
+				"総集篇",
+				"ベスト版",
+				"Best Selection",
+				"精选集",
+				"大合集"
+			],
+			prefixes: [],
+			builtin: true
+		}
+	];
+	var filterPresets = shallowRef([]);
+	function cleanTokens(raw) {
+		if (!Array.isArray(raw)) return [];
+		const seen = new Set();
+		const out = [];
+		for (const item of raw) {
+			if (typeof item !== "string") continue;
+			const trimmed = item.trim().slice(0, 120);
+			if (!trimmed) continue;
+			const key = trimmed.toLocaleLowerCase();
+			if (seen.has(key)) continue;
+			seen.add(key);
+			out.push(trimmed);
+		}
+		return out.slice(0, 500);
+	}
+	function validatePresetUrl(raw) {
+		if (typeof raw !== "string" || !raw.trim()) return void 0;
+		try {
+			const parsed = new URL(raw.trim());
+			if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return void 0;
+			if (parsed.username || parsed.password) return void 0;
+			return parsed.href;
+		} catch {
+			return;
+		}
+	}
+	function validateFilterPresets(raw) {
+		const byId = new Map();
+		for (const tpl of BUILTIN_PRESET_TEMPLATES) byId.set(tpl.id, {
+			...tpl,
+			keywords: [...tpl.keywords],
+			prefixes: [...tpl.prefixes],
+			enabled: false,
+			updatedAt: 0
+		});
+		if (Array.isArray(raw)) for (const item of raw) {
+			if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+			const obj = item;
+			const id = typeof obj.id === "string" ? obj.id.trim() : "";
+			if (!id) continue;
+			const existingBuiltin = byId.get(id);
+			const updatedAt = typeof obj.updatedAt === "number" && Number.isFinite(obj.updatedAt) && obj.updatedAt >= 0 ? Math.round(obj.updatedAt) : 0;
+			if (existingBuiltin) {
+				byId.set(id, {
+					...existingBuiltin,
+					enabled: obj.enabled === true,
+					updatedAt
+				});
+				continue;
+			}
+			const name = typeof obj.name === "string" ? obj.name.trim().slice(0, 120) : "";
+			if (!name) continue;
+			const keywords = cleanTokens(obj.keywords);
+			const prefixes = cleanTokens(obj.prefixes);
+			if (!keywords.length && !prefixes.length) continue;
+			const url = validatePresetUrl(obj.url);
+			byId.set(id, {
+				id,
+				name,
+				enabled: obj.enabled === true,
+				keywords,
+				prefixes,
+				...url ? { url } : {},
+				updatedAt: updatedAt || Date.now()
+			});
+		}
+		return [...byId.values()];
+	}
+	function read$2() {
+		const raw = storageGet(FILTER_PRESETS_KEY);
+		if (!raw) return validateFilterPresets([]);
+		try {
+			return validateFilterPresets(JSON.parse(raw));
+		} catch {
+			return validateFilterPresets([]);
+		}
+	}
+	function reloadFilterPresets() {
+		filterPresets.value = read$2();
+	}
+	function save$1(next) {
+		storageSetStrict(FILTER_PRESETS_KEY, JSON.stringify(next));
+		filterPresets.value = next;
+	}
+	reloadFilterPresets();
+	function toggleFilterPreset(id, enabled) {
+		save$1(read$2().map((preset) => preset.id === id ? {
+			...preset,
+			enabled: enabled ?? !preset.enabled,
+			updatedAt: Date.now()
+		} : preset));
+	}
+	function parsePresetJsonPayload(rawJson, fallbackName = "") {
+		let parsed;
+		try {
+			parsed = JSON.parse(rawJson);
+		} catch {
+			throw new Error("规则包不是合法的 JSON");
+		}
+		if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("规则包格式无效");
+		const obj = parsed;
+		const name = typeof obj.name === "string" && obj.name.trim() ? obj.name.trim().slice(0, 120) : fallbackName.trim().slice(0, 120);
+		if (!name) throw new Error("规则包缺少 name 字段");
+		const keywords = cleanTokens(obj.keywords);
+		const prefixes = cleanTokens(obj.prefixes);
+		if (!keywords.length && !prefixes.length) throw new Error("规则包至少需要包含一条 keywords 或 prefixes 规则");
+		return {
+			name,
+			keywords,
+			prefixes
+		};
+	}
+	function newPresetId(prefix = "custom") {
+		const bytes = new Uint8Array(6);
+		crypto.getRandomValues(bytes);
+		return `${prefix}:${[...bytes].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+	}
+	function importFilterPresetJson(rawJson, customName = "") {
+		const parsed = parsePresetJsonPayload(rawJson, customName);
+		const current = read$2();
+		const entry = {
+			id: newPresetId("custom"),
+			name: parsed.name,
+			enabled: true,
+			keywords: parsed.keywords,
+			prefixes: parsed.prefixes,
+			updatedAt: Date.now()
+		};
+		save$1([...current, entry]);
+		return entry;
+	}
+	async function subscribeFilterPresetUrl(rawUrl, customName = "") {
+		const url = validatePresetUrl(rawUrl);
+		if (!url) throw new Error("请输入有效的 http(s) 规则订阅地址");
+		const res = await gmSend(url, {
+			anonymous: true,
+			timeout: 1e4
+		});
+		if (res.status < 200 || res.status >= 300) throw new Error(`拉取订阅失败（HTTP ${res.status}）`);
+		const hostname = new URL(url).hostname;
+		const parsed = parsePresetJsonPayload(res.responseText || "", customName || hostname);
+		const current = read$2();
+		const existing = current.find((item) => item.url === url);
+		const entry = {
+			id: existing?.id ?? newPresetId("sub"),
+			name: customName.trim() || parsed.name,
+			enabled: existing?.enabled ?? true,
+			keywords: parsed.keywords,
+			prefixes: parsed.prefixes,
+			url,
+			updatedAt: Date.now()
+		};
+		save$1(existing ? current.map((item) => item.id === existing.id ? entry : item) : [...current, entry]);
+		return entry;
+	}
+	async function refreshFilterPreset(id) {
+		const target = read$2().find((item) => item.id === id);
+		if (!target?.url) throw new Error("该规则包没有订阅地址");
+		return subscribeFilterPresetUrl(target.url, target.name);
+	}
+	function removeFilterPreset(id) {
+		const current = read$2();
+		const target = current.find((item) => item.id === id);
+		if (!target || target.builtin) return;
+		save$1(current.filter((item) => item.id !== id));
+	}
+	var activePresetKeywords = computed(() => filterPresets.value.filter((p) => p.enabled).flatMap((p) => p.keywords));
+	var activePresetPrefixes = computed(() => filterPresets.value.filter((p) => p.enabled).flatMap((p) => p.prefixes));
+	function combinedFilterKeywords(manualKeywords) {
+		const extra = activePresetKeywords.value;
+		if (!extra.length) return manualKeywords;
+		return manualKeywords.trim() ? `${manualKeywords}\n${extra.join("\n")}` : extra.join("\n");
+	}
+	function combinedFilterPrefixes(manualPrefixes) {
+		const extra = activePresetPrefixes.value;
+		if (!extra.length) return manualPrefixes;
+		return manualPrefixes.trim() ? `${manualPrefixes}\n${extra.join("\n")}` : extra.join("\n");
 	}
 	var CARD_HIDDEN_CLASS = "mv-card-hidden";
 	var filterStats = reactive({
@@ -13847,7 +14713,7 @@
 		if (settings.filterMinDuration > 0 && meta.duration > 0 && meta.duration < settings.filterMinDuration) return "duration";
 		if (settings.filterMaxDuration > 0 && meta.duration > 0 && meta.duration > settings.filterMaxDuration) return "duration";
 		if (settings.filterHideWatched && meta.isWatched) return "watched";
-		if (settings.filterEnableBlacklist && matchesBlacklist(meta, settings.filterKeywords, settings.filterPrefixes)) {
+		if (settings.filterEnableBlacklist && matchesBlacklist(meta, settings.showFilterPresets ? combinedFilterKeywords(settings.filterKeywords) : settings.filterKeywords, settings.showFilterPresets ? combinedFilterPrefixes(settings.filterPrefixes) : settings.filterPrefixes)) {
 			if (!matchesWhitelist(meta, settings.filterWhitelist)) return "blacklist";
 		}
 		return null;
@@ -13915,6 +14781,8 @@
 			settings.filterKeywords,
 			settings.filterPrefixes,
 			settings.filterWhitelist,
+			settings.showFilterPresets,
+			filterPresets.value,
 			filterSession.bypassed,
 			filterSession.quickQuery
 		], () => {
@@ -16281,66 +17149,133 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 	function clearActressSocialBadges() {
 		clearSocialBadges();
 	}
-	var JAVDB_WEB_BASE = "https://javdb.com";
-	var communityInfo = ref(null);
-	var hubLoading = ref(false);
-	var actressSocials = reactive({});
-	var reviewsHasMore = ref(false);
-	var reviewsLoadingMore = ref(false);
-	var listsHasMore = ref(false);
-	var listsLoadingMore = ref(false);
-	var reviewsPage = 1;
-	var listsPage = 1;
-	var seenReviewKeys = new Set();
-	var seenListIds = new Set();
-	var stillState = {
-		videoId: "",
-		current: [],
-		fallbacks: [],
-		failed: new Set()
-	};
-	var ACTRESS_CACHE_PREFIX = "missav_actress_v4_";
-	var JAVDB_ID_CACHE_PREFIX = "missav_javdb_id_v1_";
-	var CACHE_TTL_MS = 864e5;
-	var JAVDB_ID_CACHE_TTL_MS = 12096e5;
-	var BLOCKED_ACTOR_PATHS = new Set([
-		"/actors/censored",
-		"/actors/uncensored",
-		"/actors/western",
-		"/actors/ranking"
-	]);
-	var discoveredActorPaths = new Map();
-	function beginStillSearch(videoId) {
-		stillState = {
-			videoId,
-			current: [],
-			fallbacks: [],
-			failed: stillState.videoId === videoId ? stillState.failed : new Set()
+	var DB_NAME = "missav-plus-cache";
+	var DB_VERSION = 1;
+	var STORE_NAME = "entries";
+	var memoryFallback = new Map();
+	var dbPromise = null;
+	function hasIndexedDb() {
+		try {
+			return typeof indexedDB !== "undefined" && typeof indexedDB.open === "function";
+		} catch {
+			return false;
+		}
+	}
+	function openDb() {
+		if (!hasIndexedDb()) return Promise.resolve(null);
+		if (dbPromise) return dbPromise;
+		dbPromise = new Promise((resolve) => {
+			try {
+				const req = indexedDB.open(DB_NAME, DB_VERSION);
+				req.onupgradeneeded = () => {
+					const db = req.result;
+					if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: "key" }).createIndex("updatedAt", "updatedAt", { unique: false });
+				};
+				req.onsuccess = () => {
+					const db = req.result;
+					db.onversionchange = () => {
+						db.close();
+						dbPromise = null;
+					};
+					resolve(db);
+				};
+				req.onerror = () => {
+					dbPromise = null;
+					resolve(null);
+				};
+				req.onblocked = () => {
+					resolve(null);
+				};
+			} catch {
+				dbPromise = null;
+				resolve(null);
+			}
+		});
+		return dbPromise;
+	}
+	function isExpired(record) {
+		return Boolean(record && typeof record.expiresAt === "number" && record.expiresAt <= Date.now());
+	}
+	async function idbGet(key) {
+		if (!key) return null;
+		const db = await openDb();
+		if (!db) {
+			const entry = memoryFallback.get(key);
+			if (!entry) return null;
+			if (isExpired(entry)) {
+				memoryFallback.delete(key);
+				return null;
+			}
+			return entry.value;
+		}
+		return new Promise((resolve) => {
+			try {
+				const req = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).get(key);
+				req.onsuccess = () => {
+					const entry = req.result;
+					if (!entry) {
+						resolve(null);
+						return;
+					}
+					if (isExpired(entry)) {
+						idbDelete(key);
+						resolve(null);
+						return;
+					}
+					resolve(entry.value);
+				};
+				req.onerror = () => resolve(null);
+			} catch {
+				resolve(null);
+			}
+		});
+	}
+	async function idbSet(key, value, ttlMs) {
+		if (!key) return;
+		const now = Date.now();
+		const record = {
+			key,
+			value,
+			updatedAt: now,
+			...typeof ttlMs === "number" && Number.isFinite(ttlMs) && ttlMs > 0 ? { expiresAt: now + ttlMs } : {}
 		};
-	}
-	function usableStills(urls) {
-		return [...new Set(urls)].filter((url) => url && !stillState.failed.has(url) && !/\/now_printing(?:\/|\.|$)/i.test(url));
-	}
-	function offerStills(urls, onAccepted) {
-		const candidate = usableStills(urls);
-		if (!candidate.length) return;
-		stillState.current = usableStills(stillState.current);
-		if (!stillState.current.length) {
-			stillState.current = candidate;
-			onAccepted?.(candidate);
+		const db = await openDb();
+		if (!db) {
+			memoryFallback.set(key, record);
 			return;
 		}
-		if (stillState.current[0] === candidate[0]) return;
-		if (!stillState.fallbacks.some((item) => item[0] === candidate[0])) stillState.fallbacks.push(candidate);
+		await new Promise((resolve) => {
+			try {
+				const tx = db.transaction(STORE_NAME, "readwrite");
+				tx.objectStore(STORE_NAME).put(record);
+				tx.oncomplete = () => resolve();
+				tx.onerror = () => resolve();
+				tx.onabort = () => resolve();
+			} catch {
+				resolve();
+			}
+		});
 	}
-	function reportStillError(url) {
-		const info = communityInfo.value;
-		if (!info || stillState.videoId !== info.videoId) return;
-		stillState.failed.add(url);
-		stillState.current = usableStills(stillState.current);
-		while (!stillState.current.length && stillState.fallbacks.length) stillState.current = usableStills(stillState.fallbacks.shift());
-		info.stills = [...stillState.current];
+	async function idbDelete(key) {
+		if (!key) return;
+		const db = await openDb();
+		if (!db) {
+			memoryFallback.delete(key);
+			return;
+		}
+		await new Promise((resolve) => {
+			try {
+				const tx = db.transaction(STORE_NAME, "readwrite");
+				tx.objectStore(STORE_NAME).delete(key);
+				tx.oncomplete = () => resolve();
+				tx.onerror = () => resolve();
+				tx.onabort = () => resolve();
+			} catch {
+				resolve();
+			}
+		});
 	}
+	var JAVDB_WEB_BASE = "https://javdb.com";
 	var JDFORREPAM_API = "https://jdforrepam.com";
 	var JD_APP_KEY_ID = "zgderkluz0";
 	var JD_APP_KEY_SECRET = "e1184d85e8e82e466ecc6d6932462eeae0ef6856f15288222234d107b1f812b6";
@@ -16544,6 +17479,12 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			throw err;
 		});
 	}
+	var BLOCKED_ACTOR_PATHS = new Set([
+		"/actors/censored",
+		"/actors/uncensored",
+		"/actors/western",
+		"/actors/ranking"
+	]);
 	function parseJavBusHtml(html) {
 		const stills = [];
 		const reviews = [];
@@ -16614,18 +17555,6 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		return {
 			rating,
 			reviews
-		};
-	}
-	async function fetchJavDbData(normId, onProgress) {
-		return await fetchJavDbDataViaApi(normId, onProgress) ?? {
-			javDbMovieId: void 0,
-			rating: void 0,
-			stills: [],
-			reviews: [],
-			relatedLists: [],
-			javDbActors: void 0,
-			reviewsHasMore: false,
-			listsHasMore: false
 		};
 	}
 	function cleanJavDbCode(value) {
@@ -16707,20 +17636,173 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			actors
 		};
 	}
-	function readCachedJavDbId(normId) {
+	function extractMissavPageReviews() {
+		if (typeof document === "undefined") return [];
+		const reviews = [];
+		const commentCards = document.querySelectorAll("#comments .comment, #comment-list > div, .comments-list > div, [data-comment-id], article.comment");
+		for (const card of commentCards) {
+			const user = card.querySelector(".username, .user-name, strong, .font-bold")?.textContent?.trim() || "MissAV 影迷";
+			const date = card.querySelector("time, .time, .date, .text-xs")?.textContent?.trim();
+			const content = card.querySelector(".content, .comment-content, .comment-body, p")?.textContent?.trim();
+			if (content && content.length >= 2 && !content.includes("MissAV")) reviews.push({
+				user,
+				date,
+				content
+			});
+		}
+		return reviews;
+	}
+	function parseJavDbListHtml(html) {
+		if (!html) return [];
+		const movies = [];
+		try {
+			if (typeof DOMParser !== "undefined") {
+				new DOMParser().parseFromString(html, "text/html").querySelectorAll(".movie-list .item, .grid .item, .grid-item").forEach((el) => {
+					const link = el.querySelector("a[href^=\"/v/\"]");
+					if (!link) return;
+					const id = (link.getAttribute("href") || "").replace(/^\/v\//, "").trim();
+					const number = el.querySelector(".video-title strong, strong")?.textContent?.trim() || "";
+					const fullTitle = link.getAttribute("title") || el.querySelector(".video-title")?.textContent?.trim() || "";
+					const title = (number ? fullTitle.replace(number, "") : fullTitle).trim();
+					const img = el.querySelector(".cover img, img");
+					let cover = img?.getAttribute("data-src") || img?.getAttribute("src") || void 0;
+					if (cover && cover.startsWith("//")) cover = "https:" + cover;
+					const scoreMatch = (el.querySelector(".score .value, .score")?.textContent?.trim() || "").match(/([0-9]+(?:\.[0-9]+)?)/);
+					const scoreVal = scoreMatch ? Number.parseFloat(scoreMatch[1]) : NaN;
+					const score = !isNaN(scoreVal) && scoreVal > 0 ? scoreVal : void 0;
+					const date = el.querySelector(".meta, .date")?.textContent?.trim() || void 0;
+					if (number || id) movies.push({
+						id,
+						number: number || id,
+						title: title || number || id,
+						cover,
+						score,
+						date
+					});
+				});
+				if (movies.length > 0) return movies;
+			}
+		} catch {}
+		const itemRegex = /<a[^>]*href=["']\/v\/([a-zA-Z0-9]+)["'][^>]*title=["']([^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi;
+		let match;
+		while ((match = itemRegex.exec(html)) !== null) {
+			const id = match[1];
+			const fullTitle = match[2];
+			const inner = match[3];
+			const strongMatch = inner.match(/<strong>([^<]+)<\/strong>/i);
+			const number = strongMatch ? strongMatch[1].trim() : "";
+			const imgMatch = inner.match(/<(?:img)[^>]+(?:data-src|src)=["']([^"']+)["']/i);
+			let cover = imgMatch ? imgMatch[1] : void 0;
+			if (cover && cover.startsWith("//")) cover = "https:" + cover;
+			const scoreMatch = inner.match(/class=["']value["']>([\d.]+)<\/span>/i);
+			const score = scoreMatch ? parseFloat(scoreMatch[1]) : void 0;
+			movies.push({
+				id,
+				number: number || id,
+				title: (number ? fullTitle.replace(number, "") : fullTitle).trim() || number || id,
+				cover,
+				score
+			});
+		}
+		return movies;
+	}
+	var communityInfo = ref(null);
+	var hubLoading = ref(false);
+	var actressSocials = reactive({});
+	var reviewsHasMore = ref(false);
+	var reviewsLoadingMore = ref(false);
+	var listsHasMore = ref(false);
+	var listsLoadingMore = ref(false);
+	var reviewsPage = 1;
+	var listsPage = 1;
+	var seenReviewKeys = new Set();
+	var seenListIds = new Set();
+	var stillState = {
+		videoId: "",
+		current: [],
+		fallbacks: [],
+		failed: new Set()
+	};
+	var ACTRESS_CACHE_PREFIX = "missav_actress_v4_";
+	var JAVDB_ID_CACHE_PREFIX = "missav_javdb_id_v1_";
+	var CACHE_TTL_MS = 864e5;
+	var JAVDB_ID_CACHE_TTL_MS = 12096e5;
+	var discoveredActorPaths = new Map();
+	function beginStillSearch(videoId) {
+		stillState = {
+			videoId,
+			current: [],
+			fallbacks: [],
+			failed: stillState.videoId === videoId ? stillState.failed : new Set()
+		};
+	}
+	function usableStills(urls) {
+		return [...new Set(urls)].filter((url) => url && !stillState.failed.has(url) && !/\/now_printing(?:\/|\.|$)/i.test(url));
+	}
+	function offerStills(urls, onAccepted) {
+		const candidate = usableStills(urls);
+		if (!candidate.length) return;
+		stillState.current = usableStills(stillState.current);
+		if (!stillState.current.length) {
+			stillState.current = candidate;
+			onAccepted?.(candidate);
+			return;
+		}
+		if (stillState.current[0] === candidate[0]) return;
+		if (!stillState.fallbacks.some((item) => item[0] === candidate[0])) stillState.fallbacks.push(candidate);
+	}
+	function reportStillError(url) {
+		const info = communityInfo.value;
+		if (!info || stillState.videoId !== info.videoId) return;
+		stillState.failed.add(url);
+		stillState.current = usableStills(stillState.current);
+		while (!stillState.current.length && stillState.fallbacks.length) stillState.current = usableStills(stillState.fallbacks.shift());
+		info.stills = [...stillState.current];
+	}
+	async function fetchJavDbData(normId, onProgress) {
+		return await fetchJavDbDataViaApi(normId, onProgress) ?? {
+			javDbMovieId: void 0,
+			rating: void 0,
+			stills: [],
+			reviews: [],
+			relatedLists: [],
+			javDbActors: void 0,
+			reviewsHasMore: false,
+			listsHasMore: false
+		};
+	}
+	function hasPersistentCache() {
+		return hasIndexedDb() || hasGmStorage() || typeof localStorage !== "undefined";
+	}
+	async function readCachedJavDbId(normId) {
+		if (!hasPersistentCache()) return void 0;
+		const key = `${JAVDB_ID_CACHE_PREFIX}${normId}`;
+		if (hasIndexedDb()) try {
+			const idbCached = await idbGet(key);
+			if (idbCached && typeof idbCached.expires === "number" && idbCached.expires > Date.now() && typeof idbCached.id === "string" && /^[a-zA-Z0-9_-]+$/.test(idbCached.id)) return idbCached.id;
+		} catch {}
 		if (!hasGmStorage() && typeof localStorage === "undefined") return void 0;
 		try {
-			const cached = storageGetJson(`${JAVDB_ID_CACHE_PREFIX}${normId}`, null);
-			if (cached && typeof cached.expires === "number" && cached.expires > Date.now() && typeof cached.id === "string" && /^[a-zA-Z0-9_-]+$/.test(cached.id)) return cached.id;
+			const cached = storageGetJson(key, null);
+			if (cached && typeof cached.expires === "number" && cached.expires > Date.now() && typeof cached.id === "string" && /^[a-zA-Z0-9_-]+$/.test(cached.id)) {
+				if (hasIndexedDb()) idbSet(key, cached, Math.max(1, cached.expires - Date.now()));
+				return cached.id;
+			}
 		} catch {}
 	}
-	function writeCachedJavDbId(normId, id) {
-		if (!hasGmStorage() && typeof localStorage === "undefined") return;
+	async function writeCachedJavDbId(normId, id) {
+		if (!hasPersistentCache()) return;
+		const key = `${JAVDB_ID_CACHE_PREFIX}${normId}`;
+		const payload = {
+			id,
+			expires: Date.now() + JAVDB_ID_CACHE_TTL_MS
+		};
+		if (hasIndexedDb()) try {
+			await idbSet(key, payload, JAVDB_ID_CACHE_TTL_MS);
+			return;
+		} catch {}
 		try {
-			storageSetJson(`${JAVDB_ID_CACHE_PREFIX}${normId}`, {
-				id,
-				expires: Date.now() + JAVDB_ID_CACHE_TTL_MS
-			});
+			storageSetJson(key, payload);
 		} catch {}
 	}
 	async function findMovieByVideoCode(normId) {
@@ -16836,7 +17918,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		const cleanId = normId.replace(/[-_]/g, "").toLowerCase();
 		let movie;
 		let prefetchedDetailHtml = "";
-		const cachedId = readCachedJavDbId(normId);
+		const cachedId = await readCachedJavDbId(normId);
 		if (cachedId) movie = {
 			id: cachedId,
 			number: normId
@@ -16993,7 +18075,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			javDbActors
 		});
 		if (!rating && !stills.length && !reviews.length && !relatedLists.length) return null;
-		writeCachedJavDbId(normId, movie.id);
+		await writeCachedJavDbId(normId, movie.id);
 		return {
 			javDbMovieId: movie.id,
 			rating,
@@ -17004,22 +18086,6 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			reviewsHasMore: reviews.length >= 20,
 			listsHasMore: relatedLists.length >= 20
 		};
-	}
-	function extractMissavPageReviews() {
-		if (typeof document === "undefined") return [];
-		const reviews = [];
-		const commentCards = document.querySelectorAll("#comments .comment, #comment-list > div, .comments-list > div, [data-comment-id], article.comment");
-		for (const card of commentCards) {
-			const user = card.querySelector(".username, .user-name, strong, .font-bold")?.textContent?.trim() || "MissAV 影迷";
-			const date = card.querySelector("time, .time, .date, .text-xs")?.textContent?.trim();
-			const content = card.querySelector(".content, .comment-content, .comment-body, p")?.textContent?.trim();
-			if (content && content.length >= 2 && !content.includes("MissAV")) reviews.push({
-				user,
-				date,
-				content
-			});
-		}
-		return reviews;
 	}
 	async function fetchCommunityInfo(videoId, onProgress) {
 		const normId = normalizeVideoCode(videoId);
@@ -17148,10 +18214,22 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		const name = actressName.trim();
 		if (!name || name.length < 2) return null;
 		const knownPath = preferredActorPath || discoveredActorPaths.get(name.toLowerCase()) || "";
-		try {
-			const cached = storageGetJson(`${ACTRESS_CACHE_PREFIX}${name}`, null);
-			if (cached && cached.expires > Date.now() && cached.data) {
-				if (cached.data.twitter || cached.data.instagram || !knownPath) return cached.data;
+		const cacheKey = `${ACTRESS_CACHE_PREFIX}${name}`;
+		if (hasPersistentCache()) try {
+			if (hasIndexedDb()) {
+				const idbCached = await idbGet(cacheKey);
+				if (idbCached && idbCached.expires > Date.now() && idbCached.data) {
+					if (idbCached.data.twitter || idbCached.data.instagram || !knownPath) return idbCached.data;
+				}
+			}
+			if (hasGmStorage() || typeof localStorage !== "undefined") {
+				const cached = storageGetJson(cacheKey, null);
+				if (cached && cached.expires > Date.now() && cached.data) {
+					if (cached.data.twitter || cached.data.instagram || !knownPath) {
+						if (hasIndexedDb()) idbSet(cacheKey, cached, Math.max(1, cached.expires - Date.now()));
+						return cached.data;
+					}
+				}
 			}
 		} catch {}
 		try {
@@ -17176,12 +18254,14 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				twitter,
 				instagram
 			};
-			try {
+			if (hasPersistentCache()) try {
 				const ttl = twitter || instagram ? CACHE_TTL_MS * 7 : CACHE_TTL_MS;
-				storageSetJson(`${ACTRESS_CACHE_PREFIX}${name}`, {
+				const payload = {
 					data: result,
 					expires: Date.now() + ttl
-				});
+				};
+				if (hasIndexedDb()) await idbSet(cacheKey, payload, ttl);
+				else storageSetJson(cacheKey, payload);
 			} catch {}
 			return result;
 		} catch {
@@ -17344,60 +18424,6 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		const data = await fetchActressSocial(name, preferredActorPath);
 		if (data) actressSocials[name] = data;
 		return data;
-	}
-	function parseJavDbListHtml(html) {
-		if (!html) return [];
-		const movies = [];
-		try {
-			if (typeof DOMParser !== "undefined") {
-				new DOMParser().parseFromString(html, "text/html").querySelectorAll(".movie-list .item, .grid .item, .grid-item").forEach((el) => {
-					const link = el.querySelector("a[href^=\"/v/\"]");
-					if (!link) return;
-					const id = (link.getAttribute("href") || "").replace(/^\/v\//, "").trim();
-					const number = el.querySelector(".video-title strong, strong")?.textContent?.trim() || "";
-					const fullTitle = link.getAttribute("title") || el.querySelector(".video-title")?.textContent?.trim() || "";
-					const title = (number ? fullTitle.replace(number, "") : fullTitle).trim();
-					const img = el.querySelector(".cover img, img");
-					let cover = img?.getAttribute("data-src") || img?.getAttribute("src") || void 0;
-					if (cover && cover.startsWith("//")) cover = "https:" + cover;
-					const scoreMatch = (el.querySelector(".score .value, .score")?.textContent?.trim() || "").match(/([0-9]+(?:\.[0-9]+)?)/);
-					const scoreVal = scoreMatch ? Number.parseFloat(scoreMatch[1]) : NaN;
-					const score = !isNaN(scoreVal) && scoreVal > 0 ? scoreVal : void 0;
-					const date = el.querySelector(".meta, .date")?.textContent?.trim() || void 0;
-					if (number || id) movies.push({
-						id,
-						number: number || id,
-						title: title || number || id,
-						cover,
-						score,
-						date
-					});
-				});
-				if (movies.length > 0) return movies;
-			}
-		} catch {}
-		const itemRegex = /<a[^>]*href=["']\/v\/([a-zA-Z0-9]+)["'][^>]*title=["']([^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi;
-		let match;
-		while ((match = itemRegex.exec(html)) !== null) {
-			const id = match[1];
-			const fullTitle = match[2];
-			const inner = match[3];
-			const strongMatch = inner.match(/<strong>([^<]+)<\/strong>/i);
-			const number = strongMatch ? strongMatch[1].trim() : "";
-			const imgMatch = inner.match(/<(?:img)[^>]+(?:data-src|src)=["']([^"']+)["']/i);
-			let cover = imgMatch ? imgMatch[1] : void 0;
-			if (cover && cover.startsWith("//")) cover = "https:" + cover;
-			const scoreMatch = inner.match(/class=["']value["']>([\d.]+)<\/span>/i);
-			const score = scoreMatch ? parseFloat(scoreMatch[1]) : void 0;
-			movies.push({
-				id,
-				number: number || id,
-				title: (number ? fullTitle.replace(number, "") : fullTitle).trim() || number || id,
-				cover,
-				score
-			});
-		}
-		return movies;
 	}
 	async function fetchListMovies(listId) {
 		if (!listId) return {
@@ -18634,18 +19660,23 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
     }
   }
 `;
+	function resolveCssTemplate(site) {
+		if (site === "embed") return EMBED_CSS_TEMPLATE;
+		if (site === "jable") return `${BASE_CSS}\n${JABLE_CSS}`;
+		if (site === "av123") return `${BASE_CSS}\n${AV123_CSS}`;
+		return `${BASE_CSS}\n${MISSAV_CSS}`;
+	}
+	function buildSiteThemeCss(preset, accent, site) {
+		const mode = preset.mode ?? "dark";
+		const tokens = resolveTokens(preset, accent);
+		return resolveCssTemplate(site).replace(/__MODE__/g, mode).replace("__VARIABLES__", buildVariables(tokens, preset.tokens.link, mode));
+	}
 	function detectSiteFromHost() {
 		const host = ((typeof location !== "undefined" ? location.hostname : "") || (typeof document !== "undefined" ? document.location?.hostname ?? "" : "")).toLowerCase();
 		if (host === "jable.tv" || host.endsWith(".jable.tv")) return "jable";
 		if (host === "123av.com" || host.endsWith(".123av.com")) return "av123";
 		if (host === "sadie-shop.site" || host.endsWith(".sadie-shop.site")) return "embed";
 		return "missav";
-	}
-	function resolveCssTemplate(site) {
-		if (site === "embed") return EMBED_CSS_TEMPLATE;
-		if (site === "jable") return `${BASE_CSS}\n${JABLE_CSS}`;
-		if (site === "av123") return `${BASE_CSS}\n${AV123_CSS}`;
-		return `${BASE_CSS}\n${MISSAV_CSS}`;
 	}
 	function applySiteTheme(options) {
 		if (!options.enabled) {
@@ -18655,12 +19686,11 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		}
 		const preset = getPreset(options.preset ?? "geist");
 		const mode = preset.mode ?? "dark";
-		const tokens = resolveTokens(preset, options.accent ?? "");
 		const site = options.site ?? detectSiteFromHost();
 		document.documentElement.setAttribute("data-g-theme", mode);
 		const style = document.createElement("style");
 		style.id = "missav-geist";
-		style.textContent = resolveCssTemplate(site).replace(/__MODE__/g, mode).replace("__VARIABLES__", buildVariables(tokens, preset.tokens.link, mode));
+		style.textContent = buildSiteThemeCss(preset, options.accent ?? "", site);
 		document.getElementById("missav-geist")?.remove();
 		(document.head || document.documentElement).appendChild(style);
 	}
@@ -19289,74 +20319,74 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		key: 0,
 		class: "mv-stills-grid"
 	};
-	var _hoisted_14$5 = ["aria-label", "onClick"];
-	var _hoisted_15$4 = [
+	var _hoisted_14$6 = ["aria-label", "onClick"];
+	var _hoisted_15$6 = [
 		"src",
 		"alt",
 		"onError"
 	];
-	var _hoisted_16$4 = {
+	var _hoisted_16$6 = {
 		key: 1,
 		class: "mv-hub-empty"
 	};
-	var _hoisted_17$4 = {
+	var _hoisted_17$6 = {
 		key: 2,
 		class: "mv-hub-loading-state"
 	};
-	var _hoisted_18$4 = {
+	var _hoisted_18$5 = {
 		id: "mv-hub-panel-reviews",
 		role: "tabpanel",
 		"aria-labelledby": "mv-hub-tab-reviews",
 		class: "mv-reviews-section"
 	};
-	var _hoisted_19$4 = {
+	var _hoisted_19$5 = {
 		key: 0,
 		class: "mv-reviews-list"
 	};
-	var _hoisted_20$4 = { class: "mv-review-header" };
-	var _hoisted_21$4 = { class: "mv-review-meta-group" };
-	var _hoisted_22$4 = {
+	var _hoisted_20$5 = { class: "mv-review-header" };
+	var _hoisted_21$5 = { class: "mv-review-meta-group" };
+	var _hoisted_22$5 = {
 		key: 0,
 		class: "mv-review-score"
 	};
-	var _hoisted_23$4 = { key: 1 };
-	var _hoisted_24$4 = { class: "mv-review-text" };
-	var _hoisted_25$4 = {
+	var _hoisted_23$5 = { key: 1 };
+	var _hoisted_24$5 = { class: "mv-review-text" };
+	var _hoisted_25$5 = {
 		key: 0,
 		class: "mv-hub-load-more-wrap"
 	};
-	var _hoisted_26$4 = {
+	var _hoisted_26$5 = {
 		key: 1,
 		class: "mv-hub-no-more"
 	};
-	var _hoisted_27$4 = {
+	var _hoisted_27$5 = {
 		key: 1,
 		class: "mv-hub-empty"
 	};
-	var _hoisted_28$4 = {
+	var _hoisted_28$5 = {
 		key: 2,
 		class: "mv-hub-loading-state"
 	};
-	var _hoisted_29$4 = {
+	var _hoisted_29$5 = {
 		id: "mv-hub-panel-lists",
 		role: "tabpanel",
 		"aria-labelledby": "mv-hub-tab-lists",
 		class: "mv-lists-section"
 	};
-	var _hoisted_30$4 = {
+	var _hoisted_30$5 = {
 		key: 0,
 		class: "mv-lists-list"
 	};
-	var _hoisted_31$4 = { class: "mv-list-card-header" };
-	var _hoisted_32$4 = { class: "mv-list-title-wrap" };
-	var _hoisted_33$4 = ["title"];
-	var _hoisted_34$4 = { class: "mv-list-meta-wrap" };
-	var _hoisted_35$4 = { class: "mv-list-pill mv-list-pill-count" };
-	var _hoisted_36$3 = {
+	var _hoisted_31$5 = { class: "mv-list-card-header" };
+	var _hoisted_32$5 = { class: "mv-list-title-wrap" };
+	var _hoisted_33$5 = ["title"];
+	var _hoisted_34$5 = { class: "mv-list-meta-wrap" };
+	var _hoisted_35$5 = { class: "mv-list-pill mv-list-pill-count" };
+	var _hoisted_36$4 = {
 		key: 0,
 		class: "mv-list-pill"
 	};
-	var _hoisted_37$3 = {
+	var _hoisted_37$4 = {
 		key: 1,
 		class: "mv-list-pill"
 	};
@@ -19836,14 +20866,14 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 									referrerpolicy: "no-referrer",
 									alt: unref(t)("hub.stillAlt", { index: idx + 1 }),
 									onError: ($event) => handleStillError(imgUrl)
-								}, null, 40, _hoisted_15$4)], 8, _hoisted_14$5)]);
-							}), 128))])) : !unref(hubLoading) ? (openBlock(), createElementBlock("p", _hoisted_16$4, toDisplayString(unref(t)("hub.noStills")), 1)) : (openBlock(), createElementBlock("div", _hoisted_17$4, [_cache[5] || (_cache[5] = createBaseVNode("span", { class: "mv-spinner" }, null, -1)), createBaseVNode("span", null, toDisplayString(unref(t)("hub.loadingStills")), 1)]))], 512), [[vShow, activeTab.value === "stills"]]),
-							withDirectives(createBaseVNode("div", _hoisted_18$4, [reviews.value.length ? (openBlock(), createElementBlock("div", _hoisted_19$4, [(openBlock(true), createElementBlock(Fragment, null, renderList(reviews.value, (rev, rIdx) => {
+								}, null, 40, _hoisted_15$6)], 8, _hoisted_14$6)]);
+							}), 128))])) : !unref(hubLoading) ? (openBlock(), createElementBlock("p", _hoisted_16$6, toDisplayString(unref(t)("hub.noStills")), 1)) : (openBlock(), createElementBlock("div", _hoisted_17$6, [_cache[5] || (_cache[5] = createBaseVNode("span", { class: "mv-spinner" }, null, -1)), createBaseVNode("span", null, toDisplayString(unref(t)("hub.loadingStills")), 1)]))], 512), [[vShow, activeTab.value === "stills"]]),
+							withDirectives(createBaseVNode("div", _hoisted_18$5, [reviews.value.length ? (openBlock(), createElementBlock("div", _hoisted_19$5, [(openBlock(true), createElementBlock(Fragment, null, renderList(reviews.value, (rev, rIdx) => {
 								return openBlock(), createElementBlock("article", {
 									key: rIdx,
 									class: "mv-review-card"
-								}, [createBaseVNode("header", _hoisted_20$4, [createBaseVNode("strong", null, toDisplayString(rev.user), 1), createBaseVNode("div", _hoisted_21$4, [rev.score ? (openBlock(), createElementBlock("span", _hoisted_22$4, "★ " + toDisplayString(rev.score), 1)) : createCommentVNode("", true), rev.date ? (openBlock(), createElementBlock("time", _hoisted_23$4, toDisplayString(rev.date), 1)) : createCommentVNode("", true)])]), createBaseVNode("p", _hoisted_24$4, toDisplayString(rev.content), 1)]);
-							}), 128)), unref(reviewsHasMore) || unref(reviewsLoadingMore) ? (openBlock(), createElementBlock("div", _hoisted_25$4, [createVNode(unref(MvButton_default), {
+								}, [createBaseVNode("header", _hoisted_20$5, [createBaseVNode("strong", null, toDisplayString(rev.user), 1), createBaseVNode("div", _hoisted_21$5, [rev.score ? (openBlock(), createElementBlock("span", _hoisted_22$5, "★ " + toDisplayString(rev.score), 1)) : createCommentVNode("", true), rev.date ? (openBlock(), createElementBlock("time", _hoisted_23$5, toDisplayString(rev.date), 1)) : createCommentVNode("", true)])]), createBaseVNode("p", _hoisted_24$5, toDisplayString(rev.content), 1)]);
+							}), 128)), unref(reviewsHasMore) || unref(reviewsLoadingMore) ? (openBlock(), createElementBlock("div", _hoisted_25$5, [createVNode(unref(MvButton_default), {
 								variant: "secondary",
 								size: "sm",
 								class: "mv-hub-load-more-btn",
@@ -19857,12 +20887,12 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"disabled",
 								"loading",
 								"onClick"
-							])])) : reviews.value.length >= 20 ? (openBlock(), createElementBlock("div", _hoisted_26$4, [createBaseVNode("span", null, toDisplayString(unref(t)("hub.allReviewsLoaded", { count: reviews.value.length })), 1)])) : createCommentVNode("", true)])) : !unref(hubLoading) ? (openBlock(), createElementBlock("p", _hoisted_27$4, toDisplayString(unref(t)("hub.noReviews")), 1)) : (openBlock(), createElementBlock("div", _hoisted_28$4, [_cache[6] || (_cache[6] = createBaseVNode("span", { class: "mv-spinner" }, null, -1)), createBaseVNode("span", null, toDisplayString(unref(t)("hub.loadingReviews")), 1)]))], 512), [[vShow, activeTab.value === "reviews"]]),
-							withDirectives(createBaseVNode("div", _hoisted_29$4, [relatedLists.value.length ? (openBlock(), createElementBlock("div", _hoisted_30$4, [(openBlock(true), createElementBlock(Fragment, null, renderList(relatedLists.value, (item) => {
+							])])) : reviews.value.length >= 20 ? (openBlock(), createElementBlock("div", _hoisted_26$5, [createBaseVNode("span", null, toDisplayString(unref(t)("hub.allReviewsLoaded", { count: reviews.value.length })), 1)])) : createCommentVNode("", true)])) : !unref(hubLoading) ? (openBlock(), createElementBlock("p", _hoisted_27$5, toDisplayString(unref(t)("hub.noReviews")), 1)) : (openBlock(), createElementBlock("div", _hoisted_28$5, [_cache[6] || (_cache[6] = createBaseVNode("span", { class: "mv-spinner" }, null, -1)), createBaseVNode("span", null, toDisplayString(unref(t)("hub.loadingReviews")), 1)]))], 512), [[vShow, activeTab.value === "reviews"]]),
+							withDirectives(createBaseVNode("div", _hoisted_29$5, [relatedLists.value.length ? (openBlock(), createElementBlock("div", _hoisted_30$5, [(openBlock(true), createElementBlock(Fragment, null, renderList(relatedLists.value, (item) => {
 								return openBlock(), createElementBlock("article", {
 									key: item.id,
 									class: normalizeClass(["mv-list-card", { "is-expanded": expandedListId.value === item.id }])
-								}, [createBaseVNode("header", _hoisted_31$4, [createBaseVNode("div", _hoisted_32$4, [_cache[7] || (_cache[7] = createBaseVNode("span", {
+								}, [createBaseVNode("header", _hoisted_31$5, [createBaseVNode("div", _hoisted_32$5, [_cache[7] || (_cache[7] = createBaseVNode("span", {
 									class: "mv-list-icon",
 									"aria-hidden": "true"
 								}, [createBaseVNode("svg", {
@@ -19877,14 +20907,14 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								}), createBaseVNode("path", { d: "M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4" })])], -1)), createBaseVNode("strong", {
 									class: "mv-list-title",
 									title: item.name
-								}, toDisplayString(item.name), 9, _hoisted_33$4)]), createBaseVNode("div", _hoisted_34$4, [
-									createBaseVNode("span", _hoisted_35$4, toDisplayString(unref(t)("hub.moviesCount", { count: item.movieCount })), 1),
-									item.collectionsCount ? (openBlock(), createElementBlock("span", _hoisted_36$3, [_cache[8] || (_cache[8] = createBaseVNode("svg", {
+								}, toDisplayString(item.name), 9, _hoisted_33$5)]), createBaseVNode("div", _hoisted_34$5, [
+									createBaseVNode("span", _hoisted_35$5, toDisplayString(unref(t)("hub.moviesCount", { count: item.movieCount })), 1),
+									item.collectionsCount ? (openBlock(), createElementBlock("span", _hoisted_36$4, [_cache[8] || (_cache[8] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
 									}, [createBaseVNode("path", { d: "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" })], -1)), createTextVNode(" " + toDisplayString(formatCount(item.collectionsCount)), 1)])) : createCommentVNode("", true),
-									item.viewsCount ? (openBlock(), createElementBlock("span", _hoisted_37$3, [_cache[9] || (_cache[9] = createBaseVNode("svg", {
+									item.viewsCount ? (openBlock(), createElementBlock("span", _hoisted_37$4, [_cache[9] || (_cache[9] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
@@ -20327,48 +21357,48 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 	var _hoisted_11$6 = { class: "mv-filter-text-full" };
 	var _hoisted_12$6 = { class: "mv-filter-text-short" };
 	var _hoisted_13$5 = ["value"];
-	var _hoisted_14$4 = ["value"];
-	var _hoisted_15$3 = [
+	var _hoisted_14$5 = ["value"];
+	var _hoisted_15$5 = [
 		"disabled",
 		"title",
 		"aria-label"
 	];
-	var _hoisted_16$3 = { class: "mv-filter-label" };
-	var _hoisted_17$3 = { class: "mv-filter-text-full" };
-	var _hoisted_18$3 = { class: "mv-filter-text-short" };
-	var _hoisted_19$3 = [
+	var _hoisted_16$5 = { class: "mv-filter-label" };
+	var _hoisted_17$5 = { class: "mv-filter-text-full" };
+	var _hoisted_18$4 = { class: "mv-filter-text-short" };
+	var _hoisted_19$4 = [
 		"disabled",
 		"title",
 		"aria-label"
 	];
-	var _hoisted_20$3 = { class: "mv-filter-label" };
-	var _hoisted_21$3 = ["aria-label"];
-	var _hoisted_22$3 = ["placeholder"];
-	var _hoisted_23$3 = ["aria-label"];
-	var _hoisted_24$3 = ["aria-pressed", "title"];
-	var _hoisted_25$3 = { class: "mv-filter-stat-num" };
-	var _hoisted_26$3 = { class: "mv-filter-stat-label" };
-	var _hoisted_27$3 = [
+	var _hoisted_20$4 = { class: "mv-filter-label" };
+	var _hoisted_21$4 = ["aria-label"];
+	var _hoisted_22$4 = ["placeholder"];
+	var _hoisted_23$4 = ["aria-label"];
+	var _hoisted_24$4 = ["aria-pressed", "title"];
+	var _hoisted_25$4 = { class: "mv-filter-stat-num" };
+	var _hoisted_26$4 = { class: "mv-filter-stat-label" };
+	var _hoisted_27$4 = [
 		"disabled",
 		"title",
 		"aria-label"
 	];
-	var _hoisted_28$3 = { class: "mv-filter-label" };
-	var _hoisted_29$3 = { class: "mv-filter-text-full" };
-	var _hoisted_30$3 = { class: "mv-filter-text-short" };
-	var _hoisted_31$3 = ["aria-label"];
-	var _hoisted_32$3 = [
+	var _hoisted_28$4 = { class: "mv-filter-label" };
+	var _hoisted_29$4 = { class: "mv-filter-text-full" };
+	var _hoisted_30$4 = { class: "mv-filter-text-short" };
+	var _hoisted_31$4 = ["aria-label"];
+	var _hoisted_32$4 = [
 		"aria-pressed",
 		"title",
 		"onClick"
 	];
-	var _hoisted_33$3 = {
+	var _hoisted_33$4 = {
 		key: 0,
 		class: "mv-filter-empty-banner",
 		role: "status"
 	};
-	var _hoisted_34$3 = { class: "mv-filter-empty-actions" };
-	var _hoisted_35$3 = ["disabled"];
+	var _hoisted_34$4 = { class: "mv-filter-empty-actions" };
+	var _hoisted_35$4 = ["disabled"];
 	var FilterBar_default = defineComponent({
 		__name: "FilterBar",
 		setup(__props) {
@@ -20483,7 +21513,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				return opt ? opt.mobile : activeDurationKey.value;
 			});
 			const hasBlacklistRules = computed(() => {
-				return Boolean(settings.filterKeywords.trim() || settings.filterPrefixes.trim());
+				return Boolean(settings.filterKeywords.trim() || settings.filterPrefixes.trim() || activePresetKeywords.value.length || activePresetPrefixes.value.length);
 			});
 			const isPlayerActive = computed(() => {
 				return Boolean(playbackState.video && playbackState.video.isConnected);
@@ -20719,7 +21749,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 						return openBlock(), createElementBlock("option", {
 							key: opt.value,
 							value: opt.value
-						}, toDisplayString(opt.label), 9, _hoisted_14$4);
+						}, toDisplayString(opt.label), 9, _hoisted_14$5);
 					}), 128))], 40, _hoisted_13$5),
 					createBaseVNode("button", {
 						type: "button",
@@ -20736,7 +21766,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 						cx: "12",
 						cy: "12",
 						r: "3"
-					})], -1)), createBaseVNode("span", _hoisted_16$3, [createBaseVNode("span", _hoisted_17$3, toDisplayString(unref(t)("filter.hideWatched")), 1), createBaseVNode("span", _hoisted_18$3, toDisplayString(unref(t)("filter.hideWatchedShort")), 1)])], 10, _hoisted_15$3),
+					})], -1)), createBaseVNode("span", _hoisted_16$5, [createBaseVNode("span", _hoisted_17$5, toDisplayString(unref(t)("filter.hideWatched")), 1), createBaseVNode("span", _hoisted_18$4, toDisplayString(unref(t)("filter.hideWatchedShort")), 1)])], 10, _hoisted_15$5),
 					createBaseVNode("button", {
 						type: "button",
 						class: normalizeClass(["mv-filter-chip mv-filter-blacklist-chip", { active: unref(settings).filterEnabled && unref(settings).filterEnableBlacklist }]),
@@ -20752,7 +21782,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 						cx: "12",
 						cy: "12",
 						r: "9"
-					}), createBaseVNode("path", { d: "m5 5 14 14" })], -1)), createBaseVNode("span", _hoisted_20$3, toDisplayString(unref(t)("filter.blacklist")), 1)], 10, _hoisted_19$3),
+					}), createBaseVNode("path", { d: "m5 5 14 14" })], -1)), createBaseVNode("span", _hoisted_20$4, toDisplayString(unref(t)("filter.blacklist")), 1)], 10, _hoisted_19$4),
 					createBaseVNode("label", {
 						class: "mv-filter-search-wrap",
 						"aria-label": unref(t)("filter.quickSearchAria")
@@ -20771,15 +21801,15 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							type: "search",
 							class: "mv-filter-search-input",
 							placeholder: unref(t)("filter.quickSearchPlaceholder")
-						}, null, 8, _hoisted_22$3), [[vModelText, unref(filterSession).quickQuery]]),
+						}, null, 8, _hoisted_22$4), [[vModelText, unref(filterSession).quickQuery]]),
 						unref(filterSession).quickQuery ? (openBlock(), createElementBlock("button", {
 							key: 0,
 							type: "button",
 							class: "mv-filter-search-clear",
 							"aria-label": unref(t)("filter.clearQuickSearch"),
 							onClick: _cache[1] || (_cache[1] = ($event) => unref(filterSession).quickQuery = "")
-						}, "×", 8, _hoisted_23$3)) : createCommentVNode("", true)
-					], 8, _hoisted_21$3),
+						}, "×", 8, _hoisted_23$4)) : createCommentVNode("", true)
+					], 8, _hoisted_21$4),
 					unref(settings).filterEnabled && unref(filterStats).filtered > 0 ? (openBlock(), createElementBlock("button", {
 						key: 2,
 						type: "button",
@@ -20793,9 +21823,9 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							class: "mv-filter-svg mv-filter-stat-icon",
 							"aria-hidden": "true"
 						}, [createBaseVNode("path", { d: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" })], -1)),
-						createBaseVNode("span", _hoisted_25$3, toDisplayString(unref(filterStats).filtered), 1),
-						createBaseVNode("span", _hoisted_26$3, toDisplayString(unref(filterSession).bypassed ? unref(t)("filter.bypassed") : unref(t)("filter.filtered")), 1)
-					], 10, _hoisted_24$3)) : createCommentVNode("", true),
+						createBaseVNode("span", _hoisted_25$4, toDisplayString(unref(filterStats).filtered), 1),
+						createBaseVNode("span", _hoisted_26$4, toDisplayString(unref(filterSession).bypassed ? unref(t)("filter.bypassed") : unref(t)("filter.filtered")), 1)
+					], 10, _hoisted_24$4)) : createCommentVNode("", true),
 					showLoadNextButton.value ? (openBlock(), createElementBlock("button", {
 						key: 3,
 						type: "button",
@@ -20811,7 +21841,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 						viewBox: "0 0 24 24",
 						class: "mv-filter-svg",
 						"aria-hidden": "true"
-					}, [createBaseVNode("path", { d: "M12 5v14m-7-7 7 7 7-7" })], -1)), createBaseVNode("span", _hoisted_28$3, [createBaseVNode("span", _hoisted_29$3, toDisplayString(unref(autoFillState).loading ? unref(t)("filter.loadingNextPage") : unref(t)("filter.loadNextPage")), 1), createBaseVNode("span", _hoisted_30$3, toDisplayString(unref(autoFillState).loading ? "…" : unref(t)("filter.loadNextPageShort")), 1)])], 10, _hoisted_27$3)) : createCommentVNode("", true),
+					}, [createBaseVNode("path", { d: "M12 5v14m-7-7 7 7 7-7" })], -1)), createBaseVNode("span", _hoisted_28$4, [createBaseVNode("span", _hoisted_29$4, toDisplayString(unref(autoFillState).loading ? unref(t)("filter.loadingNextPage") : unref(t)("filter.loadNextPage")), 1), createBaseVNode("span", _hoisted_30$4, toDisplayString(unref(autoFillState).loading ? "…" : unref(t)("filter.loadNextPageShort")), 1)])], 10, _hoisted_27$4)) : createCommentVNode("", true),
 					unref(siteProfile).capabilities.layout && unref(settings).layoutEnhance ? (openBlock(), createElementBlock("div", {
 						key: 4,
 						class: "mv-density-group",
@@ -20825,16 +21855,16 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							"aria-pressed": unref(settings).layoutDensity === opt.value,
 							title: unref(t)(opt.labelKey),
 							onClick: ($event) => setDensity(opt.value)
-						}, toDisplayString(unref(t)(opt.labelKey)), 11, _hoisted_32$3);
-					}), 64))], 8, _hoisted_31$3)) : createCommentVNode("", true)
-				]), !unref(filterSession).bypassed && unref(filterStats).total > 0 && unref(filterStats).visible === 0 ? (openBlock(), createElementBlock("div", _hoisted_33$3, [createBaseVNode("span", null, toDisplayString(unref(t)("filter.allFilteredNotice", { total: unref(filterStats).total })), 1), createBaseVNode("div", _hoisted_34$3, [
+						}, toDisplayString(unref(t)(opt.labelKey)), 11, _hoisted_32$4);
+					}), 64))], 8, _hoisted_31$4)) : createCommentVNode("", true)
+				]), !unref(filterSession).bypassed && unref(filterStats).total > 0 && unref(filterStats).visible === 0 ? (openBlock(), createElementBlock("div", _hoisted_33$4, [createBaseVNode("span", null, toDisplayString(unref(t)("filter.allFilteredNotice", { total: unref(filterStats).total })), 1), createBaseVNode("div", _hoisted_34$4, [
 					showLoadNextButton.value ? (openBlock(), createElementBlock("button", {
 						key: 0,
 						type: "button",
 						class: "mv-filter-chip active",
 						disabled: unref(autoFillState).loading,
 						onClick: handleLoadNextPage
-					}, toDisplayString(unref(autoFillState).loading ? unref(t)("filter.loadingNextPage") : unref(t)("filter.loadNextPage")), 9, _hoisted_35$3)) : createCommentVNode("", true),
+					}, toDisplayString(unref(autoFillState).loading ? unref(t)("filter.loadingNextPage") : unref(t)("filter.loadNextPage")), 9, _hoisted_35$4)) : createCommentVNode("", true),
 					createBaseVNode("button", {
 						type: "button",
 						class: "mv-filter-chip",
@@ -21739,7 +22769,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			})
 		};
 	}
-	function read() {
+	function read$1() {
 		const raw = storageGet(followsKey());
 		if (raw === null) return empty();
 		try {
@@ -21750,14 +22780,14 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 	}
 	function reloadFollows() {
 		try {
-			follows.value = read();
+			follows.value = read$1();
 			followError.value = "";
 		} catch (error) {
 			followError.value = error.message;
 		}
 	}
 	function update(change) {
-		const data = read();
+		const data = read$1();
 		change(data);
 		const validated = validateFollows(data);
 		try {
@@ -22185,7 +23215,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 	}
 	async function checkFollowEntry(id, fetcher = defaultFetcher, siteId = activeSiteAdapter()?.id ?? siteProfile.id) {
 		const targetId = id.toLowerCase();
-		const snapshot = read().entries.find((item) => item.id === targetId);
+		const snapshot = read$1().entries.find((item) => item.id === targetId);
 		if (!snapshot) return 0;
 		const targetUrl = typeof location !== "undefined" ? new URL(snapshot.path, location.origin).href : snapshot.path;
 		try {
@@ -22227,7 +23257,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		const intervalMs = options.intervalMs ?? 216e5;
 		const delayMs = options.delayMs ?? 250;
 		const now = Date.now();
-		const entries = read().entries.filter((entry) => !dueOnly || !entry.baseline || now - entry.checkedAt >= intervalMs);
+		const entries = read$1().entries.filter((entry) => !dueOnly || !entry.baseline || now - entry.checkedAt >= intervalMs);
 		if (entries.length === 0) return {
 			checked: 0,
 			discovered: 0,
@@ -22274,6 +23304,480 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		};
 	}
 	reloadFollows();
+	function createDefaultMovieFilterState() {
+		return {
+			query: "",
+			watch: "all",
+			feature: "all",
+			duration: "all",
+			prefix: "all",
+			scope: "all",
+			actress: "all",
+			genre: "all",
+			maker: "all",
+			rating: "all",
+			tag: "all",
+			sort: "default"
+		};
+	}
+	var CHINESE_SUB_SLUG_RE = /(?:-chinese-subtitle|-ch)(?:$|[/?#])/i;
+	var CHINESE_SUB_TITLE_RE = /中文字幕|雙語字幕|双语字幕|中字/i;
+	var UNCENSORED_SLUG_RE = /(?:-uncensored-leak(?:ed)?|-uncensored|-leak)(?:$|[/?#])/i;
+	var UNCENSORED_TITLE_RE = /无码流出|無碼流出|无码破解|無碼破解|uncensored[\s-_]?leak/i;
+	function extractCodePrefix(code) {
+		const normalized = normalizeVideoCode(code);
+		if (!normalized) return "";
+		if (/^FC2(?:-PPV)?-/i.test(normalized)) return "FC2";
+		const dash = normalized.match(/^([A-Z0-9]+)-/);
+		if (dash?.[1]) return dash[1];
+		return normalized.match(/^([A-Z]{2,})/)?.[1] ?? "";
+	}
+	function detectMovieChineseSub(movie) {
+		return Boolean(movie.hasChineseSub || CHINESE_SUB_SLUG_RE.test(movie.id) || CHINESE_SUB_SLUG_RE.test(movie.path) || CHINESE_SUB_TITLE_RE.test(movie.title));
+	}
+	function detectMovieUncensored(movie) {
+		return Boolean(movie.hasUncensoredLeak || UNCENSORED_SLUG_RE.test(movie.id) || UNCENSORED_SLUG_RE.test(movie.path) || UNCENSORED_TITLE_RE.test(movie.title));
+	}
+	function mergeUniqueStrings(primary, secondary) {
+		const set = new Set();
+		for (const list of [primary, secondary]) {
+			if (!list) continue;
+			for (const item of list) {
+				const trimmed = item.trim();
+				if (trimmed) set.add(trimmed);
+			}
+		}
+		return [...set];
+	}
+	function enrichLocalMovies(movies, watchRecords, watchedCodes, playlists, notesByCode = {}) {
+		const watchMap = new Map();
+		for (const record of watchRecords) if (record.code && !watchMap.has(record.code)) watchMap.set(record.code, record);
+		const playlistIdsByMovie = new Map();
+		for (const list of playlists) for (const id of list.movieIds) {
+			const arr = playlistIdsByMovie.get(id);
+			if (arr) arr.push(list.id);
+			else playlistIdsByMovie.set(id, [list.id]);
+		}
+		return movies.map((movie, order) => {
+			const code = normalizeVideoCode(movie.id);
+			const record = code ? watchMap.get(code) : void 0;
+			const noteEntry = code ? notesByCode[code] : void 0;
+			const prefix = extractCodePrefix(code || movie.id);
+			const hasChineseSub = detectMovieChineseSub(movie);
+			const hasUncensoredLeak = detectMovieUncensored(movie);
+			const isWatched = Boolean(code && watchedCodes.has(code) || record && (record.watchedSeconds > 0 || record.maxProgress > 0));
+			const hasResume = Boolean(record?.resume);
+			const duration = movie.duration && movie.duration > 0 ? movie.duration : record?.duration || 0;
+			const actresses = mergeUniqueStrings(movie.actresses, record?.actresses);
+			const genres = mergeUniqueStrings(movie.genres, record?.genres);
+			const maker = movie.maker?.trim() || record?.maker?.trim() || "";
+			const addedAt = movie.addedAt || 0;
+			const playlistIds = playlistIdsByMovie.get(movie.id) ?? [];
+			const rating = typeof noteEntry?.rating === "number" && noteEntry.rating >= 1 && noteEntry.rating <= 5 ? Math.round(noteEntry.rating) : 0;
+			const tags = mergeUniqueStrings(noteEntry?.tags);
+			const note = noteEntry?.note?.trim() || "";
+			return {
+				movie,
+				order,
+				code,
+				prefix,
+				hasChineseSub,
+				hasUncensoredLeak,
+				isWatched,
+				hasResume,
+				duration,
+				actresses,
+				genres,
+				maker,
+				addedAt,
+				playlistIds,
+				rating,
+				tags,
+				note,
+				searchHaystack: [
+					movie.title,
+					movie.id,
+					code,
+					...actresses,
+					...genres,
+					maker,
+					...tags,
+					note
+				].filter(Boolean).join(" ").toLocaleLowerCase()
+			};
+		});
+	}
+	function toSortedFacets(counts) {
+		return [...counts.entries()].map(([value, count]) => ({
+			value,
+			count
+		})).sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+	}
+	function buildMovieFilterFacets(items, playlists) {
+		let unwatchedCount = 0;
+		let watchedCount = 0;
+		let inProgressCount = 0;
+		let chineseSubCount = 0;
+		let uncensoredCount = 0;
+		let standardCount = 0;
+		let unlistedCount = 0;
+		let listedCount = 0;
+		let favoritedCount = 0;
+		let unfavoritedCount = 0;
+		let hasDuration = false;
+		let ratedCount = 0;
+		let unratedCount = 0;
+		const prefixes = new Map();
+		const actresses = new Map();
+		const genres = new Map();
+		const makers = new Map();
+		const tags = new Map();
+		const playlistCounts = new Map();
+		for (const item of items) {
+			if (item.isWatched) watchedCount++;
+			else unwatchedCount++;
+			if (item.hasResume) inProgressCount++;
+			if (item.hasChineseSub) chineseSubCount++;
+			if (item.hasUncensoredLeak) uncensoredCount++;
+			if (!item.hasChineseSub && !item.hasUncensoredLeak) standardCount++;
+			if (item.playlistIds.length > 0) {
+				listedCount++;
+				for (const pid of item.playlistIds) playlistCounts.set(pid, (playlistCounts.get(pid) ?? 0) + 1);
+			} else unlistedCount++;
+			if (item.movie.favorite) favoritedCount++;
+			else unfavoritedCount++;
+			if (item.duration > 0) hasDuration = true;
+			if (item.rating > 0) ratedCount++;
+			else unratedCount++;
+			if (item.prefix) prefixes.set(item.prefix, (prefixes.get(item.prefix) ?? 0) + 1);
+			for (const actress of item.actresses) actresses.set(actress, (actresses.get(actress) ?? 0) + 1);
+			for (const genre of item.genres) genres.set(genre, (genres.get(genre) ?? 0) + 1);
+			if (item.maker) makers.set(item.maker, (makers.get(item.maker) ?? 0) + 1);
+			for (const tag of item.tags) tags.set(tag, (tags.get(tag) ?? 0) + 1);
+		}
+		return {
+			total: items.length,
+			unwatchedCount,
+			watchedCount,
+			inProgressCount,
+			chineseSubCount,
+			uncensoredCount,
+			standardCount,
+			unlistedCount,
+			listedCount,
+			favoritedCount,
+			unfavoritedCount,
+			hasDuration,
+			ratedCount,
+			unratedCount,
+			prefixes: toSortedFacets(prefixes),
+			actresses: toSortedFacets(actresses),
+			genres: toSortedFacets(genres),
+			makers: toSortedFacets(makers),
+			tags: toSortedFacets(tags),
+			playlists: playlists.map((list) => ({
+				id: list.id,
+				name: list.name,
+				count: playlistCounts.get(list.id) ?? 0
+			})).filter((list) => list.count > 0)
+		};
+	}
+	function matchesDuration(duration, filter) {
+		if (filter === "all") return true;
+		if (duration <= 0) return false;
+		if (filter === "short") return duration < 1800;
+		if (filter === "30m") return duration >= 1800;
+		if (filter === "60m") return duration >= 3600;
+		if (filter === "90m") return duration >= 5400;
+		return duration >= 7200;
+	}
+	function hasActiveMovieFilters(state) {
+		return Boolean(state.query.trim() || state.watch !== "all" || state.feature !== "all" || state.duration !== "all" || state.prefix !== "all" || state.scope !== "all" || state.actress !== "all" || state.genre !== "all" || state.maker !== "all" || state.rating !== "all" || state.tag !== "all" || state.sort !== "default");
+	}
+	function matchesRating(rating, filter) {
+		if (filter === "all") return true;
+		if (filter === "rated") return rating > 0;
+		if (filter === "unrated") return rating === 0;
+		if (filter === "5") return rating === 5;
+		if (filter === "4+") return rating >= 4;
+		return rating >= 3;
+	}
+	function filterAndSortMovies(items, state) {
+		const tokens = state.query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+		const filtered = items.filter((item) => {
+			if (tokens.length && !tokens.every((token) => item.searchHaystack.includes(token))) return false;
+			if (state.watch === "unwatched" && item.isWatched) return false;
+			if (state.watch === "watched" && !item.isWatched) return false;
+			if (state.watch === "inProgress" && !item.hasResume) return false;
+			if (state.feature === "chinese" && !item.hasChineseSub) return false;
+			if (state.feature === "uncensored" && !item.hasUncensoredLeak) return false;
+			if (state.feature === "standard" && (item.hasChineseSub || item.hasUncensoredLeak)) return false;
+			if (!matchesDuration(item.duration, state.duration)) return false;
+			if (state.prefix !== "all" && item.prefix !== state.prefix) return false;
+			if (state.scope === "unlisted" && item.playlistIds.length > 0) return false;
+			if (state.scope === "listed" && item.playlistIds.length === 0) return false;
+			if (state.scope === "favorited" && !item.movie.favorite) return false;
+			if (state.scope === "unfavorited" && item.movie.favorite) return false;
+			if (state.scope.startsWith("playlist:")) {
+				const targetListId = state.scope.slice(9);
+				if (!item.playlistIds.includes(targetListId)) return false;
+			}
+			if (state.actress !== "all" && !item.actresses.includes(state.actress)) return false;
+			if (state.genre !== "all" && !item.genres.includes(state.genre)) return false;
+			if (state.maker !== "all" && item.maker !== state.maker) return false;
+			if (!matchesRating(item.rating, state.rating)) return false;
+			if (state.tag !== "all" && !item.tags.includes(state.tag)) return false;
+			return true;
+		});
+		if (state.sort === "default") return filtered;
+		return [...filtered].sort((a, b) => {
+			if (state.sort === "recent") return b.addedAt - a.addedAt || b.order - a.order;
+			if (state.sort === "ratingDesc") return b.rating - a.rating || b.addedAt - a.addedAt || a.order - b.order;
+			if (state.sort === "codeAsc") return (a.code || a.movie.id).localeCompare(b.code || b.movie.id) || a.order - b.order;
+			if (state.sort === "titleAsc") return a.movie.title.localeCompare(b.movie.title) || a.order - b.order;
+			if (state.sort === "durationDesc") return b.duration - a.duration || a.order - b.order;
+			return (a.duration > 0 ? 0 : 1) - (b.duration > 0 ? 0 : 1) || a.duration - b.duration || a.order - b.order;
+		});
+	}
+	function pickRandomMovie(pool, lastPickedId = "") {
+		if (!pool.length) return null;
+		if (pool.length === 1) return pool[0];
+		const candidates = lastPickedId ? pool.filter((item) => item.id !== lastPickedId) : pool;
+		const activePool = candidates.length ? candidates : pool;
+		const buffer = new Uint32Array(1);
+		crypto.getRandomValues(buffer);
+		return activePool[buffer[0] % activePool.length];
+	}
+	var PAGE_SIZE_OPTIONS = [
+		12,
+		24,
+		48,
+		96,
+		0
+	];
+	function normalizePageSize(value) {
+		if (value === null || value === void 0 || value === "") return 48;
+		const num = Number(value);
+		return PAGE_SIZE_OPTIONS.includes(num) ? num : 48;
+	}
+	function buildPageTokens(current, total) {
+		if (total <= 1) return total === 1 ? [1] : [];
+		if (total <= 7) return Array.from({ length: total }, (_, idx) => idx + 1);
+		const clamped = Math.min(total, Math.max(1, current));
+		const sorted = [...new Set([
+			1,
+			total,
+			clamped - 1,
+			clamped,
+			clamped + 1
+		])].filter((page) => page >= 1 && page <= total).sort((a, b) => a - b);
+		const tokens = [];
+		for (let i = 0; i < sorted.length; i++) {
+			const page = sorted[i];
+			if (i > 0 && page - sorted[i - 1] > 1) tokens.push("ellipsis");
+			tokens.push(page);
+		}
+		return tokens;
+	}
+	function formatMinutesCompact(seconds) {
+		if (!Number.isFinite(seconds) || seconds <= 0) return "";
+		return `${Math.max(1, Math.round(seconds / 60))}m`;
+	}
+	function buildActressLocalStatsMap(movies, watchRecords, watchedCodes, notesByCode = {}) {
+		const byActress = new Map();
+		const ensureActress = (rawName) => {
+			const clean = rawName.trim();
+			if (!clean) return null;
+			const key = clean.toLocaleLowerCase();
+			let bucket = byActress.get(key);
+			if (!bucket) {
+				bucket = {
+					displayName: clean,
+					entries: new Map()
+				};
+				byActress.set(key, bucket);
+			}
+			return bucket;
+		};
+		for (const movie of movies) {
+			const code = normalizeVideoCode(movie.id) || movie.id.trim().toUpperCase();
+			if (!code) continue;
+			const isSaved = Boolean(movie.favorite);
+			const isWatched = watchedCodes.has(code);
+			const rating = notesByCode[code]?.rating ?? 0;
+			for (const rawName of movie.actresses ?? []) {
+				const bucket = ensureActress(rawName);
+				if (!bucket) continue;
+				const existing = bucket.entries.get(code);
+				if (existing) {
+					existing.isSaved = existing.isSaved || isSaved;
+					existing.isWatched = existing.isWatched || isWatched;
+					if (!existing.path && movie.path) existing.path = movie.path;
+					if (!existing.title && movie.title) existing.title = movie.title;
+				} else bucket.entries.set(code, {
+					code,
+					title: movie.title || code,
+					path: movie.path,
+					isWatched,
+					isSaved,
+					watchedSeconds: 0,
+					rating,
+					lastWatchedAt: movie.addedAt || 0
+				});
+			}
+		}
+		for (const record of watchRecords) {
+			const code = normalizeVideoCode(record.code) || record.code.trim().toUpperCase();
+			if (!code) continue;
+			const isWatched = Boolean(watchedCodes.has(code) || record.watchedSeconds > 0 || record.maxProgress > 0);
+			const rating = notesByCode[code]?.rating ?? 0;
+			for (const rawName of record.actresses ?? []) {
+				const bucket = ensureActress(rawName);
+				if (!bucket) continue;
+				const existing = bucket.entries.get(code);
+				if (existing) {
+					existing.isWatched = existing.isWatched || isWatched;
+					existing.watchedSeconds = Math.max(existing.watchedSeconds, record.watchedSeconds || 0);
+					existing.lastWatchedAt = Math.max(existing.lastWatchedAt, record.watchedAt || 0);
+					if ((!existing.title || existing.title === existing.code) && record.title) existing.title = record.title;
+					if (!existing.rating && rating) existing.rating = rating;
+				} else bucket.entries.set(code, {
+					code,
+					title: record.title || code,
+					isWatched,
+					isSaved: false,
+					watchedSeconds: record.watchedSeconds || 0,
+					rating,
+					lastWatchedAt: record.watchedAt || 0
+				});
+			}
+		}
+		const out = new Map();
+		for (const [key, bucket] of byActress) {
+			const list = [...bucket.entries.values()].sort((a, b) => b.rating - a.rating || b.lastWatchedAt - a.lastWatchedAt || a.code.localeCompare(b.code));
+			let watchedCount = 0;
+			let savedCount = 0;
+			let unwatchedSavedCount = 0;
+			let totalWatchedSeconds = 0;
+			let ratingSum = 0;
+			let ratedCount = 0;
+			for (const item of list) {
+				if (item.isWatched) watchedCount++;
+				if (item.isSaved) {
+					savedCount++;
+					if (!item.isWatched) unwatchedSavedCount++;
+				}
+				totalWatchedSeconds += item.watchedSeconds;
+				if (item.rating > 0) {
+					ratingSum += item.rating;
+					ratedCount++;
+				}
+			}
+			out.set(key, {
+				name: bucket.displayName,
+				watchedCount,
+				savedCount,
+				unwatchedSavedCount,
+				totalWatchedSeconds,
+				averageRating: ratedCount > 0 ? Number((ratingSum / ratedCount).toFixed(1)) : 0,
+				movies: list
+			});
+		}
+		return out;
+	}
+	var SMART_PLAYLISTS_KEY = "missavSmartPlaylists_v1";
+	var smartPlaylists = shallowRef([]);
+	function sanitizeFilters(raw) {
+		const defaults = createDefaultMovieFilterState();
+		if (!raw || typeof raw !== "object" || Array.isArray(raw)) return defaults;
+		const obj = raw;
+		const watch = obj.watch === "unwatched" || obj.watch === "watched" || obj.watch === "inProgress" ? obj.watch : "all";
+		const feature = obj.feature === "chinese" || obj.feature === "uncensored" || obj.feature === "standard" ? obj.feature : "all";
+		const duration = obj.duration === "short" || obj.duration === "30m" || obj.duration === "60m" || obj.duration === "90m" || obj.duration === "120m" ? obj.duration : "all";
+		const rating = obj.rating === "rated" || obj.rating === "5" || obj.rating === "4+" || obj.rating === "3+" || obj.rating === "unrated" ? obj.rating : "all";
+		const sort = obj.sort === "recent" || obj.sort === "codeAsc" || obj.sort === "titleAsc" || obj.sort === "durationDesc" || obj.sort === "durationAsc" || obj.sort === "ratingDesc" ? obj.sort : "default";
+		return {
+			query: typeof obj.query === "string" ? obj.query.slice(0, 200) : "",
+			watch,
+			feature,
+			duration,
+			prefix: typeof obj.prefix === "string" && obj.prefix ? obj.prefix : "all",
+			scope: typeof obj.scope === "string" && obj.scope ? obj.scope : "all",
+			actress: typeof obj.actress === "string" && obj.actress ? obj.actress : "all",
+			genre: typeof obj.genre === "string" && obj.genre ? obj.genre : "all",
+			maker: typeof obj.maker === "string" && obj.maker ? obj.maker : "all",
+			rating,
+			tag: typeof obj.tag === "string" && obj.tag ? obj.tag : "all",
+			sort
+		};
+	}
+	function validateSmartPlaylists(raw) {
+		if (!Array.isArray(raw)) return [];
+		const seen = new Set();
+		const out = [];
+		for (const item of raw) {
+			if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+			const obj = item;
+			const id = typeof obj.id === "string" ? obj.id.trim() : "";
+			const name = typeof obj.name === "string" ? obj.name.trim().slice(0, 200) : "";
+			if (!id || !name || seen.has(id)) continue;
+			seen.add(id);
+			const updatedAt = typeof obj.updatedAt === "number" && Number.isFinite(obj.updatedAt) && obj.updatedAt > 0 ? Math.round(obj.updatedAt) : Date.now();
+			out.push({
+				id,
+				name,
+				filters: sanitizeFilters(obj.filters),
+				updatedAt
+			});
+		}
+		return out;
+	}
+	function read() {
+		const raw = storageGet(SMART_PLAYLISTS_KEY);
+		if (!raw) return [];
+		try {
+			return validateSmartPlaylists(JSON.parse(raw));
+		} catch {
+			return [];
+		}
+	}
+	function reloadSmartPlaylists() {
+		smartPlaylists.value = read();
+	}
+	function save(next) {
+		storageSetStrict(SMART_PLAYLISTS_KEY, JSON.stringify(next));
+		smartPlaylists.value = next;
+	}
+	function newSmartPlaylistId() {
+		const bytes = new Uint8Array(6);
+		crypto.getRandomValues(bytes);
+		return `smart:${[...bytes].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+	}
+	function createSmartPlaylist(name, filters) {
+		const cleanName = name.trim().slice(0, 200);
+		if (!cleanName) throw new Error("Invalid smart playlist name");
+		const current = read();
+		const id = newSmartPlaylistId();
+		save([{
+			id,
+			name: cleanName,
+			filters: sanitizeFilters(filters),
+			updatedAt: Date.now()
+		}, ...current]);
+		return id;
+	}
+	function renameSmartPlaylist(id, name) {
+		const cleanName = name.trim().slice(0, 200);
+		if (!cleanName) throw new Error("Invalid smart playlist name");
+		save(read().map((item) => item.id === id ? {
+			...item,
+			name: cleanName,
+			updatedAt: Date.now()
+		} : item));
+	}
+	function deleteSmartPlaylist(id) {
+		save(read().filter((item) => item.id !== id));
+	}
 	var WEBDAV_CONFIG_KEY = "mv-private-webdav-sync";
 	var WEBDAV_STATE_KEY = "mv-webdav-sync-state";
 	var DEFAULT_REMOTE_PATH = "missav-plus/sync-data.json";
@@ -22331,6 +23835,12 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		"showInfoHub",
 		"showSocialBadges",
 		"showCollectionControls",
+		"showPersonalNotes",
+		"showMediaExport",
+		"showSmartPlaylists",
+		"showActressLocalStats",
+		"showRatingInsights",
+		"showFilterPresets",
 		"autoRestoreSubtitles",
 		"autoLoadSubtitles",
 		"screenHoldAccelerate",
@@ -22373,7 +23883,8 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			username: "",
 			password: "",
 			remotePath: DEFAULT_REMOTE_PATH,
-			autoSync: false
+			autoSync: false,
+			encryptionPassphrase: ""
 		};
 	}
 	function emptyState() {
@@ -22396,7 +23907,8 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				username: typeof record.username === "string" ? record.username : "",
 				password: typeof record.password === "string" ? record.password : "",
 				remotePath: typeof record.remotePath === "string" && record.remotePath.trim() ? record.remotePath.trim() : DEFAULT_REMOTE_PATH,
-				autoSync: record.autoSync === true
+				autoSync: record.autoSync === true,
+				encryptionPassphrase: typeof record.encryptionPassphrase === "string" ? record.encryptionPassphrase : ""
 			};
 		} catch {
 			return emptyConfig();
@@ -22452,7 +23964,8 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			username: config.username.trim(),
 			password: config.password,
 			remotePath: config.remotePath.trim() || "missav-plus/sync-data.json",
-			autoSync: Boolean(config.autoSync)
+			autoSync: Boolean(config.autoSync),
+			encryptionPassphrase: typeof config.encryptionPassphrase === "string" ? config.encryptionPassphrase : ""
 		};
 		if (cleaned.url) buildWebDavFileUrl(cleaned.url, cleaned.remotePath);
 		try {
@@ -22534,6 +24047,78 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		}
 		return urls.slice(0, 8);
 	}
+	var E2EE_ITERATIONS = 12e4;
+	function bytesToBase64(bytes) {
+		let binary = "";
+		const chunk = 32768;
+		for (let i = 0; i < bytes.length; i += chunk) binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+		return btoa(binary);
+	}
+	function base64ToBytes(b64) {
+		const binary = atob(b64);
+		const out = new Uint8Array(binary.length);
+		for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+		return out;
+	}
+	async function deriveAesGcmKey(passphrase, salt, iterations) {
+		const baseKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(passphrase), "PBKDF2", false, ["deriveKey"]);
+		return crypto.subtle.deriveKey({
+			name: "PBKDF2",
+			salt,
+			iterations,
+			hash: "SHA-256"
+		}, baseKey, {
+			name: "AES-GCM",
+			length: 256
+		}, false, ["encrypt", "decrypt"]);
+	}
+	async function encryptSyncPayload(payload, passphrase) {
+		const cleanPass = passphrase.trim();
+		if (!cleanPass) throw new Error("加密密码不能为空");
+		if (typeof crypto === "undefined" || !crypto.subtle) throw new Error("当前环境不支持 WebCrypto AES-GCM 加密");
+		const salt = crypto.getRandomValues(new Uint8Array(16));
+		const iv = crypto.getRandomValues(new Uint8Array(12));
+		const key = await deriveAesGcmKey(cleanPass, salt, E2EE_ITERATIONS);
+		const plainBytes = new TextEncoder().encode(JSON.stringify(payload));
+		const cipherBuffer = await crypto.subtle.encrypt({
+			name: "AES-GCM",
+			iv
+		}, key, plainBytes);
+		return {
+			version: "2.0-enc",
+			alg: "AES-256-GCM",
+			kdf: "PBKDF2-SHA256",
+			iterations: E2EE_ITERATIONS,
+			salt: bytesToBase64(salt),
+			iv: bytesToBase64(iv),
+			ciphertext: bytesToBase64(new Uint8Array(cipherBuffer)),
+			exportedAt: payload.exportedAt
+		};
+	}
+	async function decryptSyncPayload(envelope, passphrase) {
+		const cleanPass = passphrase.trim();
+		if (!cleanPass) throw new Error("云端同步文件已启用端到端加密，请先输入解密主密码");
+		if (typeof crypto === "undefined" || !crypto.subtle) throw new Error("当前环境不支持 WebCrypto AES-GCM 解密");
+		try {
+			const salt = base64ToBytes(envelope.salt);
+			const iv = base64ToBytes(envelope.iv);
+			const ciphertext = base64ToBytes(envelope.ciphertext);
+			const key = await deriveAesGcmKey(cleanPass, salt, typeof envelope.iterations === "number" && envelope.iterations >= 1e4 ? Math.round(envelope.iterations) : E2EE_ITERATIONS);
+			const plainBuffer = await crypto.subtle.decrypt({
+				name: "AES-GCM",
+				iv
+			}, key, ciphertext);
+			return parseRemotePayload(new TextDecoder().decode(plainBuffer));
+		} catch (err) {
+			if (err instanceof Error && err.message.startsWith("云端同步文件")) throw err;
+			throw new Error("端到端解密失败：请检查主密码是否正确");
+		}
+	}
+	function isEncryptedEnvelope(value) {
+		if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+		const obj = value;
+		return obj.version === "2.0-enc" && typeof obj.salt === "string" && typeof obj.iv === "string" && typeof obj.ciphertext === "string";
+	}
 	function parseRemotePayload(rawText) {
 		let parsed;
 		try {
@@ -22558,7 +24143,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		};
 	}
 	function isSpecialMergedKey(key) {
-		return key === WATCHED_KEY || key === ANALYTICS_KEY || key === HISTORY_MIGRATION_KEY || key === SUB_CACHE_INDEX || key.startsWith(SUB_CACHE_PREFIX) || COLLECTIONS_KEYS.has(key) || FOLLOWS_KEYS.has(key);
+		return key === WATCHED_KEY || key === ANALYTICS_KEY || key === HISTORY_MIGRATION_KEY || key === SUB_CACHE_INDEX || key.startsWith(SUB_CACHE_PREFIX) || COLLECTIONS_KEYS.has(key) || FOLLOWS_KEYS.has(key) || key === "missavVideoNotes_v1" || key === "missavSmartPlaylists_v1" || key === "missavFilterPresets_v1";
 	}
 	function safeParseJson(raw) {
 		if (typeof raw !== "string" || !raw) return null;
@@ -22783,6 +24368,51 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			entries: [...byId.values()]
 		});
 	}
+	function mergeVideoNotesData(localRaw, remoteRaw) {
+		const localParsed = safeParseJson(localRaw);
+		const remoteParsed = safeParseJson(remoteRaw);
+		const local = localParsed ? validateVideoNotes(localParsed) : null;
+		const remote = remoteParsed ? validateVideoNotes(remoteParsed) : null;
+		if (!local && !remote) return localRaw ?? remoteRaw;
+		if (!local) return JSON.stringify(remote);
+		if (!remote) return JSON.stringify(local);
+		const merged = { ...local };
+		for (const [code, item] of Object.entries(remote)) {
+			const existing = merged[code];
+			if (!existing || item.updatedAt > existing.updatedAt) merged[code] = item;
+		}
+		return JSON.stringify(merged);
+	}
+	function mergeSmartPlaylistsData(localRaw, remoteRaw) {
+		const localParsed = safeParseJson(localRaw);
+		const remoteParsed = safeParseJson(remoteRaw);
+		const local = localParsed ? validateSmartPlaylists(localParsed) : null;
+		const remote = remoteParsed ? validateSmartPlaylists(remoteParsed) : null;
+		if (!local && !remote) return localRaw ?? remoteRaw;
+		if (!local) return JSON.stringify(remote);
+		if (!remote) return JSON.stringify(local);
+		const byId = new Map();
+		for (const item of [...local, ...remote]) {
+			const existing = byId.get(item.id);
+			if (!existing || item.updatedAt > existing.updatedAt) byId.set(item.id, item);
+		}
+		return JSON.stringify([...byId.values()]);
+	}
+	function mergeFilterPresetsData(localRaw, remoteRaw) {
+		const localParsed = safeParseJson(localRaw);
+		const remoteParsed = safeParseJson(remoteRaw);
+		const local = localParsed ? validateFilterPresets(localParsed) : null;
+		const remote = remoteParsed ? validateFilterPresets(remoteParsed) : null;
+		if (!local && !remote) return localRaw ?? remoteRaw;
+		if (!local) return JSON.stringify(remote);
+		if (!remote) return JSON.stringify(local);
+		const byId = new Map();
+		for (const item of [...local, ...remote]) {
+			const existing = byId.get(item.id);
+			if (!existing || item.updatedAt > existing.updatedAt) byId.set(item.id, item);
+		}
+		return JSON.stringify([...byId.values()]);
+	}
 	function mergeSubtitleCaches(localData, remoteData) {
 		const byId = new Map();
 		const allSubKeys = new Set();
@@ -22880,6 +24510,18 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			const merged = mergeFollowsData(local.data[key], remote.data[key]);
 			if (merged !== void 0) mergedData[key] = merged;
 		}
+		if (local.data["missavVideoNotes_v1"] !== void 0 || remote.data["missavVideoNotes_v1"] !== void 0) {
+			const merged = mergeVideoNotesData(local.data[NOTES_KEY], remote.data[NOTES_KEY]);
+			if (merged !== void 0) mergedData[NOTES_KEY] = merged;
+		}
+		if (local.data["missavSmartPlaylists_v1"] !== void 0 || remote.data["missavSmartPlaylists_v1"] !== void 0) {
+			const merged = mergeSmartPlaylistsData(local.data[SMART_PLAYLISTS_KEY], remote.data[SMART_PLAYLISTS_KEY]);
+			if (merged !== void 0) mergedData[SMART_PLAYLISTS_KEY] = merged;
+		}
+		if (local.data["missavFilterPresets_v1"] !== void 0 || remote.data["missavFilterPresets_v1"] !== void 0) {
+			const merged = mergeFilterPresetsData(local.data[FILTER_PRESETS_KEY], remote.data[FILTER_PRESETS_KEY]);
+			if (merged !== void 0) mergedData[FILTER_PRESETS_KEY] = merged;
+		}
 		const subs = mergeSubtitleCaches(local.data, remote.data);
 		if (subs.hasAny) {
 			Object.assign(mergedData, subs.entries);
@@ -22973,6 +24615,9 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			defaultHistoryStore.reloadHistoryAfterImport(merged.data);
 			reloadCollections();
 			reloadFollows();
+			reloadVideoNotes();
+			reloadSmartPlaylists();
+			reloadFilterPresets();
 		});
 		for (const listener of syncAppliedListeners) try {
 			listener();
@@ -22990,15 +24635,28 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			payload: null
 		};
 		if (response.status < 200 || response.status >= 300) throw new Error(describeHttpError(response.status, "拉取"));
+		const rawText = response.responseText || "";
+		let parsed;
+		try {
+			parsed = JSON.parse(rawText);
+		} catch {
+			throw new Error("云端同步文件不是合法的 JSON");
+		}
+		if (isEncryptedEnvelope(parsed)) return {
+			exists: true,
+			payload: await decryptSyncPayload(parsed, config.encryptionPassphrase ?? "")
+		};
 		return {
 			exists: true,
-			payload: parseRemotePayload(response.responseText || "")
+			payload: parseRemotePayload(rawText)
 		};
 	}
 	async function putRemoteFile(config, payload) {
 		const fileUrl = buildWebDavFileUrl(config.url, config.remotePath);
 		const headers = buildHeaders(config, { "Content-Type": "application/json; charset=utf-8" });
-		const body = JSON.stringify(payload);
+		const passphrase = config.encryptionPassphrase?.trim() ?? "";
+		const wirePayload = passphrase ? await encryptSyncPayload(payload, passphrase) : payload;
+		const body = JSON.stringify(wirePayload);
 		const sendPut = () => gmSend(fileUrl, {
 			method: "PUT",
 			headers,
@@ -23274,12 +24932,21 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 	};
 	var _hoisted_10$4 = ["placeholder", "disabled"];
 	var _hoisted_11$4 = {
+		class: "mv-field",
+		for: "mv-cloud-e2ee"
+	};
+	var _hoisted_12$4 = ["placeholder", "disabled"];
+	var _hoisted_13$4 = {
+		id: "mv-cloud-e2ee-help",
+		class: "mv-help"
+	};
+	var _hoisted_14$4 = {
 		id: "mv-cloud-help",
 		class: "mv-help"
 	};
-	var _hoisted_12$4 = { class: "mv-primary-actions" };
-	var _hoisted_13$4 = { class: "mv-help" };
-	var _hoisted_14$3 = { class: "mv-primary-actions" };
+	var _hoisted_15$4 = { class: "mv-primary-actions" };
+	var _hoisted_16$4 = { class: "mv-help" };
+	var _hoisted_17$4 = { class: "mv-primary-actions" };
 	var CloudSyncSettings_default = _plugin_vue_export_helper_default(defineComponent({
 		__name: "CloudSyncSettings",
 		setup(__props) {
@@ -23336,7 +25003,8 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 					username: "",
 					password: "",
 					remotePath: DEFAULT_REMOTE_PATH,
-					autoSync: false
+					autoSync: false,
+					encryptionPassphrase: ""
 				});
 				savedSnapshot.value = JSON.stringify(draft);
 				setFeedback(t("cloud.cleared"), false);
@@ -23395,11 +25063,11 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				return openBlock(), createElementBlock("details", {
 					id: "mv-cloud-sync",
 					class: "mv-disclosure",
-					onToggle: _cache[5] || (_cache[5] = ($event) => expanded.value = $event.target.open)
+					onToggle: _cache[6] || (_cache[6] = ($event) => expanded.value = $event.target.open)
 				}, [createBaseVNode("summary", null, [
 					createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("cloud.title")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("cloud.description")), 1)]),
 					createBaseVNode("span", { class: normalizeClass(["mv-summary-badge", { "is-active": savedConfigured.value }]) }, toDisplayString(summaryLabel.value), 3),
-					_cache[6] || (_cache[6] = createBaseVNode("span", {
+					_cache[7] || (_cache[7] = createBaseVNode("span", {
 						class: "mv-chevron",
 						"aria-hidden": "true"
 					}, null, -1))
@@ -23457,8 +25125,21 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 						disabled: !unref(available),
 						"aria-describedby": "mv-cloud-help"
 					}, null, 8, _hoisted_10$4), [[vModelText, draft.remotePath]])]),
-					createBaseVNode("p", _hoisted_11$4, toDisplayString(unref(available) ? unref(t)("cloud.help") : unref(t)("cloud.unavailable")), 1),
-					createBaseVNode("div", _hoisted_12$4, [createVNode(unref(MvButton_default), {
+					createBaseVNode("label", _hoisted_11$4, [
+						createBaseVNode("span", null, toDisplayString(unref(t)("cloud.e2eePassphrase")), 1),
+						withDirectives(createBaseVNode("input", {
+							id: "mv-cloud-e2ee",
+							"onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => draft.encryptionPassphrase = $event),
+							type: "password",
+							autocomplete: "new-password",
+							placeholder: unref(t)("cloud.e2eePlaceholder"),
+							disabled: !unref(available),
+							"aria-describedby": "mv-cloud-e2ee-help"
+						}, null, 8, _hoisted_12$4), [[vModelText, draft.encryptionPassphrase]]),
+						createBaseVNode("small", _hoisted_13$4, toDisplayString(unref(t)("cloud.e2eeHelp")), 1)
+					]),
+					createBaseVNode("p", _hoisted_14$4, toDisplayString(unref(available) ? unref(t)("cloud.help") : unref(t)("cloud.unavailable")), 1),
+					createBaseVNode("div", _hoisted_15$4, [createVNode(unref(MvButton_default), {
 						variant: "secondary",
 						disabled: !unref(available) || !validDraft.value || busy.value,
 						onClick: handleTest
@@ -23473,7 +25154,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 						default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("cloud.save")), 1)]),
 						_: 1
 					}, 8, ["variant", "disabled"])]),
-					createBaseVNode("p", _hoisted_13$4, toDisplayString(lastSyncedLabel.value), 1),
+					createBaseVNode("p", _hoisted_16$4, toDisplayString(lastSyncedLabel.value), 1),
 					statusLine.value ? (openBlock(), createElementBlock("p", {
 						key: 0,
 						class: normalizeClass(localFailed.value || !localFeedback.value && unref(cloudLastError) ? "mv-error" : "mv-help"),
@@ -23490,7 +25171,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 						default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("cloud.syncNow")), 1)]),
 						_: 1
 					}, 8, ["disabled", "loading"]),
-					createBaseVNode("div", _hoisted_14$3, [createVNode(unref(MvButton_default), {
+					createBaseVNode("div", _hoisted_17$4, [createVNode(unref(MvButton_default), {
 						variant: "secondary",
 						disabled: !unref(available) || !validDraft.value || busy.value,
 						onClick: handlePull
@@ -23518,7 +25199,104 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				])])) : createCommentVNode("", true)], 32);
 			};
 		}
-	}), [["__scopeId", "data-v-0e8b38a1"]]);
+	}), [["__scopeId", "data-v-1e5fb34f"]]);
+	function escapeXml(value) {
+		return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+	}
+	function buildKodiNfo(meta) {
+		const code = normalizeVideoCode(meta.code) || meta.code.trim().toUpperCase();
+		const title = (meta.title || code).trim();
+		const runtime = meta.durationSeconds && meta.durationSeconds > 0 ? Math.max(1, Math.round(meta.durationSeconds / 60)) : 0;
+		const lines = [
+			"<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>",
+			"<movie>",
+			`  <title>${escapeXml(title)}</title>`,
+			`  <originaltitle>${escapeXml(title)}</originaltitle>`,
+			`  <sorttitle>${escapeXml(code)}</sorttitle>`,
+			`  <id>${escapeXml(code)}</id>`,
+			`  <uniqueid type="code" default="true">${escapeXml(code)}</uniqueid>`
+		];
+		if (meta.javDbMovieId) lines.push(`  <uniqueid type="javdb">${escapeXml(meta.javDbMovieId)}</uniqueid>`);
+		if (meta.rating && meta.rating.score > 0) {
+			lines.push(`  <rating>${meta.rating.score.toFixed(1)}</rating>`);
+			if (meta.rating.count && meta.rating.count > 0) lines.push(`  <votes>${Math.round(meta.rating.count)}</votes>`);
+		}
+		if (meta.personalRating && meta.personalRating >= 1 && meta.personalRating <= 5) lines.push(`  <userrating>${Math.round(meta.personalRating * 2)}</userrating>`);
+		if (runtime > 0) lines.push(`  <runtime>${runtime}</runtime>`);
+		if (meta.plot?.trim()) lines.push(`  <plot>${escapeXml(meta.plot.trim())}</plot>`);
+		if (meta.maker?.trim()) lines.push(`  <studio>${escapeXml(meta.maker.trim())}</studio>`);
+		for (const genre of meta.genres ?? []) {
+			const clean = genre.trim();
+			if (clean) lines.push(`  <genre>${escapeXml(clean)}</genre>`);
+		}
+		for (const tag of meta.personalTags ?? []) {
+			const clean = tag.trim();
+			if (clean) lines.push(`  <tag>${escapeXml(clean)}</tag>`);
+		}
+		const cover = meta.cover || meta.stills?.[0];
+		if (cover) lines.push(`  <thumb aspect="poster">${escapeXml(cover)}</thumb>`);
+		if (meta.stills?.length) {
+			lines.push("  <fanart>");
+			for (const still of meta.stills.slice(0, 10)) lines.push(`    <thumb>${escapeXml(still)}</thumb>`);
+			lines.push("  </fanart>");
+		}
+		for (const actor of meta.actresses ?? []) {
+			const clean = actor.trim();
+			if (!clean) continue;
+			lines.push("  <actor>");
+			lines.push(`    <name>${escapeXml(clean)}</name>`);
+			lines.push("  </actor>");
+		}
+		lines.push("</movie>");
+		return lines.join("\n") + "\n";
+	}
+	function detectActiveStreamUrl(video) {
+		try {
+			const win = globalThis;
+			const hlsUrl = win.unsafeWindow?.hls?.url || win.hls?.url;
+			if (typeof hlsUrl === "string" && /^https?:\/\//i.test(hlsUrl)) return hlsUrl;
+		} catch {}
+		const candidate = video?.currentSrc || video?.src || "";
+		if (/^https?:\/\//i.test(candidate)) return candidate;
+		try {
+			if (typeof performance !== "undefined" && typeof performance.getEntriesByType === "function") {
+				const resources = performance.getEntriesByType("resource");
+				for (let i = resources.length - 1; i >= 0; i--) {
+					const name = resources[i]?.name || "";
+					if (/\.m3u8(?:$|\?)/i.test(name) && /^https?:\/\//i.test(name)) return name;
+				}
+			}
+		} catch {}
+		return "";
+	}
+	function buildExternalPlayerUrls(streamUrl) {
+		return {
+			iina: `iina://weblink?url=${encodeURIComponent(streamUrl)}`,
+			potplayer: `potplayer://${streamUrl}`
+		};
+	}
+	function shellQuote(value) {
+		return `'${value.replace(/'/g, "'\\''")}'`;
+	}
+	function buildYtDlpCommand(streamUrl, code, referer = "") {
+		const safeCode = (normalizeVideoCode(code) || code.trim() || "video").replace(/[^A-Za-z0-9._-]/g, "_");
+		const parts = ["yt-dlp"];
+		if (referer && /^https?:\/\//i.test(referer)) parts.push("--referer", shellQuote(referer));
+		parts.push("-o", shellQuote(`${safeCode}.mp4`), shellQuote(streamUrl));
+		return parts.join(" ");
+	}
+	function downloadNfoFile(code, xml) {
+		const safeCode = (normalizeVideoCode(code) || code.trim() || "movie").replace(/[^A-Za-z0-9._-]/g, "_");
+		const blob = new Blob([xml], { type: "application/xml;charset=utf-8" });
+		const url = URL.createObjectURL(blob);
+		const link = document.createElement("a");
+		link.href = url;
+		link.download = `${safeCode}.nfo`;
+		document.body.append(link);
+		link.click();
+		link.remove();
+		window.setTimeout(() => URL.revokeObjectURL(url), 1e3);
+	}
 	var _hoisted_1$6 = {
 		class: "mv-line-icon",
 		viewBox: "0 0 24 24",
@@ -23551,7 +25329,13 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				shuffle: "M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5",
 				bell: "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0",
 				filter: "M3 4h18l-7 8v6l-4 2v-8L3 4Z",
-				reset: "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"
+				reset: "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5",
+				star: "m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z",
+				tag: "M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2ZM7 7h.01",
+				sparkles: "m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z",
+				lock: "M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5V11Z",
+				download: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3",
+				play: "m6 4 14 8-14 8V4Z"
 			};
 			return (_ctx, _cache) => {
 				return openBlock(), createElementBlock("svg", _hoisted_1$6, [createBaseVNode("path", { d: paths[__props.name] }, null, 8, _hoisted_2$6)]);
@@ -23584,9 +25368,68 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		key: 2,
 		class: "mv-quick"
 	};
-	var _hoisted_11$3 = ["aria-label"];
-	var _hoisted_12$3 = { class: "mv-quick-follow-list" };
-	var _hoisted_13$3 = ["title"];
+	var _hoisted_11$3 = {
+		key: 0,
+		class: "mv-note-trigger-score"
+	};
+	var _hoisted_12$3 = ["aria-label", "onKeydown"];
+	var _hoisted_13$3 = { class: "mv-note-section" };
+	var _hoisted_14$3 = { class: "mv-note-row-head" };
+	var _hoisted_15$3 = { class: "mv-note-label" };
+	var _hoisted_16$3 = ["aria-label"];
+	var _hoisted_17$3 = [
+		"aria-label",
+		"aria-pressed",
+		"onMouseenter",
+		"onFocus",
+		"onClick"
+	];
+	var _hoisted_18$3 = { class: "mv-note-section" };
+	var _hoisted_19$3 = { class: "mv-note-label" };
+	var _hoisted_20$3 = {
+		key: 0,
+		class: "mv-note-tags"
+	};
+	var _hoisted_21$3 = [
+		"title",
+		"aria-label",
+		"onClick"
+	];
+	var _hoisted_22$3 = ["aria-label", "placeholder"];
+	var _hoisted_23$3 = {
+		key: 1,
+		class: "mv-note-tags is-suggested"
+	};
+	var _hoisted_24$3 = ["onClick"];
+	var _hoisted_25$3 = { class: "mv-note-row-head" };
+	var _hoisted_26$3 = { class: "mv-note-label" };
+	var _hoisted_27$3 = {
+		key: 0,
+		class: "mv-note-save-state"
+	};
+	var _hoisted_28$3 = {
+		key: 1,
+		class: "mv-note-save-state is-saved"
+	};
+	var _hoisted_29$3 = [
+		"aria-label",
+		"placeholder",
+		"onKeydown"
+	];
+	var _hoisted_30$3 = { class: "mv-note-footer" };
+	var _hoisted_31$3 = {
+		key: 3,
+		class: "mv-quick"
+	};
+	var _hoisted_32$3 = ["aria-label"];
+	var _hoisted_33$3 = { class: "mv-export-menu-list" };
+	var _hoisted_34$3 = {
+		key: 4,
+		class: "mv-quick"
+	};
+	var _hoisted_35$3 = ["aria-label"];
+	var _hoisted_36$3 = { class: "mv-quick-follow-list" };
+	var _hoisted_37$3 = ["title"];
 	var CollectionActions_default = defineComponent({
 		__name: "CollectionActions",
 		setup(__props) {
@@ -23599,8 +25442,36 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			const openLists = ref(false);
 			const menuOpen = ref(false);
 			const followMenuOpen = ref(false);
+			const noteMenuOpen = ref(false);
+			const exportMenuOpen = ref(false);
+			const tagInput = ref("");
+			const tagInputEl = ref(null);
+			const noteDraft = ref("");
+			const hoverStar = ref(0);
+			const noteSaveState = ref("idle");
+			let noteSaveTimer = 0;
+			let noteSavedBadgeTimer = 0;
+			let noteTriggerEl = null;
 			const panelStyle = ref({});
 			const followPanelStyle = ref({});
+			const notePanelStyle = ref({});
+			const exportPanelStyle = ref({});
+			const movieCode = computed(() => collectionPage.value.movie ? normalizeVideoCode(collectionPage.value.movie.id) : "");
+			const currentNote = computed(() => movieCode.value ? videoNotes.value[movieCode.value] ?? null : null);
+			const hasNoteOrRating = computed(() => Boolean(currentNote.value && (currentNote.value.rating || currentNote.value.tags.length || currentNote.value.note)));
+			const displayStar = computed(() => hoverStar.value || currentNote.value?.rating || 0);
+			const activeRatingLabel = computed(() => {
+				const star = displayStar.value;
+				if (!star) return t("notes.unrated");
+				return t(`notes.level${star}`);
+			});
+			const suggestedTags = computed(() => {
+				const existing = new Set((currentNote.value?.tags ?? []).map((item) => item.toLocaleLowerCase()));
+				const query = tagInput.value.trim().replace(/^#+/, "").toLocaleLowerCase();
+				const candidates = allNoteTags.value.filter((item) => !existing.has(item.tag.toLocaleLowerCase()));
+				if (query) return candidates.filter((item) => item.tag.toLocaleLowerCase().includes(query)).slice(0, 8);
+				return candidates.slice(0, 8);
+			});
 			const hasAnyFollowed = computed(() => {
 				follows.value;
 				return pageFollowCandidates.value.some((item) => isFollowed(item.id));
@@ -23621,18 +25492,31 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 					const panel = document.querySelector(selector);
 					if (!panel) return;
 					const panelWidth = panel.offsetWidth || parseFloat(styleRef.value.width ?? styleRef.value.maxWidth ?? "300") || 300;
+					const panelHeight = panel.offsetHeight || 280;
 					const nextLeft = Math.round(Math.max(8, Math.min(window.innerWidth - panelWidth - 8, rect.left + rect.width / 2 - panelWidth / 2)));
-					const nextTop = panel.getBoundingClientRect().bottom > window.innerHeight - 8 ? Math.max(8, Math.round(rect.top - panel.offsetHeight - 6)) : void 0;
+					let nextTop = Math.round(rect.bottom + 6);
+					if (nextTop + panelHeight > window.innerHeight - 8) {
+						const aboveTop = Math.round(rect.top - panelHeight - 6);
+						nextTop = aboveTop >= 8 ? aboveTop : Math.max(8, window.innerHeight - panelHeight - 8);
+					}
 					styleRef.value = {
 						...styleRef.value,
 						left: `${nextLeft}px`,
-						...nextTop !== void 0 ? { top: `${nextTop}px` } : {}
+						top: `${nextTop}px`
 					};
 				});
+			}
+			function repositionNotePanel() {
+				if (!noteMenuOpen.value || !noteTriggerEl?.isConnected) return;
+				const width = Math.min(344, window.innerWidth - 16);
+				notePanelStyle.value = computePopoverStyle(noteTriggerEl, width);
+				flipPopoverIfNeeded(".mv-quick-notes", noteTriggerEl, notePanelStyle);
 			}
 			function toggleMenu(event) {
 				menuOpen.value = !menuOpen.value;
 				followMenuOpen.value = false;
+				noteMenuOpen.value = false;
+				exportMenuOpen.value = false;
 				openLists.value = false;
 				if (!menuOpen.value) return;
 				const trigger = event.currentTarget;
@@ -23642,11 +25526,191 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			function toggleFollowMenu(event) {
 				followMenuOpen.value = !followMenuOpen.value;
 				menuOpen.value = false;
+				noteMenuOpen.value = false;
+				exportMenuOpen.value = false;
 				openLists.value = false;
 				if (!followMenuOpen.value) return;
 				const trigger = event.currentTarget;
 				followPanelStyle.value = computePopoverStyle(trigger, Math.min(360, window.innerWidth - 16), true);
 				flipPopoverIfNeeded(".mv-quick-follows", trigger, followPanelStyle);
+			}
+			function closeNoteMenu() {
+				flushNoteSave();
+				noteMenuOpen.value = false;
+				hoverStar.value = 0;
+			}
+			function toggleNoteMenu(event) {
+				const nextOpen = !noteMenuOpen.value;
+				menuOpen.value = false;
+				followMenuOpen.value = false;
+				exportMenuOpen.value = false;
+				openLists.value = false;
+				if (!nextOpen) {
+					closeNoteMenu();
+					return;
+				}
+				noteMenuOpen.value = true;
+				noteDraft.value = currentNote.value?.note ?? "";
+				noteSaveState.value = "idle";
+				hoverStar.value = 0;
+				tagInput.value = "";
+				noteTriggerEl = event.currentTarget;
+				notePanelStyle.value = computePopoverStyle(noteTriggerEl, Math.min(344, window.innerWidth - 16));
+				flipPopoverIfNeeded(".mv-quick-notes", noteTriggerEl, notePanelStyle);
+			}
+			function toggleExportMenu(event) {
+				exportMenuOpen.value = !exportMenuOpen.value;
+				menuOpen.value = false;
+				followMenuOpen.value = false;
+				noteMenuOpen.value = false;
+				openLists.value = false;
+				if (!exportMenuOpen.value) return;
+				const trigger = event.currentTarget;
+				exportPanelStyle.value = computePopoverStyle(trigger, Math.min(260, window.innerWidth - 16));
+				flipPopoverIfNeeded(".mv-quick-export", trigger, exportPanelStyle);
+			}
+			function notifyStatus(text, isError = false) {
+				failed.value = isError;
+				message.value = text;
+				window.clearTimeout(messageTimer);
+				if (!isError) messageTimer = window.setTimeout(() => {
+					message.value = "";
+				}, 2400);
+			}
+			function handleExportNfo() {
+				const movie = collectionPage.value.movie;
+				const code = movieCode.value || playbackState.videoId;
+				if (!code) return;
+				const pageMeta = activeSiteAdapter()?.getMetadata?.(playbackState.video);
+				const note = currentNote.value;
+				downloadNfoFile(code, buildKodiNfo({
+					code,
+					title: pageMeta?.title || movie?.title || code,
+					durationSeconds: pageMeta?.duration || movie?.duration || playbackState.duration,
+					actresses: pageMeta?.actresses?.length ? pageMeta.actresses : movie?.actresses?.length ? movie.actresses : playbackState.actressNames,
+					genres: pageMeta?.genres?.length ? pageMeta.genres : movie?.genres,
+					maker: pageMeta?.maker || movie?.maker,
+					rating: communityInfo.value?.rating,
+					javDbMovieId: communityInfo.value?.javDbMovieId,
+					cover: movie?.cover,
+					stills: communityInfo.value?.stills,
+					plot: note?.note,
+					personalRating: note?.rating,
+					personalTags: note?.tags
+				}));
+				exportMenuOpen.value = false;
+				notifyStatus(t("export.nfoDone", { code }));
+			}
+			async function handleCopyYtDlp() {
+				const code = movieCode.value || playbackState.videoId;
+				const stream = detectActiveStreamUrl(playbackState.video);
+				if (!stream) {
+					notifyStatus(t("export.noStream"), true);
+					return;
+				}
+				const cmd = buildYtDlpCommand(stream, code, typeof location !== "undefined" ? location.href : "");
+				try {
+					await navigator.clipboard.writeText(cmd);
+					exportMenuOpen.value = false;
+					notifyStatus(t("export.ytdlpCopied", { code }));
+				} catch {
+					window.prompt(t("export.ytdlp"), cmd);
+				}
+			}
+			function handleOpenExternalPlayer(kind) {
+				const stream = detectActiveStreamUrl(playbackState.video);
+				if (!stream) {
+					notifyStatus(t("export.noStream"), true);
+					return;
+				}
+				const urls = buildExternalPlayerUrls(stream);
+				exportMenuOpen.value = false;
+				window.location.href = urls[kind];
+			}
+			function selectStar(star) {
+				if (!movieCode.value) return;
+				const nextRating = currentNote.value?.rating === star ? void 0 : star;
+				act(() => {
+					setVideoRating(movieCode.value, nextRating);
+				}, false);
+			}
+			function onStarKeydown(event) {
+				const current = currentNote.value?.rating ?? 0;
+				if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+					event.preventDefault();
+					act(() => {
+						setVideoRating(movieCode.value, Math.min(5, current + 1));
+					}, false);
+				} else if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+					event.preventDefault();
+					const next = current <= 1 ? void 0 : current - 1;
+					act(() => {
+						setVideoRating(movieCode.value, next);
+					}, false);
+				} else if (event.key === "Backspace" || event.key === "Delete" || event.key === "0") {
+					event.preventDefault();
+					act(() => {
+						setVideoRating(movieCode.value, void 0);
+					}, false);
+				}
+			}
+			function submitTag() {
+				if (!movieCode.value) return;
+				const tokens = tagInput.value.split(/[,，、]+/).map((part) => part.trim().replace(/^#+/, "").trim()).filter(Boolean);
+				if (!tokens.length) return;
+				act(() => {
+					for (const token of tokens) addVideoTag(movieCode.value, token);
+					tagInput.value = "";
+				}, false);
+				nextTick(() => {
+					tagInputEl.value?.focus();
+				});
+			}
+			function commitNoteText(showFeedback = false) {
+				if (!movieCode.value) return;
+				const saved = currentNote.value?.note ?? "";
+				if (noteDraft.value.trim() === saved) {
+					noteSaveState.value = "idle";
+					return;
+				}
+				try {
+					setVideoNoteText(movieCode.value, noteDraft.value);
+					failed.value = false;
+					noteSaveState.value = "saved";
+					window.clearTimeout(noteSavedBadgeTimer);
+					noteSavedBadgeTimer = window.setTimeout(() => {
+						if (noteSaveState.value === "saved") noteSaveState.value = "idle";
+					}, 1800);
+					if (showFeedback) notifyStatus(t("library.savedLocally"));
+				} catch (error) {
+					failed.value = true;
+					message.value = error.message;
+					noteSaveState.value = "idle";
+				}
+			}
+			function scheduleNoteSave() {
+				noteSaveState.value = "saving";
+				window.clearTimeout(noteSaveTimer);
+				noteSaveTimer = window.setTimeout(() => {
+					commitNoteText(false);
+				}, 450);
+			}
+			function flushNoteSave() {
+				window.clearTimeout(noteSaveTimer);
+				commitNoteText(false);
+			}
+			function finishNoteEditing() {
+				flushNoteSave();
+				closeNoteMenu();
+			}
+			function clearAllNoteEntry() {
+				if (!movieCode.value) return;
+				window.clearTimeout(noteSaveTimer);
+				act(() => {
+					clearVideoNote(movieCode.value);
+					noteDraft.value = "";
+					noteSaveState.value = "idle";
+				}, false);
 			}
 			function toggleCandidate(candidate) {
 				try {
@@ -23663,11 +25727,24 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				}, 2200);
 			}
 			function closeMenuOnOutside(event) {
-				const target = event.target;
-				if ((menuOpen.value || followMenuOpen.value) && !target?.closest?.(".mv-quick")) {
+				if (event.target?.closest?.(".mv-quick")) return;
+				if (event.type === "scroll" || event.type === "resize") {
+					if (noteMenuOpen.value) {
+						if (event.type === "resize") repositionNotePanel();
+						if (!menuOpen.value && !followMenuOpen.value && !exportMenuOpen.value) return;
+					}
+					if (document.activeElement instanceof Element && document.activeElement.closest(".mv-quick")) return;
+				}
+				if (menuOpen.value || followMenuOpen.value || noteMenuOpen.value || exportMenuOpen.value) {
+					if (noteMenuOpen.value) closeNoteMenu();
 					menuOpen.value = false;
 					followMenuOpen.value = false;
+					exportMenuOpen.value = false;
 				}
+			}
+			function onSectionClickCapture(event) {
+				if ((event.target instanceof Element ? event.target : null)?.closest("input, textarea, select")) return;
+				event.preventDefault();
 			}
 			const playlistOptions = computed(() => collections.value.playlists.map((list) => ({
 				value: list.id,
@@ -23684,17 +25761,17 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			let observer;
 			let timer = 0;
 			let messageTimer = 0;
-			function act(action) {
+			function act(action, showToast = true) {
 				try {
 					action();
 					failed.value = false;
-					message.value = t("library.savedLocally");
+					if (showToast) message.value = t("library.savedLocally");
 				} catch (error) {
 					failed.value = true;
 					message.value = error.message;
 				}
 				window.clearTimeout(messageTimer);
-				if (!failed.value) messageTimer = window.setTimeout(() => {
+				if (showToast && !failed.value) messageTimer = window.setTimeout(() => {
 					message.value = "";
 				}, 2200);
 			}
@@ -23763,9 +25840,16 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			function sync() {
 				reloadCollections();
 				reloadFollows();
+				reloadVideoNotes();
 				refresh();
 			}
 			watch(() => settings.showCollectionControls, () => refresh());
+			watch(() => settings.showPersonalNotes, (enabled) => {
+				if (!enabled && noteMenuOpen.value) closeNoteMenu();
+			});
+			watch(() => settings.showMediaExport, (enabled) => {
+				if (!enabled) exportMenuOpen.value = false;
+			});
 			onMounted(() => {
 				sync();
 				observer = new MutationObserver((records) => {
@@ -23788,6 +25872,8 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				observer?.disconnect();
 				window.clearTimeout(timer);
 				window.clearTimeout(messageTimer);
+				window.clearTimeout(noteSaveTimer);
+				window.clearTimeout(noteSavedBadgeTimer);
 				window.removeEventListener("focus", sync);
 				window.removeEventListener("storage", sync);
 				window.removeEventListener("popstate", sync);
@@ -23802,9 +25888,9 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				}, [createBaseVNode("section", {
 					class: "mv-local-actions mv-ui",
 					"aria-label": unref(t)("library.title"),
-					onClickCapture: _cache[8] || (_cache[8] = withModifiers(() => {}, ["prevent"])),
-					onClick: _cache[9] || (_cache[9] = withModifiers(() => {}, ["stop"])),
-					onPointerdown: _cache[10] || (_cache[10] = withModifiers(() => {}, ["stop"]))
+					onClickCapture: onSectionClickCapture,
+					onClick: _cache[22] || (_cache[22] = withModifiers(() => {}, ["stop"])),
+					onPointerdown: _cache[23] || (_cache[23] = withModifiers(() => {}, ["stop"]))
 				}, [
 					unref(collectionPage).movie ? (openBlock(), createBlock(unref(MvButton_default), {
 						key: 0,
@@ -23957,7 +26043,236 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							"disabled"
 						])], 32)
 					], 44, _hoisted_3$5)) : createCommentVNode("", true)])) : createCommentVNode("", true),
-					unref(siteProfile).capabilities.follows && unref(pageFollowCandidates).length ? (openBlock(), createElementBlock("div", _hoisted_10$3, [createVNode(unref(MvButton_default), {
+					unref(collectionPage).movie && movieCode.value && unref(settings).showPersonalNotes ? (openBlock(), createElementBlock("div", _hoisted_10$3, [createVNode(unref(MvButton_default), {
+						type: "button",
+						variant: "quiet",
+						"icon-only": !currentNote.value?.rating,
+						class: normalizeClass(["mv-note-trigger", { "is-rated": !!currentNote.value?.rating }]),
+						"aria-pressed": hasNoteOrRating.value,
+						"aria-expanded": noteMenuOpen.value,
+						"aria-label": unref(t)("notes.button"),
+						title: currentNote.value?.rating ? `${unref(t)("notes.button")} (${unref(t)("notes.ratingValue", { rating: currentNote.value.rating })})` : unref(t)("notes.button"),
+						onClick: toggleNoteMenu
+					}, {
+						default: withCtx(() => [createVNode(MvIcon_default, { name: "star" }), currentNote.value?.rating ? (openBlock(), createElementBlock("span", _hoisted_11$3, toDisplayString(currentNote.value.rating), 1)) : createCommentVNode("", true)]),
+						_: 1
+					}, 8, [
+						"icon-only",
+						"class",
+						"aria-pressed",
+						"aria-expanded",
+						"aria-label",
+						"title"
+					]), noteMenuOpen.value ? (openBlock(), createElementBlock("div", {
+						key: 0,
+						class: "mv-quick-panel mv-quick-notes mv-ui",
+						style: normalizeStyle(notePanelStyle.value),
+						role: "dialog",
+						"aria-label": unref(t)("notes.title"),
+						onKeydown: [withKeys(withModifiers(closeNoteMenu, ["stop"]), ["esc"]), _cache[13] || (_cache[13] = withModifiers(() => {}, ["stop"]))],
+						onKeyup: _cache[14] || (_cache[14] = withModifiers(() => {}, ["stop"])),
+						onKeypress: _cache[15] || (_cache[15] = withModifiers(() => {}, ["stop"]))
+					}, [
+						createBaseVNode("header", null, [createBaseVNode("strong", null, toDisplayString(movieCode.value) + " · " + toDisplayString(unref(t)("notes.title")), 1), createVNode(unref(MvButton_default), {
+							"icon-only": "",
+							variant: "quiet",
+							"aria-label": unref(t)("library.cancelEdit"),
+							title: unref(t)("library.cancelEdit"),
+							onClick: closeNoteMenu
+						}, {
+							default: withCtx(() => [createVNode(MvIcon_default, { name: "close" })]),
+							_: 1
+						}, 8, ["aria-label", "title"])]),
+						createBaseVNode("div", _hoisted_13$3, [createBaseVNode("div", _hoisted_14$3, [createBaseVNode("span", _hoisted_15$3, toDisplayString(unref(t)("notes.rating")), 1), createBaseVNode("span", { class: normalizeClass(["mv-rating-level", { "is-active": displayStar.value > 0 }]) }, toDisplayString(activeRatingLabel.value), 3)]), createBaseVNode("div", {
+							class: "mv-star-row",
+							role: "group",
+							"aria-label": unref(t)("notes.rating"),
+							onMouseleave: _cache[8] || (_cache[8] = ($event) => hoverStar.value = 0),
+							onKeydown: onStarKeydown
+						}, [(openBlock(), createElementBlock(Fragment, null, renderList([
+							1,
+							2,
+							3,
+							4,
+							5
+						], (star) => {
+							return createBaseVNode("button", {
+								key: star,
+								type: "button",
+								class: normalizeClass(["mv-star-btn", {
+									"is-active": displayStar.value >= star,
+									"is-preview": hoverStar.value > 0 && hoverStar.value >= star,
+									"is-dimmed": hoverStar.value > 0 && hoverStar.value < star && (currentNote.value?.rating ?? 0) >= star
+								}]),
+								"aria-label": unref(t)("notes.ratingValue", { rating: star }),
+								"aria-pressed": currentNote.value?.rating === star,
+								onMouseenter: ($event) => hoverStar.value = star,
+								onFocus: ($event) => hoverStar.value = star,
+								onBlur: _cache[6] || (_cache[6] = ($event) => hoverStar.value = 0),
+								onClick: ($event) => selectStar(star)
+							}, [createVNode(MvIcon_default, { name: "star" })], 42, _hoisted_17$3);
+						}), 64)), currentNote.value?.rating ? (openBlock(), createBlock(unref(MvButton_default), {
+							key: 0,
+							size: "sm",
+							variant: "quiet",
+							class: "mv-star-clear-btn",
+							onClick: _cache[7] || (_cache[7] = ($event) => {
+								act(() => {
+									unref(setVideoRating)(movieCode.value, void 0);
+								}, false);
+							})
+						}, {
+							default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("notes.clearRating")), 1)]),
+							_: 1
+						})) : createCommentVNode("", true)], 40, _hoisted_16$3)]),
+						createBaseVNode("div", _hoisted_18$3, [
+							createBaseVNode("span", _hoisted_19$3, toDisplayString(unref(t)("notes.tags")), 1),
+							currentNote.value?.tags.length ? (openBlock(), createElementBlock("div", _hoisted_20$3, [(openBlock(true), createElementBlock(Fragment, null, renderList(currentNote.value.tags, (tag) => {
+								return openBlock(), createElementBlock("button", {
+									key: tag,
+									type: "button",
+									class: "mv-note-tag is-active",
+									title: tag,
+									"aria-label": `${tag} ×`,
+									onClick: ($event) => {
+										act(() => {
+											unref(removeVideoTag)(movieCode.value, tag);
+										}, false);
+									}
+								}, [createBaseVNode("span", null, "#" + toDisplayString(tag), 1), createVNode(MvIcon_default, { name: "close" })], 8, _hoisted_21$3);
+							}), 128))])) : createCommentVNode("", true),
+							createBaseVNode("form", {
+								class: "mv-note-tag-form",
+								onSubmit: withModifiers(submitTag, ["prevent"]),
+								onKeydown: _cache[10] || (_cache[10] = withModifiers(() => {}, ["stop"]))
+							}, [withDirectives(createBaseVNode("input", {
+								ref_key: "tagInputEl",
+								ref: tagInputEl,
+								"onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => tagInput.value = $event),
+								type: "text",
+								autocomplete: "off",
+								"aria-label": unref(t)("notes.tagPlaceholder"),
+								placeholder: unref(t)("notes.tagPlaceholder"),
+								maxlength: "64"
+							}, null, 8, _hoisted_22$3), [[vModelText, tagInput.value]]), createVNode(unref(MvButton_default), {
+								type: "submit",
+								"icon-only": "",
+								size: "sm",
+								"aria-label": unref(t)("notes.addTag"),
+								title: unref(t)("notes.addTag"),
+								disabled: !tagInput.value.trim(),
+								onClick: withModifiers(submitTag, ["prevent"])
+							}, {
+								default: withCtx(() => [createVNode(MvIcon_default, { name: "plus" })]),
+								_: 1
+							}, 8, [
+								"aria-label",
+								"title",
+								"disabled"
+							])], 32),
+							suggestedTags.value.length ? (openBlock(), createElementBlock("div", _hoisted_23$3, [(openBlock(true), createElementBlock(Fragment, null, renderList(suggestedTags.value, (item) => {
+								return openBlock(), createElementBlock("button", {
+									key: item.tag,
+									type: "button",
+									class: "mv-note-tag",
+									onClick: ($event) => {
+										act(() => {
+											unref(addVideoTag)(movieCode.value, item.tag);
+											tagInput.value = "";
+										}, false);
+									}
+								}, " + " + toDisplayString(item.tag), 9, _hoisted_24$3);
+							}), 128))])) : createCommentVNode("", true)
+						]),
+						createBaseVNode("div", {
+							class: "mv-note-section",
+							onKeydown: _cache[12] || (_cache[12] = withModifiers(() => {}, ["stop"]))
+						}, [
+							createBaseVNode("div", _hoisted_25$3, [createBaseVNode("span", _hoisted_26$3, toDisplayString(unref(t)("notes.note")), 1), noteSaveState.value === "saving" ? (openBlock(), createElementBlock("span", _hoisted_27$3, toDisplayString(unref(t)("notes.saving")), 1)) : noteSaveState.value === "saved" ? (openBlock(), createElementBlock("span", _hoisted_28$3, toDisplayString(unref(t)("notes.autoSaved")), 1)) : createCommentVNode("", true)]),
+							withDirectives(createBaseVNode("textarea", {
+								"onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => noteDraft.value = $event),
+								class: "mv-note-textarea",
+								rows: "3",
+								maxlength: "2000",
+								"aria-label": unref(t)("notes.note"),
+								placeholder: unref(t)("notes.notePlaceholder"),
+								onInput: scheduleNoteSave,
+								onBlur: flushNoteSave,
+								onKeydown: [withKeys(withModifiers(finishNoteEditing, ["ctrl", "prevent"]), ["enter"]), withKeys(withModifiers(finishNoteEditing, ["meta", "prevent"]), ["enter"])]
+							}, null, 40, _hoisted_29$3), [[vModelText, noteDraft.value]]),
+							createBaseVNode("div", _hoisted_30$3, [hasNoteOrRating.value ? (openBlock(), createBlock(unref(MvButton_default), {
+								key: 0,
+								size: "sm",
+								variant: "quiet",
+								onClick: clearAllNoteEntry
+							}, {
+								default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("notes.clear")), 1)]),
+								_: 1
+							})) : createCommentVNode("", true), createVNode(unref(MvButton_default), {
+								size: "sm",
+								variant: "primary",
+								onClick: finishNoteEditing
+							}, {
+								default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("notes.done")), 1)]),
+								_: 1
+							})])
+						], 32)
+					], 44, _hoisted_12$3)) : createCommentVNode("", true)])) : createCommentVNode("", true),
+					unref(collectionPage).movie && movieCode.value && unref(settings).showMediaExport ? (openBlock(), createElementBlock("div", _hoisted_31$3, [createVNode(unref(MvButton_default), {
+						type: "button",
+						variant: "quiet",
+						"icon-only": "",
+						"aria-pressed": exportMenuOpen.value,
+						"aria-expanded": exportMenuOpen.value,
+						"aria-label": unref(t)("export.menuTitle"),
+						title: unref(t)("export.menuTitle"),
+						onClick: toggleExportMenu
+					}, {
+						default: withCtx(() => [createVNode(MvIcon_default, { name: "download" })]),
+						_: 1
+					}, 8, [
+						"aria-pressed",
+						"aria-expanded",
+						"aria-label",
+						"title"
+					]), exportMenuOpen.value ? (openBlock(), createElementBlock("div", {
+						key: 0,
+						class: "mv-quick-panel mv-quick-export mv-ui",
+						style: normalizeStyle(exportPanelStyle.value),
+						role: "dialog",
+						"aria-label": unref(t)("export.menuTitle"),
+						onKeydown: _cache[19] || (_cache[19] = withKeys(withModifiers(($event) => exportMenuOpen.value = false, ["stop"]), ["esc"]))
+					}, [createBaseVNode("header", null, [createBaseVNode("strong", null, toDisplayString(movieCode.value) + " · " + toDisplayString(unref(t)("export.menuTitle")), 1), createVNode(unref(MvButton_default), {
+						"icon-only": "",
+						variant: "quiet",
+						"aria-label": unref(t)("library.cancelEdit"),
+						title: unref(t)("library.cancelEdit"),
+						onClick: _cache[16] || (_cache[16] = ($event) => exportMenuOpen.value = false)
+					}, {
+						default: withCtx(() => [createVNode(MvIcon_default, { name: "close" })]),
+						_: 1
+					}, 8, ["aria-label", "title"])]), createBaseVNode("div", _hoisted_33$3, [createBaseVNode("button", {
+						type: "button",
+						class: "mv-export-menu-item",
+						onClick: handleExportNfo
+					}, [createVNode(MvIcon_default, { name: "download" }), createBaseVNode("span", null, toDisplayString(unref(t)("export.nfo")), 1)]), unref(siteProfile).capabilities.player !== false ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
+						createBaseVNode("button", {
+							type: "button",
+							class: "mv-export-menu-item",
+							onClick: handleCopyYtDlp
+						}, [createVNode(MvIcon_default, { name: "list" }), createBaseVNode("span", null, toDisplayString(unref(t)("export.ytdlp")), 1)]),
+						createBaseVNode("button", {
+							type: "button",
+							class: "mv-export-menu-item",
+							onClick: _cache[17] || (_cache[17] = ($event) => handleOpenExternalPlayer("iina"))
+						}, [createVNode(MvIcon_default, { name: "play" }), createBaseVNode("span", null, toDisplayString(unref(t)("export.openIina")), 1)]),
+						createBaseVNode("button", {
+							type: "button",
+							class: "mv-export-menu-item",
+							onClick: _cache[18] || (_cache[18] = ($event) => handleOpenExternalPlayer("potplayer"))
+						}, [createVNode(MvIcon_default, { name: "play" }), createBaseVNode("span", null, toDisplayString(unref(t)("export.openPotplayer")), 1)])
+					], 64)) : createCommentVNode("", true)])], 44, _hoisted_32$3)) : createCommentVNode("", true)])) : createCommentVNode("", true),
+					unref(siteProfile).capabilities.follows && unref(pageFollowCandidates).length ? (openBlock(), createElementBlock("div", _hoisted_34$3, [createVNode(unref(MvButton_default), {
 						type: "button",
 						variant: "quiet",
 						"icon-only": "",
@@ -23982,17 +26297,17 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 						style: normalizeStyle(followPanelStyle.value),
 						role: "dialog",
 						"aria-label": unref(t)("follows.panelTitle"),
-						onKeydown: _cache[7] || (_cache[7] = withKeys(withModifiers(($event) => followMenuOpen.value = false, ["stop"]), ["esc"]))
+						onKeydown: _cache[21] || (_cache[21] = withKeys(withModifiers(($event) => followMenuOpen.value = false, ["stop"]), ["esc"]))
 					}, [createBaseVNode("header", null, [createBaseVNode("strong", null, toDisplayString(unref(t)("follows.panelTitle")), 1), createVNode(unref(MvButton_default), {
 						"icon-only": "",
 						variant: "quiet",
 						"aria-label": unref(t)("library.cancelEdit"),
 						title: unref(t)("library.cancelEdit"),
-						onClick: _cache[6] || (_cache[6] = ($event) => followMenuOpen.value = false)
+						onClick: _cache[20] || (_cache[20] = ($event) => followMenuOpen.value = false)
 					}, {
 						default: withCtx(() => [createVNode(MvIcon_default, { name: "close" })]),
 						_: 1
-					}, 8, ["aria-label", "title"])]), createBaseVNode("ul", _hoisted_12$3, [(openBlock(true), createElementBlock(Fragment, null, renderList(unref(pageFollowCandidates), (item) => {
+					}, 8, ["aria-label", "title"])]), createBaseVNode("ul", _hoisted_36$3, [(openBlock(true), createElementBlock(Fragment, null, renderList(unref(pageFollowCandidates), (item) => {
 						return openBlock(), createElementBlock("li", {
 							key: item.id,
 							class: "mv-quick-follow-row"
@@ -24007,7 +26322,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							createBaseVNode("span", {
 								class: "mv-quick-follow-name",
 								title: item.name
-							}, toDisplayString(item.name), 9, _hoisted_13$3),
+							}, toDisplayString(item.name), 9, _hoisted_37$3),
 							createVNode(unref(MvButton_default), {
 								type: "button",
 								size: "sm",
@@ -24023,7 +26338,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"onClick"
 							])
 						]);
-					}), 128))])], 44, _hoisted_11$3)) : createCommentVNode("", true)])) : createCommentVNode("", true)
+					}), 128))])], 44, _hoisted_35$3)) : createCommentVNode("", true)])) : createCommentVNode("", true)
 				], 40, _hoisted_1$5)], 8, ["to"])) : createCommentVNode("", true), (openBlock(), createBlock(Teleport, { to: "body" }, [message.value ? (openBlock(), createElementBlock("p", {
 					key: 0,
 					class: normalizeClass(["mv-library-status mv-ui", { "mv-error": failed.value }]),
@@ -24274,53 +26589,53 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		class: "mv-section",
 		"aria-labelledby": "mv-find-title"
 	};
-	var _hoisted_90$1 = { class: "mv-section-heading" };
-	var _hoisted_91$1 = { id: "mv-find-title" };
-	var _hoisted_92$1 = {
+	var _hoisted_90$2 = { class: "mv-section-heading" };
+	var _hoisted_91$2 = { id: "mv-find-title" };
+	var _hoisted_92$2 = {
 		class: "mv-field",
 		for: "mv-video-id"
 	};
-	var _hoisted_93$1 = { class: "mv-video-id-row" };
-	var _hoisted_94$1 = ["placeholder"];
-	var _hoisted_95$1 = { class: "mv-primary-actions" };
-	var _hoisted_96$1 = {
+	var _hoisted_93$2 = { class: "mv-video-id-row" };
+	var _hoisted_94$2 = ["placeholder"];
+	var _hoisted_95$2 = { class: "mv-primary-actions" };
+	var _hoisted_96$2 = {
 		key: 0,
 		class: "mv-inline-notice"
 	};
-	var _hoisted_97$1 = { class: "mv-builtin-sites" };
-	var _hoisted_98$1 = { class: "mv-builtin-sites-header" };
-	var _hoisted_99$1 = { class: "mv-builtin-header-actions" };
-	var _hoisted_100$1 = ["title"];
-	var _hoisted_101$1 = { class: "mv-site-list" };
-	var _hoisted_102$1 = [
+	var _hoisted_97$2 = { class: "mv-builtin-sites" };
+	var _hoisted_98$2 = { class: "mv-builtin-sites-header" };
+	var _hoisted_99$2 = { class: "mv-builtin-header-actions" };
+	var _hoisted_100$2 = ["title"];
+	var _hoisted_101$2 = { class: "mv-site-list" };
+	var _hoisted_102$2 = [
 		"disabled",
 		"title",
 		"onClick"
 	];
-	var _hoisted_103$1 = { class: "mv-site-card-title" };
-	var _hoisted_104$1 = { class: "mv-site-card-note" };
-	var _hoisted_105$1 = {
+	var _hoisted_103$2 = { class: "mv-site-card-title" };
+	var _hoisted_104$2 = { class: "mv-site-card-note" };
+	var _hoisted_105$2 = {
 		key: 1,
 		class: "mv-current-subtitle"
 	};
-	var _hoisted_106$1 = ["aria-label"];
-	var _hoisted_107$1 = { class: "mv-offset-nudge-badge" };
-	var _hoisted_108$1 = { class: "mv-disclosure-body" };
-	var _hoisted_109$1 = {
+	var _hoisted_106$2 = ["aria-label"];
+	var _hoisted_107$2 = { class: "mv-offset-nudge-badge" };
+	var _hoisted_108$2 = { class: "mv-disclosure-body" };
+	var _hoisted_109$2 = {
 		class: "mv-field",
 		for: "mv-source-name"
 	};
-	var _hoisted_110$1 = [
+	var _hoisted_110$2 = [
 		"disabled",
 		"aria-invalid",
 		"aria-describedby"
 	];
-	var _hoisted_111$1 = {
+	var _hoisted_111$2 = {
 		key: 0,
 		id: "mv-source-name-error",
 		class: "mv-error"
 	};
-	var _hoisted_112$1 = {
+	var _hoisted_112$2 = {
 		class: "mv-field",
 		for: "mv-source-url"
 	};
@@ -24474,95 +26789,166 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 	var _hoisted_198$1 = { class: "mv-group-header" };
 	var _hoisted_199$1 = { class: "mv-setting-stack" };
 	var _hoisted_200$1 = { class: "mv-setting-card-group" };
-	var _hoisted_201 = { class: "mv-group-header" };
-	var _hoisted_202 = { class: "mv-setting-stack" };
-	var _hoisted_203 = {
+	var _hoisted_201$1 = { class: "mv-group-header" };
+	var _hoisted_202$1 = { class: "mv-setting-stack" };
+	var _hoisted_203$1 = {
 		key: 0,
 		class: "mv-disclosure"
 	};
-	var _hoisted_204 = { class: "mv-disclosure-body" };
-	var _hoisted_205 = { class: "mv-setting-stack" };
-	var _hoisted_206 = { class: "mv-field" };
-	var _hoisted_207 = { class: "mv-field" };
-	var _hoisted_208 = {
+	var _hoisted_204$1 = { class: "mv-disclosure-body" };
+	var _hoisted_205$1 = { class: "mv-setting-stack" };
+	var _hoisted_206$1 = { class: "mv-field" };
+	var _hoisted_207$1 = { class: "mv-field" };
+	var _hoisted_208$1 = {
 		key: 1,
 		class: "mv-disclosure"
 	};
-	var _hoisted_209 = { class: "mv-disclosure-body" };
-	var _hoisted_210 = { class: "mv-primary-actions" };
-	var _hoisted_211 = { class: "mv-group-header" };
-	var _hoisted_212 = { class: "mv-setting-stack" };
-	var _hoisted_213 = ["aria-label"];
-	var _hoisted_214 = { class: "mv-disclosure" };
-	var _hoisted_215 = { class: "mv-disclosure-body" };
-	var _hoisted_216 = { class: "mv-setting-card-group" };
-	var _hoisted_217 = { class: "mv-group-header" };
-	var _hoisted_218 = { class: "mv-setting-stack" };
-	var _hoisted_219 = {
+	var _hoisted_209$1 = { class: "mv-disclosure-body" };
+	var _hoisted_210$1 = { class: "mv-primary-actions" };
+	var _hoisted_211$1 = { class: "mv-group-header" };
+	var _hoisted_212$1 = { class: "mv-setting-stack" };
+	var _hoisted_213$1 = ["aria-label"];
+	var _hoisted_214$1 = { class: "mv-disclosure" };
+	var _hoisted_215$1 = { class: "mv-disclosure-body" };
+	var _hoisted_216$1 = { class: "mv-setting-card-group" };
+	var _hoisted_217$1 = { class: "mv-group-header" };
+	var _hoisted_218$1 = { class: "mv-setting-stack" };
+	var _hoisted_219$1 = {
 		key: 0,
 		class: "mv-field"
 	};
-	var _hoisted_220 = { class: "mv-help" };
-	var _hoisted_221 = { class: "mv-field" };
-	var _hoisted_222 = { class: "mv-help" };
-	var _hoisted_223 = {
-		key: 0,
-		class: "mv-setting-card-group"
-	};
-	var _hoisted_224 = { class: "mv-group-header" };
-	var _hoisted_225 = { class: "mv-setting-stack" };
-	var _hoisted_226 = {
+	var _hoisted_220$1 = { class: "mv-help" };
+	var _hoisted_221$1 = { class: "mv-field" };
+	var _hoisted_222$1 = { class: "mv-help" };
+	var _hoisted_223$1 = { class: "mv-setting-card-group" };
+	var _hoisted_224$1 = { class: "mv-group-header" };
+	var _hoisted_225$1 = { class: "mv-setting-stack" };
+	var _hoisted_226$1 = {
 		class: "mv-field",
 		for: "mv-filter-keywords"
 	};
-	var _hoisted_227 = ["placeholder"];
-	var _hoisted_228 = { class: "mv-help" };
-	var _hoisted_229 = {
+	var _hoisted_227$1 = ["placeholder"];
+	var _hoisted_228$1 = { class: "mv-help" };
+	var _hoisted_229$1 = {
 		class: "mv-field",
 		for: "mv-filter-prefixes"
 	};
-	var _hoisted_230 = ["placeholder"];
-	var _hoisted_231 = { class: "mv-help" };
-	var _hoisted_232 = {
+	var _hoisted_230$1 = ["placeholder"];
+	var _hoisted_231$1 = { class: "mv-help" };
+	var _hoisted_232$1 = {
 		class: "mv-field",
 		for: "mv-filter-whitelist"
 	};
-	var _hoisted_233 = ["placeholder"];
-	var _hoisted_234 = { class: "mv-help" };
-	var _hoisted_235 = ["aria-label"];
-	var _hoisted_236 = { class: "mv-disclosure" };
-	var _hoisted_237 = { class: "mv-summary-badge is-active" };
-	var _hoisted_238 = { class: "mv-disclosure-body" };
-	var _hoisted_239 = { class: "mv-setting-stack" };
-	var _hoisted_240 = { class: "mv-analytics-banner" };
-	var _hoisted_241 = { class: "mv-analytics-banner-content" };
-	var _hoisted_242 = { class: "mv-analytics-banner-title" };
-	var _hoisted_243 = { class: "mv-analytics-banner-desc" };
-	var _hoisted_244 = ["href", "title"];
-	var _hoisted_245 = { class: "mv-watched-stat-card" };
-	var _hoisted_246 = { class: "mv-watched-stat-info" };
-	var _hoisted_247 = { class: "mv-disclosure" };
-	var _hoisted_248 = { class: "mv-disclosure-body" };
-	var _hoisted_249 = { class: "mv-storage-status-card" };
-	var _hoisted_250 = { class: "mv-storage-status-info" };
-	var _hoisted_251 = { class: "mv-primary-actions" };
-	var _hoisted_252 = { class: "mv-drawer-footer" };
-	var _hoisted_253 = [
+	var _hoisted_233$1 = ["placeholder"];
+	var _hoisted_234$1 = { class: "mv-help" };
+	var _hoisted_235$1 = { class: "mv-setting-card-group" };
+	var _hoisted_236$1 = { class: "mv-group-header" };
+	var _hoisted_237$1 = { class: "mv-setting-stack" };
+	var _hoisted_238$1 = { class: "mv-help" };
+	var _hoisted_239$1 = { class: "mv-preset-main" };
+	var _hoisted_240$1 = {
+		key: 0,
+		class: "mv-preset-actions"
+	};
+	var _hoisted_241$1 = { class: "mv-preset-sub-row" };
+	var _hoisted_242$1 = ["placeholder", "aria-label"];
+	var _hoisted_243$1 = { class: "mv-preset-json-box" };
+	var _hoisted_244$1 = { class: "mv-setting-stack" };
+	var _hoisted_245$1 = ["placeholder"];
+	var _hoisted_246$1 = ["aria-label"];
+	var _hoisted_247$1 = { class: "mv-disclosure" };
+	var _hoisted_248$1 = { class: "mv-summary-badge is-active" };
+	var _hoisted_249$1 = { class: "mv-disclosure-body" };
+	var _hoisted_250$1 = { class: "mv-setting-stack" };
+	var _hoisted_251$1 = { class: "mv-analytics-banner" };
+	var _hoisted_252$1 = { class: "mv-analytics-banner-content" };
+	var _hoisted_253$1 = { class: "mv-analytics-banner-title" };
+	var _hoisted_254$1 = { class: "mv-analytics-banner-desc" };
+	var _hoisted_255$1 = ["href", "title"];
+	var _hoisted_256 = { class: "mv-watched-stat-card" };
+	var _hoisted_257 = { class: "mv-watched-stat-info" };
+	var _hoisted_258 = { class: "mv-disclosure" };
+	var _hoisted_259 = { class: "mv-disclosure-body" };
+	var _hoisted_260 = { class: "mv-storage-status-card" };
+	var _hoisted_261 = { class: "mv-storage-status-info" };
+	var _hoisted_262 = { class: "mv-primary-actions" };
+	var _hoisted_263 = { class: "mv-drawer-footer" };
+	var _hoisted_264 = [
 		"title",
 		"aria-label",
 		"aria-expanded"
 	];
-	var _hoisted_254 = ["aria-label"];
-	var _hoisted_255 = [
+	var _hoisted_265 = ["aria-label"];
+	var _hoisted_266 = [
 		"href",
 		"title",
 		"aria-label"
 	];
-	var _hoisted_256 = ["aria-label"];
-	var _hoisted_257 = ["title", "aria-label"];
+	var _hoisted_267 = ["aria-label"];
+	var _hoisted_268 = ["title", "aria-label"];
 	var App_default = defineComponent({
 		__name: "App",
 		setup(__props) {
+			const presetSubUrl = ref("");
+			const presetJsonInput = ref("");
+			const presetStatus = ref("");
+			const presetStatusFailed = ref(false);
+			const presetBusy = ref(false);
+			function handleTogglePreset(id, enabled) {
+				toggleFilterPreset(id, enabled);
+				refreshFilters();
+			}
+			async function handleSubscribePreset() {
+				if (presetBusy.value || !presetSubUrl.value.trim()) return;
+				presetBusy.value = true;
+				presetStatus.value = "";
+				presetStatusFailed.value = false;
+				try {
+					const added = await subscribeFilterPresetUrl(presetSubUrl.value);
+					presetSubUrl.value = "";
+					presetStatus.value = t("filter.presetAdded", { name: added.name });
+					refreshFilters();
+				} catch (err) {
+					presetStatusFailed.value = true;
+					presetStatus.value = err instanceof Error ? err.message : String(err);
+				} finally {
+					presetBusy.value = false;
+				}
+			}
+			function handleImportPresetJson() {
+				if (!presetJsonInput.value.trim()) return;
+				presetStatus.value = "";
+				presetStatusFailed.value = false;
+				try {
+					const added = importFilterPresetJson(presetJsonInput.value);
+					presetJsonInput.value = "";
+					presetStatus.value = t("filter.presetAdded", { name: added.name });
+					refreshFilters();
+				} catch (err) {
+					presetStatusFailed.value = true;
+					presetStatus.value = err instanceof Error ? err.message : String(err);
+				}
+			}
+			async function handleRefreshPreset(id) {
+				if (presetBusy.value) return;
+				presetBusy.value = true;
+				presetStatus.value = "";
+				presetStatusFailed.value = false;
+				try {
+					const updated = await refreshFilterPreset(id);
+					presetStatus.value = t("filter.presetUpdated", { name: updated.name });
+					refreshFilters();
+				} catch (err) {
+					presetStatusFailed.value = true;
+					presetStatus.value = err instanceof Error ? err.message : String(err);
+				} finally {
+					presetBusy.value = false;
+				}
+			}
+			function handleRemovePreset(id) {
+				removeFilterPreset(id);
+				refreshFilters();
+			}
 			const languageOptions = computed(() => [
 				{
 					value: "all",
@@ -25676,7 +28062,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							class: "mv-fullscreen-drag-handle",
 							title: unref(t)("toolbar.dragHandleTitle"),
 							"aria-label": unref(t)("toolbar.dragHandleAria")
-						}, [..._cache[117] || (_cache[117] = [createBaseVNode("svg", {
+						}, [..._cache[125] || (_cache[125] = [createBaseVNode("svg", {
 							viewBox: "0 0 10 16",
 							"aria-hidden": "true"
 						}, [
@@ -25723,21 +28109,21 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"aria-label": unref(t)("toolbar.seekBack", { seconds: 10 }),
 								onPointerdown: _cache[0] || (_cache[0] = ($event) => reliablePointerdown($event, () => seek(-10))),
 								onClick: _cache[1] || (_cache[1] = ($event) => reliableClick($event, () => seek(-10)))
-							}, [..._cache[118] || (_cache[118] = [createBaseVNode("span", null, "−10s", -1)])], 40, _hoisted_4$4),
+							}, [..._cache[126] || (_cache[126] = [createBaseVNode("span", null, "−10s", -1)])], 40, _hoisted_4$4),
 							createBaseVNode("button", {
 								type: "button",
 								class: "mv-play",
 								"aria-label": unref(playbackState).paused ? unref(t)("toolbar.play") : unref(t)("toolbar.pause"),
 								onPointerdown: _cache[2] || (_cache[2] = ($event) => reliablePointerdown($event, togglePlay)),
 								onClick: _cache[3] || (_cache[3] = ($event) => reliableClick($event, togglePlay))
-							}, [unref(playbackState).paused ? (openBlock(), createElementBlock("svg", _hoisted_6$3, [..._cache[119] || (_cache[119] = [createBaseVNode("path", { d: "M8 5v14l11-7z" }, null, -1)])])) : (openBlock(), createElementBlock("svg", _hoisted_7$3, [..._cache[120] || (_cache[120] = [createBaseVNode("path", { d: "M7 5h4v14H7zm6 0h4v14h-4z" }, null, -1)])]))], 40, _hoisted_5$3),
+							}, [unref(playbackState).paused ? (openBlock(), createElementBlock("svg", _hoisted_6$3, [..._cache[127] || (_cache[127] = [createBaseVNode("path", { d: "M8 5v14l11-7z" }, null, -1)])])) : (openBlock(), createElementBlock("svg", _hoisted_7$3, [..._cache[128] || (_cache[128] = [createBaseVNode("path", { d: "M7 5h4v14H7zm6 0h4v14h-4z" }, null, -1)])]))], 40, _hoisted_5$3),
 							createBaseVNode("button", {
 								type: "button",
 								title: unref(t)("toolbar.seekForward", { seconds: 10 }),
 								"aria-label": unref(t)("toolbar.seekForward", { seconds: 10 }),
 								onPointerdown: _cache[4] || (_cache[4] = ($event) => reliablePointerdown($event, () => seek(10))),
 								onClick: _cache[5] || (_cache[5] = ($event) => reliableClick($event, () => seek(10)))
-							}, [..._cache[121] || (_cache[121] = [createBaseVNode("span", null, "+10s", -1)])], 40, _hoisted_8$2)
+							}, [..._cache[129] || (_cache[129] = [createBaseVNode("span", null, "+10s", -1)])], 40, _hoisted_8$2)
 						], 8, _hoisted_3$4)) : createCommentVNode("", true),
 						unref(settings).showSeekControls ? (openBlock(), createElementBlock("div", _hoisted_9$2, [createBaseVNode("div", {
 							class: "mv-progress-cluster",
@@ -25773,7 +28159,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"aria-label": unref(playbackState).paused ? unref(t)("toolbar.play") : unref(t)("toolbar.pause"),
 								onPointerdown: _cache[6] || (_cache[6] = ($event) => reliablePointerdown($event, togglePlay)),
 								onClick: _cache[7] || (_cache[7] = ($event) => reliableClick($event, togglePlay))
-							}, [unref(playbackState).paused ? (openBlock(), createElementBlock("svg", _hoisted_13$2, [..._cache[122] || (_cache[122] = [createBaseVNode("path", { d: "M8 5v14l11-7z" }, null, -1)])])) : (openBlock(), createElementBlock("svg", _hoisted_14$2, [..._cache[123] || (_cache[123] = [createBaseVNode("path", { d: "M7 5h4v14H7zm6 0h4v14h-4z" }, null, -1)])]))], 40, _hoisted_12$2),
+							}, [unref(playbackState).paused ? (openBlock(), createElementBlock("svg", _hoisted_13$2, [..._cache[130] || (_cache[130] = [createBaseVNode("path", { d: "M8 5v14l11-7z" }, null, -1)])])) : (openBlock(), createElementBlock("svg", _hoisted_14$2, [..._cache[131] || (_cache[131] = [createBaseVNode("path", { d: "M7 5h4v14H7zm6 0h4v14h-4z" }, null, -1)])]))], 40, _hoisted_12$2),
 							(openBlock(), createElementBlock(Fragment, null, renderList([
 								{
 									seconds: 10,
@@ -25818,7 +28204,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							onClick: _cache[9] || (_cache[9] = ($event) => reliableClick($event, () => openPlaybackMenu("rate"))),
 							onKeydown: _cache[10] || (_cache[10] = ($event) => handlePlaybackTriggerKeydown($event, "rate"))
 						}, [
-							_cache[124] || (_cache[124] = createBaseVNode("svg", {
+							_cache[132] || (_cache[132] = createBaseVNode("svg", {
 								class: "mv-line-icon",
 								viewBox: "0 0 24 24",
 								"aria-hidden": "true"
@@ -25828,7 +28214,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								r: "1.5"
 							})], -1)),
 							createBaseVNode("span", _hoisted_19$2, toDisplayString(unref(settings).basePlaybackRate) + "×", 1),
-							_cache[125] || (_cache[125] = createBaseVNode("svg", {
+							_cache[133] || (_cache[133] = createBaseVNode("svg", {
 								class: "mv-playback-chevron",
 								viewBox: "0 0 8 5",
 								"aria-hidden": "true"
@@ -25848,9 +28234,9 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							onClick: _cache[12] || (_cache[12] = ($event) => reliableClick($event, () => openPlaybackMenu("volume"))),
 							onKeydown: _cache[13] || (_cache[13] = ($event) => handlePlaybackTriggerKeydown($event, "volume"))
 						}, [
-							(openBlock(), createElementBlock("svg", _hoisted_22$2, [_cache[126] || (_cache[126] = createBaseVNode("path", { d: "M11 5 6 9H3v6h3l5 4Z" }, null, -1)), unref(settings).volumePreset !== 0 ? (openBlock(), createElementBlock("path", _hoisted_23$2)) : (openBlock(), createElementBlock("path", _hoisted_24$2))])),
+							(openBlock(), createElementBlock("svg", _hoisted_22$2, [_cache[134] || (_cache[134] = createBaseVNode("path", { d: "M11 5 6 9H3v6h3l5 4Z" }, null, -1)), unref(settings).volumePreset !== 0 ? (openBlock(), createElementBlock("path", _hoisted_23$2)) : (openBlock(), createElementBlock("path", _hoisted_24$2))])),
 							createBaseVNode("span", _hoisted_25$2, toDisplayString(unref(settings).volumePreset === null ? unref(t)("toolbar.auto") : `${Math.round(unref(settings).volumePreset * 100)}%`), 1),
-							_cache[127] || (_cache[127] = createBaseVNode("svg", {
+							_cache[135] || (_cache[135] = createBaseVNode("svg", {
 								class: "mv-playback-chevron",
 								viewBox: "0 0 8 5",
 								"aria-hidden": "true"
@@ -25871,7 +28257,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"aria-keyshortcuts": "T",
 								onPointerdown: _cache[16] || (_cache[16] = ($event) => reliablePointerdown($event, toggleCinema)),
 								onClick: _cache[17] || (_cache[17] = ($event) => reliableClick($event, toggleCinema))
-							}, [..._cache[128] || (_cache[128] = [createBaseVNode("svg", {
+							}, [..._cache[136] || (_cache[136] = [createBaseVNode("svg", {
 								class: "mv-line-icon",
 								viewBox: "0 0 24 24",
 								"aria-hidden": "true"
@@ -25895,7 +28281,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"aria-keyshortcuts": "Alt+S",
 								onPointerdown: _cache[18] || (_cache[18] = ($event) => reliablePointerdown($event, openSubtitlePicker)),
 								onClick: _cache[19] || (_cache[19] = ($event) => reliableClick($event, openSubtitlePicker))
-							}, [_cache[129] || (_cache[129] = createBaseVNode("svg", {
+							}, [_cache[137] || (_cache[137] = createBaseVNode("svg", {
 								class: "mv-line-icon",
 								viewBox: "0 0 24 24",
 								"aria-hidden": "true"
@@ -25975,7 +28361,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							default: withCtx(() => [unref(playbackState).holdingSpeed ? (openBlock(), createElementBlock("div", _hoisted_37$2, [createBaseVNode("div", _hoisted_38$2, [
 								createBaseVNode("span", _hoisted_39$2, toDisplayString(unref(playbackState).holdRate || unref(settings).accelerationRate) + "×", 1),
 								createBaseVNode("span", _hoisted_40$2, toDisplayString(unref(playbackState).holdRate === 4 ? unref(t)("toolbar.twoFingerSpeed") : unref(t)("toolbar.holdingSpeed")), 1),
-								_cache[130] || (_cache[130] = createBaseVNode("span", {
+								_cache[138] || (_cache[138] = createBaseVNode("span", {
 									class: "mv-speed-hud-arrows",
 									"aria-hidden": "true"
 								}, "▶▶", -1))
@@ -25988,19 +28374,19 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								id: "mv-gesture-hud",
 								class: normalizeClass(["mv-gesture-hud mv-ui", `mv-pos-${unref(settings).touchToastPosition || "middle"}`]),
 								"aria-live": "polite"
-							}, [createBaseVNode("div", _hoisted_41$2, [unref(playbackState).hud.iconType === "seek-forward" ? (openBlock(), createElementBlock("svg", _hoisted_42$2, [..._cache[131] || (_cache[131] = [createBaseVNode("path", { d: "m5 4 9 8-9 8V4zm9 0 9 8-9 8V4z" }, null, -1)])])) : unref(playbackState).hud.iconType === "seek-backward" ? (openBlock(), createElementBlock("svg", _hoisted_43$2, [..._cache[132] || (_cache[132] = [createBaseVNode("path", { d: "m11 20-9-8 9-8v16zm9 0-9-8 9-8v16z" }, null, -1)])])) : unref(playbackState).hud.iconType === "brightness" ? (openBlock(), createElementBlock("svg", _hoisted_44$2, [..._cache[133] || (_cache[133] = [createBaseVNode("circle", {
+							}, [createBaseVNode("div", _hoisted_41$2, [unref(playbackState).hud.iconType === "seek-forward" ? (openBlock(), createElementBlock("svg", _hoisted_42$2, [..._cache[139] || (_cache[139] = [createBaseVNode("path", { d: "m5 4 9 8-9 8V4zm9 0 9 8-9 8V4z" }, null, -1)])])) : unref(playbackState).hud.iconType === "seek-backward" ? (openBlock(), createElementBlock("svg", _hoisted_43$2, [..._cache[140] || (_cache[140] = [createBaseVNode("path", { d: "m11 20-9-8 9-8v16zm9 0-9-8 9-8v16z" }, null, -1)])])) : unref(playbackState).hud.iconType === "brightness" ? (openBlock(), createElementBlock("svg", _hoisted_44$2, [..._cache[141] || (_cache[141] = [createBaseVNode("circle", {
 								cx: "12",
 								cy: "12",
 								r: "4"
-							}, null, -1), createBaseVNode("path", { d: "M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m14.14-14.14l-1.41 1.41" }, null, -1)])])) : unref(playbackState).hud.iconType === "volume-high" ? (openBlock(), createElementBlock("svg", _hoisted_45$2, [..._cache[134] || (_cache[134] = [createBaseVNode("polygon", {
+							}, null, -1), createBaseVNode("path", { d: "M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m14.14-14.14l-1.41 1.41" }, null, -1)])])) : unref(playbackState).hud.iconType === "volume-high" ? (openBlock(), createElementBlock("svg", _hoisted_45$2, [..._cache[142] || (_cache[142] = [createBaseVNode("polygon", {
 								points: "11 5 6 9 2 9 2 15 6 15 11 19 11 5",
 								fill: "none",
 								stroke: "currentColor"
-							}, null, -1), createBaseVNode("path", { d: "M15.54 8.46a5 5 0 0 1 0 7.07m3.53-10.6a10 10 0 0 1 0 14.14" }, null, -1)])])) : unref(playbackState).hud.iconType === "volume-low" ? (openBlock(), createElementBlock("svg", _hoisted_46$2, [..._cache[135] || (_cache[135] = [createBaseVNode("polygon", {
+							}, null, -1), createBaseVNode("path", { d: "M15.54 8.46a5 5 0 0 1 0 7.07m3.53-10.6a10 10 0 0 1 0 14.14" }, null, -1)])])) : unref(playbackState).hud.iconType === "volume-low" ? (openBlock(), createElementBlock("svg", _hoisted_46$2, [..._cache[143] || (_cache[143] = [createBaseVNode("polygon", {
 								points: "11 5 6 9 2 9 2 15 6 15 11 19 11 5",
 								fill: "none",
 								stroke: "currentColor"
-							}, null, -1), createBaseVNode("path", { d: "M15.54 8.46a5 5 0 0 1 0 7.07" }, null, -1)])])) : unref(playbackState).hud.iconType === "volume-mute" ? (openBlock(), createElementBlock("svg", _hoisted_47$2, [..._cache[136] || (_cache[136] = [
+							}, null, -1), createBaseVNode("path", { d: "M15.54 8.46a5 5 0 0 1 0 7.07" }, null, -1)])])) : unref(playbackState).hud.iconType === "volume-mute" ? (openBlock(), createElementBlock("svg", _hoisted_47$2, [..._cache[144] || (_cache[144] = [
 								createBaseVNode("polygon", {
 									points: "11 5 6 9 2 9 2 15 6 15 11 19 11 5",
 									fill: "none",
@@ -26018,11 +28404,11 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 									x2: "22",
 									y2: "15"
 								}, null, -1)
-							])])) : unref(playbackState).hud.iconType === "speed" ? (openBlock(), createElementBlock("svg", _hoisted_48$2, [..._cache[137] || (_cache[137] = [createBaseVNode("path", { d: "M4 17a9 9 0 1 1 16 0M12 12l4-4" }, null, -1), createBaseVNode("circle", {
+							])])) : unref(playbackState).hud.iconType === "speed" ? (openBlock(), createElementBlock("svg", _hoisted_48$2, [..._cache[145] || (_cache[145] = [createBaseVNode("path", { d: "M4 17a9 9 0 1 1 16 0M12 12l4-4" }, null, -1), createBaseVNode("circle", {
 								cx: "12",
 								cy: "12",
 								r: "1.5"
-							}, null, -1)])])) : unref(playbackState).hud.iconType === "status" ? (openBlock(), createElementBlock("svg", _hoisted_49$2, [..._cache[138] || (_cache[138] = [createBaseVNode("circle", {
+							}, null, -1)])])) : unref(playbackState).hud.iconType === "status" ? (openBlock(), createElementBlock("svg", _hoisted_49$2, [..._cache[146] || (_cache[146] = [createBaseVNode("circle", {
 								cx: "12",
 								cy: "12",
 								r: "9"
@@ -26040,7 +28426,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								class: "mv-orientation-unlock-btn mv-ui",
 								title: unref(t)("toolbar.unlockLandscapeTitle"),
 								onClick: _cache[20] || (_cache[20] = (...args) => unref(unlockScreenOrientation) && unref(unlockScreenOrientation)(...args))
-							}, [_cache[139] || (_cache[139] = createBaseVNode("svg", {
+							}, [_cache[147] || (_cache[147] = createBaseVNode("svg", {
 								class: "mv-line-icon",
 								viewBox: "0 0 24 24",
 								"aria-hidden": "true"
@@ -26075,7 +28461,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								title: unref(t)("toolbar.returnToVideo"),
 								"aria-label": unref(t)("toolbar.returnToVideo"),
 								onClick: returnToVideo
-							}, [..._cache[140] || (_cache[140] = [createBaseVNode("svg", {
+							}, [..._cache[148] || (_cache[148] = [createBaseVNode("svg", {
 								class: "mv-line-icon",
 								viewBox: "0 0 24 24",
 								"aria-hidden": "true"
@@ -26099,7 +28485,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"aria-modal": "false",
 								"aria-labelledby": "mv-drawer-title"
 							}, [
-								_cache[179] || (_cache[179] = createBaseVNode("div", {
+								_cache[187] || (_cache[187] = createBaseVNode("div", {
 									class: "mv-drawer-grab-handle",
 									"aria-hidden": "true"
 								}, null, -1)),
@@ -26110,7 +28496,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 									class: "mv-icon-button mv-quiet",
 									"aria-label": unref(t)("drawer.closeAria"),
 									onClick: _cache[21] || (_cache[21] = ($event) => closeDrawer())
-								}, [..._cache[141] || (_cache[141] = [createBaseVNode("svg", {
+								}, [..._cache[149] || (_cache[149] = [createBaseVNode("svg", {
 									class: "mv-line-icon",
 									viewBox: "0 0 24 24",
 									"aria-hidden": "true"
@@ -26131,7 +28517,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										"aria-controls": "mv-tab-playback",
 										tabindex: "0",
 										onClick: _cache[22] || (_cache[22] = ($event) => setSettingsTab("playback"))
-									}, [_cache[142] || (_cache[142] = createBaseVNode("svg", {
+									}, [_cache[150] || (_cache[150] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
@@ -26144,7 +28530,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										"aria-controls": "mv-tab-interface",
 										tabindex: "0",
 										onClick: _cache[23] || (_cache[23] = ($event) => setSettingsTab("interface"))
-									}, [_cache[143] || (_cache[143] = createBaseVNode("svg", {
+									}, [_cache[151] || (_cache[151] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
@@ -26162,7 +28548,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										"aria-controls": "mv-tab-filter",
 										tabindex: "0",
 										onClick: _cache[24] || (_cache[24] = ($event) => setSettingsTab("filter"))
-									}, [_cache[144] || (_cache[144] = createBaseVNode("svg", {
+									}, [_cache[152] || (_cache[152] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
@@ -26175,7 +28561,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										"aria-controls": "mv-tab-data",
 										tabindex: "0",
 										onClick: _cache[25] || (_cache[25] = ($event) => setSettingsTab("data"))
-									}, [_cache[145] || (_cache[145] = createBaseVNode("svg", {
+									}, [_cache[153] || (_cache[153] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
@@ -26197,7 +28583,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										variant: "text",
 										onClick: closeModal
 									}, {
-										default: withCtx(() => [_cache[146] || (_cache[146] = createBaseVNode("svg", {
+										default: withCtx(() => [_cache[154] || (_cache[154] = createBaseVNode("svg", {
 											class: "mv-line-icon",
 											viewBox: "0 0 24 24",
 											"aria-hidden": "true"
@@ -26307,7 +28693,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 												class: "mv-site-chip",
 												title: site.note,
 												onClick: ($event) => openWebSearch(site)
-											}, [createTextVNode(toDisplayString(site.name), 1), _cache[147] || (_cache[147] = createBaseVNode("svg", {
+											}, [createTextVNode(toDisplayString(site.name), 1), _cache[155] || (_cache[155] = createBaseVNode("svg", {
 												class: "mv-line-icon",
 												viewBox: "0 0 24 24",
 												"aria-hidden": "true"
@@ -26316,20 +28702,20 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 									], 64))])) : createCommentVNode("", true)])
 								])) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
 									createBaseVNode("section", _hoisted_89$2, [
-										createBaseVNode("div", _hoisted_90$1, [createBaseVNode("h3", _hoisted_91$1, toDisplayString(unref(t)("subtitles.findTitle")), 1), createVNode(unref(MvBadge_default), {
+										createBaseVNode("div", _hoisted_90$2, [createBaseVNode("h3", _hoisted_91$2, toDisplayString(unref(t)("subtitles.findTitle")), 1), createVNode(unref(MvBadge_default), {
 											variant: loadedSubtitle.value ? "success" : "neutral",
 											class: "mv-status-badge"
 										}, {
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(status)), 1)]),
 											_: 1
 										}, 8, ["variant"])]),
-										createBaseVNode("label", _hoisted_92$1, [createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.videoId")), 1), createBaseVNode("div", _hoisted_93$1, [withDirectives(createBaseVNode("input", {
+										createBaseVNode("label", _hoisted_92$2, [createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.videoId")), 1), createBaseVNode("div", _hoisted_93$2, [withDirectives(createBaseVNode("input", {
 											id: "mv-video-id",
 											"onUpdate:modelValue": _cache[30] || (_cache[30] = ($event) => editableVideoId.value = $event),
 											maxlength: "80",
 											placeholder: unref(t)("subtitles.videoIdPlaceholder"),
 											onKeydown: _cache[31] || (_cache[31] = withKeys(withModifiers(($event) => !unref(searching) && search(), ["prevent"]), ["enter"]))
-										}, null, 40, _hoisted_94$1), [[vModelText, editableVideoId.value]]), createVNode(unref(MvButton_default), {
+										}, null, 40, _hoisted_94$2), [[vModelText, editableVideoId.value]]), createVNode(unref(MvButton_default), {
 											variant: "quiet",
 											size: "sm",
 											title: unref(t)("subtitles.restorePageCodeTitle"),
@@ -26338,7 +28724,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("subtitles.restorePageCode")), 1)]),
 											_: 1
 										}, 8, ["title"])])]),
-										createBaseVNode("div", _hoisted_95$1, [createVNode(unref(MvButton_default), {
+										createBaseVNode("div", _hoisted_95$2, [createVNode(unref(MvButton_default), {
 											ref_key: "searchButton",
 											ref: searchButton,
 											variant: "primary",
@@ -26361,24 +28747,24 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 											disabled: !currentVideoId.value,
 											onClick: _cache[34] || (_cache[34] = ($event) => openWebSearch())
 										}, {
-											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("subtitles.searchWeb")), 1), _cache[148] || (_cache[148] = createBaseVNode("svg", {
+											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("subtitles.searchWeb")), 1), _cache[156] || (_cache[156] = createBaseVNode("svg", {
 												class: "mv-line-icon",
 												viewBox: "0 0 24 24",
 												"aria-hidden": "true"
 											}, [createBaseVNode("path", { d: "M14 4h6v6m0-6L10 14M10 4H4v16h16v-6" })], -1))]),
 											_: 1
 										}, 8, ["disabled"]),
-										!currentVideoId.value ? (openBlock(), createElementBlock("p", _hoisted_96$1, toDisplayString(unref(t)("subtitles.noIdNotice")), 1)) : createCommentVNode("", true),
-										createBaseVNode("details", _hoisted_97$1, [createBaseVNode("summary", _hoisted_98$1, [createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.builtinSitesTitle")), 1), createBaseVNode("div", _hoisted_99$1, [currentVideoId.value ? (openBlock(), createElementBlock("button", {
+										!currentVideoId.value ? (openBlock(), createElementBlock("p", _hoisted_96$2, toDisplayString(unref(t)("subtitles.noIdNotice")), 1)) : createCommentVNode("", true),
+										createBaseVNode("details", _hoisted_97$2, [createBaseVNode("summary", _hoisted_98$2, [createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.builtinSitesTitle")), 1), createBaseVNode("div", _hoisted_99$2, [currentVideoId.value ? (openBlock(), createElementBlock("button", {
 											key: 0,
 											type: "button",
 											class: "mv-text-button mv-open-all-btn",
 											title: unref(t)("subtitles.openAllSitesTitle"),
 											onClick: withModifiers(openAllSubtitleSites, ["stop"])
-										}, toDisplayString(unref(t)("subtitles.openAllSites", { count: unref(BUILTIN_SUBTITLE_SITES).length })), 9, _hoisted_100$1)) : createCommentVNode("", true), _cache[149] || (_cache[149] = createBaseVNode("span", {
+										}, toDisplayString(unref(t)("subtitles.openAllSites", { count: unref(BUILTIN_SUBTITLE_SITES).length })), 9, _hoisted_100$2)) : createCommentVNode("", true), _cache[157] || (_cache[157] = createBaseVNode("span", {
 											class: "mv-chevron",
 											"aria-hidden": "true"
-										}, null, -1))])]), createBaseVNode("div", _hoisted_101$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(unref(BUILTIN_SUBTITLE_SITES), (site) => {
+										}, null, -1))])]), createBaseVNode("div", _hoisted_101$2, [(openBlock(true), createElementBlock(Fragment, null, renderList(unref(BUILTIN_SUBTITLE_SITES), (site) => {
 											return openBlock(), createElementBlock("button", {
 												key: site.id,
 												type: "button",
@@ -26389,13 +28775,13 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 													code: currentVideoId.value || unref(t)("subtitles.videoIdPlaceholder")
 												}),
 												onClick: ($event) => openWebSearch(site)
-											}, [createBaseVNode("div", _hoisted_103$1, [createBaseVNode("strong", null, toDisplayString(site.name), 1), _cache[150] || (_cache[150] = createBaseVNode("svg", {
+											}, [createBaseVNode("div", _hoisted_103$2, [createBaseVNode("strong", null, toDisplayString(site.name), 1), _cache[158] || (_cache[158] = createBaseVNode("svg", {
 												class: "mv-line-icon",
 												viewBox: "0 0 24 24",
 												"aria-hidden": "true"
-											}, [createBaseVNode("path", { d: "M14 4h6v6m0-6L10 14M10 4H4v16h16v-6" })], -1))]), createBaseVNode("small", _hoisted_104$1, toDisplayString(site.note), 1)], 8, _hoisted_102$1);
+											}, [createBaseVNode("path", { d: "M14 4h6v6m0-6L10 14M10 4H4v16h16v-6" })], -1))]), createBaseVNode("small", _hoisted_104$2, toDisplayString(site.note), 1)], 8, _hoisted_102$2);
 										}), 128))])]),
-										loadedSubtitle.value ? (openBlock(), createElementBlock("div", _hoisted_105$1, [createBaseVNode("div", null, [
+										loadedSubtitle.value ? (openBlock(), createElementBlock("div", _hoisted_105$2, [createBaseVNode("div", null, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.currentSub")), 1),
 											createBaseVNode("p", null, toDisplayString(loadedSubtitle.value), 1),
 											createBaseVNode("div", {
@@ -26403,13 +28789,13 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 												role: "group",
 												"aria-label": unref(t)("subtitles.quickSyncAria")
 											}, [
-												createBaseVNode("span", _hoisted_107$1, toDisplayString(unref(t)("subtitles.offsetBadge", { offset: `${unref(activeOffset) > 0 ? "+" : ""}${unref(activeOffset)}s` })), 1),
+												createBaseVNode("span", _hoisted_107$2, toDisplayString(unref(t)("subtitles.offsetBadge", { offset: `${unref(activeOffset) > 0 ? "+" : ""}${unref(activeOffset)}s` })), 1),
 												createVNode(unref(MvButton_default), {
 													size: "sm",
 													variant: "quiet",
 													onClick: _cache[35] || (_cache[35] = ($event) => applyActiveSubtitleOffset(unref(activeOffset) - 1))
 												}, {
-													default: withCtx(() => [..._cache[151] || (_cache[151] = [createTextVNode("−1s", -1)])]),
+													default: withCtx(() => [..._cache[159] || (_cache[159] = [createTextVNode("−1s", -1)])]),
 													_: 1
 												}),
 												createVNode(unref(MvButton_default), {
@@ -26417,7 +28803,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 													variant: "quiet",
 													onClick: _cache[36] || (_cache[36] = ($event) => applyActiveSubtitleOffset(unref(activeOffset) - .5))
 												}, {
-													default: withCtx(() => [..._cache[152] || (_cache[152] = [createTextVNode("−0.5s", -1)])]),
+													default: withCtx(() => [..._cache[160] || (_cache[160] = [createTextVNode("−0.5s", -1)])]),
 													_: 1
 												}),
 												createVNode(unref(MvButton_default), {
@@ -26426,7 +28812,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 													disabled: unref(activeOffset) === 0,
 													onClick: _cache[37] || (_cache[37] = ($event) => applyActiveSubtitleOffset(0))
 												}, {
-													default: withCtx(() => [..._cache[153] || (_cache[153] = [createTextVNode("0s", -1)])]),
+													default: withCtx(() => [..._cache[161] || (_cache[161] = [createTextVNode("0s", -1)])]),
 													_: 1
 												}, 8, ["disabled"]),
 												createVNode(unref(MvButton_default), {
@@ -26434,7 +28820,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 													variant: "quiet",
 													onClick: _cache[38] || (_cache[38] = ($event) => applyActiveSubtitleOffset(unref(activeOffset) + .5))
 												}, {
-													default: withCtx(() => [..._cache[154] || (_cache[154] = [createTextVNode("+0.5s", -1)])]),
+													default: withCtx(() => [..._cache[162] || (_cache[162] = [createTextVNode("+0.5s", -1)])]),
 													_: 1
 												}),
 												createVNode(unref(MvButton_default), {
@@ -26442,10 +28828,10 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 													variant: "quiet",
 													onClick: _cache[39] || (_cache[39] = ($event) => applyActiveSubtitleOffset(unref(activeOffset) + 1))
 												}, {
-													default: withCtx(() => [..._cache[155] || (_cache[155] = [createTextVNode("+1s", -1)])]),
+													default: withCtx(() => [..._cache[163] || (_cache[163] = [createTextVNode("+1s", -1)])]),
 													_: 1
 												})
-											], 8, _hoisted_106$1)
+											], 8, _hoisted_106$2)
 										]), createVNode(unref(MvButton_default), {
 											variant: "text",
 											size: "sm",
@@ -26459,10 +28845,10 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										ref_key: "customDetails",
 										ref: customDetails,
 										class: "mv-disclosure"
-									}, [createBaseVNode("summary", null, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.customSource")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("subtitles.customSourceDesc")), 1)]), _cache[156] || (_cache[156] = createBaseVNode("span", {
+									}, [createBaseVNode("summary", null, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.customSource")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("subtitles.customSourceDesc")), 1)]), _cache[164] || (_cache[164] = createBaseVNode("span", {
 										class: "mv-chevron",
 										"aria-hidden": "true"
-									}, null, -1))]), createBaseVNode("div", _hoisted_108$1, [
+									}, null, -1))]), createBaseVNode("div", _hoisted_108$2, [
 										createVNode(unref(MvSwitch_default), {
 											modelValue: unref(settings).customEnabled,
 											"onUpdate:modelValue": _cache[40] || (_cache[40] = ($event) => unref(settings).customEnabled = $event)
@@ -26470,7 +28856,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("subtitles.enableCustomSource")), 1)]),
 											_: 1
 										}, 8, ["modelValue"]),
-										createBaseVNode("label", _hoisted_109$1, [
+										createBaseVNode("label", _hoisted_109$2, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.sourceName")), 1),
 											withDirectives(createBaseVNode("input", {
 												id: "mv-source-name",
@@ -26478,10 +28864,10 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 												disabled: !unref(settings).customEnabled,
 												"aria-invalid": Boolean(validationErrors.value.customName),
 												"aria-describedby": validationErrors.value.customName ? "mv-source-name-error" : void 0
-											}, null, 8, _hoisted_110$1), [[vModelText, unref(settings).customName]]),
-											validationErrors.value.customName ? (openBlock(), createElementBlock("small", _hoisted_111$1, toDisplayString(validationErrors.value.customName), 1)) : createCommentVNode("", true)
+											}, null, 8, _hoisted_110$2), [[vModelText, unref(settings).customName]]),
+											validationErrors.value.customName ? (openBlock(), createElementBlock("small", _hoisted_111$2, toDisplayString(validationErrors.value.customName), 1)) : createCommentVNode("", true)
 										]),
-										createBaseVNode("label", _hoisted_112$1, [
+										createBaseVNode("label", _hoisted_112$2, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("subtitles.sourceUrl")), 1),
 											withDirectives(createBaseVNode("input", {
 												id: "mv-source-url",
@@ -26515,7 +28901,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										}, 8, ["disabled", "loading"]),
 										createBaseVNode("small", _hoisted_118$1, toDisplayString(unref(t)("subtitles.customTip")), 1)
 									])], 512),
-									createBaseVNode("details", _hoisted_119$1, [createBaseVNode("summary", null, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.builtinSourcesTitle")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("subtitles.builtinSourcesDesc")), 1)]), _cache[157] || (_cache[157] = createBaseVNode("span", {
+									createBaseVNode("details", _hoisted_119$1, [createBaseVNode("summary", null, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.builtinSourcesTitle")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("subtitles.builtinSourcesDesc")), 1)]), _cache[165] || (_cache[165] = createBaseVNode("span", {
 										class: "mv-chevron",
 										"aria-hidden": "true"
 									}, null, -1))]), createBaseVNode("div", _hoisted_120$1, [
@@ -26549,7 +28935,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										ref_key: "syncDetails",
 										ref: syncDetails,
 										class: "mv-disclosure"
-									}, [createBaseVNode("summary", null, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.syncAppearance")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("subtitles.syncAppearanceDesc")), 1)]), _cache[158] || (_cache[158] = createBaseVNode("span", {
+									}, [createBaseVNode("summary", null, [createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("subtitles.syncAppearance")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("subtitles.syncAppearanceDesc")), 1)]), _cache[166] || (_cache[166] = createBaseVNode("span", {
 										class: "mv-chevron",
 										"aria-hidden": "true"
 									}, null, -1))]), createBaseVNode("div", _hoisted_122$1, [
@@ -26653,12 +29039,12 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										}, [createBaseVNode("summary", null, [
 											createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("settings.playbackShortcut")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("settings.playbackShortcutDesc")), 1)]),
 											createBaseVNode("span", _hoisted_139$1, toDisplayString(unref(settings).accelerationRate) + "× · " + toDisplayString(unref(settings).skipTime) + "s", 1),
-											_cache[159] || (_cache[159] = createBaseVNode("span", {
+											_cache[167] || (_cache[167] = createBaseVNode("span", {
 												class: "mv-chevron",
 												"aria-hidden": "true"
 											}, null, -1))
 										]), createBaseVNode("div", _hoisted_140$1, [
-											createBaseVNode("div", _hoisted_141$1, [createBaseVNode("div", _hoisted_142$1, [_cache[160] || (_cache[160] = createBaseVNode("svg", {
+											createBaseVNode("div", _hoisted_141$1, [createBaseVNode("div", _hoisted_142$1, [_cache[168] || (_cache[168] = createBaseVNode("svg", {
 												class: "mv-line-icon",
 												viewBox: "0 0 24 24",
 												"aria-hidden": "true"
@@ -26737,7 +29123,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 													_: 1
 												}, 8, ["modelValue", "description"])
 											])]),
-											createBaseVNode("div", _hoisted_144$1, [createBaseVNode("div", _hoisted_145$1, [_cache[161] || (_cache[161] = createBaseVNode("svg", {
+											createBaseVNode("div", _hoisted_144$1, [createBaseVNode("div", _hoisted_145$1, [_cache[169] || (_cache[169] = createBaseVNode("svg", {
 												class: "mv-line-icon",
 												viewBox: "0 0 24 24",
 												"aria-hidden": "true"
@@ -26815,7 +29201,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 												active: playerControlsActiveCount.value,
 												total: playerControlsTotalCount.value
 											}) : unref(t)("settings.playerToolbarOff")), 3),
-											_cache[162] || (_cache[162] = createBaseVNode("span", {
+											_cache[170] || (_cache[170] = createBaseVNode("span", {
 												class: "mv-chevron",
 												"aria-hidden": "true"
 											}, null, -1))
@@ -26910,7 +29296,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										createBaseVNode("details", _hoisted_167$1, [createBaseVNode("summary", null, [
 											createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("settings.touchGestures")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("settings.touchGesturesDesc")), 1)]),
 											createBaseVNode("span", { class: normalizeClass(["mv-summary-badge", { "is-active": unref(settings).touchGestures }]) }, toDisplayString(unref(settings).touchGestures ? unref(t)("settings.touchGesturesActive") : unref(t)("settings.touchGesturesInactive")), 3),
-											_cache[163] || (_cache[163] = createBaseVNode("span", {
+											_cache[171] || (_cache[171] = createBaseVNode("span", {
 												class: "mv-chevron",
 												"aria-hidden": "true"
 											}, null, -1))
@@ -27006,12 +29392,12 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 												key: 0,
 												class: normalizeClass(["mv-summary-badge", { "is-active": unref(settings).themeBeautify }])
 											}, toDisplayString(unref(settings).themeBeautify ? currentThemeLabel.value : unref(t)("settings.defaultTheme")), 3)) : createCommentVNode("", true),
-											_cache[164] || (_cache[164] = createBaseVNode("span", {
+											_cache[172] || (_cache[172] = createBaseVNode("span", {
 												class: "mv-chevron",
 												"aria-hidden": "true"
 											}, null, -1))
 										]), createBaseVNode("div", _hoisted_179$1, [
-											createBaseVNode("div", _hoisted_180$1, [createBaseVNode("div", _hoisted_181$1, [_cache[165] || (_cache[165] = createBaseVNode("svg", {
+											createBaseVNode("div", _hoisted_180$1, [createBaseVNode("div", _hoisted_181$1, [_cache[173] || (_cache[173] = createBaseVNode("svg", {
 												class: "mv-line-icon",
 												viewBox: "0 0 24 24",
 												"aria-hidden": "true"
@@ -27033,7 +29419,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 												]),
 												createBaseVNode("small", _hoisted_184$1, toDisplayString(unref(t)("settings.interfaceLanguageDesc")), 1)
 											])])]),
-											unref(siteProfile).capabilities.siteTheme ? (openBlock(), createElementBlock("div", _hoisted_185$1, [createBaseVNode("div", _hoisted_186$1, [_cache[166] || (_cache[166] = createBaseVNode("svg", {
+											unref(siteProfile).capabilities.siteTheme ? (openBlock(), createElementBlock("div", _hoisted_185$1, [createBaseVNode("div", _hoisted_186$1, [_cache[174] || (_cache[174] = createBaseVNode("svg", {
 												class: "mv-line-icon",
 												viewBox: "0 0 24 24",
 												"aria-hidden": "true"
@@ -27097,7 +29483,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 												]),
 												accentHint.value ? (openBlock(), createElementBlock("small", _hoisted_196$1, toDisplayString(unref(t)("settings.accentLowContrast")), 1)) : createCommentVNode("", true)
 											])], 64)) : createCommentVNode("", true)])])) : createCommentVNode("", true),
-											!unref(siteProfile).capabilities.embedded ? (openBlock(), createElementBlock("div", _hoisted_197$1, [createBaseVNode("div", _hoisted_198$1, [_cache[167] || (_cache[167] = createBaseVNode("svg", {
+											!unref(siteProfile).capabilities.embedded ? (openBlock(), createElementBlock("div", _hoisted_197$1, [createBaseVNode("div", _hoisted_198$1, [_cache[175] || (_cache[175] = createBaseVNode("svg", {
 												class: "mv-line-icon",
 												viewBox: "0 0 24 24",
 												"aria-hidden": "true"
@@ -27168,9 +29554,54 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 												}, {
 													default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.showCollectionControls")), 1)]),
 													_: 1
+												}, 8, ["modelValue", "description"]),
+												createVNode(unref(MvSwitch_default), {
+													id: "mv-show-personal-notes",
+													modelValue: unref(settings).showPersonalNotes,
+													"onUpdate:modelValue": _cache[88] || (_cache[88] = ($event) => unref(settings).showPersonalNotes = $event),
+													description: unref(t)("settings.showPersonalNotesDesc")
+												}, {
+													default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.showPersonalNotes")), 1)]),
+													_: 1
+												}, 8, ["modelValue", "description"]),
+												createVNode(unref(MvSwitch_default), {
+													id: "mv-show-media-export",
+													modelValue: unref(settings).showMediaExport,
+													"onUpdate:modelValue": _cache[89] || (_cache[89] = ($event) => unref(settings).showMediaExport = $event),
+													description: unref(t)("settings.showMediaExportDesc")
+												}, {
+													default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.showMediaExport")), 1)]),
+													_: 1
+												}, 8, ["modelValue", "description"]),
+												createVNode(unref(MvSwitch_default), {
+													id: "mv-show-smart-playlists",
+													modelValue: unref(settings).showSmartPlaylists,
+													"onUpdate:modelValue": _cache[90] || (_cache[90] = ($event) => unref(settings).showSmartPlaylists = $event),
+													description: unref(t)("settings.showSmartPlaylistsDesc")
+												}, {
+													default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.showSmartPlaylists")), 1)]),
+													_: 1
+												}, 8, ["modelValue", "description"]),
+												createVNode(unref(MvSwitch_default), {
+													id: "mv-show-actress-local-stats",
+													modelValue: unref(settings).showActressLocalStats,
+													"onUpdate:modelValue": _cache[91] || (_cache[91] = ($event) => unref(settings).showActressLocalStats = $event),
+													description: unref(t)("settings.showActressLocalStatsDesc")
+												}, {
+													default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.showActressLocalStats")), 1)]),
+													_: 1
+												}, 8, ["modelValue", "description"]),
+												createVNode(unref(MvSwitch_default), {
+													id: "mv-show-rating-insights",
+													modelValue: unref(settings).showRatingInsights,
+													"onUpdate:modelValue": _cache[92] || (_cache[92] = ($event) => unref(settings).showRatingInsights = $event),
+													description: unref(t)("settings.showRatingInsightsDesc")
+												}, {
+													default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.showRatingInsights")), 1)]),
+													_: 1
 												}, 8, ["modelValue", "description"])
 											])])) : createCommentVNode("", true),
-											createBaseVNode("div", _hoisted_200$1, [createBaseVNode("div", _hoisted_201, [_cache[168] || (_cache[168] = createBaseVNode("svg", {
+											createBaseVNode("div", _hoisted_200$1, [createBaseVNode("div", _hoisted_201$1, [_cache[176] || (_cache[176] = createBaseVNode("svg", {
 												class: "mv-line-icon",
 												viewBox: "0 0 24 24",
 												"aria-hidden": "true"
@@ -27178,10 +29609,10 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 												cx: "12",
 												cy: "12",
 												r: "3"
-											})], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.browsingPrivacy")), 1)]), createBaseVNode("div", _hoisted_202, [
+											})], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.browsingPrivacy")), 1)]), createBaseVNode("div", _hoisted_202$1, [
 												createVNode(unref(MvSwitch_default), {
 													modelValue: unref(settings).showExternalLinks,
-													"onUpdate:modelValue": _cache[88] || (_cache[88] = ($event) => unref(settings).showExternalLinks = $event),
+													"onUpdate:modelValue": _cache[93] || (_cache[93] = ($event) => unref(settings).showExternalLinks = $event),
 													description: unref(t)("settings.showExternalLinksDesc")
 												}, {
 													default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.showExternalLinks")), 1)]),
@@ -27189,7 +29620,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 												}, 8, ["modelValue", "description"]),
 												createVNode(unref(MvSwitch_default), {
 													modelValue: unref(settings).openVideoInNewTab,
-													"onUpdate:modelValue": _cache[89] || (_cache[89] = ($event) => unref(settings).openVideoInNewTab = $event),
+													"onUpdate:modelValue": _cache[94] || (_cache[94] = ($event) => unref(settings).openVideoInNewTab = $event),
 													description: unref(t)("settings.openInNewTabDesc")
 												}, {
 													default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.openInNewTab")), 1)]),
@@ -27197,7 +29628,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 												}, 8, ["modelValue", "description"]),
 												createVNode(unref(MvSwitch_default), {
 													modelValue: unref(settings).showFullTitles,
-													"onUpdate:modelValue": _cache[90] || (_cache[90] = ($event) => unref(settings).showFullTitles = $event),
+													"onUpdate:modelValue": _cache[95] || (_cache[95] = ($event) => unref(settings).showFullTitles = $event),
 													description: unref(t)("settings.showFullTitlesDesc")
 												}, {
 													default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.showFullTitles")), 1)]),
@@ -27207,31 +29638,31 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 													key: 0,
 													"model-value": unref(settings).polish.fullDetails ?? false,
 													description: unref(t)("polish.fullDetailsHint"),
-													"onUpdate:modelValue": _cache[91] || (_cache[91] = (value) => setPolish("fullDetails", value))
+													"onUpdate:modelValue": _cache[96] || (_cache[96] = (value) => setPolish("fullDetails", value))
 												}, {
 													default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("polish.fullDetails")), 1)]),
 													_: 1
 												}, 8, ["model-value", "description"])) : createCommentVNode("", true)
 											])])
 										])]),
-										unref(siteProfile).capabilities.layout ? (openBlock(), createElementBlock("details", _hoisted_203, [createBaseVNode("summary", null, [
+										unref(siteProfile).capabilities.layout ? (openBlock(), createElementBlock("details", _hoisted_203$1, [createBaseVNode("summary", null, [
 											createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("settings.layoutTitle")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("settings.layoutDesc")), 1)]),
 											createBaseVNode("span", { class: normalizeClass(["mv-summary-badge", { "is-active": unref(settings).layoutEnhance }]) }, toDisplayString(unref(settings).layoutEnhance ? unref(t)("settings.layoutWidth" + unref(settings).layoutWidth.charAt(0).toUpperCase() + unref(settings).layoutWidth.slice(1)) : unref(t)("settings.defaultTheme")), 3),
-											_cache[169] || (_cache[169] = createBaseVNode("span", {
+											_cache[177] || (_cache[177] = createBaseVNode("span", {
 												class: "mv-chevron",
 												"aria-hidden": "true"
 											}, null, -1))
-										]), createBaseVNode("div", _hoisted_204, [createBaseVNode("div", _hoisted_205, [createVNode(unref(MvSwitch_default), {
+										]), createBaseVNode("div", _hoisted_204$1, [createBaseVNode("div", _hoisted_205$1, [createVNode(unref(MvSwitch_default), {
 											modelValue: unref(settings).layoutEnhance,
-											"onUpdate:modelValue": _cache[92] || (_cache[92] = ($event) => unref(settings).layoutEnhance = $event),
+											"onUpdate:modelValue": _cache[97] || (_cache[97] = ($event) => unref(settings).layoutEnhance = $event),
 											description: unref(t)("settings.layoutEnhanceDesc")
 										}, {
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.layoutEnhance")), 1)]),
 											_: 1
 										}, 8, ["modelValue", "description"]), unref(settings).layoutEnhance ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
-											createBaseVNode("label", _hoisted_206, [createBaseVNode("span", null, toDisplayString(unref(t)("settings.layoutWidth")), 1), createVNode(unref(MvSegmented_default), {
+											createBaseVNode("label", _hoisted_206$1, [createBaseVNode("span", null, toDisplayString(unref(t)("settings.layoutWidth")), 1), createVNode(unref(MvSegmented_default), {
 												modelValue: unref(settings).layoutWidth,
-												"onUpdate:modelValue": _cache[93] || (_cache[93] = ($event) => unref(settings).layoutWidth = $event),
+												"onUpdate:modelValue": _cache[98] || (_cache[98] = ($event) => unref(settings).layoutWidth = $event),
 												options: layoutWidthOptions.value,
 												"aria-label": unref(t)("settings.layoutWidth")
 											}, null, 8, [
@@ -27239,9 +29670,9 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 												"options",
 												"aria-label"
 											])]),
-											createBaseVNode("label", _hoisted_207, [createBaseVNode("span", null, toDisplayString(unref(t)("settings.layoutDensity")), 1), createVNode(unref(MvSegmented_default), {
+											createBaseVNode("label", _hoisted_207$1, [createBaseVNode("span", null, toDisplayString(unref(t)("settings.layoutDensity")), 1), createVNode(unref(MvSegmented_default), {
 												modelValue: unref(settings).layoutDensity,
-												"onUpdate:modelValue": _cache[94] || (_cache[94] = ($event) => unref(settings).layoutDensity = $event),
+												"onUpdate:modelValue": _cache[99] || (_cache[99] = ($event) => unref(settings).layoutDensity = $event),
 												options: layoutDensityOptions.value,
 												"aria-label": unref(t)("settings.layoutDensity")
 											}, null, 8, [
@@ -27251,7 +29682,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 											])]),
 											createVNode(unref(MvSwitch_default), {
 												modelValue: unref(settings).layoutWatchSplit,
-												"onUpdate:modelValue": _cache[95] || (_cache[95] = ($event) => unref(settings).layoutWatchSplit = $event),
+												"onUpdate:modelValue": _cache[100] || (_cache[100] = ($event) => unref(settings).layoutWatchSplit = $event),
 												description: unref(t)("settings.layoutWatchSplitDesc")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.layoutWatchSplit")), 1)]),
@@ -27259,7 +29690,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 											}, 8, ["modelValue", "description"]),
 											createVNode(unref(MvSwitch_default), {
 												modelValue: unref(settings).layoutStickyFilter,
-												"onUpdate:modelValue": _cache[96] || (_cache[96] = ($event) => unref(settings).layoutStickyFilter = $event),
+												"onUpdate:modelValue": _cache[101] || (_cache[101] = ($event) => unref(settings).layoutStickyFilter = $event),
 												description: unref(t)("settings.layoutStickyFilterDesc")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.layoutStickyFilter")), 1)]),
@@ -27267,7 +29698,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 											}, 8, ["modelValue", "description"]),
 											createVNode(unref(MvSwitch_default), {
 												modelValue: unref(settings).layoutCompactHeader,
-												"onUpdate:modelValue": _cache[97] || (_cache[97] = ($event) => unref(settings).layoutCompactHeader = $event),
+												"onUpdate:modelValue": _cache[102] || (_cache[102] = ($event) => unref(settings).layoutCompactHeader = $event),
 												description: unref(t)("settings.layoutCompactHeaderDesc")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.layoutCompactHeader")), 1)]),
@@ -27275,24 +29706,24 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 											}, 8, ["modelValue", "description"]),
 											createVNode(unref(MvSwitch_default), {
 												modelValue: unref(settings).layoutCardActions,
-												"onUpdate:modelValue": _cache[98] || (_cache[98] = ($event) => unref(settings).layoutCardActions = $event),
+												"onUpdate:modelValue": _cache[103] || (_cache[103] = ($event) => unref(settings).layoutCardActions = $event),
 												description: unref(t)("settings.layoutCardActionsDesc")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.layoutCardActions")), 1)]),
 												_: 1
 											}, 8, ["modelValue", "description"])
 										], 64)) : createCommentVNode("", true)])])])) : createCommentVNode("", true),
-										unref(siteProfile).capabilities.polish ? (openBlock(), createElementBlock("details", _hoisted_208, [createBaseVNode("summary", null, [
+										unref(siteProfile).capabilities.polish ? (openBlock(), createElementBlock("details", _hoisted_208$1, [createBaseVNode("summary", null, [
 											createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("settings.polishTitle")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("settings.polishDesc")), 1)]),
 											createBaseVNode("span", { class: normalizeClass(["mv-summary-badge", { "is-active": polishActiveCount.value > 0 }]) }, toDisplayString(unref(t)("settings.polishActive", { count: polishActiveCount.value })), 3),
-											_cache[170] || (_cache[170] = createBaseVNode("span", {
+											_cache[178] || (_cache[178] = createBaseVNode("span", {
 												class: "mv-chevron",
 												"aria-hidden": "true"
 											}, null, -1))
-										]), createBaseVNode("div", _hoisted_209, [createBaseVNode("div", _hoisted_210, [createVNode(unref(MvButton_default), {
+										]), createBaseVNode("div", _hoisted_209$1, [createBaseVNode("div", _hoisted_210$1, [createVNode(unref(MvButton_default), {
 											variant: "secondary",
 											size: "sm",
-											onClick: _cache[99] || (_cache[99] = ($event) => setAllPolish(true))
+											onClick: _cache[104] || (_cache[104] = ($event) => setAllPolish(true))
 										}, {
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.polishEnableAll")), 1)]),
 											_: 1
@@ -27300,7 +29731,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 											variant: "quiet",
 											size: "sm",
 											disabled: polishActiveCount.value === 0,
-											onClick: _cache[100] || (_cache[100] = ($event) => setAllPolish(false))
+											onClick: _cache[105] || (_cache[105] = ($event) => setAllPolish(false))
 										}, {
 											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.polishDisableAll")), 1)]),
 											_: 1
@@ -27308,11 +29739,11 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 											return openBlock(), createElementBlock("div", {
 												key: group.id,
 												class: "mv-setting-card-group"
-											}, [createBaseVNode("div", _hoisted_211, [_cache[171] || (_cache[171] = createBaseVNode("svg", {
+											}, [createBaseVNode("div", _hoisted_211$1, [_cache[179] || (_cache[179] = createBaseVNode("svg", {
 												class: "mv-line-icon",
 												viewBox: "0 0 24 24",
 												"aria-hidden": "true"
-											}, [createBaseVNode("path", { d: "M3 3v18h18" }), createBaseVNode("path", { d: "M7 15h10" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)(group.labelKey)), 1)]), createBaseVNode("div", _hoisted_212, [(openBlock(true), createElementBlock(Fragment, null, renderList(group.items, (feature) => {
+											}, [createBaseVNode("path", { d: "M3 3v18h18" }), createBaseVNode("path", { d: "M7 15h10" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)(group.labelKey)), 1)]), createBaseVNode("div", _hoisted_212$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(group.items, (feature) => {
 												return openBlock(), createBlock(unref(MvSwitch_default), {
 													key: feature.id,
 													"model-value": unref(settings).polish[feature.id] ?? feature.defaultOn ?? false,
@@ -27335,21 +29766,21 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										class: "mv-settings-tab-panel",
 										role: "tabpanel",
 										"aria-label": unref(t)("drawer.tabFilter")
-									}, [createBaseVNode("details", _hoisted_214, [createBaseVNode("summary", null, [
+									}, [createBaseVNode("details", _hoisted_214$1, [createBaseVNode("summary", null, [
 										createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("settings.filterTitle")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("settings.filterDesc")), 1)]),
 										createBaseVNode("span", { class: normalizeClass(["mv-summary-badge", { "is-active": unref(settings).filterEnabled }]) }, toDisplayString(unref(settings).filterEnabled ? unref(t)("settings.filteringActive") : unref(t)("settings.filteringInactive")), 3),
-										_cache[172] || (_cache[172] = createBaseVNode("span", {
+										_cache[180] || (_cache[180] = createBaseVNode("span", {
 											class: "mv-chevron",
 											"aria-hidden": "true"
 										}, null, -1))
-									]), createBaseVNode("div", _hoisted_215, [createBaseVNode("div", _hoisted_216, [createBaseVNode("div", _hoisted_217, [_cache[173] || (_cache[173] = createBaseVNode("svg", {
+									]), createBaseVNode("div", _hoisted_215$1, [createBaseVNode("div", _hoisted_216$1, [createBaseVNode("div", _hoisted_217$1, [_cache[181] || (_cache[181] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
-									}, [createBaseVNode("polygon", { points: "22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.filterMaster")), 1)]), createBaseVNode("div", _hoisted_218, [
+									}, [createBaseVNode("polygon", { points: "22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" })], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.filterMaster")), 1)]), createBaseVNode("div", _hoisted_218$1, [
 										createVNode(unref(MvSwitch_default), {
 											modelValue: unref(settings).filterEnabled,
-											"onUpdate:modelValue": _cache[101] || (_cache[101] = ($event) => unref(settings).filterEnabled = $event),
+											"onUpdate:modelValue": _cache[106] || (_cache[106] = ($event) => unref(settings).filterEnabled = $event),
 											description: unref(t)("settings.enableFilterDesc"),
 											onChange: unref(refreshFilters)
 										}, {
@@ -27360,7 +29791,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 											"description",
 											"onChange"
 										]),
-										unref(settings).filterEnabled && (unref(badgeSupport).chinese || unref(badgeSupport).uncensored) ? (openBlock(), createElementBlock("label", _hoisted_219, [
+										unref(settings).filterEnabled && (unref(badgeSupport).chinese || unref(badgeSupport).uncensored) ? (openBlock(), createElementBlock("label", _hoisted_219$1, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("settings.badgeFilter")), 1),
 											createVNode(unref(MvSelect_default), {
 												"model-value": unref(effectiveBadgeFilter)(),
@@ -27386,17 +29817,17 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 														label: unref(t)("filter.tagStandard")
 													}
 												],
-												"onUpdate:modelValue": _cache[102] || (_cache[102] = (val) => {
+												"onUpdate:modelValue": _cache[107] || (_cache[107] = (val) => {
 													unref(settings).filterBadgeType = val;
 													unref(settings).filterChineseSubOnly = val === "chinese";
 													unref(persist)();
 													unref(refreshFilters)();
 												})
 											}, null, 8, ["model-value", "options"]),
-											createBaseVNode("small", _hoisted_220, toDisplayString(unref(t)("settings.badgeFilterHelp")), 1)
+											createBaseVNode("small", _hoisted_220$1, toDisplayString(unref(t)("settings.badgeFilterHelp")), 1)
 										])) : createCommentVNode("", true),
 										unref(settings).filterEnabled ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-											createBaseVNode("label", _hoisted_221, [
+											createBaseVNode("label", _hoisted_221$1, [
 												createBaseVNode("span", null, toDisplayString(unref(t)("settings.maxDurationFilter")), 1),
 												createVNode(unref(MvSelect_default), {
 													"model-value": String(unref(settings).filterMaxDuration),
@@ -27426,17 +29857,17 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 															label: unref(t)("settings.maxDuration240")
 														}
 													],
-													"onUpdate:modelValue": _cache[103] || (_cache[103] = (val) => {
+													"onUpdate:modelValue": _cache[108] || (_cache[108] = (val) => {
 														unref(settings).filterMaxDuration = Number(val) || 0;
 														unref(persist)();
 														unref(refreshFilters)();
 													})
 												}, null, 8, ["model-value", "options"]),
-												createBaseVNode("small", _hoisted_222, toDisplayString(unref(t)("settings.maxDurationHelp")), 1)
+												createBaseVNode("small", _hoisted_222$1, toDisplayString(unref(t)("settings.maxDurationHelp")), 1)
 											]),
 											createVNode(unref(MvSwitch_default), {
 												modelValue: unref(settings).filterHideUnknownDuration,
-												"onUpdate:modelValue": _cache[104] || (_cache[104] = ($event) => unref(settings).filterHideUnknownDuration = $event),
+												"onUpdate:modelValue": _cache[109] || (_cache[109] = ($event) => unref(settings).filterHideUnknownDuration = $event),
 												description: unref(t)("settings.hideUnknownDurationDesc"),
 												onChange: unref(refreshFilters)
 											}, {
@@ -27449,14 +29880,14 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 											]),
 											createVNode(unref(MvSwitch_default), {
 												modelValue: unref(settings).filterAutoFill,
-												"onUpdate:modelValue": _cache[105] || (_cache[105] = ($event) => unref(settings).filterAutoFill = $event),
+												"onUpdate:modelValue": _cache[110] || (_cache[110] = ($event) => unref(settings).filterAutoFill = $event),
 												description: unref(t)("settings.filterAutoFillDesc")
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.filterAutoFill")), 1)]),
 												_: 1
 											}, 8, ["modelValue", "description"])
 										], 64)) : createCommentVNode("", true)
-									])]), unref(settings).filterEnabled ? (openBlock(), createElementBlock("div", _hoisted_223, [createBaseVNode("div", _hoisted_224, [_cache[174] || (_cache[174] = createBaseVNode("svg", {
+									])]), unref(settings).filterEnabled ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [createBaseVNode("div", _hoisted_223$1, [createBaseVNode("div", _hoisted_224$1, [_cache[182] || (_cache[182] = createBaseVNode("svg", {
 										class: "mv-line-icon",
 										viewBox: "0 0 24 24",
 										"aria-hidden": "true"
@@ -27469,44 +29900,141 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										y1: "4.93",
 										x2: "19.07",
 										y2: "19.07"
-									})], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.blacklistRules")), 1)]), createBaseVNode("div", _hoisted_225, [
-										createBaseVNode("label", _hoisted_226, [
+									})], -1)), createBaseVNode("span", null, toDisplayString(unref(t)("settings.blacklistRules")), 1)]), createBaseVNode("div", _hoisted_225$1, [
+										createBaseVNode("label", _hoisted_226$1, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("settings.keywordsBlacklist")), 1),
 											withDirectives(createBaseVNode("textarea", {
 												id: "mv-filter-keywords",
-												"onUpdate:modelValue": _cache[106] || (_cache[106] = ($event) => unref(settings).filterKeywords = $event),
+												"onUpdate:modelValue": _cache[111] || (_cache[111] = ($event) => unref(settings).filterKeywords = $event),
 												class: "mv-filter-textarea",
 												rows: "3",
 												placeholder: unref(t)("settings.keywordsPlaceholder"),
-												onInput: _cache[107] || (_cache[107] = (...args) => unref(refreshFilters) && unref(refreshFilters)(...args))
-											}, null, 40, _hoisted_227), [[vModelText, unref(settings).filterKeywords]]),
-											createBaseVNode("small", _hoisted_228, toDisplayString(unref(t)("settings.keywordsHelp")), 1)
+												onInput: _cache[112] || (_cache[112] = (...args) => unref(refreshFilters) && unref(refreshFilters)(...args))
+											}, null, 40, _hoisted_227$1), [[vModelText, unref(settings).filterKeywords]]),
+											createBaseVNode("small", _hoisted_228$1, toDisplayString(unref(t)("settings.keywordsHelp")), 1)
 										]),
-										createBaseVNode("label", _hoisted_229, [
+										createBaseVNode("label", _hoisted_229$1, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("settings.prefixesBlacklist")), 1),
 											withDirectives(createBaseVNode("textarea", {
 												id: "mv-filter-prefixes",
-												"onUpdate:modelValue": _cache[108] || (_cache[108] = ($event) => unref(settings).filterPrefixes = $event),
+												"onUpdate:modelValue": _cache[113] || (_cache[113] = ($event) => unref(settings).filterPrefixes = $event),
 												class: "mv-filter-textarea",
 												rows: "2",
 												placeholder: unref(t)("settings.prefixesPlaceholder"),
-												onInput: _cache[109] || (_cache[109] = (...args) => unref(refreshFilters) && unref(refreshFilters)(...args))
-											}, null, 40, _hoisted_230), [[vModelText, unref(settings).filterPrefixes]]),
-											createBaseVNode("small", _hoisted_231, toDisplayString(unref(t)("settings.prefixesHelp")), 1)
+												onInput: _cache[114] || (_cache[114] = (...args) => unref(refreshFilters) && unref(refreshFilters)(...args))
+											}, null, 40, _hoisted_230$1), [[vModelText, unref(settings).filterPrefixes]]),
+											createBaseVNode("small", _hoisted_231$1, toDisplayString(unref(t)("settings.prefixesHelp")), 1)
 										]),
-										createBaseVNode("label", _hoisted_232, [
+										createBaseVNode("label", _hoisted_232$1, [
 											createBaseVNode("span", null, toDisplayString(unref(t)("settings.whitelistRules")), 1),
 											withDirectives(createBaseVNode("textarea", {
 												id: "mv-filter-whitelist",
-												"onUpdate:modelValue": _cache[110] || (_cache[110] = ($event) => unref(settings).filterWhitelist = $event),
+												"onUpdate:modelValue": _cache[115] || (_cache[115] = ($event) => unref(settings).filterWhitelist = $event),
 												class: "mv-filter-textarea",
 												rows: "2",
 												placeholder: unref(t)("settings.whitelistPlaceholder"),
-												onInput: _cache[111] || (_cache[111] = (...args) => unref(refreshFilters) && unref(refreshFilters)(...args))
-											}, null, 40, _hoisted_233), [[vModelText, unref(settings).filterWhitelist]]),
-											createBaseVNode("small", _hoisted_234, toDisplayString(unref(t)("settings.whitelistHelp")), 1)
+												onInput: _cache[116] || (_cache[116] = (...args) => unref(refreshFilters) && unref(refreshFilters)(...args))
+											}, null, 40, _hoisted_233$1), [[vModelText, unref(settings).filterWhitelist]]),
+											createBaseVNode("small", _hoisted_234$1, toDisplayString(unref(t)("settings.whitelistHelp")), 1)
 										])
-									])])) : createCommentVNode("", true)])])], 8, _hoisted_213)), [[vShow, settingsTab.value === "filter"]]) : createCommentVNode("", true),
+									])]), createBaseVNode("div", _hoisted_235$1, [createBaseVNode("div", _hoisted_236$1, [createVNode(MvIcon_default, { name: "filter" }), createBaseVNode("span", null, toDisplayString(unref(t)("filter.presetsTitle")), 1)]), createBaseVNode("div", _hoisted_237$1, [createVNode(unref(MvSwitch_default), {
+										id: "mv-show-filter-presets",
+										modelValue: unref(settings).showFilterPresets,
+										"onUpdate:modelValue": [_cache[117] || (_cache[117] = ($event) => unref(settings).showFilterPresets = $event), unref(refreshFilters)],
+										description: unref(t)("settings.showFilterPresetsDesc")
+									}, {
+										default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.showFilterPresets")), 1)]),
+										_: 1
+									}, 8, [
+										"modelValue",
+										"description",
+										"onUpdate:modelValue"
+									]), unref(settings).showFilterPresets ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
+										createBaseVNode("small", _hoisted_238$1, toDisplayString(unref(t)("filter.presetsDesc")), 1),
+										(openBlock(true), createElementBlock(Fragment, null, renderList(unref(filterPresets), (preset) => {
+											return openBlock(), createElementBlock("div", {
+												key: preset.id,
+												class: "mv-preset-row"
+											}, [createBaseVNode("div", _hoisted_239$1, [createVNode(unref(MvSwitch_default), {
+												"model-value": preset.enabled,
+												description: `${unref(t)("filter.presetRuleCount", { count: preset.keywords.length + preset.prefixes.length })}${preset.url ? " · URL" : ""}`,
+												"onUpdate:modelValue": ($event) => handleTogglePreset(preset.id, Boolean($event))
+											}, {
+												default: withCtx(() => [createTextVNode(toDisplayString(preset.name), 1)]),
+												_: 2
+											}, 1032, [
+												"model-value",
+												"description",
+												"onUpdate:modelValue"
+											])]), !preset.builtin ? (openBlock(), createElementBlock("div", _hoisted_240$1, [preset.url ? (openBlock(), createBlock(unref(MvButton_default), {
+												key: 0,
+												size: "sm",
+												variant: "quiet",
+												"icon-only": "",
+												"aria-label": unref(t)("filter.presetRefresh"),
+												title: unref(t)("filter.presetRefresh"),
+												disabled: presetBusy.value,
+												onClick: ($event) => handleRefreshPreset(preset.id)
+											}, {
+												default: withCtx(() => [createVNode(MvIcon_default, { name: "refresh" })]),
+												_: 1
+											}, 8, [
+												"aria-label",
+												"title",
+												"disabled",
+												"onClick"
+											])) : createCommentVNode("", true), createVNode(unref(MvButton_default), {
+												size: "sm",
+												variant: "quiet",
+												"icon-only": "",
+												"aria-label": unref(t)("filter.presetRemove"),
+												title: unref(t)("filter.presetRemove"),
+												onClick: ($event) => handleRemovePreset(preset.id)
+											}, {
+												default: withCtx(() => [createVNode(MvIcon_default, { name: "trash" })]),
+												_: 1
+											}, 8, [
+												"aria-label",
+												"title",
+												"onClick"
+											])])) : createCommentVNode("", true)]);
+										}), 128)),
+										createBaseVNode("div", _hoisted_241$1, [withDirectives(createBaseVNode("input", {
+											"onUpdate:modelValue": _cache[118] || (_cache[118] = ($event) => presetSubUrl.value = $event),
+											type: "url",
+											class: "mv-preset-input",
+											placeholder: unref(t)("filter.presetUrlPlaceholder"),
+											"aria-label": unref(t)("filter.presetUrlPlaceholder")
+										}, null, 8, _hoisted_242$1), [[vModelText, presetSubUrl.value]]), createVNode(unref(MvButton_default), {
+											size: "sm",
+											variant: "secondary",
+											loading: presetBusy.value,
+											disabled: !presetSubUrl.value.trim() || presetBusy.value,
+											onClick: handleSubscribePreset
+										}, {
+											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("filter.presetSubscribe")), 1)]),
+											_: 1
+										}, 8, ["loading", "disabled"])]),
+										createBaseVNode("details", _hoisted_243$1, [createBaseVNode("summary", null, toDisplayString(unref(t)("filter.presetImportJsonTitle")), 1), createBaseVNode("div", _hoisted_244$1, [withDirectives(createBaseVNode("textarea", {
+											"onUpdate:modelValue": _cache[119] || (_cache[119] = ($event) => presetJsonInput.value = $event),
+											class: "mv-filter-textarea",
+											rows: "3",
+											placeholder: unref(t)("filter.presetJsonPlaceholder")
+										}, null, 8, _hoisted_245$1), [[vModelText, presetJsonInput.value]]), createVNode(unref(MvButton_default), {
+											size: "sm",
+											variant: "secondary",
+											disabled: !presetJsonInput.value.trim(),
+											onClick: handleImportPresetJson
+										}, {
+											default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("filter.presetImportJsonBtn")), 1)]),
+											_: 1
+										}, 8, ["disabled"])])]),
+										presetStatus.value ? (openBlock(), createElementBlock("p", {
+											key: 0,
+											class: normalizeClass(presetStatusFailed.value ? "mv-error" : "mv-help"),
+											role: "status"
+										}, toDisplayString(presetStatus.value), 3)) : createCommentVNode("", true)
+									], 64)) : createCommentVNode("", true)])])], 64)) : createCommentVNode("", true)])])], 8, _hoisted_213$1)), [[vShow, settingsTab.value === "filter"]]) : createCommentVNode("", true),
 									withDirectives(createBaseVNode("div", {
 										id: "mv-tab-data",
 										class: "mv-settings-tab-panel",
@@ -27514,28 +30042,28 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										"aria-label": unref(t)("drawer.tabData")
 									}, [
 										unref(siteProfile).capabilities.autoLogin ? (openBlock(), createBlock(AutoLoginSettings_default, { key: 0 })) : createCommentVNode("", true),
-										createBaseVNode("details", _hoisted_236, [createBaseVNode("summary", null, [
+										createBaseVNode("details", _hoisted_247$1, [createBaseVNode("summary", null, [
 											createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("settings.historyCockpit")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("settings.historyCockpitDesc")), 1)]),
-											createBaseVNode("span", _hoisted_237, toDisplayString(unref(t)("settings.watchedRecordsCount", { count: watchedCount.value })), 1),
-											_cache[175] || (_cache[175] = createBaseVNode("span", {
+											createBaseVNode("span", _hoisted_248$1, toDisplayString(unref(t)("settings.watchedRecordsCount", { count: watchedCount.value })), 1),
+											_cache[183] || (_cache[183] = createBaseVNode("span", {
 												class: "mv-chevron",
 												"aria-hidden": "true"
 											}, null, -1))
-										]), createBaseVNode("div", _hoisted_238, [createBaseVNode("div", _hoisted_239, [createBaseVNode("div", _hoisted_240, [createBaseVNode("div", _hoisted_241, [createBaseVNode("div", _hoisted_242, [_cache[176] || (_cache[176] = createBaseVNode("svg", {
+										]), createBaseVNode("div", _hoisted_249$1, [createBaseVNode("div", _hoisted_250$1, [createBaseVNode("div", _hoisted_251$1, [createBaseVNode("div", _hoisted_252$1, [createBaseVNode("div", _hoisted_253$1, [_cache[184] || (_cache[184] = createBaseVNode("svg", {
 											viewBox: "0 0 24 24",
 											class: "mv-analytics-banner-icon",
 											"aria-hidden": "true"
-										}, [createBaseVNode("path", { d: "M3 3v18h18M7 16l4-4 4 4 5-6" })], -1)), createBaseVNode("strong", null, toDisplayString(unref(t)("settings.cockpitBannerTitle")), 1)]), createBaseVNode("p", _hoisted_243, toDisplayString(unref(t)("settings.cockpitBannerDesc")), 1)]), createBaseVNode("a", {
+										}, [createBaseVNode("path", { d: "M3 3v18h18M7 16l4-4 4 4 5-6" })], -1)), createBaseVNode("strong", null, toDisplayString(unref(t)("settings.cockpitBannerTitle")), 1)]), createBaseVNode("p", _hoisted_254$1, toDisplayString(unref(t)("settings.cockpitBannerDesc")), 1)]), createBaseVNode("a", {
 											href: analyticsUrl.value,
 											target: "_blank",
 											rel: "noopener noreferrer",
 											class: "mv-analytics-banner-btn",
 											title: unref(t)("settings.openCockpitTitle")
-										}, [createBaseVNode("span", null, toDisplayString(unref(t)("settings.openCockpit")), 1), _cache[177] || (_cache[177] = createBaseVNode("svg", {
+										}, [createBaseVNode("span", null, toDisplayString(unref(t)("settings.openCockpit")), 1), _cache[185] || (_cache[185] = createBaseVNode("svg", {
 											class: "mv-filter-ext-arrow",
 											viewBox: "0 0 10 10",
 											"aria-hidden": "true"
-										}, [createBaseVNode("path", { d: "M2.5 1.5h6v6M8.5 1.5 1.5 8.5" })], -1))], 8, _hoisted_244)]), createBaseVNode("div", _hoisted_245, [createBaseVNode("div", _hoisted_246, [createBaseVNode("span", null, toDisplayString(unref(t)("settings.localWatchedMovies")), 1), createBaseVNode("strong", null, toDisplayString(unref(t)("settings.localWatchedCount", { count: watchedCount.value })), 1)]), createVNode(unref(MvButton_default), {
+										}, [createBaseVNode("path", { d: "M2.5 1.5h6v6M8.5 1.5 1.5 8.5" })], -1))], 8, _hoisted_255$1)]), createBaseVNode("div", _hoisted_256, [createBaseVNode("div", _hoisted_257, [createBaseVNode("span", null, toDisplayString(unref(t)("settings.localWatchedMovies")), 1), createBaseVNode("strong", null, toDisplayString(unref(t)("settings.localWatchedCount", { count: watchedCount.value })), 1)]), createVNode(unref(MvButton_default), {
 											variant: "danger",
 											size: "sm",
 											disabled: watchedCount.value === 0,
@@ -27545,22 +30073,22 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 											_: 1
 										}, 8, ["disabled"])])])])]),
 										createVNode(CloudSyncSettings_default),
-										createBaseVNode("details", _hoisted_247, [createBaseVNode("summary", null, [
+										createBaseVNode("details", _hoisted_258, [createBaseVNode("summary", null, [
 											createBaseVNode("span", null, [createTextVNode(toDisplayString(unref(t)("settings.storageBackup")), 1), createBaseVNode("small", null, toDisplayString(unref(t)("settings.storageBackupDesc")), 1)]),
 											createBaseVNode("span", { class: normalizeClass(["mv-summary-badge", { "is-active": hasGmSupport.value }]) }, toDisplayString(hasGmSupport.value ? unref(t)("settings.gmRoaming") : unref(t)("settings.localMode")), 3),
-											_cache[178] || (_cache[178] = createBaseVNode("span", {
+											_cache[186] || (_cache[186] = createBaseVNode("span", {
 												class: "mv-chevron",
 												"aria-hidden": "true"
 											}, null, -1))
-										]), createBaseVNode("div", _hoisted_248, [
-											createBaseVNode("div", _hoisted_249, [createBaseVNode("div", _hoisted_250, [createVNode(unref(MvBadge_default), {
+										]), createBaseVNode("div", _hoisted_259, [
+											createBaseVNode("div", _hoisted_260, [createBaseVNode("div", _hoisted_261, [createVNode(unref(MvBadge_default), {
 												variant: hasGmSupport.value ? "accent" : "neutral",
 												class: normalizeClass(["mv-storage-badge", { "is-gm": hasGmSupport.value }])
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(hasGmSupport.value ? unref(t)("settings.gmRoamingReady") : unref(t)("settings.localStorageMode")), 1)]),
 												_: 1
 											}, 8, ["variant", "class"]), createBaseVNode("p", null, toDisplayString(unref(t)("settings.storageRoamingDesc")), 1)])]),
-											createBaseVNode("div", _hoisted_251, [createVNode(unref(MvButton_default), {
+											createBaseVNode("div", _hoisted_262, [createVNode(unref(MvButton_default), {
 												variant: "secondary",
 												onClick: handleExportBackup
 											}, {
@@ -27568,7 +30096,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 												_: 1
 											}), createVNode(unref(MvButton_default), {
 												variant: "secondary",
-												onClick: _cache[112] || (_cache[112] = ($event) => backupFileInput.value?.click())
+												onClick: _cache[120] || (_cache[120] = ($event) => backupFileInput.value?.click())
 											}, {
 												default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("settings.importBackup")), 1)]),
 												_: 1
@@ -27582,15 +30110,15 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 												onChange: handleImportBackup
 											}, null, 544)
 										])])
-									], 8, _hoisted_235), [[vShow, settingsTab.value === "data"]])
+									], 8, _hoisted_246$1), [[vShow, settingsTab.value === "data"]])
 								], 512), [[vShow, drawerMode.value === "settings"]])]),
-								createBaseVNode("footer", _hoisted_252, [createBaseVNode("p", {
+								createBaseVNode("footer", _hoisted_263, [createBaseVNode("p", {
 									class: normalizeClass({ "mv-error": hasErrors.value }),
 									role: "status"
 								}, toDisplayString(hasErrors.value ? unref(t)("drawer.footerErrors") : hasChanges.value ? unref(t)("drawer.footerUnsaved") : unref(t)("drawer.footerSaved")), 3), createBaseVNode("div", null, [createVNode(unref(MvButton_default), {
 									variant: "quiet",
 									size: "sm",
-									onClick: _cache[113] || (_cache[113] = ($event) => closeDrawer())
+									onClick: _cache[121] || (_cache[121] = ($event) => closeDrawer())
 								}, {
 									default: withCtx(() => [createTextVNode(toDisplayString(hasChanges.value ? unref(t)("drawer.cancel") : unref(t)("drawer.close")), 1)]),
 									_: 1
@@ -27614,7 +30142,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 					(openBlock(), createBlock(Teleport, { to: "body" }, [
 						unref(siteProfile).capabilities.layout && !unref(siteProfile).capabilities.embedded ? (openBlock(), createBlock(CommandPalette_default, {
 							key: 0,
-							onOpenSettings: _cache[114] || (_cache[114] = ($event) => openDrawer("settings"))
+							onOpenSettings: _cache[122] || (_cache[122] = ($event) => openDrawer("settings"))
 						})) : createCommentVNode("", true),
 						unref(isRemotePlayerHost) && unref(playbackState).videoId && unref(settings).showSubtitleControl ? (openBlock(), createElementBlock("button", {
 							key: 1,
@@ -27629,8 +30157,8 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							"aria-label": unref(t)("toolbar.openSubtitles"),
 							"aria-expanded": drawerOpen.value && drawerMode.value === "subtitles",
 							"aria-controls": "mv-panel-drawer",
-							onClick: _cache[115] || (_cache[115] = ($event) => openDrawer("subtitles"))
-						}, [_cache[180] || (_cache[180] = createBaseVNode("svg", {
+							onClick: _cache[123] || (_cache[123] = ($event) => openDrawer("subtitles"))
+						}, [_cache[188] || (_cache[188] = createBaseVNode("svg", {
 							class: "mv-line-icon",
 							viewBox: "0 0 24 24",
 							"aria-hidden": "true"
@@ -27644,7 +30172,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							key: 0,
 							class: "mv-status-dot",
 							"aria-label": unref(t)("toolbar.subtitlesLoaded")
-						}, null, 8, _hoisted_254)) : createCommentVNode("", true)], 10, _hoisted_253)) : createCommentVNode("", true),
+						}, null, 8, _hoisted_265)) : createCommentVNode("", true)], 10, _hoisted_264)) : createCommentVNode("", true),
 						!unref(siteProfile).capabilities.embedded && unref(settings).showCollectionControls ? (openBlock(), createElementBlock("a", {
 							key: 2,
 							class: "mv-fab-library mv-ui",
@@ -27657,15 +30185,15 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							key: 0,
 							class: "mv-fab-badge",
 							"aria-label": unref(t)("follows.newCount", { count: unref(followsNewTotal) })
-						}, toDisplayString(unref(followsNewTotal) > 99 ? "99+" : unref(followsNewTotal)), 9, _hoisted_256)) : createCommentVNode("", true)], 8, _hoisted_255)) : createCommentVNode("", true),
+						}, toDisplayString(unref(followsNewTotal) > 99 ? "99+" : unref(followsNewTotal)), 9, _hoisted_267)) : createCommentVNode("", true)], 8, _hoisted_266)) : createCommentVNode("", true),
 						!unref(siteProfile).capabilities.embedded ? (openBlock(), createElementBlock("button", {
 							key: 3,
 							type: "button",
 							class: normalizeClass(["mv-fab-gear mv-ui", { "mv-fab-raised": unref(settings).showReturnToVideo && unref(playbackState).video && videoOutOfView.value && !drawerOpen.value }]),
 							title: unref(t)("drawer.titleSettings"),
 							"aria-label": unref(t)("drawer.titleSettings"),
-							onClick: _cache[116] || (_cache[116] = ($event) => openDrawer("settings"))
-						}, [..._cache[181] || (_cache[181] = [createBaseVNode("svg", {
+							onClick: _cache[124] || (_cache[124] = ($event) => openDrawer("settings"))
+						}, [..._cache[189] || (_cache[189] = [createBaseVNode("svg", {
 							class: "mv-line-icon",
 							viewBox: "0 0 24 24",
 							"aria-hidden": "true"
@@ -27673,7 +30201,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							cx: "11",
 							cy: "12",
 							r: "3"
-						})], -1)])], 10, _hoisted_257)) : createCommentVNode("", true)
+						})], -1)])], 10, _hoisted_268)) : createCommentVNode("", true)
 					]))
 				], 64);
 			};
@@ -27949,38 +30477,38 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		class: "mv-bar-track",
 		"aria-hidden": "true"
 	};
-	var _hoisted_90 = {
+	var _hoisted_90$1 = {
 		class: "mv-bar-axis-wrap",
 		"aria-hidden": "true"
 	};
-	var _hoisted_91 = { class: "mv-bar-axis mv-axis-desktop" };
-	var _hoisted_92 = { class: "mv-bar-axis mv-axis-mobile" };
-	var _hoisted_93 = { class: "mv-card mv-chart-card" };
-	var _hoisted_94 = { class: "mv-card-head" };
-	var _hoisted_95 = { class: "mv-card-title-group" };
-	var _hoisted_96 = { class: "mv-card-title" };
-	var _hoisted_97 = { class: "mv-card-subtitle" };
-	var _hoisted_98 = { class: "mv-habit-list" };
-	var _hoisted_99 = { class: "mv-habit-meta" };
-	var _hoisted_100 = { class: "mv-habit-label" };
-	var _hoisted_101 = { class: "mv-habit-stat" };
-	var _hoisted_102 = { class: "mv-pct" };
-	var _hoisted_103 = { class: "mv-progress-track" };
-	var _hoisted_104 = { class: "mv-rank-grid" };
-	var _hoisted_105 = { class: "mv-card mv-rank-card" };
-	var _hoisted_106 = { class: "mv-card-head" };
-	var _hoisted_107 = { class: "mv-card-title-group" };
-	var _hoisted_108 = { class: "mv-card-title" };
-	var _hoisted_109 = { class: "mv-card-subtitle" };
-	var _hoisted_110 = {
+	var _hoisted_91$1 = { class: "mv-bar-axis mv-axis-desktop" };
+	var _hoisted_92$1 = { class: "mv-bar-axis mv-axis-mobile" };
+	var _hoisted_93$1 = { class: "mv-card mv-chart-card" };
+	var _hoisted_94$1 = { class: "mv-card-head" };
+	var _hoisted_95$1 = { class: "mv-card-title-group" };
+	var _hoisted_96$1 = { class: "mv-card-title" };
+	var _hoisted_97$1 = { class: "mv-card-subtitle" };
+	var _hoisted_98$1 = { class: "mv-habit-list" };
+	var _hoisted_99$1 = { class: "mv-habit-meta" };
+	var _hoisted_100$1 = { class: "mv-habit-label" };
+	var _hoisted_101$1 = { class: "mv-habit-stat" };
+	var _hoisted_102$1 = { class: "mv-pct" };
+	var _hoisted_103$1 = { class: "mv-progress-track" };
+	var _hoisted_104$1 = { class: "mv-rank-grid" };
+	var _hoisted_105$1 = { class: "mv-card mv-rank-card" };
+	var _hoisted_106$1 = { class: "mv-card-head" };
+	var _hoisted_107$1 = { class: "mv-card-title-group" };
+	var _hoisted_108$1 = { class: "mv-card-title" };
+	var _hoisted_109$1 = { class: "mv-card-subtitle" };
+	var _hoisted_110$1 = {
 		key: 0,
 		class: "mv-rank-empty"
 	};
-	var _hoisted_111 = {
+	var _hoisted_111$1 = {
 		key: 1,
 		class: "mv-rank-list"
 	};
-	var _hoisted_112 = { class: "mv-rank-info" };
+	var _hoisted_112$1 = { class: "mv-rank-info" };
 	var _hoisted_113 = { class: "mv-rank-meta" };
 	var _hoisted_114 = ["href", "title"];
 	var _hoisted_115 = { class: "mv-actress-name" };
@@ -28022,102 +30550,193 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 	var _hoisted_139 = { class: "mv-maker-idx" };
 	var _hoisted_140 = ["title"];
 	var _hoisted_141 = { class: "mv-maker-badge" };
-	var _hoisted_142 = { class: "mv-records-section" };
-	var _hoisted_143 = { class: "mv-card mv-records-card" };
-	var _hoisted_144 = { class: "mv-records-head" };
-	var _hoisted_145 = { class: "mv-records-title-group" };
-	var _hoisted_146 = { class: "mv-records-title" };
-	var _hoisted_147 = { class: "mv-records-subtitle" };
-	var _hoisted_148 = { class: "mv-records-controls" };
-	var _hoisted_149 = { class: "mv-search-box" };
-	var _hoisted_150 = ["placeholder", "aria-label"];
-	var _hoisted_151 = ["title", "aria-label"];
-	var _hoisted_152 = { class: "mv-records-count" };
-	var _hoisted_153 = {
+	var _hoisted_142 = ["aria-label"];
+	var _hoisted_143 = { class: "mv-card mv-rating-card" };
+	var _hoisted_144 = { class: "mv-card-head" };
+	var _hoisted_145 = { class: "mv-card-title-group" };
+	var _hoisted_146 = { class: "mv-card-title" };
+	var _hoisted_147 = { class: "mv-card-subtitle" };
+	var _hoisted_148 = {
+		key: 0,
+		class: "mv-rank-empty"
+	};
+	var _hoisted_149 = {
+		key: 1,
+		class: "mv-rating-content"
+	};
+	var _hoisted_150 = { class: "mv-rating-kpi-grid" };
+	var _hoisted_151 = { class: "mv-rating-kpi-item" };
+	var _hoisted_152 = { class: "mv-rating-kpi-label" };
+	var _hoisted_153 = { class: "mv-rating-kpi-val" };
+	var _hoisted_154 = { class: "mv-rating-kpi-item" };
+	var _hoisted_155 = { class: "mv-rating-kpi-label" };
+	var _hoisted_156 = { class: "mv-rating-kpi-val" };
+	var _hoisted_157 = { class: "mv-rating-kpi-item" };
+	var _hoisted_158 = { class: "mv-rating-kpi-label" };
+	var _hoisted_159 = { class: "mv-rating-kpi-val" };
+	var _hoisted_160 = { class: "mv-rating-kpi-item" };
+	var _hoisted_161 = { class: "mv-rating-kpi-label" };
+	var _hoisted_162 = { class: "mv-rating-kpi-val" };
+	var _hoisted_163 = { class: "mv-rating-body" };
+	var _hoisted_164 = { class: "mv-rating-left" };
+	var _hoisted_165 = {
+		key: 0,
+		class: "mv-rating-subblock"
+	};
+	var _hoisted_166 = { class: "mv-rating-subhead" };
+	var _hoisted_167 = { class: "mv-rating-dist-list" };
+	var _hoisted_168 = { class: "mv-rating-star-label" };
+	var _hoisted_169 = { class: "mv-progress-track" };
+	var _hoisted_170 = { class: "mv-rating-dist-count" };
+	var _hoisted_171 = {
+		key: 1,
+		class: "mv-rating-subblock"
+	};
+	var _hoisted_172 = { class: "mv-rating-subhead" };
+	var _hoisted_173 = { class: "mv-rating-tag-cloud" };
+	var _hoisted_174 = { class: "mv-rating-tag-name" };
+	var _hoisted_175 = { class: "mv-rating-tag-meta" };
+	var _hoisted_176 = {
+		key: 0,
+		class: "mv-rating-tag-score"
+	};
+	var _hoisted_177 = { class: "mv-rating-right" };
+	var _hoisted_178 = { class: "mv-rating-rank-head" };
+	var _hoisted_179 = {
+		key: 0,
+		class: "mv-rank-empty"
+	};
+	var _hoisted_180 = {
+		key: 1,
+		class: "mv-rating-rank-list"
+	};
+	var _hoisted_181 = { class: "mv-rating-rank-main" };
+	var _hoisted_182 = ["href"];
+	var _hoisted_183 = { class: "mv-actress-name" };
+	var _hoisted_184 = ["title"];
+	var _hoisted_185 = { class: "mv-rating-rank-score" };
+	var _hoisted_186 = {
+		key: 0,
+		class: "mv-rating-subblock"
+	};
+	var _hoisted_187 = { class: "mv-rating-subhead" };
+	var _hoisted_188 = { class: "mv-rating-highlights-list" };
+	var _hoisted_189 = { class: "mv-rating-highlight-top" };
+	var _hoisted_190 = ["href"];
+	var _hoisted_191 = ["title"];
+	var _hoisted_192 = { class: "mv-rating-star-badge" };
+	var _hoisted_193 = {
+		key: 0,
+		class: "mv-rating-highlight-meta"
+	};
+	var _hoisted_194 = ["title"];
+	var _hoisted_195 = {
+		key: 3,
+		class: "mv-records-section"
+	};
+	var _hoisted_196 = { class: "mv-card mv-records-card" };
+	var _hoisted_197 = { class: "mv-records-head" };
+	var _hoisted_198 = { class: "mv-records-title-group" };
+	var _hoisted_199 = { class: "mv-records-title" };
+	var _hoisted_200 = { class: "mv-records-subtitle" };
+	var _hoisted_201 = { class: "mv-records-controls" };
+	var _hoisted_202 = { class: "mv-search-box" };
+	var _hoisted_203 = ["placeholder", "aria-label"];
+	var _hoisted_204 = ["title", "aria-label"];
+	var _hoisted_205 = { class: "mv-records-count" };
+	var _hoisted_206 = {
 		key: 0,
 		class: "mv-records-empty"
 	};
-	var _hoisted_154 = { key: 1 };
-	var _hoisted_155 = { class: "mv-records-table-wrap is-desktop-table" };
-	var _hoisted_156 = { class: "mv-records-table" };
-	var _hoisted_157 = { class: "col-code" };
-	var _hoisted_158 = { class: "col-info" };
-	var _hoisted_159 = { class: "col-progress" };
-	var _hoisted_160 = { class: "col-date" };
-	var _hoisted_161 = { class: "col-actions" };
-	var _hoisted_162 = { class: "col-code" };
-	var _hoisted_163 = ["href", "title"];
-	var _hoisted_164 = { class: "col-info" };
-	var _hoisted_165 = ["title"];
-	var _hoisted_166 = { class: "mv-record-tags" };
-	var _hoisted_167 = {
+	var _hoisted_207 = { key: 1 };
+	var _hoisted_208 = { class: "mv-records-table-wrap is-desktop-table" };
+	var _hoisted_209 = { class: "mv-records-table" };
+	var _hoisted_210 = { class: "col-code" };
+	var _hoisted_211 = { class: "col-info" };
+	var _hoisted_212 = { class: "col-progress" };
+	var _hoisted_213 = { class: "col-date" };
+	var _hoisted_214 = { class: "col-actions" };
+	var _hoisted_215 = { class: "col-code" };
+	var _hoisted_216 = ["href", "title"];
+	var _hoisted_217 = { class: "col-info" };
+	var _hoisted_218 = ["title"];
+	var _hoisted_219 = { class: "mv-record-tags" };
+	var _hoisted_220 = {
 		key: 0,
+		class: "mv-rating-star-badge"
+	};
+	var _hoisted_221 = {
+		key: 1,
 		class: "mv-tag-maker"
 	};
-	var _hoisted_168 = { class: "col-progress" };
-	var _hoisted_169 = { class: "mv-record-prog-info" };
-	var _hoisted_170 = { class: "mv-prog-pct-wrap" };
-	var _hoisted_171 = { class: "mv-prog-pct" };
-	var _hoisted_172 = {
+	var _hoisted_222 = { class: "col-progress" };
+	var _hoisted_223 = { class: "mv-record-prog-info" };
+	var _hoisted_224 = { class: "mv-prog-pct-wrap" };
+	var _hoisted_225 = { class: "mv-prog-pct" };
+	var _hoisted_226 = {
 		key: 0,
 		class: "mv-badge-completed"
 	};
-	var _hoisted_173 = { class: "mv-prog-time" };
-	var _hoisted_174 = { class: "mv-progress-track" };
-	var _hoisted_175 = { class: "col-date" };
-	var _hoisted_176 = ["title"];
-	var _hoisted_177 = { class: "col-actions" };
-	var _hoisted_178 = { class: "mv-row-actions" };
-	var _hoisted_179 = [
+	var _hoisted_227 = { class: "mv-prog-time" };
+	var _hoisted_228 = { class: "mv-progress-track" };
+	var _hoisted_229 = { class: "col-date" };
+	var _hoisted_230 = ["title"];
+	var _hoisted_231 = { class: "col-actions" };
+	var _hoisted_232 = { class: "mv-row-actions" };
+	var _hoisted_233 = [
 		"href",
 		"title",
 		"aria-label"
 	];
-	var _hoisted_180 = [
+	var _hoisted_234 = [
 		"title",
 		"aria-label",
 		"onClick"
 	];
-	var _hoisted_181 = { class: "mv-records-cards-wrap is-mobile-cards" };
-	var _hoisted_182 = { class: "mv-record-card-top" };
-	var _hoisted_183 = { class: "mv-record-card-code-date" };
-	var _hoisted_184 = ["href", "title"];
-	var _hoisted_185 = { class: "mv-date-text" };
-	var _hoisted_186 = { class: "mv-row-actions" };
-	var _hoisted_187 = [
+	var _hoisted_235 = { class: "mv-records-cards-wrap is-mobile-cards" };
+	var _hoisted_236 = { class: "mv-record-card-top" };
+	var _hoisted_237 = { class: "mv-record-card-code-date" };
+	var _hoisted_238 = ["href", "title"];
+	var _hoisted_239 = { class: "mv-date-text" };
+	var _hoisted_240 = { class: "mv-row-actions" };
+	var _hoisted_241 = [
 		"href",
 		"title",
 		"aria-label"
 	];
-	var _hoisted_188 = [
+	var _hoisted_242 = [
 		"title",
 		"aria-label",
 		"onClick"
 	];
-	var _hoisted_189 = { class: "mv-record-card-title" };
-	var _hoisted_190 = {
+	var _hoisted_243 = { class: "mv-record-card-title" };
+	var _hoisted_244 = {
 		key: 0,
 		class: "mv-record-tags"
 	};
-	var _hoisted_191 = {
+	var _hoisted_245 = {
 		key: 0,
+		class: "mv-rating-star-badge"
+	};
+	var _hoisted_246 = {
+		key: 1,
 		class: "mv-tag-maker"
 	};
-	var _hoisted_192 = { class: "mv-record-card-progress" };
-	var _hoisted_193 = { class: "mv-record-prog-info" };
-	var _hoisted_194 = { class: "mv-prog-pct-wrap" };
-	var _hoisted_195 = { class: "mv-prog-pct" };
-	var _hoisted_196 = {
+	var _hoisted_247 = { class: "mv-record-card-progress" };
+	var _hoisted_248 = { class: "mv-record-prog-info" };
+	var _hoisted_249 = { class: "mv-prog-pct-wrap" };
+	var _hoisted_250 = { class: "mv-prog-pct" };
+	var _hoisted_251 = {
 		key: 0,
 		class: "mv-badge-completed"
 	};
-	var _hoisted_197 = { class: "mv-prog-time" };
-	var _hoisted_198 = { class: "mv-progress-track" };
-	var _hoisted_199 = {
+	var _hoisted_252 = { class: "mv-prog-time" };
+	var _hoisted_253 = { class: "mv-progress-track" };
+	var _hoisted_254 = {
 		key: 0,
 		class: "mv-records-more"
 	};
-	var _hoisted_200 = { class: "mv-tooltip-text" };
+	var _hoisted_255 = { class: "mv-tooltip-text" };
 	var AnalyticsCockpit_default = _plugin_vue_export_helper_default(defineComponent({
 		__name: "AnalyticsCockpit",
 		setup(__props) {
@@ -28209,6 +30828,8 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			}
 			function refresh() {
 				loadAnalyticsRecords(true);
+				reloadCollections();
+				reloadVideoNotes();
 				refreshKey.value++;
 			}
 			const allRecords = computed(() => {
@@ -28220,6 +30841,52 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				currentLocale.value;
 				return aggregateAnalytics(selectedRange.value);
 			});
+			const ratingInsights = computed(() => {
+				refreshKey.value;
+				return computeRatingInsights(allRecords.value, collections.value.movies, videoNotes.value, selectedRange.value);
+			});
+			const hasRatingInsights = computed(() => ratingInsights.value.ratedCount > 0 || ratingInsights.value.topTags.length > 0);
+			const ratingRankTab = ref("actresses");
+			const ratingRankOptions = computed(() => [
+				{
+					value: "actresses",
+					label: t("analytics.ratingTabActresses")
+				},
+				{
+					value: "makers",
+					label: t("analytics.ratingTabMakers")
+				},
+				{
+					value: "genres",
+					label: t("analytics.ratingTabGenres")
+				}
+			]);
+			const activeRatedRankItems = computed(() => {
+				if (ratingRankTab.value === "actresses") return ratingInsights.value.topRatedActresses.map((item) => ({
+					label: item.name,
+					avgRating: item.avgRating,
+					count: item.count,
+					href: siteSearchUrl(item.name)
+				}));
+				if (ratingRankTab.value === "makers") return ratingInsights.value.topRatedMakers.map((item) => ({
+					label: item.maker,
+					avgRating: item.avgRating,
+					count: item.count,
+					href: ""
+				}));
+				return ratingInsights.value.topRatedGenres.map((item) => ({
+					label: item.genre,
+					avgRating: item.avgRating,
+					count: item.count,
+					href: ""
+				}));
+			});
+			function recordPersonalRating(code) {
+				refreshKey.value;
+				const normalized = normalizeVideoCode(code);
+				if (!normalized) return 0;
+				return videoNotes.value[normalized]?.rating ?? 0;
+			}
 			const heatmapDays = computed(() => stats.value.dailyHeatmap.filter((day) => !day.isFuture).map((day) => ({
 				...day,
 				label: t("analytics.dayTooltip", {
@@ -28433,9 +31100,15 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			}
 			let cleanupDocListeners = null;
 			onMounted(() => {
+				reloadCollections();
+				reloadVideoNotes();
 				watch(currentLocale, () => {
 					document.title = t("analytics.docTitle");
 				}, { immediate: true });
+				const onStorageChange = () => {
+					syncThemeFromStorage();
+					refresh();
+				};
 				window.addEventListener("visibilitychange", () => {
 					if (document.visibilityState === "visible") {
 						syncThemeFromStorage();
@@ -28446,7 +31119,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 					syncThemeFromStorage();
 					refresh();
 				});
-				window.addEventListener("storage", syncThemeFromStorage);
+				window.addEventListener("storage", onStorageChange);
 				const onDocClick = (e) => {
 					if (!e.target?.closest(".mv-theme-popover-wrap")) themeMenuOpen.value = false;
 				};
@@ -28466,7 +31139,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 					document.removeEventListener("click", onDocClick);
 					document.removeEventListener("keydown", onKeydown);
 					document.removeEventListener("touchstart", onTouchstart);
-					window.removeEventListener("storage", syncThemeFromStorage);
+					window.removeEventListener("storage", onStorageChange);
 				};
 				setTimeout(scrollHeatmapToEnd, 100);
 			});
@@ -28609,272 +31282,371 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 						"options",
 						"aria-label"
 					])]),
-					default: withCtx(() => [stats.value.totalCount === 0 ? (openBlock(), createElementBlock("div", _hoisted_14$1, [
-						_cache[6] || (_cache[6] = createBaseVNode("div", {
-							class: "mv-empty-icon",
-							"aria-hidden": "true"
-						}, [createBaseVNode("svg", { viewBox: "0 0 24 24" }, [createBaseVNode("circle", {
-							cx: "12",
-							cy: "12",
-							r: "10"
-						}), createBaseVNode("path", { d: "M12 8v4M12 16h.01" })])], -1)),
-						createBaseVNode("h2", null, toDisplayString(unref(t)("analytics.emptyTitle")), 1),
-						createBaseVNode("p", null, toDisplayString(unref(t)("analytics.emptyDesc")), 1)
-					])) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-						createBaseVNode("section", _hoisted_15$1, [
-							createBaseVNode("div", _hoisted_16$1, [
-								createBaseVNode("div", _hoisted_17$1, [createBaseVNode("span", _hoisted_18$1, toDisplayString(unref(t)("analytics.kpiTotal")), 1)]),
-								createBaseVNode("div", _hoisted_19$1, [createTextVNode(toDisplayString(stats.value.totalCount) + " ", 1), createBaseVNode("span", _hoisted_20$1, toDisplayString(unref(t)("analytics.kpiUnitMovies")), 1)]),
-								createBaseVNode("div", _hoisted_21$1, toDisplayString(selectedRange.value === "all" ? unref(t)("analytics.kpiRangeAll") : selectedRange.value === "30d" ? unref(t)("analytics.kpiRange30d") : unref(t)("analytics.kpiRange7d")), 1)
-							]),
-							createBaseVNode("div", _hoisted_22$1, [
-								createBaseVNode("div", _hoisted_23$1, [createBaseVNode("span", _hoisted_24$1, toDisplayString(unref(t)("analytics.kpiDuration")), 1)]),
-								createBaseVNode("div", _hoisted_25$1, toDisplayString(unref(formatDuration)(stats.value.totalWatchedSeconds)), 1),
-								createBaseVNode("div", _hoisted_26$1, toDisplayString(unref(t)("analytics.kpiDurationFooter")), 1)
-							]),
-							createBaseVNode("div", _hoisted_27$1, [
-								createBaseVNode("div", _hoisted_28$1, [createBaseVNode("span", _hoisted_29$1, toDisplayString(unref(t)("analytics.kpiAvgDuration")), 1)]),
-								createBaseVNode("div", _hoisted_30$1, [createTextVNode(toDisplayString(stats.value.avgWatchedMinutes) + " ", 1), createBaseVNode("span", _hoisted_31$1, toDisplayString(unref(t)("analytics.kpiUnitMinutes")), 1)]),
-								createBaseVNode("div", _hoisted_32$1, toDisplayString(unref(t)("analytics.kpiAvgFooter")), 1)
-							]),
-							createBaseVNode("div", _hoisted_33$1, [
-								createBaseVNode("div", _hoisted_34$1, [createBaseVNode("span", _hoisted_35$1, toDisplayString(unref(t)("analytics.kpiCompletion")), 1)]),
-								createBaseVNode("div", _hoisted_36$1, [createTextVNode(toDisplayString(stats.value.completionRate) + " ", 1), _cache[7] || (_cache[7] = createBaseVNode("span", { class: "mv-kpi-unit" }, "%", -1))]),
-								createBaseVNode("div", _hoisted_37$1, toDisplayString(unref(t)("analytics.kpiCompletionFooter")), 1)
-							])
-						]),
-						createBaseVNode("section", _hoisted_38$1, [createBaseVNode("div", _hoisted_39$1, [createBaseVNode("div", _hoisted_40$1, [createBaseVNode("div", _hoisted_41$1, [createBaseVNode("div", _hoisted_42$1, toDisplayString(unref(t)("analytics.personaKicker")), 1), createBaseVNode("h2", _hoisted_43$1, toDisplayString(stats.value.userPersona.archetype), 1)]), createBaseVNode("span", _hoisted_44$1, toDisplayString(selectedRange.value === "all" ? unref(t)("analytics.personaScopeAll") : selectedRange.value === "30d" ? unref(t)("analytics.personaScope30d") : unref(t)("analytics.personaScope7d")), 1)]), createBaseVNode("div", _hoisted_45$1, [createBaseVNode("div", _hoisted_46$1, [createBaseVNode("p", _hoisted_47$1, toDisplayString(stats.value.userPersona.summary), 1), stats.value.userPersona.signatureTags.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_48$1, [createBaseVNode("span", _hoisted_49$1, toDisplayString(unref(t)("analytics.personaGenres")), 1), createBaseVNode("div", _hoisted_50$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(stats.value.userPersona.signatureTags, (tag) => {
-							return openBlock(), createElementBlock("span", {
-								key: tag,
-								class: "mv-persona-tag"
-							}, " #" + toDisplayString(tag), 1);
-						}), 128))])])) : createCommentVNode("", true)]), createBaseVNode("div", _hoisted_51$1, [
-							createBaseVNode("div", _hoisted_52$1, [
-								createBaseVNode("span", _hoisted_53$1, toDisplayString(unref(t)("analytics.personaTimeSlot")), 1),
-								createBaseVNode("span", _hoisted_54$1, toDisplayString(stats.value.userPersona.timeSlotTrait.label), 1),
-								createBaseVNode("span", _hoisted_55$1, toDisplayString(stats.value.userPersona.timeSlotTrait.description), 1)
-							]),
-							createBaseVNode("div", _hoisted_56$1, [
-								createBaseVNode("span", _hoisted_57$1, toDisplayString(unref(t)("analytics.personaPacing")), 1),
-								createBaseVNode("span", _hoisted_58$1, toDisplayString(stats.value.userPersona.pacingTrait.label), 1),
-								createBaseVNode("span", _hoisted_59$1, toDisplayString(stats.value.userPersona.pacingTrait.avgDurationText) + " · " + toDisplayString(unref(t)("analytics.personaCompletionRate", { rate: stats.value.userPersona.pacingTrait.completionBadge })), 1)
-							]),
-							createBaseVNode("div", _hoisted_60$1, [
-								createBaseVNode("span", _hoisted_61$1, toDisplayString(unref(t)("analytics.personaTaste")), 1),
-								createBaseVNode("span", _hoisted_62$1, toDisplayString(stats.value.userPersona.tasteLoyalty.label), 1),
-								createBaseVNode("span", _hoisted_63$1, toDisplayString(stats.value.userPersona.tasteLoyalty.actressDiversityText) + " · " + toDisplayString(stats.value.userPersona.tasteLoyalty.topMakerText), 1)
-							])
-						])])])]),
-						createBaseVNode("section", _hoisted_64$1, [createBaseVNode("div", _hoisted_65$1, [createBaseVNode("div", _hoisted_66$1, [createBaseVNode("div", _hoisted_67$1, [createBaseVNode("h2", _hoisted_68$1, toDisplayString(unref(t)("analytics.heatmapTitle")), 1), createBaseVNode("span", _hoisted_69$1, [hoveredDayInfo.value ? (openBlock(), createElementBlock("span", _hoisted_70$1, toDisplayString(hoveredDayInfo.value), 1)) : (openBlock(), createElementBlock("span", _hoisted_71$1, toDisplayString(unref(t)("analytics.heatmapActiveDays", { days: stats.value.activeDaysCount })), 1))])]), createBaseVNode("div", {
-							class: "mv-heatmap-legend",
-							"aria-label": unref(t)("analytics.heatmapLegendAria")
-						}, [
-							createBaseVNode("span", null, toDisplayString(unref(t)("analytics.heatmapLess")), 1),
-							_cache[8] || (_cache[8] = createBaseVNode("span", {
-								class: "mv-heatmap-box level-0",
+					default: withCtx(() => [
+						stats.value.totalCount === 0 ? (openBlock(), createElementBlock("div", _hoisted_14$1, [
+							_cache[7] || (_cache[7] = createBaseVNode("div", {
+								class: "mv-empty-icon",
 								"aria-hidden": "true"
-							}, null, -1)),
-							_cache[9] || (_cache[9] = createBaseVNode("span", {
-								class: "mv-heatmap-box level-1",
-								"aria-hidden": "true"
-							}, null, -1)),
-							_cache[10] || (_cache[10] = createBaseVNode("span", {
-								class: "mv-heatmap-box level-2",
-								"aria-hidden": "true"
-							}, null, -1)),
-							_cache[11] || (_cache[11] = createBaseVNode("span", {
-								class: "mv-heatmap-box level-3",
-								"aria-hidden": "true"
-							}, null, -1)),
-							_cache[12] || (_cache[12] = createBaseVNode("span", {
-								class: "mv-heatmap-box level-4",
-								"aria-hidden": "true"
-							}, null, -1)),
-							createBaseVNode("span", null, toDisplayString(unref(t)("analytics.heatmapMore")), 1)
-						], 8, _hoisted_72$1)]), createBaseVNode("div", _hoisted_73$1, [createBaseVNode("div", {
-							ref_key: "heatmapScrollEl",
-							ref: heatmapScrollEl,
-							class: "mv-heatmap-scroll",
-							onScroll: onHeatmapScroll
-						}, [createBaseVNode("div", _hoisted_74$1, [createBaseVNode("div", _hoisted_75$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(monthLabels.value, (m) => {
-							return openBlock(), createElementBlock("span", {
-								key: m.col,
-								class: "mv-heatmap-month-label",
-								style: normalizeStyle({ gridColumnStart: m.col + 1 })
-							}, toDisplayString(m.text), 5);
-						}), 128))]), createBaseVNode("div", _hoisted_76$1, [
-							createBaseVNode("div", _hoisted_77$1, [
-								_cache[13] || (_cache[13] = createBaseVNode("span", null, null, -1)),
-								createBaseVNode("span", null, toDisplayString(unref(t)("analytics.weekdayMon")), 1),
-								_cache[14] || (_cache[14] = createBaseVNode("span", null, null, -1)),
-								createBaseVNode("span", null, toDisplayString(unref(t)("analytics.weekdayWed")), 1),
-								_cache[15] || (_cache[15] = createBaseVNode("span", null, null, -1)),
-								createBaseVNode("span", null, toDisplayString(unref(t)("analytics.weekdayFri")), 1),
-								_cache[16] || (_cache[16] = createBaseVNode("span", null, null, -1))
+							}, [createBaseVNode("svg", { viewBox: "0 0 24 24" }, [createBaseVNode("circle", {
+								cx: "12",
+								cy: "12",
+								r: "10"
+							}), createBaseVNode("path", { d: "M12 8v4M12 16h.01" })])], -1)),
+							createBaseVNode("h2", null, toDisplayString(unref(t)("analytics.emptyTitle")), 1),
+							createBaseVNode("p", null, toDisplayString(unref(t)("analytics.emptyDesc")), 1)
+						])) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
+							createBaseVNode("section", _hoisted_15$1, [
+								createBaseVNode("div", _hoisted_16$1, [
+									createBaseVNode("div", _hoisted_17$1, [createBaseVNode("span", _hoisted_18$1, toDisplayString(unref(t)("analytics.kpiTotal")), 1)]),
+									createBaseVNode("div", _hoisted_19$1, [createTextVNode(toDisplayString(stats.value.totalCount) + " ", 1), createBaseVNode("span", _hoisted_20$1, toDisplayString(unref(t)("analytics.kpiUnitMovies")), 1)]),
+									createBaseVNode("div", _hoisted_21$1, toDisplayString(selectedRange.value === "all" ? unref(t)("analytics.kpiRangeAll") : selectedRange.value === "30d" ? unref(t)("analytics.kpiRange30d") : unref(t)("analytics.kpiRange7d")), 1)
+								]),
+								createBaseVNode("div", _hoisted_22$1, [
+									createBaseVNode("div", _hoisted_23$1, [createBaseVNode("span", _hoisted_24$1, toDisplayString(unref(t)("analytics.kpiDuration")), 1)]),
+									createBaseVNode("div", _hoisted_25$1, toDisplayString(unref(formatDuration)(stats.value.totalWatchedSeconds)), 1),
+									createBaseVNode("div", _hoisted_26$1, toDisplayString(unref(t)("analytics.kpiDurationFooter")), 1)
+								]),
+								createBaseVNode("div", _hoisted_27$1, [
+									createBaseVNode("div", _hoisted_28$1, [createBaseVNode("span", _hoisted_29$1, toDisplayString(unref(t)("analytics.kpiAvgDuration")), 1)]),
+									createBaseVNode("div", _hoisted_30$1, [createTextVNode(toDisplayString(stats.value.avgWatchedMinutes) + " ", 1), createBaseVNode("span", _hoisted_31$1, toDisplayString(unref(t)("analytics.kpiUnitMinutes")), 1)]),
+									createBaseVNode("div", _hoisted_32$1, toDisplayString(unref(t)("analytics.kpiAvgFooter")), 1)
+								]),
+								createBaseVNode("div", _hoisted_33$1, [
+									createBaseVNode("div", _hoisted_34$1, [createBaseVNode("span", _hoisted_35$1, toDisplayString(unref(t)("analytics.kpiCompletion")), 1)]),
+									createBaseVNode("div", _hoisted_36$1, [createTextVNode(toDisplayString(stats.value.completionRate) + " ", 1), _cache[8] || (_cache[8] = createBaseVNode("span", { class: "mv-kpi-unit" }, "%", -1))]),
+									createBaseVNode("div", _hoisted_37$1, toDisplayString(unref(t)("analytics.kpiCompletionFooter")), 1)
+								])
 							]),
-							createBaseVNode("p", _hoisted_78$1, toDisplayString(unref(t)("analytics.heatmapKeys")), 1),
-							createBaseVNode("div", {
-								class: "mv-heatmap-grid",
+							createBaseVNode("section", _hoisted_38$1, [createBaseVNode("div", _hoisted_39$1, [createBaseVNode("div", _hoisted_40$1, [createBaseVNode("div", _hoisted_41$1, [createBaseVNode("div", _hoisted_42$1, toDisplayString(unref(t)("analytics.personaKicker")), 1), createBaseVNode("h2", _hoisted_43$1, toDisplayString(stats.value.userPersona.archetype), 1)]), createBaseVNode("span", _hoisted_44$1, toDisplayString(selectedRange.value === "all" ? unref(t)("analytics.personaScopeAll") : selectedRange.value === "30d" ? unref(t)("analytics.personaScope30d") : unref(t)("analytics.personaScope7d")), 1)]), createBaseVNode("div", _hoisted_45$1, [createBaseVNode("div", _hoisted_46$1, [createBaseVNode("p", _hoisted_47$1, toDisplayString(stats.value.userPersona.summary), 1), stats.value.userPersona.signatureTags.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_48$1, [createBaseVNode("span", _hoisted_49$1, toDisplayString(unref(t)("analytics.personaGenres")), 1), createBaseVNode("div", _hoisted_50$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(stats.value.userPersona.signatureTags, (tag) => {
+								return openBlock(), createElementBlock("span", {
+									key: tag,
+									class: "mv-persona-tag"
+								}, " #" + toDisplayString(tag), 1);
+							}), 128))])])) : createCommentVNode("", true)]), createBaseVNode("div", _hoisted_51$1, [
+								createBaseVNode("div", _hoisted_52$1, [
+									createBaseVNode("span", _hoisted_53$1, toDisplayString(unref(t)("analytics.personaTimeSlot")), 1),
+									createBaseVNode("span", _hoisted_54$1, toDisplayString(stats.value.userPersona.timeSlotTrait.label), 1),
+									createBaseVNode("span", _hoisted_55$1, toDisplayString(stats.value.userPersona.timeSlotTrait.description), 1)
+								]),
+								createBaseVNode("div", _hoisted_56$1, [
+									createBaseVNode("span", _hoisted_57$1, toDisplayString(unref(t)("analytics.personaPacing")), 1),
+									createBaseVNode("span", _hoisted_58$1, toDisplayString(stats.value.userPersona.pacingTrait.label), 1),
+									createBaseVNode("span", _hoisted_59$1, toDisplayString(stats.value.userPersona.pacingTrait.avgDurationText) + " · " + toDisplayString(unref(t)("analytics.personaCompletionRate", { rate: stats.value.userPersona.pacingTrait.completionBadge })), 1)
+								]),
+								createBaseVNode("div", _hoisted_60$1, [
+									createBaseVNode("span", _hoisted_61$1, toDisplayString(unref(t)("analytics.personaTaste")), 1),
+									createBaseVNode("span", _hoisted_62$1, toDisplayString(stats.value.userPersona.tasteLoyalty.label), 1),
+									createBaseVNode("span", _hoisted_63$1, toDisplayString(stats.value.userPersona.tasteLoyalty.actressDiversityText) + " · " + toDisplayString(stats.value.userPersona.tasteLoyalty.topMakerText), 1)
+								])
+							])])])]),
+							createBaseVNode("section", _hoisted_64$1, [createBaseVNode("div", _hoisted_65$1, [createBaseVNode("div", _hoisted_66$1, [createBaseVNode("div", _hoisted_67$1, [createBaseVNode("h2", _hoisted_68$1, toDisplayString(unref(t)("analytics.heatmapTitle")), 1), createBaseVNode("span", _hoisted_69$1, [hoveredDayInfo.value ? (openBlock(), createElementBlock("span", _hoisted_70$1, toDisplayString(hoveredDayInfo.value), 1)) : (openBlock(), createElementBlock("span", _hoisted_71$1, toDisplayString(unref(t)("analytics.heatmapActiveDays", { days: stats.value.activeDaysCount })), 1))])]), createBaseVNode("div", {
+								class: "mv-heatmap-legend",
+								"aria-label": unref(t)("analytics.heatmapLegendAria")
+							}, [
+								createBaseVNode("span", null, toDisplayString(unref(t)("analytics.heatmapLess")), 1),
+								_cache[9] || (_cache[9] = createBaseVNode("span", {
+									class: "mv-heatmap-box level-0",
+									"aria-hidden": "true"
+								}, null, -1)),
+								_cache[10] || (_cache[10] = createBaseVNode("span", {
+									class: "mv-heatmap-box level-1",
+									"aria-hidden": "true"
+								}, null, -1)),
+								_cache[11] || (_cache[11] = createBaseVNode("span", {
+									class: "mv-heatmap-box level-2",
+									"aria-hidden": "true"
+								}, null, -1)),
+								_cache[12] || (_cache[12] = createBaseVNode("span", {
+									class: "mv-heatmap-box level-3",
+									"aria-hidden": "true"
+								}, null, -1)),
+								_cache[13] || (_cache[13] = createBaseVNode("span", {
+									class: "mv-heatmap-box level-4",
+									"aria-hidden": "true"
+								}, null, -1)),
+								createBaseVNode("span", null, toDisplayString(unref(t)("analytics.heatmapMore")), 1)
+							], 8, _hoisted_72$1)]), createBaseVNode("div", _hoisted_73$1, [createBaseVNode("div", {
+								ref_key: "heatmapScrollEl",
+								ref: heatmapScrollEl,
+								class: "mv-heatmap-scroll",
+								onScroll: onHeatmapScroll
+							}, [createBaseVNode("div", _hoisted_74$1, [createBaseVNode("div", _hoisted_75$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(monthLabels.value, (m) => {
+								return openBlock(), createElementBlock("span", {
+									key: m.col,
+									class: "mv-heatmap-month-label",
+									style: normalizeStyle({ gridColumnStart: m.col + 1 })
+								}, toDisplayString(m.text), 5);
+							}), 128))]), createBaseVNode("div", _hoisted_76$1, [
+								createBaseVNode("div", _hoisted_77$1, [
+									_cache[14] || (_cache[14] = createBaseVNode("span", null, null, -1)),
+									createBaseVNode("span", null, toDisplayString(unref(t)("analytics.weekdayMon")), 1),
+									_cache[15] || (_cache[15] = createBaseVNode("span", null, null, -1)),
+									createBaseVNode("span", null, toDisplayString(unref(t)("analytics.weekdayWed")), 1),
+									_cache[16] || (_cache[16] = createBaseVNode("span", null, null, -1)),
+									createBaseVNode("span", null, toDisplayString(unref(t)("analytics.weekdayFri")), 1),
+									_cache[17] || (_cache[17] = createBaseVNode("span", null, null, -1))
+								]),
+								createBaseVNode("p", _hoisted_78$1, toDisplayString(unref(t)("analytics.heatmapKeys")), 1),
+								createBaseVNode("div", {
+									class: "mv-heatmap-grid",
+									role: "group",
+									"aria-labelledby": "mv-heatmap-title",
+									"aria-describedby": "mv-heatmap-keys",
+									onKeydown: _cache[3] || (_cache[3] = ($event) => moveChartFocus($event, 7))
+								}, [(openBlock(true), createElementBlock(Fragment, null, renderList(heatmapDays.value, (day, idx) => {
+									return openBlock(), createElementBlock("button", {
+										key: idx,
+										type: "button",
+										class: normalizeClass(["mv-heatmap-box", `level-${day.level}`]),
+										tabindex: idx === heatmapTabStop.value ? 0 : -1,
+										"aria-label": day.label,
+										onMouseenter: ($event) => showTooltip($event, day.label),
+										onMouseleave: hideTooltip,
+										onFocus: ($event) => {
+											heatmapFocusIndex.value = idx;
+											showTooltip($event, day.label);
+										},
+										onBlur: hideTooltip,
+										onClick: ($event) => showTooltip($event, day.label)
+									}, null, 42, _hoisted_79$1);
+								}), 128))], 32)
+							])])], 544)])])]),
+							createBaseVNode("section", _hoisted_80$1, [createBaseVNode("div", _hoisted_81$1, [createBaseVNode("div", _hoisted_82$1, [createBaseVNode("div", _hoisted_83$1, [createBaseVNode("h2", _hoisted_84$1, toDisplayString(unref(t)("analytics.hourlyTitle")), 1), createBaseVNode("span", _hoisted_85$1, toDisplayString(unref(t)("analytics.hourlySubtitle")), 1)])]), createBaseVNode("div", _hoisted_86$1, [createBaseVNode("p", _hoisted_87$1, toDisplayString(unref(t)("analytics.hourlyKeys")), 1), createBaseVNode("div", {
+								class: "mv-barchart-bars",
 								role: "group",
-								"aria-labelledby": "mv-heatmap-title",
-								"aria-describedby": "mv-heatmap-keys",
-								onKeydown: _cache[3] || (_cache[3] = ($event) => moveChartFocus($event, 7))
-							}, [(openBlock(true), createElementBlock(Fragment, null, renderList(heatmapDays.value, (day, idx) => {
+								"aria-labelledby": "mv-hourly-title",
+								"aria-describedby": "mv-hourly-keys",
+								onKeydown: _cache[4] || (_cache[4] = ($event) => moveChartFocus($event))
+							}, [(openBlock(true), createElementBlock(Fragment, null, renderList(hourlyBars.value, (item) => {
 								return openBlock(), createElementBlock("button", {
-									key: idx,
+									key: item.hour,
 									type: "button",
-									class: normalizeClass(["mv-heatmap-box", `level-${day.level}`]),
-									tabindex: idx === heatmapTabStop.value ? 0 : -1,
-									"aria-label": day.label,
-									onMouseenter: ($event) => showTooltip($event, day.label),
+									class: "mv-bar-col",
+									tabindex: item.hour === hourFocusIndex.value ? 0 : -1,
+									"aria-label": item.label,
+									onMouseenter: ($event) => showTooltip($event, item.label),
 									onMouseleave: hideTooltip,
 									onFocus: ($event) => {
-										heatmapFocusIndex.value = idx;
-										showTooltip($event, day.label);
+										hourFocusIndex.value = item.hour;
+										showTooltip($event, item.label);
 									},
 									onBlur: hideTooltip,
-									onClick: ($event) => showTooltip($event, day.label)
-								}, null, 42, _hoisted_79$1);
-							}), 128))], 32)
-						])])], 544)])])]),
-						createBaseVNode("section", _hoisted_80$1, [createBaseVNode("div", _hoisted_81$1, [createBaseVNode("div", _hoisted_82$1, [createBaseVNode("div", _hoisted_83$1, [createBaseVNode("h2", _hoisted_84$1, toDisplayString(unref(t)("analytics.hourlyTitle")), 1), createBaseVNode("span", _hoisted_85$1, toDisplayString(unref(t)("analytics.hourlySubtitle")), 1)])]), createBaseVNode("div", _hoisted_86$1, [createBaseVNode("p", _hoisted_87$1, toDisplayString(unref(t)("analytics.hourlyKeys")), 1), createBaseVNode("div", {
-							class: "mv-barchart-bars",
-							role: "group",
-							"aria-labelledby": "mv-hourly-title",
-							"aria-describedby": "mv-hourly-keys",
-							onKeydown: _cache[4] || (_cache[4] = ($event) => moveChartFocus($event))
-						}, [(openBlock(true), createElementBlock(Fragment, null, renderList(hourlyBars.value, (item) => {
-							return openBlock(), createElementBlock("button", {
-								key: item.hour,
-								type: "button",
-								class: "mv-bar-col",
-								tabindex: item.hour === hourFocusIndex.value ? 0 : -1,
-								"aria-label": item.label,
-								onMouseenter: ($event) => showTooltip($event, item.label),
-								onMouseleave: hideTooltip,
-								onFocus: ($event) => {
-									hourFocusIndex.value = item.hour;
-									showTooltip($event, item.label);
-								},
-								onBlur: hideTooltip,
-								onClick: ($event) => showTooltip($event, item.label)
-							}, [createBaseVNode("span", _hoisted_89$1, [createBaseVNode("span", {
-								class: normalizeClass(["mv-bar-fill", { "is-peak": item.percentage >= 70 }]),
-								style: normalizeStyle({ height: `${Math.max(4, item.percentage)}%` })
-							}, null, 6)]), createBaseVNode("span", _hoisted_90, [createBaseVNode("span", _hoisted_91, toDisplayString(item.hour % 3 === 0 ? `${item.hour}h` : ""), 1), createBaseVNode("span", _hoisted_92, toDisplayString(item.hour % 6 === 0 ? `${item.hour}h` : ""), 1)])], 40, _hoisted_88$1);
-						}), 128))], 32)])]), createBaseVNode("div", _hoisted_93, [createBaseVNode("div", _hoisted_94, [createBaseVNode("div", _hoisted_95, [createBaseVNode("h2", _hoisted_96, toDisplayString(unref(t)("analytics.durationTitle")), 1), createBaseVNode("span", _hoisted_97, toDisplayString(unref(t)("analytics.durationSubtitle")), 1)])]), createBaseVNode("div", _hoisted_98, [(openBlock(true), createElementBlock(Fragment, null, renderList(stats.value.habitBuckets, (bucket, bIdx) => {
-							return openBlock(), createElementBlock("div", {
-								key: bucket.label,
-								class: "mv-habit-row"
-							}, [createBaseVNode("div", _hoisted_99, [createBaseVNode("span", _hoisted_100, toDisplayString(getHabitBucketLabel(bIdx, bucket.label)), 1), createBaseVNode("span", _hoisted_101, [createTextVNode(toDisplayString(bucket.count) + " " + toDisplayString(unref(t)("analytics.kpiUnitMovies")) + " ", 1), createBaseVNode("span", _hoisted_102, "(" + toDisplayString(bucket.percentage) + "%)", 1)])]), createBaseVNode("div", _hoisted_103, [createBaseVNode("div", {
-								class: "mv-progress-bar",
-								style: normalizeStyle({ width: `${bucket.percentage}%` })
-							}, null, 4)])]);
-						}), 128))])])]),
-						createBaseVNode("section", _hoisted_104, [
-							createBaseVNode("div", _hoisted_105, [createBaseVNode("div", _hoisted_106, [createBaseVNode("div", _hoisted_107, [createBaseVNode("h2", _hoisted_108, toDisplayString(unref(t)("analytics.topActressesTitle")), 1), createBaseVNode("span", _hoisted_109, toDisplayString(unref(t)("analytics.topActressesSubtitle")), 1)])]), stats.value.topActresses.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_110, [createBaseVNode("span", null, toDisplayString(unref(t)("analytics.noActresses")), 1)])) : (openBlock(), createElementBlock("div", _hoisted_111, [(openBlock(true), createElementBlock(Fragment, null, renderList(stats.value.topActresses, (act, idx) => {
+									onClick: ($event) => showTooltip($event, item.label)
+								}, [createBaseVNode("span", _hoisted_89$1, [createBaseVNode("span", {
+									class: normalizeClass(["mv-bar-fill", { "is-peak": item.percentage >= 70 }]),
+									style: normalizeStyle({ height: `${Math.max(4, item.percentage)}%` })
+								}, null, 6)]), createBaseVNode("span", _hoisted_90$1, [createBaseVNode("span", _hoisted_91$1, toDisplayString(item.hour % 3 === 0 ? `${item.hour}h` : ""), 1), createBaseVNode("span", _hoisted_92$1, toDisplayString(item.hour % 6 === 0 ? `${item.hour}h` : ""), 1)])], 40, _hoisted_88$1);
+							}), 128))], 32)])]), createBaseVNode("div", _hoisted_93$1, [createBaseVNode("div", _hoisted_94$1, [createBaseVNode("div", _hoisted_95$1, [createBaseVNode("h2", _hoisted_96$1, toDisplayString(unref(t)("analytics.durationTitle")), 1), createBaseVNode("span", _hoisted_97$1, toDisplayString(unref(t)("analytics.durationSubtitle")), 1)])]), createBaseVNode("div", _hoisted_98$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(stats.value.habitBuckets, (bucket, bIdx) => {
 								return openBlock(), createElementBlock("div", {
-									key: act.name,
-									class: "mv-rank-row"
-								}, [createBaseVNode("div", { class: normalizeClass(["mv-rank-num", {
-									"is-top": idx === 0,
-									"is-podium": idx < 3
-								}]) }, toDisplayString(idx + 1), 3), createBaseVNode("div", _hoisted_112, [createBaseVNode("div", _hoisted_113, [createBaseVNode("a", {
-									href: unref(siteSearchUrl)(act.name),
-									target: "_blank",
-									rel: "noopener noreferrer",
-									class: "mv-actress-link",
-									title: unref(t)("hub.searchInSite", {
-										site: unref(siteLabel)(),
-										code: act.name,
-										title: ""
-									})
-								}, [createBaseVNode("span", _hoisted_115, toDisplayString(act.name), 1), _cache[17] || (_cache[17] = createBaseVNode("svg", {
-									class: "mv-link-arrow",
-									viewBox: "0 0 12 12",
-									"aria-hidden": "true"
-								}, [createBaseVNode("path", { d: "M3.5 1.5h7v7M10.5 1.5 2 10" })], -1))], 8, _hoisted_114), createBaseVNode("span", _hoisted_116, toDisplayString(unref(t)("analytics.timesAndDuration", {
-									count: act.count,
-									duration: unref(formatDuration)(act.seconds)
-								})), 1)]), createBaseVNode("div", _hoisted_117, [createBaseVNode("div", {
+									key: bucket.label,
+									class: "mv-habit-row"
+								}, [createBaseVNode("div", _hoisted_99$1, [createBaseVNode("span", _hoisted_100$1, toDisplayString(getHabitBucketLabel(bIdx, bucket.label)), 1), createBaseVNode("span", _hoisted_101$1, [createTextVNode(toDisplayString(bucket.count) + " " + toDisplayString(unref(t)("analytics.kpiUnitMovies")) + " ", 1), createBaseVNode("span", _hoisted_102$1, "(" + toDisplayString(bucket.percentage) + "%)", 1)])]), createBaseVNode("div", _hoisted_103$1, [createBaseVNode("div", {
 									class: "mv-progress-bar",
-									style: normalizeStyle({ width: `${act.percentage}%` })
-								}, null, 4)])])]);
-							}), 128))]))]),
-							createBaseVNode("div", _hoisted_118, [createBaseVNode("div", _hoisted_119, [createBaseVNode("div", _hoisted_120, [createBaseVNode("h2", _hoisted_121, toDisplayString(unref(t)("analytics.topGenresTitle")), 1), createBaseVNode("span", _hoisted_122, toDisplayString(unref(t)("analytics.topGenresSubtitle")), 1)])]), stats.value.topGenres.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_123, [createBaseVNode("span", null, toDisplayString(unref(t)("analytics.noGenres")), 1)])) : (openBlock(), createElementBlock("div", _hoisted_124, [(openBlock(true), createElementBlock(Fragment, null, renderList(stats.value.topGenres, (g, idx) => {
+									style: normalizeStyle({ width: `${bucket.percentage}%` })
+								}, null, 4)])]);
+							}), 128))])])]),
+							createBaseVNode("section", _hoisted_104$1, [
+								createBaseVNode("div", _hoisted_105$1, [createBaseVNode("div", _hoisted_106$1, [createBaseVNode("div", _hoisted_107$1, [createBaseVNode("h2", _hoisted_108$1, toDisplayString(unref(t)("analytics.topActressesTitle")), 1), createBaseVNode("span", _hoisted_109$1, toDisplayString(unref(t)("analytics.topActressesSubtitle")), 1)])]), stats.value.topActresses.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_110$1, [createBaseVNode("span", null, toDisplayString(unref(t)("analytics.noActresses")), 1)])) : (openBlock(), createElementBlock("div", _hoisted_111$1, [(openBlock(true), createElementBlock(Fragment, null, renderList(stats.value.topActresses, (act, idx) => {
+									return openBlock(), createElementBlock("div", {
+										key: act.name,
+										class: "mv-rank-row"
+									}, [createBaseVNode("div", { class: normalizeClass(["mv-rank-num", {
+										"is-top": idx === 0,
+										"is-podium": idx < 3
+									}]) }, toDisplayString(idx + 1), 3), createBaseVNode("div", _hoisted_112$1, [createBaseVNode("div", _hoisted_113, [createBaseVNode("a", {
+										href: unref(siteSearchUrl)(act.name),
+										target: "_blank",
+										rel: "noopener noreferrer",
+										class: "mv-actress-link",
+										title: unref(t)("hub.searchInSite", {
+											site: unref(siteLabel)(),
+											code: act.name,
+											title: ""
+										})
+									}, [createBaseVNode("span", _hoisted_115, toDisplayString(act.name), 1), _cache[18] || (_cache[18] = createBaseVNode("svg", {
+										class: "mv-link-arrow",
+										viewBox: "0 0 12 12",
+										"aria-hidden": "true"
+									}, [createBaseVNode("path", { d: "M3.5 1.5h7v7M10.5 1.5 2 10" })], -1))], 8, _hoisted_114), createBaseVNode("span", _hoisted_116, toDisplayString(unref(t)("analytics.timesAndDuration", {
+										count: act.count,
+										duration: unref(formatDuration)(act.seconds)
+									})), 1)]), createBaseVNode("div", _hoisted_117, [createBaseVNode("div", {
+										class: "mv-progress-bar",
+										style: normalizeStyle({ width: `${act.percentage}%` })
+									}, null, 4)])])]);
+								}), 128))]))]),
+								createBaseVNode("div", _hoisted_118, [createBaseVNode("div", _hoisted_119, [createBaseVNode("div", _hoisted_120, [createBaseVNode("h2", _hoisted_121, toDisplayString(unref(t)("analytics.topGenresTitle")), 1), createBaseVNode("span", _hoisted_122, toDisplayString(unref(t)("analytics.topGenresSubtitle")), 1)])]), stats.value.topGenres.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_123, [createBaseVNode("span", null, toDisplayString(unref(t)("analytics.noGenres")), 1)])) : (openBlock(), createElementBlock("div", _hoisted_124, [(openBlock(true), createElementBlock(Fragment, null, renderList(stats.value.topGenres, (g, idx) => {
+									return openBlock(), createElementBlock("div", {
+										key: g.genre,
+										class: "mv-genre-row"
+									}, [createBaseVNode("div", _hoisted_125, [createBaseVNode("span", _hoisted_126, toDisplayString(idx + 1) + ".", 1), createBaseVNode("span", {
+										class: "mv-genre-label",
+										title: g.genre
+									}, toDisplayString(g.genre), 9, _hoisted_127)]), createBaseVNode("div", _hoisted_128, [createBaseVNode("div", _hoisted_129, [createBaseVNode("div", {
+										class: "mv-progress-bar",
+										style: normalizeStyle({ width: `${Math.round(g.count / maxGenreCount.value * 100)}%` })
+									}, null, 4)]), createBaseVNode("span", _hoisted_130, toDisplayString(g.count) + " " + toDisplayString(unref(t)("analytics.kpiUnitMovies")), 1)])]);
+								}), 128))]))]),
+								createBaseVNode("div", _hoisted_131, [createBaseVNode("div", _hoisted_132, [createBaseVNode("div", _hoisted_133, [createBaseVNode("h2", _hoisted_134, toDisplayString(unref(t)("analytics.topMakersTitle")), 1), createBaseVNode("span", _hoisted_135, toDisplayString(unref(t)("analytics.topMakersSubtitle")), 1)])]), stats.value.topMakers.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_136, [createBaseVNode("span", null, toDisplayString(unref(t)("analytics.noMakers")), 1)])) : (openBlock(), createElementBlock("div", _hoisted_137, [(openBlock(true), createElementBlock(Fragment, null, renderList(stats.value.topMakers, (m, idx) => {
+									return openBlock(), createElementBlock("div", {
+										key: m.maker,
+										class: "mv-maker-row"
+									}, [createBaseVNode("div", _hoisted_138, [createBaseVNode("span", _hoisted_139, toDisplayString(idx + 1), 1), createBaseVNode("span", {
+										class: "mv-maker-name",
+										title: m.maker
+									}, toDisplayString(m.maker), 9, _hoisted_140)]), createBaseVNode("span", _hoisted_141, toDisplayString(m.count) + " " + toDisplayString(unref(t)("analytics.kpiUnitMovies")), 1)]);
+								}), 128))]))])
+							])
+						], 64)),
+						unref(settings).showRatingInsights && (stats.value.totalCount > 0 || hasRatingInsights.value) ? (openBlock(), createElementBlock("section", {
+							key: 2,
+							class: "mv-rating-section",
+							"aria-label": unref(t)("analytics.ratingTitle")
+						}, [createBaseVNode("div", _hoisted_143, [createBaseVNode("div", _hoisted_144, [createBaseVNode("div", _hoisted_145, [createBaseVNode("h2", _hoisted_146, toDisplayString(unref(t)("analytics.ratingTitle")), 1), createBaseVNode("span", _hoisted_147, toDisplayString(unref(t)("analytics.ratingSubtitle")), 1)])]), !hasRatingInsights.value ? (openBlock(), createElementBlock("div", _hoisted_148, [createBaseVNode("span", null, toDisplayString(unref(t)("analytics.ratingEmpty")), 1)])) : (openBlock(), createElementBlock("div", _hoisted_149, [
+							createBaseVNode("div", _hoisted_150, [
+								createBaseVNode("div", _hoisted_151, [createBaseVNode("span", _hoisted_152, toDisplayString(unref(t)("analytics.ratingCount")), 1), createBaseVNode("span", _hoisted_153, toDisplayString(ratingInsights.value.ratedCount), 1)]),
+								createBaseVNode("div", _hoisted_154, [createBaseVNode("span", _hoisted_155, toDisplayString(unref(t)("analytics.ratingAvg")), 1), createBaseVNode("span", _hoisted_156, toDisplayString(ratingInsights.value.ratedCount > 0 ? `★ ${ratingInsights.value.averageRating.toFixed(1)}` : "—"), 1)]),
+								createBaseVNode("div", _hoisted_157, [createBaseVNode("span", _hoisted_158, toDisplayString(unref(t)("analytics.ratingFiveStar")), 1), createBaseVNode("span", _hoisted_159, toDisplayString(ratingInsights.value.fiveStarCount), 1)]),
+								createBaseVNode("div", _hoisted_160, [createBaseVNode("span", _hoisted_161, toDisplayString(unref(t)("analytics.ratingHighShare")), 1), createBaseVNode("span", _hoisted_162, toDisplayString(ratingInsights.value.highRatedShare) + "%", 1)])
+							]),
+							createBaseVNode("div", _hoisted_163, [createBaseVNode("div", _hoisted_164, [ratingInsights.value.ratedCount > 0 ? (openBlock(), createElementBlock("div", _hoisted_165, [createBaseVNode("div", _hoisted_166, toDisplayString(unref(t)("analytics.ratingDist")), 1), createBaseVNode("div", _hoisted_167, [(openBlock(true), createElementBlock(Fragment, null, renderList(ratingInsights.value.distribution, (bucket) => {
 								return openBlock(), createElementBlock("div", {
-									key: g.genre,
-									class: "mv-genre-row"
-								}, [createBaseVNode("div", _hoisted_125, [createBaseVNode("span", _hoisted_126, toDisplayString(idx + 1) + ".", 1), createBaseVNode("span", {
-									class: "mv-genre-label",
-									title: g.genre
-								}, toDisplayString(g.genre), 9, _hoisted_127)]), createBaseVNode("div", _hoisted_128, [createBaseVNode("div", _hoisted_129, [createBaseVNode("div", {
-									class: "mv-progress-bar",
-									style: normalizeStyle({ width: `${Math.round(g.count / maxGenreCount.value * 100)}%` })
-								}, null, 4)]), createBaseVNode("span", _hoisted_130, toDisplayString(g.count) + " " + toDisplayString(unref(t)("analytics.kpiUnitMovies")), 1)])]);
-							}), 128))]))]),
-							createBaseVNode("div", _hoisted_131, [createBaseVNode("div", _hoisted_132, [createBaseVNode("div", _hoisted_133, [createBaseVNode("h2", _hoisted_134, toDisplayString(unref(t)("analytics.topMakersTitle")), 1), createBaseVNode("span", _hoisted_135, toDisplayString(unref(t)("analytics.topMakersSubtitle")), 1)])]), stats.value.topMakers.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_136, [createBaseVNode("span", null, toDisplayString(unref(t)("analytics.noMakers")), 1)])) : (openBlock(), createElementBlock("div", _hoisted_137, [(openBlock(true), createElementBlock(Fragment, null, renderList(stats.value.topMakers, (m, idx) => {
+									key: bucket.stars,
+									class: "mv-rating-dist-row"
+								}, [
+									createBaseVNode("span", _hoisted_168, toDisplayString(bucket.stars) + "★", 1),
+									createBaseVNode("div", _hoisted_169, [createBaseVNode("div", {
+										class: "mv-progress-bar",
+										style: normalizeStyle({ width: `${bucket.percentage}%` })
+									}, null, 4)]),
+									createBaseVNode("span", _hoisted_170, toDisplayString(bucket.count), 1)
+								]);
+							}), 128))])])) : createCommentVNode("", true), ratingInsights.value.topTags.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_171, [createBaseVNode("div", _hoisted_172, toDisplayString(unref(t)("analytics.ratingTags")), 1), createBaseVNode("div", _hoisted_173, [(openBlock(true), createElementBlock(Fragment, null, renderList(ratingInsights.value.topTags, (tagItem) => {
+								return openBlock(), createElementBlock("span", {
+									key: tagItem.tag,
+									class: "mv-rating-tag-chip"
+								}, [
+									createBaseVNode("span", _hoisted_174, toDisplayString(tagItem.tag), 1),
+									createBaseVNode("span", _hoisted_175, "×" + toDisplayString(tagItem.count), 1),
+									tagItem.avgRating > 0 ? (openBlock(), createElementBlock("span", _hoisted_176, "★" + toDisplayString(tagItem.avgRating.toFixed(1)), 1)) : createCommentVNode("", true)
+								]);
+							}), 128))])])) : createCommentVNode("", true)]), createBaseVNode("div", _hoisted_177, [createBaseVNode("div", _hoisted_178, [createVNode(unref(MvSegmented_default), {
+								modelValue: ratingRankTab.value,
+								"onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => ratingRankTab.value = $event),
+								options: ratingRankOptions.value,
+								"aria-label": unref(t)("analytics.ratingTitle")
+							}, null, 8, [
+								"modelValue",
+								"options",
+								"aria-label"
+							])]), activeRatedRankItems.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_179, [createBaseVNode("span", null, toDisplayString(unref(t)("analytics.ratingNoRankedMeta")), 1)])) : (openBlock(), createElementBlock("div", _hoisted_180, [(openBlock(true), createElementBlock(Fragment, null, renderList(activeRatedRankItems.value, (item, idx) => {
 								return openBlock(), createElementBlock("div", {
-									key: m.maker,
-									class: "mv-maker-row"
-								}, [createBaseVNode("div", _hoisted_138, [createBaseVNode("span", _hoisted_139, toDisplayString(idx + 1), 1), createBaseVNode("span", {
-									class: "mv-maker-name",
-									title: m.maker
-								}, toDisplayString(m.maker), 9, _hoisted_140)]), createBaseVNode("span", _hoisted_141, toDisplayString(m.count) + " " + toDisplayString(unref(t)("analytics.kpiUnitMovies")), 1)]);
-							}), 128))]))])
-						]),
-						createBaseVNode("section", _hoisted_142, [createBaseVNode("div", _hoisted_143, [createBaseVNode("div", _hoisted_144, [createBaseVNode("div", _hoisted_145, [createBaseVNode("h2", _hoisted_146, toDisplayString(unref(t)("analytics.recordsTitle")), 1), createBaseVNode("span", _hoisted_147, toDisplayString(unref(t)("analytics.recordsSubtitle")), 1)]), createBaseVNode("div", _hoisted_148, [createBaseVNode("div", _hoisted_149, [withDirectives(createBaseVNode("input", {
+									key: `${ratingRankTab.value}-${item.label}`,
+									class: "mv-rating-rank-row"
+								}, [
+									createBaseVNode("span", { class: normalizeClass(["mv-rank-num", {
+										"is-top": idx === 0,
+										"is-podium": idx < 3
+									}]) }, toDisplayString(idx + 1), 3),
+									createBaseVNode("div", _hoisted_181, [item.href ? (openBlock(), createElementBlock("a", {
+										key: 0,
+										href: item.href,
+										target: "_blank",
+										rel: "noopener noreferrer",
+										class: "mv-actress-link"
+									}, [createBaseVNode("span", _hoisted_183, toDisplayString(item.label), 1), _cache[19] || (_cache[19] = createBaseVNode("svg", {
+										class: "mv-link-arrow",
+										viewBox: "0 0 12 12",
+										"aria-hidden": "true"
+									}, [createBaseVNode("path", { d: "M3.5 1.5h7v7M10.5 1.5 2 10" })], -1))], 8, _hoisted_182)) : (openBlock(), createElementBlock("span", {
+										key: 1,
+										class: "mv-rating-rank-label",
+										title: item.label
+									}, toDisplayString(item.label), 9, _hoisted_184))]),
+									createBaseVNode("span", _hoisted_185, " ★ " + toDisplayString(item.avgRating.toFixed(1)) + " · " + toDisplayString(unref(t)("analytics.ratingWorksCount", { count: item.count })), 1)
+								]);
+							}), 128))]))])]),
+							ratingInsights.value.highlights.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_186, [createBaseVNode("div", _hoisted_187, toDisplayString(unref(t)("analytics.ratingHighlights")), 1), createBaseVNode("div", _hoisted_188, [(openBlock(true), createElementBlock(Fragment, null, renderList(ratingInsights.value.highlights, (item) => {
+								return openBlock(), createElementBlock("div", {
+									key: item.code,
+									class: "mv-rating-highlight-item"
+								}, [createBaseVNode("div", _hoisted_189, [
+									createBaseVNode("a", {
+										href: unref(siteVideoUrl)(item.code),
+										target: "_blank",
+										rel: "noopener noreferrer",
+										class: "mv-code-pill"
+									}, toDisplayString(item.code), 9, _hoisted_190),
+									createBaseVNode("span", {
+										class: "mv-rating-highlight-title",
+										title: item.title
+									}, toDisplayString(item.title), 9, _hoisted_191),
+									createBaseVNode("span", _hoisted_192, "★ " + toDisplayString(item.rating), 1)
+								]), item.tags.length || item.note ? (openBlock(), createElementBlock("div", _hoisted_193, [(openBlock(true), createElementBlock(Fragment, null, renderList(item.tags.slice(0, 3), (tag) => {
+									return openBlock(), createElementBlock("span", {
+										key: tag,
+										class: "mv-tag-genre"
+									}, toDisplayString(tag), 1);
+								}), 128)), item.note ? (openBlock(), createElementBlock("span", {
+									key: 0,
+									class: "mv-rating-highlight-note",
+									title: item.note
+								}, toDisplayString(item.note), 9, _hoisted_194)) : createCommentVNode("", true)])) : createCommentVNode("", true)]);
+							}), 128))])])) : createCommentVNode("", true)
+						]))])], 8, _hoisted_142)) : createCommentVNode("", true),
+						stats.value.totalCount > 0 ? (openBlock(), createElementBlock("section", _hoisted_195, [createBaseVNode("div", _hoisted_196, [createBaseVNode("div", _hoisted_197, [createBaseVNode("div", _hoisted_198, [createBaseVNode("h2", _hoisted_199, toDisplayString(unref(t)("analytics.recordsTitle")), 1), createBaseVNode("span", _hoisted_200, toDisplayString(unref(t)("analytics.recordsSubtitle")), 1)]), createBaseVNode("div", _hoisted_201, [createBaseVNode("div", _hoisted_202, [withDirectives(createBaseVNode("input", {
 							ref_key: "searchInput",
 							ref: searchInput,
-							"onUpdate:modelValue": _cache[5] || (_cache[5] = ($event) => searchQuery.value = $event),
+							"onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => searchQuery.value = $event),
 							type: "text",
 							placeholder: unref(t)("analytics.searchRecordsPlaceholder"),
 							"aria-label": unref(t)("analytics.searchRecordsPlaceholder"),
 							class: "mv-search-input",
 							autocomplete: "off",
 							spellcheck: "false"
-						}, null, 8, _hoisted_150), [[vModelText, searchQuery.value]]), searchQuery.value ? (openBlock(), createElementBlock("button", {
+						}, null, 8, _hoisted_203), [[vModelText, searchQuery.value]]), searchQuery.value ? (openBlock(), createElementBlock("button", {
 							key: 0,
 							type: "button",
 							class: "mv-search-clear",
 							title: unref(t)("analytics.clearSearch"),
 							"aria-label": unref(t)("analytics.clearSearch"),
 							onClick: clearSearch
-						}, [..._cache[18] || (_cache[18] = [createBaseVNode("svg", {
+						}, [..._cache[20] || (_cache[20] = [createBaseVNode("svg", {
 							viewBox: "0 0 24 24",
 							class: "mv-clear-icon",
 							"aria-hidden": "true"
-						}, [createBaseVNode("path", { d: "M18 6 6 18M6 6l12 12" })], -1)])], 8, _hoisted_151)) : createCommentVNode("", true)]), createBaseVNode("span", _hoisted_152, toDisplayString(unref(t)("analytics.recordsCount", { count: filteredRecords.value.length })), 1)])]), filteredRecords.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_153, [createBaseVNode("p", null, toDisplayString(unref(t)("analytics.noMatchingRecords", { query: searchQuery.value })), 1), createVNode(unref(MvButton_default), {
+						}, [createBaseVNode("path", { d: "M18 6 6 18M6 6l12 12" })], -1)])], 8, _hoisted_204)) : createCommentVNode("", true)]), createBaseVNode("span", _hoisted_205, toDisplayString(unref(t)("analytics.recordsCount", { count: filteredRecords.value.length })), 1)])]), filteredRecords.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_206, [createBaseVNode("p", null, toDisplayString(unref(t)("analytics.noMatchingRecords", { query: searchQuery.value })), 1), createVNode(unref(MvButton_default), {
 							variant: "secondary",
 							size: "sm",
 							onClick: clearSearch
 						}, {
 							default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("analytics.clearFilterBtn")), 1)]),
 							_: 1
-						})])) : (openBlock(), createElementBlock("div", _hoisted_154, [
-							createBaseVNode("div", _hoisted_155, [createBaseVNode("table", _hoisted_156, [createBaseVNode("thead", null, [createBaseVNode("tr", null, [
-								createBaseVNode("th", _hoisted_157, toDisplayString(unref(t)("analytics.thCode")), 1),
-								createBaseVNode("th", _hoisted_158, toDisplayString(unref(t)("analytics.thInfo")), 1),
-								createBaseVNode("th", _hoisted_159, toDisplayString(unref(t)("analytics.thProgress")), 1),
-								createBaseVNode("th", _hoisted_160, toDisplayString(unref(t)("analytics.thDate")), 1),
-								createBaseVNode("th", _hoisted_161, toDisplayString(unref(t)("analytics.thActions")), 1)
+						})])) : (openBlock(), createElementBlock("div", _hoisted_207, [
+							createBaseVNode("div", _hoisted_208, [createBaseVNode("table", _hoisted_209, [createBaseVNode("thead", null, [createBaseVNode("tr", null, [
+								createBaseVNode("th", _hoisted_210, toDisplayString(unref(t)("analytics.thCode")), 1),
+								createBaseVNode("th", _hoisted_211, toDisplayString(unref(t)("analytics.thInfo")), 1),
+								createBaseVNode("th", _hoisted_212, toDisplayString(unref(t)("analytics.thProgress")), 1),
+								createBaseVNode("th", _hoisted_213, toDisplayString(unref(t)("analytics.thDate")), 1),
+								createBaseVNode("th", _hoisted_214, toDisplayString(unref(t)("analytics.thActions")), 1)
 							])]), createBaseVNode("tbody", null, [(openBlock(true), createElementBlock(Fragment, null, renderList(displayedRecords.value, (record) => {
 								return openBlock(), createElementBlock("tr", {
 									key: record.code,
 									class: "mv-record-row"
 								}, [
-									createBaseVNode("td", _hoisted_162, [createBaseVNode("a", {
+									createBaseVNode("td", _hoisted_215, [createBaseVNode("a", {
 										href: unref(siteVideoUrl)(record.code),
 										target: "_blank",
 										rel: "noopener noreferrer",
 										class: "mv-code-link",
 										title: unref(t)("analytics.openInMissav", { code: record.code })
-									}, toDisplayString(record.code), 9, _hoisted_163)]),
-									createBaseVNode("td", _hoisted_164, [createBaseVNode("div", {
+									}, toDisplayString(record.code), 9, _hoisted_216)]),
+									createBaseVNode("td", _hoisted_217, [createBaseVNode("div", {
 										class: "mv-record-title",
 										title: record.title
-									}, toDisplayString(record.title), 9, _hoisted_165), createBaseVNode("div", _hoisted_166, [
-										record.maker ? (openBlock(), createElementBlock("span", _hoisted_167, toDisplayString(record.maker), 1)) : createCommentVNode("", true),
+									}, toDisplayString(record.title), 9, _hoisted_218), createBaseVNode("div", _hoisted_219, [
+										unref(settings).showRatingInsights && recordPersonalRating(record.code) > 0 ? (openBlock(), createElementBlock("span", _hoisted_220, "★ " + toDisplayString(recordPersonalRating(record.code)), 1)) : createCommentVNode("", true),
+										record.maker ? (openBlock(), createElementBlock("span", _hoisted_221, toDisplayString(record.maker), 1)) : createCommentVNode("", true),
 										(openBlock(true), createElementBlock(Fragment, null, renderList(record.actresses.slice(0, 3), (actress) => {
 											return openBlock(), createElementBlock("span", {
 												key: actress,
@@ -28888,50 +31660,15 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 											}, toDisplayString(genre), 1);
 										}), 128))
 									])]),
-									createBaseVNode("td", _hoisted_168, [createBaseVNode("div", _hoisted_169, [createBaseVNode("div", _hoisted_170, [createBaseVNode("span", _hoisted_171, toDisplayString(getRecordProgress(record).percent) + "%", 1), getRecordProgress(record).isCompleted ? (openBlock(), createElementBlock("span", _hoisted_172, toDisplayString(unref(t)("analytics.completedBadge")), 1)) : createCommentVNode("", true)]), createBaseVNode("span", _hoisted_173, toDisplayString(getRecordProgress(record).timeText), 1)]), createBaseVNode("div", _hoisted_174, [createBaseVNode("div", {
+									createBaseVNode("td", _hoisted_222, [createBaseVNode("div", _hoisted_223, [createBaseVNode("div", _hoisted_224, [createBaseVNode("span", _hoisted_225, toDisplayString(getRecordProgress(record).percent) + "%", 1), getRecordProgress(record).isCompleted ? (openBlock(), createElementBlock("span", _hoisted_226, toDisplayString(unref(t)("analytics.completedBadge")), 1)) : createCommentVNode("", true)]), createBaseVNode("span", _hoisted_227, toDisplayString(getRecordProgress(record).timeText), 1)]), createBaseVNode("div", _hoisted_228, [createBaseVNode("div", {
 										class: normalizeClass(["mv-progress-bar", { "is-completed": getRecordProgress(record).isCompleted }]),
 										style: normalizeStyle({ width: `${getRecordProgress(record).percent}%` })
 									}, null, 6)])]),
-									createBaseVNode("td", _hoisted_175, [createBaseVNode("span", {
+									createBaseVNode("td", _hoisted_229, [createBaseVNode("span", {
 										class: "mv-date-text",
 										title: new Date(record.watchedAt).toLocaleString()
-									}, toDisplayString(unref(formatDate)(record.watchedAt)), 9, _hoisted_176)]),
-									createBaseVNode("td", _hoisted_177, [createBaseVNode("div", _hoisted_178, [createBaseVNode("a", {
-										href: unref(siteVideoUrl)(record.code),
-										target: "_blank",
-										rel: "noopener noreferrer",
-										class: "mv-action-btn mv-play-btn",
-										title: unref(t)("analytics.watchInNewTab"),
-										"aria-label": unref(t)("analytics.watchInNewTab")
-									}, [..._cache[19] || (_cache[19] = [createBaseVNode("svg", {
-										viewBox: "0 0 24 24",
-										class: "mv-action-icon",
-										"aria-hidden": "true"
-									}, [createBaseVNode("polygon", { points: "6 3 20 12 6 21 6 3" })], -1)])], 8, _hoisted_179), createBaseVNode("button", {
-										type: "button",
-										class: "mv-action-btn mv-delete-btn is-delete",
-										title: unref(t)("analytics.removeRecord"),
-										"aria-label": unref(t)("analytics.removeRecord"),
-										onClick: ($event) => handleDeleteRecord(record.code)
-									}, [..._cache[20] || (_cache[20] = [createBaseVNode("svg", {
-										viewBox: "0 0 24 24",
-										class: "mv-action-icon",
-										"aria-hidden": "true"
-									}, [createBaseVNode("path", { d: "M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" })], -1)])], 8, _hoisted_180)])])
-								]);
-							}), 128))])])]),
-							createBaseVNode("div", _hoisted_181, [(openBlock(true), createElementBlock(Fragment, null, renderList(displayedRecords.value, (record) => {
-								return openBlock(), createElementBlock("div", {
-									key: record.code,
-									class: "mv-record-card"
-								}, [
-									createBaseVNode("div", _hoisted_182, [createBaseVNode("div", _hoisted_183, [createBaseVNode("a", {
-										href: unref(siteVideoUrl)(record.code),
-										target: "_blank",
-										rel: "noopener noreferrer",
-										class: "mv-code-link",
-										title: unref(t)("analytics.openInMissav", { code: record.code })
-									}, toDisplayString(record.code), 9, _hoisted_184), createBaseVNode("span", _hoisted_185, toDisplayString(unref(formatDate)(record.watchedAt)), 1)]), createBaseVNode("div", _hoisted_186, [createBaseVNode("a", {
+									}, toDisplayString(unref(formatDate)(record.watchedAt)), 9, _hoisted_230)]),
+									createBaseVNode("td", _hoisted_231, [createBaseVNode("div", _hoisted_232, [createBaseVNode("a", {
 										href: unref(siteVideoUrl)(record.code),
 										target: "_blank",
 										rel: "noopener noreferrer",
@@ -28942,7 +31679,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										viewBox: "0 0 24 24",
 										class: "mv-action-icon",
 										"aria-hidden": "true"
-									}, [createBaseVNode("polygon", { points: "6 3 20 12 6 21 6 3" })], -1)])], 8, _hoisted_187), createBaseVNode("button", {
+									}, [createBaseVNode("polygon", { points: "6 3 20 12 6 21 6 3" })], -1)])], 8, _hoisted_233), createBaseVNode("button", {
 										type: "button",
 										class: "mv-action-btn mv-delete-btn is-delete",
 										title: unref(t)("analytics.removeRecord"),
@@ -28952,10 +31689,46 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										viewBox: "0 0 24 24",
 										class: "mv-action-icon",
 										"aria-hidden": "true"
-									}, [createBaseVNode("path", { d: "M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" })], -1)])], 8, _hoisted_188)])]),
-									createBaseVNode("div", _hoisted_189, toDisplayString(record.title), 1),
-									record.maker || record.actresses.length || record.genres.length ? (openBlock(), createElementBlock("div", _hoisted_190, [
-										record.maker ? (openBlock(), createElementBlock("span", _hoisted_191, toDisplayString(record.maker), 1)) : createCommentVNode("", true),
+									}, [createBaseVNode("path", { d: "M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" })], -1)])], 8, _hoisted_234)])])
+								]);
+							}), 128))])])]),
+							createBaseVNode("div", _hoisted_235, [(openBlock(true), createElementBlock(Fragment, null, renderList(displayedRecords.value, (record) => {
+								return openBlock(), createElementBlock("div", {
+									key: record.code,
+									class: "mv-record-card"
+								}, [
+									createBaseVNode("div", _hoisted_236, [createBaseVNode("div", _hoisted_237, [createBaseVNode("a", {
+										href: unref(siteVideoUrl)(record.code),
+										target: "_blank",
+										rel: "noopener noreferrer",
+										class: "mv-code-link",
+										title: unref(t)("analytics.openInMissav", { code: record.code })
+									}, toDisplayString(record.code), 9, _hoisted_238), createBaseVNode("span", _hoisted_239, toDisplayString(unref(formatDate)(record.watchedAt)), 1)]), createBaseVNode("div", _hoisted_240, [createBaseVNode("a", {
+										href: unref(siteVideoUrl)(record.code),
+										target: "_blank",
+										rel: "noopener noreferrer",
+										class: "mv-action-btn mv-play-btn",
+										title: unref(t)("analytics.watchInNewTab"),
+										"aria-label": unref(t)("analytics.watchInNewTab")
+									}, [..._cache[23] || (_cache[23] = [createBaseVNode("svg", {
+										viewBox: "0 0 24 24",
+										class: "mv-action-icon",
+										"aria-hidden": "true"
+									}, [createBaseVNode("polygon", { points: "6 3 20 12 6 21 6 3" })], -1)])], 8, _hoisted_241), createBaseVNode("button", {
+										type: "button",
+										class: "mv-action-btn mv-delete-btn is-delete",
+										title: unref(t)("analytics.removeRecord"),
+										"aria-label": unref(t)("analytics.removeRecord"),
+										onClick: ($event) => handleDeleteRecord(record.code)
+									}, [..._cache[24] || (_cache[24] = [createBaseVNode("svg", {
+										viewBox: "0 0 24 24",
+										class: "mv-action-icon",
+										"aria-hidden": "true"
+									}, [createBaseVNode("path", { d: "M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" })], -1)])], 8, _hoisted_242)])]),
+									createBaseVNode("div", _hoisted_243, toDisplayString(record.title), 1),
+									unref(settings).showRatingInsights && recordPersonalRating(record.code) > 0 || record.maker || record.actresses.length || record.genres.length ? (openBlock(), createElementBlock("div", _hoisted_244, [
+										unref(settings).showRatingInsights && recordPersonalRating(record.code) > 0 ? (openBlock(), createElementBlock("span", _hoisted_245, "★ " + toDisplayString(recordPersonalRating(record.code)), 1)) : createCommentVNode("", true),
+										record.maker ? (openBlock(), createElementBlock("span", _hoisted_246, toDisplayString(record.maker), 1)) : createCommentVNode("", true),
 										(openBlock(true), createElementBlock(Fragment, null, renderList(record.actresses.slice(0, 3), (actress) => {
 											return openBlock(), createElementBlock("span", {
 												key: actress,
@@ -28969,13 +31742,13 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 											}, toDisplayString(genre), 1);
 										}), 128))
 									])) : createCommentVNode("", true),
-									createBaseVNode("div", _hoisted_192, [createBaseVNode("div", _hoisted_193, [createBaseVNode("div", _hoisted_194, [createBaseVNode("span", _hoisted_195, toDisplayString(unref(t)("analytics.mobileProgress", { percent: getRecordProgress(record).percent })), 1), getRecordProgress(record).isCompleted ? (openBlock(), createElementBlock("span", _hoisted_196, toDisplayString(unref(t)("analytics.completedBadge")), 1)) : createCommentVNode("", true)]), createBaseVNode("span", _hoisted_197, toDisplayString(getRecordProgress(record).timeText), 1)]), createBaseVNode("div", _hoisted_198, [createBaseVNode("div", {
+									createBaseVNode("div", _hoisted_247, [createBaseVNode("div", _hoisted_248, [createBaseVNode("div", _hoisted_249, [createBaseVNode("span", _hoisted_250, toDisplayString(unref(t)("analytics.mobileProgress", { percent: getRecordProgress(record).percent })), 1), getRecordProgress(record).isCompleted ? (openBlock(), createElementBlock("span", _hoisted_251, toDisplayString(unref(t)("analytics.completedBadge")), 1)) : createCommentVNode("", true)]), createBaseVNode("span", _hoisted_252, toDisplayString(getRecordProgress(record).timeText), 1)]), createBaseVNode("div", _hoisted_253, [createBaseVNode("div", {
 										class: normalizeClass(["mv-progress-bar", { "is-completed": getRecordProgress(record).isCompleted }]),
 										style: normalizeStyle({ width: `${getRecordProgress(record).percent}%` })
 									}, null, 6)])])
 								]);
 							}), 128))]),
-							filteredRecords.value.length > displayLimit.value ? (openBlock(), createElementBlock("div", _hoisted_199, [createVNode(unref(MvButton_default), {
+							filteredRecords.value.length > displayLimit.value ? (openBlock(), createElementBlock("div", _hoisted_254, [createVNode(unref(MvButton_default), {
 								variant: "secondary",
 								size: "sm",
 								onClick: loadMore
@@ -28983,270 +31756,25 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("analytics.loadMoreRecords", { remaining: filteredRecords.value.length - displayLimit.value })), 1)]),
 								_: 1
 							})])) : createCommentVNode("", true)
-						]))])])
-					], 64)), activeTooltip.value ? (openBlock(), createElementBlock("div", {
-						key: 2,
-						class: normalizeClass(["mv-floating-tooltip", `is-${activeTooltip.value.placement}`]),
-						"aria-hidden": "true",
-						style: normalizeStyle({
-							left: `${activeTooltip.value.x}px`,
-							top: `${activeTooltip.value.y}px`
-						})
-					}, [createBaseVNode("span", _hoisted_200, toDisplayString(activeTooltip.value.text), 1), createBaseVNode("span", {
-						class: "mv-tooltip-arrow",
-						style: normalizeStyle({ left: `calc(50% + ${activeTooltip.value.arrowOffset}px)` })
-					}, null, 4)], 6)) : createCommentVNode("", true)]),
+						]))])])) : createCommentVNode("", true),
+						activeTooltip.value ? (openBlock(), createElementBlock("div", {
+							key: 4,
+							class: normalizeClass(["mv-floating-tooltip", `is-${activeTooltip.value.placement}`]),
+							"aria-hidden": "true",
+							style: normalizeStyle({
+								left: `${activeTooltip.value.x}px`,
+								top: `${activeTooltip.value.y}px`
+							})
+						}, [createBaseVNode("span", _hoisted_255, toDisplayString(activeTooltip.value.text), 1), createBaseVNode("span", {
+							class: "mv-tooltip-arrow",
+							style: normalizeStyle({ left: `calc(50% + ${activeTooltip.value.arrowOffset}px)` })
+						}, null, 4)], 6)) : createCommentVNode("", true)
+					]),
 					_: 1
 				}, 8, ["title"]);
 			};
 		}
-	}), [["__scopeId", "data-v-30d565be"]]);
-	function createDefaultMovieFilterState() {
-		return {
-			query: "",
-			watch: "all",
-			feature: "all",
-			duration: "all",
-			prefix: "all",
-			scope: "all",
-			actress: "all",
-			genre: "all",
-			maker: "all",
-			sort: "default"
-		};
-	}
-	var CHINESE_SUB_SLUG_RE = /(?:-chinese-subtitle|-ch)(?:$|[/?#])/i;
-	var CHINESE_SUB_TITLE_RE = /中文字幕|雙語字幕|双语字幕|中字/i;
-	var UNCENSORED_SLUG_RE = /(?:-uncensored-leak(?:ed)?|-uncensored|-leak)(?:$|[/?#])/i;
-	var UNCENSORED_TITLE_RE = /无码流出|無碼流出|无码破解|無碼破解|uncensored[\s-_]?leak/i;
-	function extractCodePrefix(code) {
-		const normalized = normalizeVideoCode(code);
-		if (!normalized) return "";
-		if (/^FC2(?:-PPV)?-/i.test(normalized)) return "FC2";
-		const dash = normalized.match(/^([A-Z0-9]+)-/);
-		if (dash?.[1]) return dash[1];
-		return normalized.match(/^([A-Z]{2,})/)?.[1] ?? "";
-	}
-	function detectMovieChineseSub(movie) {
-		return Boolean(movie.hasChineseSub || CHINESE_SUB_SLUG_RE.test(movie.id) || CHINESE_SUB_SLUG_RE.test(movie.path) || CHINESE_SUB_TITLE_RE.test(movie.title));
-	}
-	function detectMovieUncensored(movie) {
-		return Boolean(movie.hasUncensoredLeak || UNCENSORED_SLUG_RE.test(movie.id) || UNCENSORED_SLUG_RE.test(movie.path) || UNCENSORED_TITLE_RE.test(movie.title));
-	}
-	function mergeUniqueStrings(primary, secondary) {
-		const set = new Set();
-		for (const list of [primary, secondary]) {
-			if (!list) continue;
-			for (const item of list) {
-				const trimmed = item.trim();
-				if (trimmed) set.add(trimmed);
-			}
-		}
-		return [...set];
-	}
-	function enrichLocalMovies(movies, watchRecords, watchedCodes, playlists) {
-		const watchMap = new Map();
-		for (const record of watchRecords) if (record.code && !watchMap.has(record.code)) watchMap.set(record.code, record);
-		const playlistIdsByMovie = new Map();
-		for (const list of playlists) for (const id of list.movieIds) {
-			const arr = playlistIdsByMovie.get(id);
-			if (arr) arr.push(list.id);
-			else playlistIdsByMovie.set(id, [list.id]);
-		}
-		return movies.map((movie, order) => {
-			const code = normalizeVideoCode(movie.id);
-			const record = code ? watchMap.get(code) : void 0;
-			const prefix = extractCodePrefix(code || movie.id);
-			const hasChineseSub = detectMovieChineseSub(movie);
-			const hasUncensoredLeak = detectMovieUncensored(movie);
-			const isWatched = Boolean(code && watchedCodes.has(code) || record && (record.watchedSeconds > 0 || record.maxProgress > 0));
-			const hasResume = Boolean(record?.resume);
-			const duration = movie.duration && movie.duration > 0 ? movie.duration : record?.duration || 0;
-			const actresses = mergeUniqueStrings(movie.actresses, record?.actresses);
-			const genres = mergeUniqueStrings(movie.genres, record?.genres);
-			const maker = movie.maker?.trim() || record?.maker?.trim() || "";
-			return {
-				movie,
-				order,
-				code,
-				prefix,
-				hasChineseSub,
-				hasUncensoredLeak,
-				isWatched,
-				hasResume,
-				duration,
-				actresses,
-				genres,
-				maker,
-				addedAt: movie.addedAt || 0,
-				playlistIds: playlistIdsByMovie.get(movie.id) ?? [],
-				searchHaystack: [
-					movie.title,
-					movie.id,
-					code,
-					...actresses,
-					...genres,
-					maker
-				].filter(Boolean).join(" ").toLocaleLowerCase()
-			};
-		});
-	}
-	function toSortedFacets(counts) {
-		return [...counts.entries()].map(([value, count]) => ({
-			value,
-			count
-		})).sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
-	}
-	function buildMovieFilterFacets(items, playlists) {
-		let unwatchedCount = 0;
-		let watchedCount = 0;
-		let inProgressCount = 0;
-		let chineseSubCount = 0;
-		let uncensoredCount = 0;
-		let standardCount = 0;
-		let unlistedCount = 0;
-		let listedCount = 0;
-		let favoritedCount = 0;
-		let unfavoritedCount = 0;
-		let hasDuration = false;
-		const prefixes = new Map();
-		const actresses = new Map();
-		const genres = new Map();
-		const makers = new Map();
-		const playlistCounts = new Map();
-		for (const item of items) {
-			if (item.isWatched) watchedCount++;
-			else unwatchedCount++;
-			if (item.hasResume) inProgressCount++;
-			if (item.hasChineseSub) chineseSubCount++;
-			if (item.hasUncensoredLeak) uncensoredCount++;
-			if (!item.hasChineseSub && !item.hasUncensoredLeak) standardCount++;
-			if (item.playlistIds.length > 0) {
-				listedCount++;
-				for (const pid of item.playlistIds) playlistCounts.set(pid, (playlistCounts.get(pid) ?? 0) + 1);
-			} else unlistedCount++;
-			if (item.movie.favorite) favoritedCount++;
-			else unfavoritedCount++;
-			if (item.duration > 0) hasDuration = true;
-			if (item.prefix) prefixes.set(item.prefix, (prefixes.get(item.prefix) ?? 0) + 1);
-			for (const actress of item.actresses) actresses.set(actress, (actresses.get(actress) ?? 0) + 1);
-			for (const genre of item.genres) genres.set(genre, (genres.get(genre) ?? 0) + 1);
-			if (item.maker) makers.set(item.maker, (makers.get(item.maker) ?? 0) + 1);
-		}
-		return {
-			total: items.length,
-			unwatchedCount,
-			watchedCount,
-			inProgressCount,
-			chineseSubCount,
-			uncensoredCount,
-			standardCount,
-			unlistedCount,
-			listedCount,
-			favoritedCount,
-			unfavoritedCount,
-			hasDuration,
-			prefixes: toSortedFacets(prefixes),
-			actresses: toSortedFacets(actresses),
-			genres: toSortedFacets(genres),
-			makers: toSortedFacets(makers),
-			playlists: playlists.map((list) => ({
-				id: list.id,
-				name: list.name,
-				count: playlistCounts.get(list.id) ?? 0
-			})).filter((list) => list.count > 0)
-		};
-	}
-	function matchesDuration(duration, filter) {
-		if (filter === "all") return true;
-		if (duration <= 0) return false;
-		if (filter === "short") return duration < 1800;
-		if (filter === "30m") return duration >= 1800;
-		if (filter === "60m") return duration >= 3600;
-		if (filter === "90m") return duration >= 5400;
-		return duration >= 7200;
-	}
-	function hasActiveMovieFilters(state) {
-		return Boolean(state.query.trim() || state.watch !== "all" || state.feature !== "all" || state.duration !== "all" || state.prefix !== "all" || state.scope !== "all" || state.actress !== "all" || state.genre !== "all" || state.maker !== "all" || state.sort !== "default");
-	}
-	function filterAndSortMovies(items, state) {
-		const tokens = state.query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-		const filtered = items.filter((item) => {
-			if (tokens.length && !tokens.every((token) => item.searchHaystack.includes(token))) return false;
-			if (state.watch === "unwatched" && item.isWatched) return false;
-			if (state.watch === "watched" && !item.isWatched) return false;
-			if (state.watch === "inProgress" && !item.hasResume) return false;
-			if (state.feature === "chinese" && !item.hasChineseSub) return false;
-			if (state.feature === "uncensored" && !item.hasUncensoredLeak) return false;
-			if (state.feature === "standard" && (item.hasChineseSub || item.hasUncensoredLeak)) return false;
-			if (!matchesDuration(item.duration, state.duration)) return false;
-			if (state.prefix !== "all" && item.prefix !== state.prefix) return false;
-			if (state.scope === "unlisted" && item.playlistIds.length > 0) return false;
-			if (state.scope === "listed" && item.playlistIds.length === 0) return false;
-			if (state.scope === "favorited" && !item.movie.favorite) return false;
-			if (state.scope === "unfavorited" && item.movie.favorite) return false;
-			if (state.scope.startsWith("playlist:")) {
-				const targetListId = state.scope.slice(9);
-				if (!item.playlistIds.includes(targetListId)) return false;
-			}
-			if (state.actress !== "all" && !item.actresses.includes(state.actress)) return false;
-			if (state.genre !== "all" && !item.genres.includes(state.genre)) return false;
-			if (state.maker !== "all" && item.maker !== state.maker) return false;
-			return true;
-		});
-		if (state.sort === "default") return filtered;
-		return [...filtered].sort((a, b) => {
-			if (state.sort === "recent") return b.addedAt - a.addedAt || b.order - a.order;
-			if (state.sort === "codeAsc") return (a.code || a.movie.id).localeCompare(b.code || b.movie.id) || a.order - b.order;
-			if (state.sort === "titleAsc") return a.movie.title.localeCompare(b.movie.title) || a.order - b.order;
-			if (state.sort === "durationDesc") return b.duration - a.duration || a.order - b.order;
-			return (a.duration > 0 ? 0 : 1) - (b.duration > 0 ? 0 : 1) || a.duration - b.duration || a.order - b.order;
-		});
-	}
-	function pickRandomMovie(pool, lastPickedId = "") {
-		if (!pool.length) return null;
-		if (pool.length === 1) return pool[0];
-		const candidates = lastPickedId ? pool.filter((item) => item.id !== lastPickedId) : pool;
-		const activePool = candidates.length ? candidates : pool;
-		const buffer = new Uint32Array(1);
-		crypto.getRandomValues(buffer);
-		return activePool[buffer[0] % activePool.length];
-	}
-	var PAGE_SIZE_OPTIONS = [
-		12,
-		24,
-		48,
-		96,
-		0
-	];
-	function normalizePageSize(value) {
-		if (value === null || value === void 0 || value === "") return 48;
-		const num = Number(value);
-		return PAGE_SIZE_OPTIONS.includes(num) ? num : 48;
-	}
-	function buildPageTokens(current, total) {
-		if (total <= 1) return total === 1 ? [1] : [];
-		if (total <= 7) return Array.from({ length: total }, (_, idx) => idx + 1);
-		const clamped = Math.min(total, Math.max(1, current));
-		const sorted = [...new Set([
-			1,
-			total,
-			clamped - 1,
-			clamped,
-			clamped + 1
-		])].filter((page) => page >= 1 && page <= total).sort((a, b) => a - b);
-		const tokens = [];
-		for (let i = 0; i < sorted.length; i++) {
-			const page = sorted[i];
-			if (i > 0 && page - sorted[i - 1] > 1) tokens.push("ellipsis");
-			tokens.push(page);
-		}
-		return tokens;
-	}
-	function formatMinutesCompact(seconds) {
-		if (!Number.isFinite(seconds) || seconds <= 0) return "";
-		return `${Math.max(1, Math.round(seconds / 60))}m`;
-	}
+	}), [["__scopeId", "data-v-7141d842"]]);
 	var locales = /^(cn|en|ja|ko|ms|th|de|fr|vi|id|fil|pt|zh)$/;
 	var failure = (reason) => new Error(`Collection import stopped: sign in, complete any site verification, and retry. The collection page could not be verified.${reason ? ` (${reason})` : ""}`);
 	var HttpStatusError = class extends Error {
@@ -29578,154 +32106,199 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		key: 3,
 		class: "mv-library-list-heading"
 	};
-	var _hoisted_14 = ["onKeydown"];
-	var _hoisted_15 = {
+	var _hoisted_14 = {
+		key: 4,
+		class: "mv-library-list-heading"
+	};
+	var _hoisted_15 = ["onKeydown"];
+	var _hoisted_16 = {
+		class: "mv-field",
+		for: "mv-smart-playlist-name"
+	};
+	var _hoisted_17 = ["placeholder"];
+	var _hoisted_18 = ["onKeydown"];
+	var _hoisted_19 = {
 		class: "mv-field",
 		for: "mv-follow-input"
 	};
-	var _hoisted_16 = ["placeholder"];
-	var _hoisted_17 = {
+	var _hoisted_20 = ["placeholder"];
+	var _hoisted_21 = {
 		class: "mv-field mv-follow-name-field",
 		for: "mv-follow-name"
 	};
-	var _hoisted_18 = ["placeholder"];
-	var _hoisted_19 = ["onKeydown"];
-	var _hoisted_20 = {
+	var _hoisted_22 = ["placeholder"];
+	var _hoisted_23 = ["onKeydown"];
+	var _hoisted_24 = {
 		class: "mv-field",
 		for: "mv-playlist-name"
 	};
-	var _hoisted_21 = {
+	var _hoisted_25 = {
 		class: "mv-field",
 		for: "mv-playlist-movie"
 	};
-	var _hoisted_22 = ["aria-labelledby"];
-	var _hoisted_23 = [
+	var _hoisted_26 = ["aria-labelledby"];
+	var _hoisted_27 = ["data-playlist-id", "onClick"];
+	var _hoisted_28 = ["data-count"];
+	var _hoisted_29 = ["title"];
+	var _hoisted_30 = ["src"];
+	var _hoisted_31 = {
+		key: 1,
+		class: "mv-collection-art"
+	};
+	var _hoisted_32 = { class: "mv-collection-caption" };
+	var _hoisted_33 = { class: "mv-tile-action-face" };
+	var _hoisted_34 = [
 		"data-playlist-id",
 		"aria-pressed",
 		"onClick"
 	];
-	var _hoisted_24 = {
+	var _hoisted_35 = {
 		key: 0,
 		class: "mv-tile-pick",
 		"aria-hidden": "true"
 	};
-	var _hoisted_25 = ["data-count"];
-	var _hoisted_26 = ["title"];
-	var _hoisted_27 = ["src"];
-	var _hoisted_28 = {
+	var _hoisted_36 = ["data-count"];
+	var _hoisted_37 = ["title"];
+	var _hoisted_38 = ["src"];
+	var _hoisted_39 = {
 		key: 2,
 		class: "mv-collection-art"
 	};
-	var _hoisted_29 = { class: "mv-collection-caption" };
-	var _hoisted_30 = { class: "mv-tile-action-face" };
-	var _hoisted_31 = {
-		key: 1,
-		class: "mv-collection-grid mv-actress-grid"
+	var _hoisted_40 = { class: "mv-collection-caption" };
+	var _hoisted_41 = { class: "mv-tile-action-face" };
+	var _hoisted_42 = {
+		key: 0,
+		class: "mv-actress-works-panel",
+		"aria-live": "polite"
 	};
-	var _hoisted_32 = {
+	var _hoisted_43 = { class: "mv-actress-works-head" };
+	var _hoisted_44 = { key: 0 };
+	var _hoisted_45 = {
+		key: 0,
+		class: "mv-work-score"
+	};
+	var _hoisted_46 = { key: 1 };
+	var _hoisted_47 = { class: "mv-actress-works-controls" };
+	var _hoisted_48 = {
+		key: 0,
+		class: "mv-help"
+	};
+	var _hoisted_49 = {
+		key: 1,
+		class: "mv-actress-works-list"
+	};
+	var _hoisted_50 = ["href", "title"];
+	var _hoisted_51 = {
+		key: 0,
+		class: "mv-work-score"
+	};
+	var _hoisted_52 = { key: 1 };
+	var _hoisted_53 = { class: "mv-collection-grid mv-actress-grid" };
+	var _hoisted_54 = {
 		key: 0,
 		class: "mv-tile-pick",
 		"aria-hidden": "true"
 	};
-	var _hoisted_33 = { class: "mv-collection-art" };
-	var _hoisted_34 = ["src"];
-	var _hoisted_35 = { class: "mv-collection-caption" };
-	var _hoisted_36 = { class: "mv-tile-action-face" };
-	var _hoisted_37 = ["aria-label"];
-	var _hoisted_38 = ["aria-pressed"];
-	var _hoisted_39 = ["aria-pressed", "onClick"];
-	var _hoisted_40 = {
+	var _hoisted_55 = { class: "mv-collection-art" };
+	var _hoisted_56 = ["src"];
+	var _hoisted_57 = { class: "mv-collection-caption" };
+	var _hoisted_58 = ["onClick"];
+	var _hoisted_59 = { class: "mv-tile-action-face" };
+	var _hoisted_60 = ["aria-label"];
+	var _hoisted_61 = ["aria-pressed"];
+	var _hoisted_62 = ["aria-pressed", "onClick"];
+	var _hoisted_63 = {
 		key: 0,
 		class: "mv-follow-chip-new"
 	};
-	var _hoisted_41 = {
+	var _hoisted_64 = {
 		key: 1,
 		class: "mv-follow-list"
 	};
-	var _hoisted_42 = { class: "mv-follow-card-head" };
-	var _hoisted_43 = ["aria-pressed", "onClick"];
-	var _hoisted_44 = {
+	var _hoisted_65 = { class: "mv-follow-card-head" };
+	var _hoisted_66 = ["aria-pressed", "onClick"];
+	var _hoisted_67 = {
 		class: "mv-tile-pick",
 		"aria-hidden": "true"
 	};
-	var _hoisted_45 = ["src"];
-	var _hoisted_46 = { key: 2 };
-	var _hoisted_47 = { key: 3 };
-	var _hoisted_48 = { class: "mv-follow-title-wrap" };
-	var _hoisted_49 = { class: "mv-follow-name" };
-	var _hoisted_50 = { class: "mv-follow-badges" };
-	var _hoisted_51 = ["href"];
-	var _hoisted_52 = ["src"];
-	var _hoisted_53 = { key: 2 };
-	var _hoisted_54 = { key: 3 };
-	var _hoisted_55 = { class: "mv-follow-title-wrap" };
-	var _hoisted_56 = ["href", "title"];
-	var _hoisted_57 = { class: "mv-follow-badges" };
-	var _hoisted_58 = { class: "mv-follow-actions" };
-	var _hoisted_59 = { class: "mv-follow-meta" };
-	var _hoisted_60 = {
+	var _hoisted_68 = ["src"];
+	var _hoisted_69 = { key: 2 };
+	var _hoisted_70 = { key: 3 };
+	var _hoisted_71 = { class: "mv-follow-title-wrap" };
+	var _hoisted_72 = { class: "mv-follow-name" };
+	var _hoisted_73 = { class: "mv-follow-badges" };
+	var _hoisted_74 = ["href"];
+	var _hoisted_75 = ["src"];
+	var _hoisted_76 = { key: 2 };
+	var _hoisted_77 = { key: 3 };
+	var _hoisted_78 = { class: "mv-follow-title-wrap" };
+	var _hoisted_79 = ["href", "title"];
+	var _hoisted_80 = { class: "mv-follow-badges" };
+	var _hoisted_81 = { class: "mv-follow-actions" };
+	var _hoisted_82 = { class: "mv-follow-meta" };
+	var _hoisted_83 = {
 		key: 0,
 		class: "mv-error"
 	};
-	var _hoisted_61 = {
+	var _hoisted_84 = {
 		key: 0,
 		class: "mv-follow-fresh"
 	};
-	var _hoisted_62 = [
+	var _hoisted_85 = [
 		"href",
 		"title",
 		"onClick"
 	];
-	var _hoisted_63 = { key: 0 };
-	var _hoisted_64 = ["aria-label"];
-	var _hoisted_65 = { class: "mv-library-filter-controls" };
-	var _hoisted_66 = { class: "mv-library-filter-summary" };
-	var _hoisted_67 = {
+	var _hoisted_86 = { key: 0 };
+	var _hoisted_87 = ["aria-label"];
+	var _hoisted_88 = { class: "mv-library-filter-controls" };
+	var _hoisted_89 = { class: "mv-library-filter-summary" };
+	var _hoisted_90 = {
 		class: "mv-library-filter-count",
 		role: "status"
 	};
-	var _hoisted_68 = { class: "mv-collection-grid mv-movie-grid" };
-	var _hoisted_69 = {
+	var _hoisted_91 = { class: "mv-collection-grid mv-movie-grid" };
+	var _hoisted_92 = {
 		key: 0,
 		class: "mv-tile-pick",
 		"aria-hidden": "true"
 	};
-	var _hoisted_70 = { class: "mv-collection-art" };
-	var _hoisted_71 = ["src"];
-	var _hoisted_72 = {
+	var _hoisted_93 = { class: "mv-collection-art" };
+	var _hoisted_94 = ["src"];
+	var _hoisted_95 = {
 		key: 1,
 		class: "mv-movie-placeholder"
 	};
-	var _hoisted_73 = { class: "mv-collection-caption" };
-	var _hoisted_74 = {
+	var _hoisted_96 = { class: "mv-collection-caption" };
+	var _hoisted_97 = {
 		key: 0,
 		class: "mv-movie-meta"
 	};
-	var _hoisted_75 = { class: "mv-tile-action-face" };
-	var _hoisted_76 = ["aria-label"];
-	var _hoisted_77 = { class: "mv-page-nav-label" };
-	var _hoisted_78 = {
+	var _hoisted_98 = { class: "mv-tile-action-face" };
+	var _hoisted_99 = ["aria-label"];
+	var _hoisted_100 = { class: "mv-page-nav-label" };
+	var _hoisted_101 = {
 		key: 0,
 		class: "mv-page-ellipsis",
 		"aria-hidden": "true"
 	};
-	var _hoisted_79 = { class: "mv-page-nav-label" };
-	var _hoisted_80 = { class: "mv-page-status" };
-	var _hoisted_81 = { class: "mv-page-size-wrap" };
-	var _hoisted_82 = {
+	var _hoisted_102 = { class: "mv-page-nav-label" };
+	var _hoisted_103 = { class: "mv-page-status" };
+	var _hoisted_104 = { class: "mv-page-size-wrap" };
+	var _hoisted_105 = {
 		key: 5,
 		class: "mv-library-empty"
 	};
-	var _hoisted_83 = {
-		key: 7,
+	var _hoisted_106 = {
+		key: 9,
 		class: "mv-library-import mv-disclosure"
 	};
-	var _hoisted_84 = ["title"];
-	var _hoisted_85 = { class: "mv-disclosure-body" };
-	var _hoisted_86 = { class: "mv-help" };
-	var _hoisted_87 = { class: "mv-collection-buttons" };
-	var _hoisted_88 = ["onUpdate:modelValue", "disabled"];
-	var _hoisted_89 = { class: "mv-collection-buttons" };
+	var _hoisted_107 = ["title"];
+	var _hoisted_108 = { class: "mv-disclosure-body" };
+	var _hoisted_109 = { class: "mv-help" };
+	var _hoisted_110 = { class: "mv-collection-buttons" };
+	var _hoisted_111 = ["onUpdate:modelValue", "disabled"];
+	var _hoisted_112 = { class: "mv-collection-buttons" };
 	var PAGE_SIZE_STORAGE_KEY = "missavLibraryPageSize";
 	var LocalLibrary_default = defineComponent({
 		__name: "LocalLibrary",
@@ -29735,7 +32308,41 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			const query = ref("");
 			const name = ref("");
 			const selectedId = ref("");
+			const selectedSmartId = ref("");
 			const editor = ref(null);
+			const smartName = ref("");
+			const smartNameInput = ref();
+			const actressInspectName = ref("");
+			const actressUnwatchedOnly = ref(false);
+			const actressStatsMap = computed(() => {
+				historyTick.value;
+				if (!settings.showActressLocalStats) return new Map();
+				return buildActressLocalStatsMap(collections.value.movies, loadAnalyticsRecords(), watchedSet, videoNotes.value);
+			});
+			function actressLocalStats(name) {
+				return actressStatsMap.value.get(name.trim().toLocaleLowerCase()) ?? null;
+			}
+			const inspectedActressStats = computed(() => {
+				if (!actressInspectName.value) return null;
+				return actressLocalStats(actressInspectName.value);
+			});
+			const inspectedActressMovies = computed(() => {
+				const stats = inspectedActressStats.value;
+				if (!stats) return [];
+				return actressUnwatchedOnly.value ? stats.movies.filter((item) => item.isSaved && !item.isWatched) : stats.movies;
+			});
+			function inspectActressProgress(name) {
+				if (actressInspectName.value === name) {
+					closeActressProgress();
+					return;
+				}
+				actressInspectName.value = name;
+				actressUnwatchedOnly.value = false;
+			}
+			function closeActressProgress() {
+				actressInspectName.value = "";
+				actressUnwatchedOnly.value = false;
+			}
 			const nameInput = ref();
 			const followInput = ref();
 			const followUrl = ref("");
@@ -29802,12 +32409,17 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				}
 			]);
 			const selected = computed(() => collections.value.playlists.find((item) => item.id === selectedId.value));
+			const selectedSmart = computed(() => smartPlaylists.value.find((item) => item.id === selectedSmartId.value));
 			const match = (value) => value.toLocaleLowerCase().includes(query.value.trim().toLocaleLowerCase());
 			const showMovieFilters = computed(() => tab.value === "movies" || tab.value === "playlists" && !!selected.value);
+			const allEnrichedMovies = computed(() => {
+				historyTick.value;
+				return enrichLocalMovies(collections.value.movies, loadAnalyticsRecords(), watchedSet, collections.value.playlists, videoNotes.value);
+			});
 			const baseMovieItems = computed(() => tab.value === "movies" ? collections.value.movies.filter((item) => item.favorite) : selected.value ? collections.value.movies.filter((item) => selected.value.movieIds.includes(item.id)) : []);
 			const enrichedBaseMovies = computed(() => {
 				historyTick.value;
-				return enrichLocalMovies(baseMovieItems.value, loadAnalyticsRecords(), watchedSet, collections.value.playlists);
+				return enrichLocalMovies(baseMovieItems.value, loadAnalyticsRecords(), watchedSet, collections.value.playlists, videoNotes.value);
 			});
 			const facets = computed(() => buildMovieFilterFacets(enrichedBaseMovies.value, collections.value.playlists));
 			const effectiveMovieFilterState = computed(() => ({
@@ -29839,7 +32451,16 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				if (pageSize.value <= 0 || count <= 0) return 1;
 				return Math.max(1, Math.ceil(count / pageSize.value));
 			}
-			const filteredMovieEntries = computed(() => filterAndSortMovies(enrichedBaseMovies.value, effectiveMovieFilterState.value));
+			const filteredMovieEntries = computed(() => {
+				if (tab.value === "playlists" && selectedSmart.value) {
+					const matched = filterAndSortMovies(allEnrichedMovies.value, selectedSmart.value.filters);
+					const q = query.value.trim().toLocaleLowerCase();
+					if (!q) return matched;
+					const tokens = q.split(/\s+/).filter(Boolean);
+					return matched.filter((item) => tokens.every((token) => item.searchHaystack.includes(token)));
+				}
+				return filterAndSortMovies(enrichedBaseMovies.value, effectiveMovieFilterState.value);
+			});
 			const movies = computed(() => filteredMovieEntries.value.map((item) => item.movie));
 			const totalMoviePages = computed(() => totalPagesOf(filteredMovieEntries.value.length));
 			const pagedMovieEntries = computed(() => paginate(filteredMovieEntries.value, moviePage.value));
@@ -29965,6 +32586,39 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				value: item.value,
 				label: `${item.value} (${item.count})`
 			}))]);
+			const ratingOptions = computed(() => [
+				{
+					value: "all",
+					label: t("library.filterRatingAll")
+				},
+				{
+					value: "rated",
+					label: `${t("library.filterRated")} (${facets.value.ratedCount})`
+				},
+				{
+					value: "5",
+					label: t("library.filterRating5")
+				},
+				{
+					value: "4+",
+					label: t("library.filterRating4Plus")
+				},
+				{
+					value: "3+",
+					label: t("library.filterRating3Plus")
+				},
+				{
+					value: "unrated",
+					label: `${t("library.filterUnrated")} (${facets.value.unratedCount})`
+				}
+			]);
+			const tagOptions = computed(() => [{
+				value: "all",
+				label: t("library.filterTagAll")
+			}, ...facets.value.tags.map((item) => ({
+				value: item.value,
+				label: `#${item.value} (${item.count})`
+			}))]);
 			const sortOptions = computed(() => [
 				{
 					value: "default",
@@ -29974,6 +32628,10 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 					value: "recent",
 					label: t("library.sortRecent")
 				},
+				...facets.value.ratedCount > 0 ? [{
+					value: "ratingDesc",
+					label: t("library.sortRatingDesc")
+				}] : [],
 				{
 					value: "codeAsc",
 					label: t("library.sortCode")
@@ -29992,12 +32650,14 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			]);
 			function movieSubtitle(entry) {
 				const parts = [];
+				if (settings.showPersonalNotes && entry.rating > 0) parts.push(`★${entry.rating}`);
 				const durationText = formatMinutesCompact(entry.duration);
 				if (durationText) parts.push(durationText);
 				if (entry.hasChineseSub) parts.push(t("library.filterChineseSub"));
 				if (entry.hasUncensoredLeak) parts.push(t("library.filterUncensored"));
 				if (entry.isWatched) parts.push(t("library.filterWatched"));
 				if (entry.actresses.length) parts.push(entry.actresses.slice(0, 2).join(" · "));
+				if (settings.showPersonalNotes && entry.tags.length) parts.push(entry.tags.slice(0, 2).map((tag) => `#${tag}`).join(" "));
 				return parts.join(" · ");
 			}
 			function cancelRandomRoll() {
@@ -30026,6 +32686,17 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			const totalActressPages = computed(() => totalPagesOf(filteredActresses.value.length));
 			const actresses = computed(() => paginate(filteredActresses.value, actressPage.value));
 			const filteredPlaylists = computed(() => collections.value.playlists.filter((item) => match(item.name)));
+			const smartPlaylistCards = computed(() => {
+				if (!settings.showSmartPlaylists) return [];
+				return smartPlaylists.value.filter((item) => match(item.name)).map((list) => {
+					const matched = filterAndSortMovies(allEnrichedMovies.value, list.filters);
+					return {
+						...list,
+						count: matched.length,
+						preview: matched.slice(0, 4).map((entry) => entry.movie)
+					};
+				});
+			});
 			const totalPlaylistPages = computed(() => totalPagesOf(filteredPlaylists.value.length));
 			const playlists = computed(() => {
 				const movieById = new Map(collections.value.movies.map((movie) => [movie.id, movie]));
@@ -30038,11 +32709,11 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				}));
 			});
 			const activePagination = computed(() => {
-				const target = showMovieFilters.value ? {
+				const target = showMovieFilters.value || tab.value === "playlists" && !!selectedSmart.value ? {
 					ref: moviePage,
 					total: totalMoviePages.value,
 					count: filteredMovieEntries.value.length
-				} : tab.value === "playlists" && !selected.value ? {
+				} : tab.value === "playlists" && !selected.value && !selectedSmart.value ? {
 					ref: playlistPage,
 					total: totalPlaylistPages.value,
 					count: filteredPlaylists.value.length
@@ -30098,8 +32769,8 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				const q = query.value.trim().toLocaleLowerCase();
 				return [...follows.value.entries].filter((entry) => followKindFilter.value === "all" || entry.kind === followKindFilter.value).filter((entry) => !q || entry.name.toLocaleLowerCase().includes(q) || t(`follows.kind.${entry.kind}`).toLocaleLowerCase().includes(q) || entry.fresh.some((v) => v.code.toLocaleLowerCase().includes(q) || (v.title ?? "").toLocaleLowerCase().includes(q))).sort((a, b) => b.fresh.length - a.fresh.length || b.addedAt - a.addedAt);
 			});
-			const canSelect = computed(() => tab.value !== "playlists" || !selectedId.value);
-			const pickIds = computed(() => tab.value === "actresses" ? actresses.value.map((item) => item.id) : tab.value === "playlists" ? playlists.value.map((item) => item.id) : tab.value === "follows" ? followEntries.value.map((item) => item.id) : pagedMovieEntries.value.map((item) => item.movie.id));
+			const canSelect = computed(() => tab.value !== "playlists" || !selectedId.value && !selectedSmartId.value);
+			const pickIds = computed(() => tab.value === "actresses" ? actresses.value.map((item) => item.id) : tab.value === "playlists" && !selected.value && !selectedSmart.value ? playlists.value.map((item) => item.id) : tab.value === "follows" ? followEntries.value.map((item) => item.id) : pagedMovieEntries.value.map((item) => item.movie.id));
 			const pickedIds = computed(() => new Set(picked.value));
 			const allPicked = computed(() => pickIds.value.length > 0 && pickIds.value.every((id) => pickedIds.value.has(id)));
 			const movieOptions = computed(() => collections.value.movies.filter((item) => !selected.value?.movieIds.includes(item.id)).map((item) => ({
@@ -30116,8 +32787,13 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			watch(tab, () => {
 				actressPage.value = 1;
 				playlistPage.value = 1;
+				closeActressProgress();
 			});
-			watch([tab, selectedId], () => {
+			watch([
+				tab,
+				selectedId,
+				selectedSmartId
+			], () => {
 				resetMovieFilters();
 				editor.value = null;
 				adding.value = false;
@@ -30137,6 +32813,8 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				() => movieFilters.actress,
 				() => movieFilters.genre,
 				() => movieFilters.maker,
+				() => movieFilters.rating,
+				() => movieFilters.tag,
 				() => movieFilters.sort
 			], () => {
 				moviePage.value = 1;
@@ -30155,10 +32833,29 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				if (movieFilters.actress !== "all" && !f.actresses.some((item) => item.value === movieFilters.actress)) movieFilters.actress = "all";
 				if (movieFilters.genre !== "all" && !f.genres.some((item) => item.value === movieFilters.genre)) movieFilters.genre = "all";
 				if (movieFilters.maker !== "all" && !f.makers.some((item) => item.value === movieFilters.maker)) movieFilters.maker = "all";
+				if (movieFilters.tag !== "all" && !f.tags.some((item) => item.value === movieFilters.tag)) movieFilters.tag = "all";
 				if (movieFilters.scope.startsWith("playlist:") && !f.playlists.some((item) => `playlist:${item.id}` === movieFilters.scope)) movieFilters.scope = "all";
 			});
 			watch(selected, (item) => {
 				if (!item) selectedId.value = "";
+			});
+			watch(selectedSmart, (item) => {
+				if (!item) selectedSmartId.value = "";
+			});
+			watch(() => settings.showSmartPlaylists, (enabled) => {
+				if (!enabled) {
+					selectedSmartId.value = "";
+					if (editor.value === "smartCreate" || editor.value === "smartRename") editor.value = null;
+				}
+			});
+			watch(() => settings.showActressLocalStats, (enabled) => {
+				if (!enabled) closeActressProgress();
+			});
+			watch(() => settings.showPersonalNotes, (enabled) => {
+				if (!enabled) {
+					movieFilters.rating = "all";
+					movieFilters.tag = "all";
+				}
 			});
 			watch(movieOptions, (options) => {
 				if (!options.some((item) => item.value === movieToAdd.value)) movieToAdd.value = "";
@@ -30202,9 +32899,46 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 					followInput.value?.focus();
 					return;
 				}
+				if (kind === "smartCreate" || kind === "smartRename") {
+					smartName.value = kind === "smartRename" ? selectedSmart.value?.name ?? "" : "";
+					await nextTick();
+					smartNameInput.value?.focus();
+					return;
+				}
 				name.value = kind === "rename" ? selected.value?.name ?? "" : "";
 				await nextTick();
 				nameInput.value?.focus();
+			}
+			function saveSmart() {
+				const kind = editor.value;
+				if (kind !== "smartCreate" && kind !== "smartRename") return;
+				try {
+					const clean = smartName.value.trim();
+					if (!clean) return;
+					if (kind === "smartCreate") {
+						createSmartPlaylist(clean, effectiveMovieFilterState.value);
+						notify(t("library.smartPlaylistSaved", { name: clean }));
+					} else if (selectedSmart.value) {
+						renameSmartPlaylist(selectedSmart.value.id, clean);
+						notify(t("library.savedLocally"));
+					}
+					editor.value = null;
+					smartName.value = "";
+				} catch (error) {
+					notify(error.message, true);
+				}
+			}
+			async function openSmartPlaylist(id) {
+				selectedId.value = "";
+				selectedSmartId.value = id;
+				await nextTick();
+				listHeading.value?.focus();
+			}
+			function manageSmart(list, value) {
+				if (value === "rename") {
+					selectedSmartId.value = list.id;
+					nextTick().then(() => edit("smartRename"));
+				} else if (value === "delete" && confirm(t("library.confirmDelete", { name: list.name }))) act(() => deleteSmartPlaylist(list.id));
 			}
 			function closeEditor() {
 				const trigger = editor.value === "create" ? createTrigger.value : editor.value === "follow" ? followCreateTrigger.value : manageTrigger.value;
@@ -30270,8 +33004,9 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				listHeading.value?.focus();
 			}
 			async function backToLists() {
-				const id = selectedId.value;
+				const id = selectedId.value || selectedSmartId.value;
 				selectedId.value = "";
+				selectedSmartId.value = "";
 				await nextTick();
 				playlistGrid.value?.querySelector(`[data-playlist-id="${CSS.escape(id)}"]`)?.focus();
 			}
@@ -30343,6 +33078,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 				event.preventDefault();
 				tab.value = values[index].value;
 				selectedId.value = "";
+				selectedSmartId.value = "";
 				event.currentTarget.querySelectorAll("button")[index]?.focus();
 			}
 			async function importSite() {
@@ -30368,11 +33104,15 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			}
 			function syncHistory() {
 				loadAnalyticsRecords(true);
+				reloadVideoNotes();
+				reloadSmartPlaylists();
 				pageSize.value = normalizePageSize(storageGet(PAGE_SIZE_STORAGE_KEY));
 				historyTick.value++;
 			}
 			reloadCollections();
 			reloadFollows();
+			reloadVideoNotes();
+			reloadSmartPlaylists();
 			onMounted(() => {
 				window.addEventListener("focus", syncHistory);
 				window.addEventListener("storage", syncHistory);
@@ -30411,6 +33151,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							onClick: ($event) => {
 								tab.value = item.value;
 								selectedId.value = "";
+								selectedSmartId.value = "";
 							}
 						}, [
 							createVNode(MvIcon_default, { name: item.icon }, null, 8, ["name"]),
@@ -30447,7 +33188,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							"aria-label",
 							"title"
 						])) : createCommentVNode("", true),
-						tab.value === "playlists" && !selected.value ? (openBlock(), createBlock(unref(MvButton_default), {
+						tab.value === "playlists" && !selected.value && !selectedSmart.value ? (openBlock(), createBlock(unref(MvButton_default), {
 							key: 1,
 							ref_key: "createTrigger",
 							ref: createTrigger,
@@ -30619,30 +33360,117 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							"aria-label",
 							"trigger-title"
 						])
+					])) : selectedSmart.value && tab.value === "playlists" ? (openBlock(), createElementBlock("div", _hoisted_14, [
+						createVNode(unref(MvButton_default), {
+							variant: "quiet",
+							"icon-only": "",
+							"aria-label": unref(t)("library.backToLists"),
+							title: unref(t)("library.backToLists"),
+							onClick: backToLists
+						}, {
+							default: withCtx(() => [createVNode(MvIcon_default, { name: "back" })]),
+							_: 1
+						}, 8, ["aria-label", "title"]),
+						createBaseVNode("h2", {
+							ref_key: "listHeading",
+							ref: listHeading,
+							tabindex: "-1"
+						}, [
+							createVNode(MvIcon_default, {
+								name: "sparkles",
+								class: "mv-smart-heading-icon"
+							}),
+							createTextVNode(" " + toDisplayString(selectedSmart.value.name), 1),
+							createBaseVNode("small", null, toDisplayString(filteredMovieEntries.value.length), 1)
+						], 512),
+						createVNode(unref(MvButton_default), {
+							size: "sm",
+							variant: "secondary",
+							disabled: !movies.value.length,
+							onClick: randomMovie
+						}, {
+							default: withCtx(() => [createVNode(MvIcon_default, { name: "shuffle" }), createBaseVNode("span", null, toDisplayString(unref(t)("library.randomPlayCount", { count: movies.value.length })), 1)]),
+							_: 1
+						}, 8, ["disabled"]),
+						createVNode(unref(MvDropdown_default), {
+							options: menus.value,
+							role: "menu",
+							"aria-label": unref(t)("library.manageList"),
+							"trigger-title": unref(t)("library.manageList"),
+							onSelect: _cache[8] || (_cache[8] = ($event) => manageSmart(selectedSmart.value, $event.value))
+						}, {
+							prefix: withCtx(() => [createVNode(MvIcon_default, { name: "more" })]),
+							_: 1
+						}, 8, [
+							"options",
+							"aria-label",
+							"trigger-title"
+						])
 					])) : createCommentVNode("", true),
-					editor.value === "follow" ? (openBlock(), createElementBlock("form", {
-						key: 4,
+					editor.value === "smartCreate" || editor.value === "smartRename" ? (openBlock(), createElementBlock("form", {
+						key: 5,
+						class: "mv-library-editor",
+						onSubmit: withModifiers(saveSmart, ["prevent"]),
+						onKeydown: withKeys(withModifiers(closeEditor, ["prevent", "stop"]), ["esc"])
+					}, [
+						createBaseVNode("label", _hoisted_16, [createBaseVNode("span", null, toDisplayString(unref(t)("library.smartPlaylistName")), 1), withDirectives(createBaseVNode("input", {
+							id: "mv-smart-playlist-name",
+							ref_key: "smartNameInput",
+							ref: smartNameInput,
+							"onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => smartName.value = $event),
+							required: "",
+							maxlength: "200",
+							autocomplete: "off",
+							placeholder: unref(t)("library.smartPlaylistPlaceholder")
+						}, null, 8, _hoisted_17), [[vModelText, smartName.value]])]),
+						createVNode(unref(MvButton_default), {
+							type: "submit",
+							variant: "primary",
+							"icon-only": "",
+							"aria-label": unref(t)(editor.value === "smartCreate" ? "library.create" : "library.rename"),
+							title: unref(t)(editor.value === "smartCreate" ? "library.create" : "library.rename"),
+							disabled: !smartName.value.trim()
+						}, {
+							default: withCtx(() => [createVNode(MvIcon_default, { name: "check" })]),
+							_: 1
+						}, 8, [
+							"aria-label",
+							"title",
+							"disabled"
+						]),
+						createVNode(unref(MvButton_default), {
+							"icon-only": "",
+							variant: "quiet",
+							"aria-label": unref(t)("library.cancelEdit"),
+							title: unref(t)("library.cancelEdit"),
+							onClick: closeEditor
+						}, {
+							default: withCtx(() => [createVNode(MvIcon_default, { name: "close" })]),
+							_: 1
+						}, 8, ["aria-label", "title"])
+					], 40, _hoisted_15)) : editor.value === "follow" ? (openBlock(), createElementBlock("form", {
+						key: 6,
 						class: "mv-library-editor mv-follow-editor",
 						onSubmit: withModifiers(saveFollow, ["prevent"]),
 						onKeydown: withKeys(withModifiers(closeEditor, ["prevent", "stop"]), ["esc"])
 					}, [
-						createBaseVNode("label", _hoisted_15, [createBaseVNode("span", null, toDisplayString(unref(t)("follows.add")), 1), withDirectives(createBaseVNode("input", {
+						createBaseVNode("label", _hoisted_19, [createBaseVNode("span", null, toDisplayString(unref(t)("follows.add")), 1), withDirectives(createBaseVNode("input", {
 							id: "mv-follow-input",
 							ref_key: "followInput",
 							ref: followInput,
-							"onUpdate:modelValue": _cache[8] || (_cache[8] = ($event) => followUrl.value = $event),
+							"onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => followUrl.value = $event),
 							required: "",
 							maxlength: "500",
 							autocomplete: "off",
 							placeholder: unref(t)("follows.addPlaceholder")
-						}, null, 8, _hoisted_16), [[vModelText, followUrl.value]])]),
-						createBaseVNode("label", _hoisted_17, [createBaseVNode("span", null, toDisplayString(unref(t)("follows.addNamePlaceholder")), 1), withDirectives(createBaseVNode("input", {
+						}, null, 8, _hoisted_20), [[vModelText, followUrl.value]])]),
+						createBaseVNode("label", _hoisted_21, [createBaseVNode("span", null, toDisplayString(unref(t)("follows.addNamePlaceholder")), 1), withDirectives(createBaseVNode("input", {
 							id: "mv-follow-name",
-							"onUpdate:modelValue": _cache[9] || (_cache[9] = ($event) => followName.value = $event),
+							"onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => followName.value = $event),
 							maxlength: "120",
 							autocomplete: "off",
 							placeholder: unref(t)("follows.addNamePlaceholder")
-						}, null, 8, _hoisted_18), [[vModelText, followName.value]])]),
+						}, null, 8, _hoisted_22), [[vModelText, followName.value]])]),
 						createVNode(unref(MvButton_default), {
 							type: "submit",
 							variant: "primary",
@@ -30668,17 +33496,17 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							default: withCtx(() => [createVNode(MvIcon_default, { name: "close" })]),
 							_: 1
 						}, 8, ["aria-label", "title"])
-					], 40, _hoisted_14)) : editor.value ? (openBlock(), createElementBlock("form", {
-						key: 5,
+					], 40, _hoisted_18)) : editor.value ? (openBlock(), createElementBlock("form", {
+						key: 7,
 						class: "mv-library-editor",
 						onSubmit: withModifiers(saveName, ["prevent"]),
 						onKeydown: withKeys(withModifiers(closeEditor, ["prevent", "stop"]), ["esc"])
 					}, [
-						createBaseVNode("label", _hoisted_20, [createBaseVNode("span", null, toDisplayString(unref(t)(editor.value === "create" ? "library.newList" : "library.listName")), 1), withDirectives(createBaseVNode("input", {
+						createBaseVNode("label", _hoisted_24, [createBaseVNode("span", null, toDisplayString(unref(t)(editor.value === "create" ? "library.newList" : "library.listName")), 1), withDirectives(createBaseVNode("input", {
 							id: "mv-playlist-name",
 							ref_key: "nameInput",
 							ref: nameInput,
-							"onUpdate:modelValue": _cache[10] || (_cache[10] = ($event) => name.value = $event),
+							"onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => name.value = $event),
 							required: "",
 							maxlength: "200",
 							autocomplete: "off"
@@ -30708,15 +33536,15 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							default: withCtx(() => [createVNode(MvIcon_default, { name: "close" })]),
 							_: 1
 						}, 8, ["aria-label", "title"])
-					], 40, _hoisted_19)) : createCommentVNode("", true),
+					], 40, _hoisted_23)) : createCommentVNode("", true),
 					selected.value && adding.value ? (openBlock(), createElementBlock("form", {
-						key: 6,
+						key: 8,
 						class: "mv-library-editor",
 						onSubmit: withModifiers(addMovie, ["prevent"])
-					}, [createBaseVNode("label", _hoisted_21, [createBaseVNode("span", null, toDisplayString(unref(t)("library.fromFavorites")), 1), createVNode(unref(MvSelect_default), {
+					}, [createBaseVNode("label", _hoisted_25, [createBaseVNode("span", null, toDisplayString(unref(t)("library.fromFavorites")), 1), createVNode(unref(MvSelect_default), {
 						id: "mv-playlist-movie",
 						modelValue: movieToAdd.value,
-						"onUpdate:modelValue": _cache[11] || (_cache[11] = ($event) => movieToAdd.value = $event),
+						"onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => movieToAdd.value = $event),
 						options: movieOptions.value,
 						placeholder: unref(t)("library.chooseMovie")
 					}, null, 8, [
@@ -30743,12 +33571,59 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 						role: "tabpanel",
 						"aria-labelledby": `mv-library-tab-${tab.value}`
 					}, [
-						tab.value === "playlists" && !selected.value ? (openBlock(), createElementBlock("ul", {
+						tab.value === "playlists" && !selected.value && !selectedSmart.value ? (openBlock(), createElementBlock("ul", {
 							key: 0,
 							ref_key: "playlistGrid",
 							ref: playlistGrid,
 							class: "mv-collection-grid mv-playlist-grid"
-						}, [(openBlock(true), createElementBlock(Fragment, null, renderList(playlists.value, (list) => {
+						}, [(openBlock(true), createElementBlock(Fragment, null, renderList(smartPlaylistCards.value, (smart) => {
+							return openBlock(), createElementBlock("li", {
+								key: smart.id,
+								class: "mv-collection-tile mv-smart-tile"
+							}, [createBaseVNode("button", {
+								class: "mv-playlist-open mv-tile-open",
+								type: "button",
+								"data-playlist-id": smart.id,
+								onClick: ($event) => openSmartPlaylist(smart.id)
+							}, [smart.preview.length ? (openBlock(), createElementBlock("span", {
+								key: 0,
+								class: "mv-collection-art mv-playlist-preview",
+								"data-count": smart.preview.length
+							}, [(openBlock(true), createElementBlock(Fragment, null, renderList(smart.preview, (movie) => {
+								return openBlock(), createElementBlock("span", {
+									key: movie.id,
+									class: "mv-playlist-film",
+									title: movie.title
+								}, [movie.cover ? (openBlock(), createElementBlock("img", {
+									key: 0,
+									src: movie.cover,
+									alt: "",
+									loading: "lazy",
+									referrerpolicy: "no-referrer"
+								}, null, 8, _hoisted_30)) : (openBlock(), createBlock(MvIcon_default, {
+									key: 1,
+									name: "sparkles"
+								}))], 8, _hoisted_29);
+							}), 128))], 8, _hoisted_28)) : (openBlock(), createElementBlock("span", _hoisted_31, [createVNode(MvIcon_default, { name: "sparkles" })])), createBaseVNode("span", _hoisted_32, [createBaseVNode("strong", null, [createVNode(MvIcon_default, {
+								name: "sparkles",
+								class: "mv-smart-inline-icon"
+							}), createTextVNode(" " + toDisplayString(smart.name), 1)]), createBaseVNode("small", null, toDisplayString(unref(t)("library.smartPlaylistBadge")) + " · " + toDisplayString(unref(t)("library.movieCount", { count: smart.count })), 1)])], 8, _hoisted_27), createVNode(unref(MvDropdown_default), {
+								class: "mv-tile-menu",
+								options: menus.value,
+								role: "menu",
+								"aria-label": unref(t)("library.manageNamedList", { name: smart.name }),
+								"trigger-title": unref(t)("library.manageList"),
+								onSelect: ($event) => manageSmart(smart, $event.value)
+							}, {
+								prefix: withCtx(() => [createBaseVNode("span", _hoisted_33, [createVNode(MvIcon_default, { name: "more" })])]),
+								_: 1
+							}, 8, [
+								"options",
+								"aria-label",
+								"trigger-title",
+								"onSelect"
+							])]);
+						}), 128)), (openBlock(true), createElementBlock(Fragment, null, renderList(playlists.value, (list) => {
 							return openBlock(), createElementBlock("li", {
 								key: list.id,
 								class: normalizeClass(["mv-collection-tile", { "is-picked": pickedIds.value.has(list.id) }])
@@ -30759,7 +33634,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"aria-pressed": selectMode.value ? pickedIds.value.has(list.id) : void 0,
 								onClick: ($event) => selectMode.value ? togglePick(list.id) : openPlaylist(list.id)
 							}, [
-								selectMode.value ? (openBlock(), createElementBlock("span", _hoisted_24, [createVNode(MvIcon_default, { name: "check" })])) : createCommentVNode("", true),
+								selectMode.value ? (openBlock(), createElementBlock("span", _hoisted_35, [createVNode(MvIcon_default, { name: "check" })])) : createCommentVNode("", true),
 								list.preview.length ? (openBlock(), createElementBlock("span", {
 									key: 1,
 									class: "mv-collection-art mv-playlist-preview",
@@ -30775,13 +33650,13 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										alt: "",
 										loading: "lazy",
 										referrerpolicy: "no-referrer"
-									}, null, 8, _hoisted_27)) : (openBlock(), createBlock(MvIcon_default, {
+									}, null, 8, _hoisted_38)) : (openBlock(), createBlock(MvIcon_default, {
 										key: 1,
 										name: "library"
-									}))], 8, _hoisted_26);
-								}), 128))], 8, _hoisted_25)) : (openBlock(), createElementBlock("span", _hoisted_28, [createVNode(MvIcon_default, { name: "folder" })])),
-								createBaseVNode("span", _hoisted_29, [createBaseVNode("strong", null, toDisplayString(list.name), 1), createBaseVNode("small", null, toDisplayString(unref(t)("library.movieCount", { count: list.movieIds.length })), 1)])
-							], 8, _hoisted_23), !selectMode.value ? (openBlock(), createBlock(unref(MvDropdown_default), {
+									}))], 8, _hoisted_37);
+								}), 128))], 8, _hoisted_36)) : (openBlock(), createElementBlock("span", _hoisted_39, [createVNode(MvIcon_default, { name: "folder" })])),
+								createBaseVNode("span", _hoisted_40, [createBaseVNode("strong", null, toDisplayString(list.name), 1), createBaseVNode("small", null, toDisplayString(unref(t)("library.movieCount", { count: list.movieIds.length })), 1)])
+							], 8, _hoisted_34), !selectMode.value ? (openBlock(), createBlock(unref(MvDropdown_default), {
 								key: 0,
 								class: "mv-tile-menu",
 								options: menus.value,
@@ -30790,7 +33665,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"trigger-title": unref(t)("library.manageList"),
 								onSelect: ($event) => tileManage(list, $event.value)
 							}, {
-								prefix: withCtx(() => [createBaseVNode("span", _hoisted_30, [createVNode(MvIcon_default, { name: "more" })])]),
+								prefix: withCtx(() => [createBaseVNode("span", _hoisted_41, [createVNode(MvIcon_default, { name: "more" })])]),
 								_: 1
 							}, 8, [
 								"options",
@@ -30798,55 +33673,109 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"trigger-title",
 								"onSelect"
 							])) : createCommentVNode("", true)], 2);
-						}), 128))], 512)) : tab.value === "actresses" ? (openBlock(), createElementBlock("ul", _hoisted_31, [(openBlock(true), createElementBlock(Fragment, null, renderList(actresses.value, (actress) => {
+						}), 128))], 512)) : tab.value === "actresses" ? (openBlock(), createElementBlock(Fragment, { key: 1 }, [unref(settings).showActressLocalStats && actressInspectName.value ? (openBlock(), createElementBlock("section", _hoisted_42, [createBaseVNode("header", _hoisted_43, [inspectedActressStats.value ? (openBlock(), createElementBlock("strong", _hoisted_44, [createTextVNode(toDisplayString(unref(t)("actress.localSummary", {
+							name: actressInspectName.value,
+							watched: inspectedActressStats.value.watchedCount,
+							saved: inspectedActressStats.value.savedCount,
+							duration: unref(formatDuration)(inspectedActressStats.value.totalWatchedSeconds)
+						})) + " ", 1), inspectedActressStats.value.averageRating > 0 ? (openBlock(), createElementBlock("span", _hoisted_45, " · " + toDisplayString(unref(t)("actress.localAvgRating", { rating: inspectedActressStats.value.averageRating.toFixed(1) })), 1)) : createCommentVNode("", true)])) : (openBlock(), createElementBlock("strong", _hoisted_46, toDisplayString(actressInspectName.value), 1)), createBaseVNode("div", _hoisted_47, [inspectedActressStats.value && inspectedActressStats.value.unwatchedSavedCount > 0 ? (openBlock(), createBlock(unref(MvButton_default), {
+							key: 0,
+							size: "sm",
+							variant: "quiet",
+							onClick: _cache[14] || (_cache[14] = ($event) => actressUnwatchedOnly.value = !actressUnwatchedOnly.value)
+						}, {
+							default: withCtx(() => [createTextVNode(toDisplayString(actressUnwatchedOnly.value ? unref(t)("actress.localAll") : unref(t)("actress.localUnwatchedSaved", { count: inspectedActressStats.value.unwatchedSavedCount })), 1)]),
+							_: 1
+						})) : createCommentVNode("", true), createVNode(unref(MvButton_default), {
+							"icon-only": "",
+							size: "sm",
+							variant: "quiet",
+							"aria-label": unref(t)("library.cancelEdit"),
+							title: unref(t)("library.cancelEdit"),
+							onClick: closeActressProgress
+						}, {
+							default: withCtx(() => [createVNode(MvIcon_default, { name: "close" })]),
+							_: 1
+						}, 8, ["aria-label", "title"])])]), !inspectedActressMovies.value.length ? (openBlock(), createElementBlock("p", _hoisted_48, toDisplayString(unref(t)("actress.localEmpty")), 1)) : (openBlock(), createElementBlock("div", _hoisted_49, [(openBlock(true), createElementBlock(Fragment, null, renderList(inspectedActressMovies.value, (work) => {
+							return openBlock(), createElementBlock("a", {
+								key: work.code,
+								href: work.path || unref(siteSearchUrl)(work.code),
+								class: "mv-follow-video-chip",
+								title: work.title
+							}, [
+								createBaseVNode("strong", null, toDisplayString(work.code), 1),
+								work.rating > 0 ? (openBlock(), createElementBlock("span", _hoisted_51, "★" + toDisplayString(work.rating), 1)) : createCommentVNode("", true),
+								work.watchedSeconds > 0 ? (openBlock(), createElementBlock("span", _hoisted_52, toDisplayString(unref(formatDuration)(work.watchedSeconds)), 1)) : createCommentVNode("", true),
+								createVNode(unref(MvBadge_default), {
+									variant: work.isWatched ? "success" : "neutral",
+									size: "sm"
+								}, {
+									default: withCtx(() => [createTextVNode(toDisplayString(unref(t)(work.isWatched ? "actress.watchedBadge" : "actress.unwatchedBadge")), 1)]),
+									_: 2
+								}, 1032, ["variant"]),
+								createBaseVNode("span", null, toDisplayString(work.title), 1)
+							], 8, _hoisted_50);
+						}), 128))]))])) : createCommentVNode("", true), createBaseVNode("ul", _hoisted_53, [(openBlock(true), createElementBlock(Fragment, null, renderList(actresses.value, (actress) => {
 							return openBlock(), createElementBlock("li", {
 								key: actress.id,
 								class: normalizeClass(["mv-collection-tile", { "is-picked": pickedIds.value.has(actress.id) }])
-							}, [(openBlock(), createBlock(resolveDynamicComponent(selectMode.value ? "button" : "a"), {
-								class: "mv-tile-open",
-								type: selectMode.value ? "button" : void 0,
-								href: selectMode.value ? void 0 : actress.path,
-								title: actress.name,
-								"aria-pressed": selectMode.value ? pickedIds.value.has(actress.id) : void 0,
-								onClick: ($event) => selectMode.value && togglePick(actress.id)
-							}, {
-								default: withCtx(() => [
-									selectMode.value ? (openBlock(), createElementBlock("span", _hoisted_32, [createVNode(MvIcon_default, { name: "check" })])) : createCommentVNode("", true),
-									createBaseVNode("span", _hoisted_33, [actress.cover ? (openBlock(), createElementBlock("img", {
-										key: 0,
-										src: actress.cover,
-										alt: "",
-										loading: "lazy",
-										referrerpolicy: "no-referrer"
-									}, null, 8, _hoisted_34)) : (openBlock(), createBlock(MvIcon_default, {
-										key: 1,
-										name: "actress"
-									}))]),
-									createBaseVNode("span", _hoisted_35, [createBaseVNode("strong", null, toDisplayString(actress.name), 1)])
-								]),
-								_: 2
-							}, 1032, [
-								"type",
-								"href",
-								"title",
-								"aria-pressed",
-								"onClick"
-							])), !selectMode.value ? (openBlock(), createBlock(unref(MvButton_default), {
-								key: 0,
-								class: "mv-tile-action is-saved",
-								"icon-only": "",
-								"aria-label": unref(t)("library.removeNamed", { name: actress.name }),
-								title: unref(t)("library.unfavorite"),
-								onClick: ($event) => act(() => unref(toggleActressFavorite)(actress))
-							}, {
-								default: withCtx(() => [createBaseVNode("span", _hoisted_36, [createVNode(MvIcon_default, { name: "heart" })])]),
-								_: 1
-							}, 8, [
-								"aria-label",
-								"title",
-								"onClick"
-							])) : createCommentVNode("", true)], 2);
-						}), 128))])) : tab.value === "follows" ? (openBlock(), createElementBlock(Fragment, { key: 2 }, [followKinds.value.length > 1 ? (openBlock(), createElementBlock("div", {
+							}, [
+								(openBlock(), createBlock(resolveDynamicComponent(selectMode.value ? "button" : "a"), {
+									class: "mv-tile-open",
+									type: selectMode.value ? "button" : void 0,
+									href: selectMode.value ? void 0 : actress.path,
+									title: actress.name,
+									"aria-pressed": selectMode.value ? pickedIds.value.has(actress.id) : void 0,
+									onClick: ($event) => selectMode.value && togglePick(actress.id)
+								}, {
+									default: withCtx(() => [
+										selectMode.value ? (openBlock(), createElementBlock("span", _hoisted_54, [createVNode(MvIcon_default, { name: "check" })])) : createCommentVNode("", true),
+										createBaseVNode("span", _hoisted_55, [actress.cover ? (openBlock(), createElementBlock("img", {
+											key: 0,
+											src: actress.cover,
+											alt: "",
+											loading: "lazy",
+											referrerpolicy: "no-referrer"
+										}, null, 8, _hoisted_56)) : (openBlock(), createBlock(MvIcon_default, {
+											key: 1,
+											name: "actress"
+										}))]),
+										createBaseVNode("span", _hoisted_57, [createBaseVNode("strong", null, toDisplayString(actress.name), 1)])
+									]),
+									_: 2
+								}, 1032, [
+									"type",
+									"href",
+									"title",
+									"aria-pressed",
+									"onClick"
+								])),
+								unref(settings).showActressLocalStats && !selectMode.value && actressLocalStats(actress.name) ? (openBlock(), createElementBlock("button", {
+									key: 0,
+									type: "button",
+									class: "mv-actress-gap-btn",
+									onClick: ($event) => inspectActressProgress(actress.name)
+								}, toDisplayString(unref(t)("actress.localStatsBtn", {
+									watched: actressLocalStats(actress.name).watchedCount,
+									saved: actressLocalStats(actress.name).savedCount
+								})), 9, _hoisted_58)) : createCommentVNode("", true),
+								!selectMode.value ? (openBlock(), createBlock(unref(MvButton_default), {
+									key: 1,
+									class: "mv-tile-action is-saved",
+									"icon-only": "",
+									"aria-label": unref(t)("library.removeNamed", { name: actress.name }),
+									title: unref(t)("library.unfavorite"),
+									onClick: ($event) => act(() => unref(toggleActressFavorite)(actress))
+								}, {
+									default: withCtx(() => [createBaseVNode("span", _hoisted_59, [createVNode(MvIcon_default, { name: "heart" })])]),
+									_: 1
+								}, 8, [
+									"aria-label",
+									"title",
+									"onClick"
+								])) : createCommentVNode("", true)
+							], 2);
+						}), 128))])], 64)) : tab.value === "follows" ? (openBlock(), createElementBlock(Fragment, { key: 2 }, [followKinds.value.length > 1 ? (openBlock(), createElementBlock("div", {
 							key: 0,
 							class: "mv-follow-filters",
 							role: "group",
@@ -30855,8 +33784,8 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							type: "button",
 							class: "mv-follow-chip",
 							"aria-pressed": followKindFilter.value === "all",
-							onClick: _cache[12] || (_cache[12] = ($event) => followKindFilter.value = "all")
-						}, [createBaseVNode("span", null, toDisplayString(unref(t)("follows.allKinds")), 1), createBaseVNode("small", null, toDisplayString(unref(follows).entries.length), 1)], 8, _hoisted_38), (openBlock(true), createElementBlock(Fragment, null, renderList(followKinds.value, (item) => {
+							onClick: _cache[15] || (_cache[15] = ($event) => followKindFilter.value = "all")
+						}, [createBaseVNode("span", null, toDisplayString(unref(t)("follows.allKinds")), 1), createBaseVNode("small", null, toDisplayString(unref(follows).entries.length), 1)], 8, _hoisted_61), (openBlock(true), createElementBlock(Fragment, null, renderList(followKinds.value, (item) => {
 							return openBlock(), createElementBlock("button", {
 								key: item.kind,
 								type: "button",
@@ -30866,9 +33795,9 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							}, [
 								createBaseVNode("span", null, toDisplayString(unref(t)(`follows.kind.${item.kind}`)), 1),
 								createBaseVNode("small", null, toDisplayString(item.count), 1),
-								item.fresh ? (openBlock(), createElementBlock("span", _hoisted_40, "+" + toDisplayString(item.fresh), 1)) : createCommentVNode("", true)
-							], 8, _hoisted_39);
-						}), 128))], 8, _hoisted_37)) : createCommentVNode("", true), followEntries.value.length ? (openBlock(), createElementBlock("ul", _hoisted_41, [(openBlock(true), createElementBlock(Fragment, null, renderList(followEntries.value, (entry) => {
+								item.fresh ? (openBlock(), createElementBlock("span", _hoisted_63, "+" + toDisplayString(item.fresh), 1)) : createCommentVNode("", true)
+							], 8, _hoisted_62);
+						}), 128))], 8, _hoisted_60)) : createCommentVNode("", true), followEntries.value.length ? (openBlock(), createElementBlock("ul", _hoisted_64, [(openBlock(true), createElementBlock(Fragment, null, renderList(followEntries.value, (entry) => {
 							return openBlock(), createElementBlock("li", {
 								key: entry.id,
 								class: normalizeClass(["mv-follow-card", [`is-${followVisualGroup(entry.kind)}`, {
@@ -30876,14 +33805,14 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 									"has-fresh": entry.fresh.length > 0
 								}]])
 							}, [
-								createBaseVNode("div", _hoisted_42, [selectMode.value ? (openBlock(), createElementBlock("button", {
+								createBaseVNode("div", _hoisted_65, [selectMode.value ? (openBlock(), createElementBlock("button", {
 									key: 0,
 									type: "button",
 									class: "mv-follow-pick-btn",
 									"aria-pressed": pickedIds.value.has(entry.id),
 									onClick: ($event) => togglePick(entry.id)
 								}, [
-									createBaseVNode("span", _hoisted_44, [createVNode(MvIcon_default, { name: "check" })]),
+									createBaseVNode("span", _hoisted_67, [createVNode(MvIcon_default, { name: "check" })]),
 									createBaseVNode("span", {
 										class: normalizeClass(["mv-follow-emblem", `is-${followVisualGroup(entry.kind)}`]),
 										"aria-hidden": "true"
@@ -30893,11 +33822,11 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										alt: "",
 										loading: "lazy",
 										referrerpolicy: "no-referrer"
-									}, null, 8, _hoisted_45)) : followVisualGroup(entry.kind) === "person" ? (openBlock(), createBlock(MvIcon_default, {
+									}, null, 8, _hoisted_68)) : followVisualGroup(entry.kind) === "person" ? (openBlock(), createBlock(MvIcon_default, {
 										key: 1,
 										name: "actress"
-									})) : followVisualGroup(entry.kind) === "studio" ? (openBlock(), createElementBlock("span", _hoisted_46, toDisplayString(followMonogram(entry.name)), 1)) : (openBlock(), createElementBlock("span", _hoisted_47, "#"))], 2),
-									createBaseVNode("span", _hoisted_48, [createBaseVNode("strong", _hoisted_49, toDisplayString(entry.name), 1), createBaseVNode("span", _hoisted_50, [createVNode(unref(MvBadge_default), {
+									})) : followVisualGroup(entry.kind) === "studio" ? (openBlock(), createElementBlock("span", _hoisted_69, toDisplayString(followMonogram(entry.name)), 1)) : (openBlock(), createElementBlock("span", _hoisted_70, "#"))], 2),
+									createBaseVNode("span", _hoisted_71, [createBaseVNode("strong", _hoisted_72, toDisplayString(entry.name), 1), createBaseVNode("span", _hoisted_73, [createVNode(unref(MvBadge_default), {
 										variant: followBadgeVariant(entry.kind),
 										size: "sm"
 									}, {
@@ -30911,7 +33840,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("follows.newCount", { count: entry.fresh.length })), 1)]),
 										_: 2
 									}, 1024)) : createCommentVNode("", true)])])
-								], 8, _hoisted_43)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
+								], 8, _hoisted_66)) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
 									createBaseVNode("a", {
 										class: normalizeClass(["mv-follow-emblem", `is-${followVisualGroup(entry.kind)}`]),
 										href: entry.path,
@@ -30923,15 +33852,15 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										alt: "",
 										loading: "lazy",
 										referrerpolicy: "no-referrer"
-									}, null, 8, _hoisted_52)) : followVisualGroup(entry.kind) === "person" ? (openBlock(), createBlock(MvIcon_default, {
+									}, null, 8, _hoisted_75)) : followVisualGroup(entry.kind) === "person" ? (openBlock(), createBlock(MvIcon_default, {
 										key: 1,
 										name: "actress"
-									})) : followVisualGroup(entry.kind) === "studio" ? (openBlock(), createElementBlock("span", _hoisted_53, toDisplayString(followMonogram(entry.name)), 1)) : (openBlock(), createElementBlock("span", _hoisted_54, "#"))], 10, _hoisted_51),
-									createBaseVNode("div", _hoisted_55, [createBaseVNode("a", {
+									})) : followVisualGroup(entry.kind) === "studio" ? (openBlock(), createElementBlock("span", _hoisted_76, toDisplayString(followMonogram(entry.name)), 1)) : (openBlock(), createElementBlock("span", _hoisted_77, "#"))], 10, _hoisted_74),
+									createBaseVNode("div", _hoisted_78, [createBaseVNode("a", {
 										class: "mv-follow-name",
 										href: entry.path,
 										title: entry.name
-									}, toDisplayString(entry.name), 9, _hoisted_56), createBaseVNode("div", _hoisted_57, [createVNode(unref(MvBadge_default), {
+									}, toDisplayString(entry.name), 9, _hoisted_79), createBaseVNode("div", _hoisted_80, [createVNode(unref(MvBadge_default), {
 										variant: followBadgeVariant(entry.kind),
 										size: "sm"
 									}, {
@@ -30945,7 +33874,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										default: withCtx(() => [createTextVNode(toDisplayString(unref(t)("follows.newCount", { count: entry.fresh.length })), 1)]),
 										_: 2
 									}, 1024)) : createCommentVNode("", true)])]),
-									createBaseVNode("div", _hoisted_58, [
+									createBaseVNode("div", _hoisted_81, [
 										createVNode(unref(MvButton_default), {
 											"icon-only": "",
 											variant: "quiet",
@@ -30993,15 +33922,15 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 										])
 									])
 								], 64))]),
-								createBaseVNode("p", _hoisted_59, [createBaseVNode("span", null, toDisplayString(entry.checkedAt ? unref(t)("follows.lastChecked", { time: unref(formatDate)(entry.checkedAt) }) : entry.baseline ? unref(t)("follows.neverChecked") : unref(t)("follows.baselinePending")), 1), entry.lastError ? (openBlock(), createElementBlock("span", _hoisted_60, toDisplayString(entry.lastError), 1)) : createCommentVNode("", true)]),
-								entry.fresh.length ? (openBlock(), createElementBlock("div", _hoisted_61, [(openBlock(true), createElementBlock(Fragment, null, renderList(entry.fresh, (video) => {
+								createBaseVNode("p", _hoisted_82, [createBaseVNode("span", null, toDisplayString(entry.checkedAt ? unref(t)("follows.lastChecked", { time: unref(formatDate)(entry.checkedAt) }) : entry.baseline ? unref(t)("follows.neverChecked") : unref(t)("follows.baselinePending")), 1), entry.lastError ? (openBlock(), createElementBlock("span", _hoisted_83, toDisplayString(entry.lastError), 1)) : createCommentVNode("", true)]),
+								entry.fresh.length ? (openBlock(), createElementBlock("div", _hoisted_84, [(openBlock(true), createElementBlock(Fragment, null, renderList(entry.fresh, (video) => {
 									return openBlock(), createElementBlock("a", {
 										key: video.code,
 										href: video.path,
 										class: "mv-follow-video-chip",
 										title: video.title || video.code,
 										onClick: ($event) => unref(acknowledgeFollowCode)(video.code)
-									}, [createBaseVNode("strong", null, toDisplayString(video.code), 1), video.title ? (openBlock(), createElementBlock("span", _hoisted_63, toDisplayString(video.title), 1)) : createCommentVNode("", true)], 8, _hoisted_62);
+									}, [createBaseVNode("strong", null, toDisplayString(video.code), 1), video.title ? (openBlock(), createElementBlock("span", _hoisted_86, toDisplayString(video.title), 1)) : createCommentVNode("", true)], 8, _hoisted_85);
 								}), 128))])) : createCommentVNode("", true)
 							], 2);
 						}), 128))])) : createCommentVNode("", true)], 64)) : (openBlock(), createElementBlock(Fragment, { key: 3 }, [showMovieFilters.value && baseMovieItems.value.length ? (openBlock(), createElementBlock("div", {
@@ -31009,10 +33938,10 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							class: "mv-library-filter-bar",
 							role: "region",
 							"aria-label": unref(t)("library.filterBarAria")
-						}, [createBaseVNode("div", _hoisted_65, [
+						}, [createBaseVNode("div", _hoisted_88, [
 							createVNode(unref(MvSelect_default), {
 								modelValue: movieFilters.watch,
-								"onUpdate:modelValue": _cache[13] || (_cache[13] = ($event) => movieFilters.watch = $event),
+								"onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => movieFilters.watch = $event),
 								options: watchOptions.value,
 								"aria-label": unref(t)("library.filterWatchAria"),
 								size: "sm",
@@ -31027,7 +33956,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							]),
 							createVNode(unref(MvSelect_default), {
 								modelValue: movieFilters.feature,
-								"onUpdate:modelValue": _cache[14] || (_cache[14] = ($event) => movieFilters.feature = $event),
+								"onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => movieFilters.feature = $event),
 								options: featureOptions.value,
 								"aria-label": unref(t)("library.filterFeatureAria"),
 								size: "sm",
@@ -31043,7 +33972,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							facets.value.prefixes.length > 1 ? (openBlock(), createBlock(unref(MvSelect_default), {
 								key: 0,
 								modelValue: movieFilters.prefix,
-								"onUpdate:modelValue": _cache[15] || (_cache[15] = ($event) => movieFilters.prefix = $event),
+								"onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => movieFilters.prefix = $event),
 								options: prefixOptions.value,
 								"aria-label": unref(t)("library.filterPrefixAria"),
 								size: "sm",
@@ -31059,7 +33988,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							(tab.value === "movies" ? facets.value.playlists.length > 0 || facets.value.listedCount > 0 : facets.value.favoritedCount > 0 && facets.value.unfavoritedCount > 0) ? (openBlock(), createBlock(unref(MvSelect_default), {
 								key: 1,
 								modelValue: movieFilters.scope,
-								"onUpdate:modelValue": _cache[16] || (_cache[16] = ($event) => movieFilters.scope = $event),
+								"onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => movieFilters.scope = $event),
 								options: scopeOptions.value,
 								"aria-label": unref(t)("library.filterScopeAria"),
 								size: "sm",
@@ -31075,7 +34004,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							facets.value.hasDuration ? (openBlock(), createBlock(unref(MvSelect_default), {
 								key: 2,
 								modelValue: movieFilters.duration,
-								"onUpdate:modelValue": _cache[17] || (_cache[17] = ($event) => movieFilters.duration = $event),
+								"onUpdate:modelValue": _cache[20] || (_cache[20] = ($event) => movieFilters.duration = $event),
 								options: durationOptions.value,
 								"aria-label": unref(t)("library.filterDurationAria"),
 								size: "sm",
@@ -31091,7 +34020,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							facets.value.actresses.length ? (openBlock(), createBlock(unref(MvSelect_default), {
 								key: 3,
 								modelValue: movieFilters.actress,
-								"onUpdate:modelValue": _cache[18] || (_cache[18] = ($event) => movieFilters.actress = $event),
+								"onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => movieFilters.actress = $event),
 								options: actressOptions.value,
 								"aria-label": unref(t)("library.filterActressAria"),
 								size: "sm",
@@ -31107,7 +34036,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							facets.value.genres.length ? (openBlock(), createBlock(unref(MvSelect_default), {
 								key: 4,
 								modelValue: movieFilters.genre,
-								"onUpdate:modelValue": _cache[19] || (_cache[19] = ($event) => movieFilters.genre = $event),
+								"onUpdate:modelValue": _cache[22] || (_cache[22] = ($event) => movieFilters.genre = $event),
 								options: genreOptions.value,
 								"aria-label": unref(t)("library.filterGenreAria"),
 								size: "sm",
@@ -31123,7 +34052,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							facets.value.makers.length ? (openBlock(), createBlock(unref(MvSelect_default), {
 								key: 5,
 								modelValue: movieFilters.maker,
-								"onUpdate:modelValue": _cache[20] || (_cache[20] = ($event) => movieFilters.maker = $event),
+								"onUpdate:modelValue": _cache[23] || (_cache[23] = ($event) => movieFilters.maker = $event),
 								options: makerOptions.value,
 								"aria-label": unref(t)("library.filterMakerAria"),
 								size: "sm",
@@ -31136,9 +34065,41 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"aria-label",
 								"class"
 							])) : createCommentVNode("", true),
+							unref(settings).showPersonalNotes && facets.value.ratedCount > 0 ? (openBlock(), createBlock(unref(MvSelect_default), {
+								key: 6,
+								modelValue: movieFilters.rating,
+								"onUpdate:modelValue": _cache[24] || (_cache[24] = ($event) => movieFilters.rating = $event),
+								options: ratingOptions.value,
+								"aria-label": unref(t)("library.filterRatingAria"),
+								size: "sm",
+								"auto-width": "",
+								class: normalizeClass(["mv-library-filter-select", { "is-active": movieFilters.rating !== "all" }]),
+								"data-filter": "rating"
+							}, null, 8, [
+								"modelValue",
+								"options",
+								"aria-label",
+								"class"
+							])) : createCommentVNode("", true),
+							unref(settings).showPersonalNotes && facets.value.tags.length ? (openBlock(), createBlock(unref(MvSelect_default), {
+								key: 7,
+								modelValue: movieFilters.tag,
+								"onUpdate:modelValue": _cache[25] || (_cache[25] = ($event) => movieFilters.tag = $event),
+								options: tagOptions.value,
+								"aria-label": unref(t)("library.filterTagAria"),
+								size: "sm",
+								"auto-width": "",
+								class: normalizeClass(["mv-library-filter-select", { "is-active": movieFilters.tag !== "all" }]),
+								"data-filter": "tag"
+							}, null, 8, [
+								"modelValue",
+								"options",
+								"aria-label",
+								"class"
+							])) : createCommentVNode("", true),
 							createVNode(unref(MvSelect_default), {
 								modelValue: movieFilters.sort,
-								"onUpdate:modelValue": _cache[21] || (_cache[21] = ($event) => movieFilters.sort = $event),
+								"onUpdate:modelValue": _cache[26] || (_cache[26] = ($event) => movieFilters.sort = $event),
 								options: sortOptions.value,
 								"aria-label": unref(t)("library.sortAria"),
 								size: "sm",
@@ -31151,13 +34112,24 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"aria-label",
 								"class"
 							])
-						]), createBaseVNode("div", _hoisted_66, [
-							createBaseVNode("span", _hoisted_67, toDisplayString(isMovieFiltered.value ? unref(t)("library.filterResultCount", {
+						]), createBaseVNode("div", _hoisted_89, [
+							createBaseVNode("span", _hoisted_90, toDisplayString(isMovieFiltered.value ? unref(t)("library.filterResultCount", {
 								shown: movies.value.length,
 								total: baseMovieItems.value.length
 							}) : unref(t)("library.filterTotalCount", { total: baseMovieItems.value.length })), 1),
-							isMovieFiltered.value ? (openBlock(), createBlock(unref(MvButton_default), {
+							unref(settings).showSmartPlaylists && tab.value === "movies" && isMovieFiltered.value ? (openBlock(), createBlock(unref(MvButton_default), {
 								key: 0,
+								size: "sm",
+								variant: "quiet",
+								class: "mv-library-filter-reset",
+								title: unref(t)("library.saveSmartPlaylist"),
+								onClick: _cache[27] || (_cache[27] = ($event) => edit("smartCreate"))
+							}, {
+								default: withCtx(() => [createVNode(MvIcon_default, { name: "sparkles" }), createBaseVNode("span", null, toDisplayString(unref(t)("library.saveSmartPlaylist")), 1)]),
+								_: 1
+							}, 8, ["title"])) : createCommentVNode("", true),
+							isMovieFiltered.value ? (openBlock(), createBlock(unref(MvButton_default), {
+								key: 1,
 								size: "sm",
 								variant: "quiet",
 								class: "mv-library-filter-reset",
@@ -31186,7 +34158,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"disabled",
 								"aria-disabled"
 							])
-						])], 8, _hoisted_64)) : createCommentVNode("", true), createBaseVNode("ul", _hoisted_68, [(openBlock(true), createElementBlock(Fragment, null, renderList(pagedMovieEntries.value, (entry) => {
+						])], 8, _hoisted_87)) : createCommentVNode("", true), createBaseVNode("ul", _hoisted_91, [(openBlock(true), createElementBlock(Fragment, null, renderList(pagedMovieEntries.value, (entry) => {
 							return openBlock(), createElementBlock("li", {
 								key: entry.movie.id,
 								class: normalizeClass(["mv-collection-tile", { "is-picked": pickedIds.value.has(entry.movie.id) }])
@@ -31199,15 +34171,15 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								onClick: ($event) => selectMode.value && togglePick(entry.movie.id)
 							}, {
 								default: withCtx(() => [
-									selectMode.value ? (openBlock(), createElementBlock("span", _hoisted_69, [createVNode(MvIcon_default, { name: "check" })])) : createCommentVNode("", true),
-									createBaseVNode("span", _hoisted_70, [entry.movie.cover ? (openBlock(), createElementBlock("img", {
+									selectMode.value ? (openBlock(), createElementBlock("span", _hoisted_92, [createVNode(MvIcon_default, { name: "check" })])) : createCommentVNode("", true),
+									createBaseVNode("span", _hoisted_93, [entry.movie.cover ? (openBlock(), createElementBlock("img", {
 										key: 0,
 										src: entry.movie.cover,
 										alt: "",
 										loading: "lazy",
 										referrerpolicy: "no-referrer"
-									}, null, 8, _hoisted_71)) : (openBlock(), createElementBlock("span", _hoisted_72, toDisplayString(unref(normalizeVideoCode)(entry.movie.id)), 1))]),
-									createBaseVNode("span", _hoisted_73, [createBaseVNode("strong", null, toDisplayString(entry.movie.title), 1), movieSubtitle(entry) ? (openBlock(), createElementBlock("small", _hoisted_74, toDisplayString(movieSubtitle(entry)), 1)) : createCommentVNode("", true)])
+									}, null, 8, _hoisted_94)) : (openBlock(), createElementBlock("span", _hoisted_95, toDisplayString(unref(normalizeVideoCode)(entry.movie.id)), 1))]),
+									createBaseVNode("span", _hoisted_96, [createBaseVNode("strong", null, toDisplayString(entry.movie.title), 1), movieSubtitle(entry) ? (openBlock(), createElementBlock("small", _hoisted_97, toDisplayString(movieSubtitle(entry)), 1)) : createCommentVNode("", true)])
 								]),
 								_: 2
 							}, 1032, [
@@ -31216,7 +34188,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"title",
 								"aria-pressed",
 								"onClick"
-							])), !selectMode.value ? (openBlock(), createBlock(unref(MvButton_default), {
+							])), !selectMode.value && (tab.value === "movies" || selected.value) ? (openBlock(), createBlock(unref(MvButton_default), {
 								key: 0,
 								class: normalizeClass(["mv-tile-action", { "is-saved": tab.value === "movies" }]),
 								"icon-only": "",
@@ -31224,7 +34196,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								title: unref(t)(tab.value === "movies" ? "library.unfavorite" : "library.remove"),
 								onClick: ($event) => act(() => tab.value === "movies" ? unref(toggleMovieFavorite)(entry.movie) : unref(togglePlaylistMovie)(selectedId.value, entry.movie))
 							}, {
-								default: withCtx(() => [createBaseVNode("span", _hoisted_75, [createVNode(MvIcon_default, { name: tab.value === "movies" ? "heart" : "close" }, null, 8, ["name"])])]),
+								default: withCtx(() => [createBaseVNode("span", _hoisted_98, [createVNode(MvIcon_default, { name: tab.value === "movies" ? "heart" : "close" }, null, 8, ["name"])])]),
 								_: 1
 							}, 8, [
 								"class",
@@ -31245,9 +34217,9 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"aria-label": unref(t)("library.prevPage"),
 								title: unref(t)("library.prevPage"),
 								disabled: activePagination.value.page <= 1,
-								onClick: _cache[22] || (_cache[22] = ($event) => activePagination.value.go(activePagination.value.page - 1))
+								onClick: _cache[28] || (_cache[28] = ($event) => activePagination.value.go(activePagination.value.page - 1))
 							}, {
-								default: withCtx(() => [createVNode(MvIcon_default, { name: "chevron" }), createBaseVNode("span", _hoisted_77, toDisplayString(unref(t)("library.prevPage")), 1)]),
+								default: withCtx(() => [createVNode(MvIcon_default, { name: "chevron" }), createBaseVNode("span", _hoisted_100, toDisplayString(unref(t)("library.prevPage")), 1)]),
 								_: 1
 							}, 8, [
 								"aria-label",
@@ -31255,7 +34227,7 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"disabled"
 							]),
 							(openBlock(true), createElementBlock(Fragment, null, renderList(activePagination.value.tokens, (token, idx) => {
-								return openBlock(), createElementBlock(Fragment, { key: `${token}-${idx}` }, [token === "ellipsis" ? (openBlock(), createElementBlock("span", _hoisted_78, "…")) : (openBlock(), createBlock(unref(MvButton_default), {
+								return openBlock(), createElementBlock(Fragment, { key: `${token}-${idx}` }, [token === "ellipsis" ? (openBlock(), createElementBlock("span", _hoisted_101, "…")) : (openBlock(), createBlock(unref(MvButton_default), {
 									key: 1,
 									size: "sm",
 									variant: token === activePagination.value.page ? "primary" : "quiet",
@@ -31280,22 +34252,22 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"aria-label": unref(t)("library.nextPage"),
 								title: unref(t)("library.nextPage"),
 								disabled: activePagination.value.page >= activePagination.value.total,
-								onClick: _cache[23] || (_cache[23] = ($event) => activePagination.value.go(activePagination.value.page + 1))
+								onClick: _cache[29] || (_cache[29] = ($event) => activePagination.value.go(activePagination.value.page + 1))
 							}, {
-								default: withCtx(() => [createBaseVNode("span", _hoisted_79, toDisplayString(unref(t)("library.nextPage")), 1), createVNode(MvIcon_default, { name: "chevron" })]),
+								default: withCtx(() => [createBaseVNode("span", _hoisted_102, toDisplayString(unref(t)("library.nextPage")), 1), createVNode(MvIcon_default, { name: "chevron" })]),
 								_: 1
 							}, 8, [
 								"aria-label",
 								"title",
 								"disabled"
 							]),
-							createBaseVNode("span", _hoisted_80, toDisplayString(unref(t)("library.pageStatus", {
+							createBaseVNode("span", _hoisted_103, toDisplayString(unref(t)("library.pageStatus", {
 								page: activePagination.value.page,
 								total: activePagination.value.total
 							})), 1),
-							createBaseVNode("span", _hoisted_81, [createVNode(unref(MvSelect_default), {
+							createBaseVNode("span", _hoisted_104, [createVNode(unref(MvSelect_default), {
 								modelValue: pageSizeModel.value,
-								"onUpdate:modelValue": _cache[24] || (_cache[24] = ($event) => pageSizeModel.value = $event),
+								"onUpdate:modelValue": _cache[30] || (_cache[30] = ($event) => pageSizeModel.value = $event),
 								options: pageSizeOptions.value,
 								"aria-label": unref(t)("library.pageSizeAria"),
 								size: "sm",
@@ -31307,10 +34279,10 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"options",
 								"aria-label"
 							])])
-						], 8, _hoisted_76)) : createCommentVNode("", true),
-						(tab.value === "actresses" ? !actresses.value.length : tab.value === "playlists" && !selected.value ? !playlists.value.length : tab.value === "follows" ? !followEntries.value.length : !movies.value.length) ? (openBlock(), createElementBlock("div", _hoisted_82, [
+						], 8, _hoisted_99)) : createCommentVNode("", true),
+						(tab.value === "actresses" ? !actresses.value.length : tab.value === "playlists" && !selected.value && !selectedSmart.value ? !playlists.value.length && !smartPlaylistCards.value.length : tab.value === "follows" ? !followEntries.value.length : !movies.value.length) ? (openBlock(), createElementBlock("div", _hoisted_105, [
 							createVNode(MvIcon_default, { name: tab.value === "actresses" ? "actress" : tab.value === "playlists" ? "list" : tab.value === "follows" ? "bell" : "heart" }, null, 8, ["name"]),
-							createBaseVNode("p", null, toDisplayString(unref(t)((showMovieFilters.value ? isMovieFiltered.value : !!query.value) ? "library.noResults" : tab.value === "actresses" ? "library.noActresses" : tab.value === "follows" ? "follows.empty" : tab.value === "movies" ? "library.noMovies" : selected.value ? "library.emptyList" : "library.noLists")), 1),
+							createBaseVNode("p", null, toDisplayString(unref(t)((showMovieFilters.value ? isMovieFiltered.value : !!query.value) ? "library.noResults" : tab.value === "actresses" ? "library.noActresses" : tab.value === "follows" ? "follows.empty" : tab.value === "movies" ? "library.noMovies" : selectedSmart.value ? "library.smartPlaylistEmpty" : selected.value ? "library.emptyList" : "library.noLists")), 1),
 							showMovieFilters.value && isMovieFiltered.value ? (openBlock(), createBlock(unref(MvButton_default), {
 								key: 0,
 								size: "sm",
@@ -31325,23 +34297,23 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"icon-only": "",
 								"aria-label": unref(t)("library.create"),
 								title: unref(t)("library.create"),
-								onClick: _cache[25] || (_cache[25] = ($event) => edit("create"))
+								onClick: _cache[31] || (_cache[31] = ($event) => edit("create"))
 							}, {
 								default: withCtx(() => [createVNode(MvIcon_default, { name: "plus" })]),
 								_: 1
 							}, 8, ["aria-label", "title"])) : createCommentVNode("", true)
 						])) : createCommentVNode("", true)
-					], 8, _hoisted_22),
-					unref(siteProfile).capabilities.collectionImport ? (openBlock(), createElementBlock("details", _hoisted_83, [createBaseVNode("summary", { title: unref(t)("library.importTitle") }, [
+					], 8, _hoisted_26),
+					unref(siteProfile).capabilities.collectionImport ? (openBlock(), createElementBlock("details", _hoisted_106, [createBaseVNode("summary", { title: unref(t)("library.importTitle") }, [
 						createVNode(MvIcon_default, { name: "import" }),
 						createBaseVNode("span", null, toDisplayString(unref(t)("library.importTitle")), 1),
-						_cache[27] || (_cache[27] = createBaseVNode("span", {
+						_cache[33] || (_cache[33] = createBaseVNode("span", {
 							class: "mv-chevron",
 							"aria-hidden": "true"
 						}, null, -1))
-					], 8, _hoisted_84), createBaseVNode("div", _hoisted_85, [
-						createBaseVNode("p", _hoisted_86, toDisplayString(unref(t)("library.importHelp")), 1),
-						createBaseVNode("div", _hoisted_87, [(openBlock(), createElementBlock(Fragment, null, renderList([
+					], 8, _hoisted_107), createBaseVNode("div", _hoisted_108, [
+						createBaseVNode("p", _hoisted_109, toDisplayString(unref(t)("library.importHelp")), 1),
+						createBaseVNode("div", _hoisted_110, [(openBlock(), createElementBlock(Fragment, null, renderList([
 							"movies",
 							"actresses",
 							"playlists"
@@ -31353,9 +34325,9 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 								"onUpdate:modelValue": ($event) => selection[key] = $event,
 								type: "checkbox",
 								disabled: importing.value
-							}, null, 8, _hoisted_88), [[vModelCheckbox, selection[key]]]), createTextVNode(toDisplayString(unref(t)(`library.${key}`)), 1)]);
+							}, null, 8, _hoisted_111), [[vModelCheckbox, selection[key]]]), createTextVNode(toDisplayString(unref(t)(`library.${key}`)), 1)]);
 						}), 64))]),
-						createBaseVNode("div", _hoisted_89, [createVNode(unref(MvButton_default), {
+						createBaseVNode("div", _hoisted_112, [createVNode(unref(MvButton_default), {
 							"icon-only": "",
 							loading: importing.value,
 							"aria-label": unref(t)("library.import"),
@@ -31375,14 +34347,14 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 							"icon-only": "",
 							"aria-label": unref(t)("library.cancel"),
 							title: unref(t)("library.cancel"),
-							onClick: _cache[26] || (_cache[26] = ($event) => unref(controller)?.abort())
+							onClick: _cache[32] || (_cache[32] = ($event) => unref(controller)?.abort())
 						}, {
 							default: withCtx(() => [createVNode(MvIcon_default, { name: "close" })]),
 							_: 1
 						}, 8, ["aria-label", "title"])) : createCommentVNode("", true)])
 					])])) : createCommentVNode("", true),
 					message.value ? (openBlock(), createElementBlock("p", {
-						key: 8,
+						key: 10,
 						class: normalizeClass(["mv-library-status", failed.value ? "mv-error" : "mv-help"]),
 						role: "status",
 						"aria-live": "polite"
@@ -31548,8 +34520,8 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 		}
 	});
 	if (typeof document !== "undefined") {
-		document.documentElement.dataset.mvBuild = "2026-12-26T04:43:36.558Z";
-		console.info(`[Plus] build 2026-12-26T04:43:36.558Z`);
+		document.documentElement.dataset.mvBuild = "2026-12-28T14:06:18.501Z";
+		console.info(`[Plus] build 2026-12-28T14:06:18.501Z`);
 		if (siteProfile.capabilities.embedded) document.documentElement.classList.add("mv-embedded-player");
 	}
 	if (typeof location !== "undefined" && (new URLSearchParams(location.search).get("eruda") === "1" || location.hash === "#eruda")) {
@@ -31588,6 +34560,9 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			else bootCollections();
 		} else if (isAnalyticsDashboard) {
 			document.title = "MissAV 观影行为大数据看板 — Analytics Cockpit";
+			window.addEventListener("hashchange", () => {
+				if (!(location.hash === "#mv-analytics" || location.hash.startsWith("#mv-analytics") || location.search.includes("mv-analytics"))) location.reload();
+			});
 			applySiteTheme({
 				enabled: true,
 				preset: settings.themePreset,
@@ -31595,22 +34570,33 @@ html.mv-layout.mv-layout-sticky-filter .mv-filter-injected-header:has(#mv-filter
 			});
 			const bootAnalytics = () => {
 				if (document.querySelector("#mv-analytics-root")) return;
-				document.body.innerHTML = "";
+				document.body.replaceChildren();
+				document.body.className = "mv-analytics-mode";
 				document.body.style.margin = "0";
 				document.body.style.padding = "0";
 				document.body.style.background = "var(--g-canvas, #0a0a0a)";
+				const viewport = document.querySelector("meta[name=\"viewport\"]") ?? document.createElement("meta");
+				viewport.name = "viewport";
+				viewport.content = "width=device-width, initial-scale=1, viewport-fit=cover";
+				if (!viewport.isConnected) document.head.append(viewport);
 				const root = document.createElement("div");
 				root.id = "mv-analytics-root";
 				document.body.append(root);
 				createApp(AnalyticsCockpit_default).mount(root);
 			};
-			if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootAnalytics, { once: true });
-			else bootAnalytics();
+			if (document.readyState === "loading") {
+				document.addEventListener("DOMContentLoaded", bootAnalytics, { once: true });
+				window.addEventListener("load", bootAnalytics, { once: true });
+			} else bootAnalytics();
 		} else if (/^(missav|thisav)\.com$/i.test(location.hostname)) {
 			const url = new URL(location.href);
 			url.hostname = "missav.live";
 			location.replace(url.href);
 		} else {
+			window.addEventListener("hashchange", () => {
+				const hash = location.hash;
+				if (hash === "#mv-analytics" || hash.startsWith("#mv-analytics") || hash === "#mv-library" || hash.startsWith("#mv-library/")) location.reload();
+			});
 			const syncTheme = () => {
 				applySiteTheme({
 					enabled: settings.themeBeautify && (siteProfile.capabilities.siteTheme === true || siteProfile.capabilities.embedded === true),
